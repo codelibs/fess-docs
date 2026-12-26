@@ -176,9 +176,12 @@ Die Einschränkung durch ``file_suffixes`` gilt auch für die direkt über ``fil
 angegebenen Dateien. Dateien, deren Endung nicht übereinstimmt, werden übersprungen,
 wobei der Grund im Protokoll ausgegeben wird.
 
-Ein nicht vorhandener Pfad, ein bei ``files`` angegebenes Verzeichnis oder eine bei
-``directories`` angegebene Datei werden jeweils als Warnung im Protokoll aufgezeichnet;
-das Crawling selbst wird fortgesetzt.
+Das Crawling schlägt fehl, wenn ``files`` oder ``directories`` nicht vollständig gelesen werden können:
+bei einem nicht vorhandenen Pfad, einem bei ``files`` angegebenen Verzeichnis, einer bei
+``directories`` angegebenen Datei, einem Verzeichnis, das nicht aufgelistet werden kann, einer nicht
+lesbaren Datei oder einer Datei oder einem Datensatz, die nicht geparst werden können. Jeder Fall wird
+als Fehler-URL erfasst, und alles Übrige wird trotzdem gelesen. Die Dokumente früherer Crawls bleiben
+erhalten. Ein leeres Verzeichnis ist kein Fehler.
 
 ``format``
 -------------
@@ -425,10 +428,8 @@ Anmeldung durchsuchbar.
    es nicht erneut registriert hat, auch die von Datensätzen, die im Skript
    fehlgeschlagen sind.
 
-   Bei ``files`` oder ``directories`` wird der Parameter nicht gesetzt, weil eine
-   fehlende oder beschädigte Datei das Crawling nicht fehlschlagen lässt. Geben Sie
-   ``keep_expires_docs=false`` selbst an, werden auch die Dokumente von allem gelöscht,
-   was nicht gelesen wurde.
+   Bei ``files`` oder ``directories`` wird der Parameter nicht gesetzt. Geben Sie
+   ``keep_expires_docs=false`` selbst an, hat er dieselbe Wirkung.
 
 Skript-Einstellungen
 ------------------------
@@ -509,8 +510,8 @@ Fehlerhafte Parameter und Fehler
 
 Wird für ``format``, ``include_pattern`` oder ``exclude_pattern`` ein ungültiger Wert
 angegeben, oder sind die Einstellungen von ``urls``, der Authentifizierung, ``paging.*``,
-``role.*`` oder ``default_permissions`` fehlerhaft, endet das Crawling bereits vor dem
-Einlesen der Daten, und es wird eine Fehler-URL erfasst (Beispiel:
+``role.*`` oder ``default_permissions`` fehlerhaft, schlägt das Crawling bereits vor dem
+Einlesen der Daten fehl, und es wird eine Fehler-URL erfasst (Beispiel:
 ``JsonDataStore:format``). Fehler bei ``urls``, der Authentifizierung und ``paging.*`` werden als
 ``JsonDataStore:urls``, Fehler bei ``role.*`` und ``default_permissions`` als
 ``JsonDataStore:role`` erfasst.

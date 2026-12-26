@@ -211,7 +211,7 @@ Lista de parámetros
      - Número de hilos de procesamiento paralelo (predeterminado: 1)
    * - ``ignore_error``
      - No
-     - Continuar procesando en caso de error (predeterminado: true)
+     - Qué hacer cuando falla un lote o una consulta del estado de un lote (predeterminado: true). Con ``true``, se omite ese objeto, se registra una URL fallida (``SalesforceDataStore:<nombre del objeto>``) y el rastreo continúa; con ``false``, se detiene de inmediato. En ambos casos el rastreo falla y los documentos de rastreos anteriores no se eliminan como obsoletos (los que tienen fecha de caducidad siguen caducando)
    * - ``custom``
      - No
      - Nombres de objetos personalizados (separados por comas)
@@ -235,7 +235,7 @@ Lista de parámetros
      - Tiempo de espera de conexión de cada solicitud a Salesforce en milisegundos (predeterminado: 20000, 0: sin límite)
    * - ``read_timeout``
      - No
-     - Tiempo de espera de lectura de cada solicitud a Salesforce en milisegundos (predeterminado: 0, sin límite). Una solicitud que agota el tiempo de espera omite ese objeto o aborta el rastreo. Los documentos que no se vuelven a rastrear en esa ejecución se eliminan como obsoletos, salvo que tengan fecha de caducidad
+     - Tiempo de espera de lectura de cada solicitud a Salesforce en milisegundos (predeterminado: 0, sin límite). Una solicitud que agota el tiempo de espera omite ese objeto o aborta el rastreo. En ambos casos el rastreo falla y los documentos de rastreos anteriores no se eliminan como obsoletos
    * - ``<objeto>.title``
      - No
      - Nombre del campo a usar para el título

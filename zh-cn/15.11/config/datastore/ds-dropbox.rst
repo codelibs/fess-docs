@@ -20,7 +20,7 @@ Dropbox连接器提供从Dropbox云存储获取文件并注册到 |Fess| 索引�
 
 1. 需要安装插件
 2. 需要Dropbox开发者账户和应用程序创建
-3. 需要获取访问令牌
+3. 需要获取访问令牌或刷新令牌
 
 插件安装
 --------
@@ -73,11 +73,23 @@ Dropbox连接器提供从Dropbox云存储获取文件并注册到 |Fess| 索引�
      - 必须
      - 说明
    * - ``access_token``
-     - 是
-     - Dropbox的访问令牌（在App Console中生成）
+     - 未使用 ``refresh_token`` 时
+     - Dropbox的访问令牌（在App Console中生成）。约4小时后失效，定期爬取请使用 ``refresh_token``\ 。指定了 ``refresh_token`` 时不使用
+   * - ``refresh_token``
+     - 否
+     - Dropbox的刷新令牌。用于在需要时自动获取访问令牌（请参阅“刷新令牌认证”）
+   * - ``app_key``
+     - 指定 ``refresh_token`` 时
+     - Dropbox应用的App key
+   * - ``app_secret``
+     - 指定 ``refresh_token`` 时
+     - Dropbox应用的App secret
    * - ``basic_plan``
      - 否
      - 个人账户时为 ``true``，团队账户时为 ``false``\ （默认：``false``）
+   * - ``use_team_folder_members``
+     - 否
+     - 为 ``true`` 时，团队文件夹中的文件只授予该文件夹成员的角色，而不是全体团队成员的角色（默认：``false``）。请参阅“团队文件夹成员”
    * - ``proxy_host``
      - 否
      - 连接Dropbox时所经过的HTTP代理的主机名。未设置时直接连接Dropbox。Dropbox SDK不使用JVM的代理设置（如 ``-Dhttps.proxyHost``），因此在只能通过代理连接外部的环境中请设置此参数。它同时适用于Dropbox和Dropbox Paper数据存储。没有用于代理认证的参数
@@ -290,6 +302,43 @@ Dropbox认证设置
 
     access_token=sl.your-dropbox-token-here
 
+刷新令牌认证
+------------
+
+.. note::
+   刷新令牌认证是新功能，其参数和行为今后可能会变化。如果运行结果与预期不符，请在 `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__ 中反馈。
+
+指定 ``refresh_token``\ 、``app_key``\ 、``app_secret`` 后，数据存储会自动获取访问令牌。这三个参数必须同时指定，且无法在脚本中引用。
+
+::
+
+    refresh_token=<REFRESH_TOKEN>
+    app_key=<APP_KEY>
+    app_secret=<APP_SECRET>
+
+按以下步骤获取刷新令牌（另请参阅Dropbox的 `OAuth Guide <https://developers.dropbox.com/oauth-guide>`__\ ）。
+
+1. 在 `App Console <https://www.dropbox.com/developers/apps>`__ 中打开应用，在“Permissions”标签页中选择爬取所需的权限，并记下App key和App secret。
+2. 在浏览器中打开以下URL（填入您的App key）并允许访问。指定 ``token_access_type=offline`` 后Dropbox才会签发刷新令牌。随后会显示授权码。
+
+   ::
+
+       https://www.dropbox.com/oauth2/authorize?client_id=<APP_KEY>&response_type=code&token_access_type=offline
+
+3. 用授权码（只能使用一次）换取令牌。
+
+   ::
+
+       curl https://api.dropboxapi.com/oauth2/token \
+           -d grant_type=authorization_code \
+           -d code=<AUTHORIZATION_CODE> \
+           -d client_id=<APP_KEY> \
+           -d client_secret=<APP_SECRET>
+
+4. 将响应中 ``refresh_token`` 的值设置到 ``refresh_token`` 参数。
+
+修改应用的权限后，请重新获取刷新令牌。
+
 个人账户设置
 ============
 
@@ -427,7 +476,7 @@ Dropbox认证设置
 **检查项**：
 
 1. 确认访问令牌是否正确复制
-2. 确认令牌的有效期是否已过（使用长期令牌）
+2. 确认令牌的有效期是否已过（访问令牌约4小时后失效，定期爬取请使用 ``refresh_token``\ ）
 3. 确认在Dropbox App Console中是否授予了所需权限
 4. 确认应用是否被禁用
 
@@ -517,7 +566,17 @@ API速率限制错误
 对于团队账户（``basic_plan=false``\ ），``file.roles`` 和 ``paper.roles`` 包含从其账户中获取到该文件的团队成员
 （团队文件夹中的文件默认为全体团队成员）的邮箱地址对应的角色，以及 ``default_permissions`` 的值。
 当 ``basic_plan=true`` 时，只包含 ``default_permissions`` 的值；如果未指定，文档不会出现在任何人的
-搜索结果中。Dropbox的共享设置不会被反映。
+搜索结果中。除 ``use_team_folder_members=true`` 的情况外，Dropbox的共享设置不会被反映。
+
+团队文件夹成员
+--------------
+
+默认情况下，团队文件夹中的文件会授予全体团队成员的角色。指定 ``use_team_folder_members=true`` 后，只授予直接或通过群组加入该文件夹的成员的角色（仅限团队账户的 ``DropboxDataStore``\ ）。
+
+- 获取文件夹和群组的成员需要 ``sharing.read`` 和 ``groups.read`` 权限。
+- 无法获取成员的团队文件夹不会被索引，且爬取失败。之前爬取登记的文档会保留。
+- 如果团队文件夹本身没有任何团队成员（例如只向其内部的文件夹添加了成员），其中的文件不会获得成员角色，只能通过 ``default_permissions`` 的权限搜索到。日志中会输出警告。
+- 成员取自团队文件夹本身。拥有自己成员的内部文件夹也适用团队文件夹的成员。
 
 参考信息
 ========

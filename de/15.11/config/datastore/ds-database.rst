@@ -146,7 +146,7 @@ Parameterliste
      - Datenbank-Passwort
    * - ``fetch_size``
      - Nein
-     - JDBC-Fetch-Größe. ``MIN_VALUE`` weist MySQL an, das Resultset zeilenweise zu lesen; andere Treiber lehnen negative Werte ab, und das Crawling wird nach einer Warnung mit dem Standardwert des Treibers fortgesetzt. Negative oder nicht numerische Werte werden gemeldet und ignoriert
+     - JDBC-Fetch-Größe. ``MIN_VALUE`` weist MySQL an, das Resultset zeilenweise zu lesen; andere Treiber lehnen negative Werte ab, und das Crawling wird nach einer Warnung mit dem Standardwert des Treibers fortgesetzt. Negative oder nicht numerische Werte werden gemeldet und ignoriert. Ist der Parameter gesetzt, läuft die Abfrage während des gesamten Crawls in einer einzigen Transaktion: PostgreSQL hält bis zum Ende des Crawls einen Snapshot, und ``idle_in_transaction_session_timeout`` kann einen langsamen Crawl beenden
    * - ``query_timeout``
      - Nein
      - Query-Timeout in Sekunden. ``0`` bedeutet keine Begrenzung (JDBC-Standard). Ohne Angabe des Parameters wird kein Timeout gesetzt

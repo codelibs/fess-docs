@@ -148,6 +148,9 @@ Parámetros de rastreo (opcionales)
      - (todos los campos)
      - Especificación de los campos a obtener desde la API de Box
 
+.. note::
+   Si no se pueden rastrear las carpetas de un usuario, se registra una URL fallida (``BoxDataStore:user:<ID de usuario>``), se siguen rastreando los demás usuarios y después el rastreo falla. Los documentos de rastreos anteriores no se eliminan como obsoletos.
+
 Parámetros de conexión (opcionales)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

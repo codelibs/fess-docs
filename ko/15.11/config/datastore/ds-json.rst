@@ -166,8 +166,10 @@ JSON 커넥터는 로컬 파일 시스템 상의 JSON 파일 또는 HTTP로 가�
 ``file_suffixes`` 에 의한 필터링은 ``files`` 로 직접 지정한 파일에도 적용됩니다.
 접미사가 일치하지 않는 파일은 로그에 이유가 출력된 후 건너뜁니다.
 
-존재하지 않는 경로, ``files`` 에 지정된 디렉터리, ``directories`` 에 지정된 파일은,
-모두 경고로 로그에 기록되며, 크롤링 자체는 계속 진행됩니다.
+``files`` 나 ``directories`` 를 끝까지 읽어 들이지 못하면 크롤링은 실패합니다. 존재하지 않는 경로,
+``files`` 에 지정된 디렉터리, ``directories`` 에 지정된 파일, 목록을 가져올 수 없는 디렉터리, 읽을 수 없는
+파일, 파싱할 수 없는 파일이나 레코드가 이에 해당합니다. 각각 장애 URL에 기록하고 나머지는 계속 읽어
+들입니다. 이전 크롤링에서 등록한 문서는 남습니다. 빈 디렉터리는 실패가 아닙니다.
 
 ``format``
 ----------
@@ -383,8 +385,8 @@ Pointer와 ``default_permissions`` 는 효과가 없습니다.
    따라서 정상 종료한 크롤링은 이번에 다시 등록하지 않은 문서를 삭제합니다
    (스크립트에서 실패한 레코드의 문서도 포함됩니다).
 
-   ``files`` 나 ``directories`` 를 사용하는 경우에는 파일이 없거나 손상되어도 크롤링이 실패하지 않으므로
-   설정되지 않습니다. ``keep_expires_docs=false`` 를 직접 지정하면 읽어 들이지 않은 부분의 문서도 삭제됩니다.
+   ``files`` 나 ``directories`` 를 사용하는 경우에는 설정되지 않습니다. ``keep_expires_docs=false`` 를
+   직접 지정하면 동일하게 동작합니다.
 
 스크립트 설정
 -------------
@@ -459,7 +461,7 @@ JSON 오브젝트 최상위 레벨의 필드는 스크립트 내에서 **접두�
 
 ``format`` , ``include_pattern`` , ``exclude_pattern`` 에 사용할 수 없는 값을 지정한 경우나,
 ``urls`` , 인증, ``paging.*`` , ``role.*`` , ``default_permissions`` 설정에 오류가 있는 경우에는
-데이터를 읽어 들이기 전에 크롤링이 종료되며, 장애 URL(예: ``JsonDataStore:format`` )이 기록됩니다.
+데이터를 읽어 들이기 전에 크롤링이 실패하며, 장애 URL(예: ``JsonDataStore:format`` )이 기록됩니다.
 ``urls`` , 인증, ``paging.*`` 의 오류는 ``JsonDataStore:urls`` 로,
 ``role.*`` 과 ``default_permissions`` 의 오류는 ``JsonDataStore:role`` 로 기록됩니다.
 

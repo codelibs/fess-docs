@@ -211,7 +211,7 @@ Parameter List
      - Number of parallel processing threads (default: 1)
    * - ``ignore_error``
      - No
-     - Continue processing on error (default: true)
+     - What to do when a batch or a batch status request fails (default: true). With ``true``, that object is skipped, a failure URL (``SalesforceDataStore:<object name>``) is recorded and the crawl goes on; with ``false``, it stops at once. Either way the crawl fails, and the documents of earlier crawls are not deleted as stale (documents with an expiry date still expire)
    * - ``custom``
      - No
      - Custom object names (comma-separated)
@@ -247,7 +247,7 @@ Parameter List
      - Connection timeout of each request to Salesforce in milliseconds (default: 20000, 0: no timeout)
    * - ``read_timeout``
      - No
-     - Read timeout of each request to Salesforce in milliseconds (default: 0, no timeout). A timed out request skips that object or aborts the crawl. Documents not crawled again in that run are deleted as stale unless they have an expiry date
+     - Read timeout of each request to Salesforce in milliseconds (default: 0, no timeout). A timed out request skips that object or aborts the crawl. Either way the crawl fails, and the documents of earlier crawls are not deleted as stale
 
 Script Configuration
 --------------------

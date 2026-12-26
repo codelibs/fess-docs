@@ -163,7 +163,7 @@ JSON连接器提供从本地文件系统上的JSON文件或通过HTTP获取的JS
 通过 ``file_suffixes`` 进行的筛选也适用于通过 ``files`` 直接指定的文件。
 后缀不匹配的文件会在日志中输出原因后被跳过。
 
-不存在的路径、在 ``files`` 中指定的目录、在 ``directories`` 中指定的文件，均会作为警告记录到日志中，爬取本身会继续进行。
+当 ``files`` 或 ``directories`` 无法完整读取时，爬取会失败：路径不存在、在 ``files`` 中指定了目录、在 ``directories`` 中指定了文件、无法列出目录内容、无法读取文件，或者文件或记录无法解析。这些情况都会记录到失败URL中，其余内容仍会继续读取。之前爬取登记的文档会保留。空目录不算失败。
 
 ``format``
 ----------
@@ -368,8 +368,7 @@ Pointer和 ``default_permissions`` 不起作用。
    因此，正常结束的爬取会删除本次未重新注册的文档
    （包括在脚本中处理失败的记录的文档）。
 
-   使用 ``files`` 或 ``directories`` 时，由于文件缺失或损坏不会导致爬取失败，
-   因此不会设置该参数。如果自行指定 ``keep_expires_docs=false`` ，未读取到的部分对应的文档也会被删除。
+   使用 ``files`` 或 ``directories`` 时不会设置该参数。如果自行指定 ``keep_expires_docs=false`` ，效果相同。
 
 脚本设置
 --------------
@@ -438,7 +437,7 @@ JSON对象的顶层字段在脚本中可作为 **无前缀的变量**
 参数错误与报错
 ==========================
 
-若为 ``format`` 、 ``include_pattern`` 、 ``exclude_pattern`` 指定了无法使用的值，或 ``urls`` 、认证、 ``paging.*`` 、 ``role.*`` 、 ``default_permissions`` 的设置有误，则会在读取数据之前结束爬取，并记录失败URL（例： ``JsonDataStore:format`` ）。
+若为 ``format`` 、 ``include_pattern`` 、 ``exclude_pattern`` 指定了无法使用的值，或 ``urls`` 、认证、 ``paging.*`` 、 ``role.*`` 、 ``default_permissions`` 的设置有误，则爬取会在读取数据之前失败，并记录失败URL（例： ``JsonDataStore:format`` ）。
 ``urls`` 、认证、 ``paging.*`` 的错误记录为 ``JsonDataStore:urls`` ，
 ``role.*`` 和 ``default_permissions`` 的错误记录为 ``JsonDataStore:role`` 。
 

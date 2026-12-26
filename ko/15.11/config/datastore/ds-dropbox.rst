@@ -21,7 +21,7 @@ Dropbox 커넥터는 Dropbox 클라우드 스토리지에서 파일을 가져와
 
 1. 플러그인 설치가 필요합니다
 2. Dropbox 개발자 계정과 애플리케이션 생성이 필요합니다
-3. 액세스 토큰 발급이 필요합니다
+3. 액세스 토큰 또는 리프레시 토큰 발급이 필요합니다
 
 플러그인 설치
 -------------
@@ -74,11 +74,23 @@ Dropbox 커넥터는 Dropbox 클라우드 스토리지에서 파일을 가져와
      - 필수
      - 설명
    * - ``access_token``
-     - 예
-     - Dropbox 액세스 토큰 (App Console에서 생성)
+     - ``refresh_token`` 을 사용하지 않는 경우
+     - Dropbox 액세스 토큰 (App Console에서 생성). 약 4시간 후 만료되므로 정기 크롤링에는 ``refresh_token`` 을 사용하십시오. ``refresh_token`` 을 지정하면 사용되지 않습니다
+   * - ``refresh_token``
+     - 아니오
+     - Dropbox 리프레시 토큰. 필요할 때 액세스 토큰을 자동으로 발급받습니다("리프레시 토큰 인증" 참조)
+   * - ``app_key``
+     - ``refresh_token`` 지정 시
+     - Dropbox 앱의 App key
+   * - ``app_secret``
+     - ``refresh_token`` 지정 시
+     - Dropbox 앱의 App secret
    * - ``basic_plan``
      - 아니오
      - 개인 계정인 경우 ``true``, 팀 계정인 경우 ``false`` (기본값: ``false``)
+   * - ``use_team_folder_members``
+     - 아니오
+     - ``true`` 이면 팀 폴더의 파일에 모든 팀 멤버가 아니라 해당 폴더 멤버의 역할만 부여합니다(기본값: ``false``). "팀 폴더 멤버"를 참조하십시오
    * - ``proxy_host``
      - 아니오
      - Dropbox에 연결할 때 거치는 HTTP 프록시의 호스트 이름. 설정하지 않으면 Dropbox에 직접 연결합니다. JVM의 프록시 설정(``-Dhttps.proxyHost`` 등)은 Dropbox SDK가 사용하지 않으므로, 프록시를 거쳐야만 외부에 연결할 수 있는 환경에서는 이 파라미터를 설정하십시오. Dropbox와 Dropbox Paper 데이터 스토어 모두에 적용됩니다. 프록시 인증용 파라미터는 없습니다
@@ -292,6 +304,43 @@ https://www.dropbox.com/developers/apps 에 접속:
 
     access_token=sl.your-dropbox-token-here
 
+리프레시 토큰 인증
+------------------
+
+.. note::
+   리프레시 토큰 인증은 새로운 기능이므로 파라미터와 동작이 변경될 수 있습니다. 예상대로 동작하지 않으면 `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__ 에 알려 주십시오.
+
+``refresh_token`` , ``app_key`` , ``app_secret`` 을 지정하면 데이터 스토어가 액세스 토큰을 자동으로 발급받습니다. 세 가지는 반드시 함께 지정해야 합니다. 이 값들은 스크립트에서 참조할 수 없습니다.
+
+::
+
+    refresh_token=<REFRESH_TOKEN>
+    app_key=<APP_KEY>
+    app_secret=<APP_SECRET>
+
+리프레시 토큰은 다음 절차로 발급받습니다(Dropbox의 `OAuth Guide <https://developers.dropbox.com/oauth-guide>`__ 도 참조하십시오).
+
+1. `App Console <https://www.dropbox.com/developers/apps>`__ 에서 앱을 열고 "Permissions" 탭에서 크롤링에 필요한 권한을 선택한 다음, App key와 App secret을 기록해 둡니다.
+2. App key를 지정한 다음 URL을 브라우저에서 열고 액세스를 허용합니다. ``token_access_type=offline`` 을 지정해야 리프레시 토큰이 발급됩니다. 허용하면 인가 코드가 표시됩니다.
+
+   ::
+
+       https://www.dropbox.com/oauth2/authorize?client_id=<APP_KEY>&response_type=code&token_access_type=offline
+
+3. 인가 코드(한 번만 사용할 수 있음)를 토큰으로 교환합니다.
+
+   ::
+
+       curl https://api.dropboxapi.com/oauth2/token \
+           -d grant_type=authorization_code \
+           -d code=<AUTHORIZATION_CODE> \
+           -d client_id=<APP_KEY> \
+           -d client_secret=<APP_SECRET>
+
+4. 응답의 ``refresh_token`` 값을 ``refresh_token`` 파라미터에 지정합니다.
+
+앱의 권한을 변경한 경우에는 리프레시 토큰을 다시 발급받으십시오.
+
 개인 계정 설정
 ==============
 
@@ -431,7 +480,7 @@ Dropbox Paper 문서 크롤링
 **확인 사항**:
 
 1. 액세스 토큰이 올바르게 복사되었는지 확인
-2. 토큰 유효기간이 만료되지 않았는지 확인 (장기 토큰 사용)
+2. 토큰 유효기간이 만료되지 않았는지 확인 (액세스 토큰은 약 4시간 후 만료됩니다. 정기 크롤링에는 ``refresh_token`` 을 사용하십시오)
 3. Dropbox App Console에서 필요한 권한이 부여되었는지 확인
 4. 앱이 비활성화되지 않았는지 확인
 
@@ -522,7 +571,17 @@ Dropbox 액세스 권한 반영
 ``file.roles`` 와 ``paper.roles`` 에는 팀 계정(``basic_plan=false``)의 경우, 파일을 가져온 팀 멤버
 (팀 폴더의 파일은 기본적으로 모든 팀 멤버)의 이메일 주소에 해당하는 역할과 ``default_permissions``
 값이 포함됩니다. ``basic_plan=true`` 인 경우에는 ``default_permissions`` 값뿐이며, 지정하지 않으면
-문서는 누구의 검색 결과에도 표시되지 않습니다. Dropbox의 공유 설정은 반영되지 않습니다.
+문서는 누구의 검색 결과에도 표시되지 않습니다. ``use_team_folder_members=true`` 인 경우를 제외하고 Dropbox의 공유 설정은 반영되지 않습니다.
+
+팀 폴더 멤버
+------------
+
+기본적으로 팀 폴더의 파일에는 모든 팀 멤버의 역할이 부여됩니다. ``use_team_folder_members=true`` 를 지정하면 해당 폴더에 직접 또는 그룹을 통해 참여하는 멤버의 역할만 부여됩니다(팀 계정의 ``DropboxDataStore`` 만 해당).
+
+- 폴더와 그룹의 멤버를 조회하려면 ``sharing.read`` 와 ``groups.read`` 권한이 필요합니다.
+- 멤버를 조회할 수 없는 팀 폴더는 인덱싱되지 않으며 크롤링이 실패합니다. 이전 크롤링에서 등록한 문서는 유지됩니다.
+- 팀 폴더 자체에 참여하는 팀 멤버가 없는 경우(내부 폴더에만 멤버를 추가한 경우 등) 해당 파일에는 멤버 역할이 부여되지 않으며 ``default_permissions`` 의 권한으로만 검색할 수 있습니다. 로그에 경고가 출력됩니다.
+- 멤버는 팀 폴더 자체에서 가져옵니다. 자체 멤버를 가진 내부 폴더에도 팀 폴더의 멤버가 적용됩니다.
 
 참고 정보
 =========

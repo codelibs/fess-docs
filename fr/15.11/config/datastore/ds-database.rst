@@ -147,7 +147,7 @@ Liste des paramètres
      - Mot de passe de la base de données
    * - ``fetch_size``
      - Non
-     - Taille de récupération (fetch size) JDBC. ``MIN_VALUE`` demande à MySQL de lire le jeu de résultats ligne par ligne ; les autres pilotes rejettent une valeur négative, et l'exploration se poursuit avec la valeur par défaut du pilote après un avertissement. Une valeur négative ou non numérique est signalée puis ignorée
+     - Taille de récupération (fetch size) JDBC. ``MIN_VALUE`` demande à MySQL de lire le jeu de résultats ligne par ligne ; les autres pilotes rejettent une valeur négative, et l'exploration se poursuit avec la valeur par défaut du pilote après un avertissement. Une valeur négative ou non numérique est signalée puis ignorée. S'il est défini, la requête s'exécute dans une seule transaction pendant toute l'exploration : PostgreSQL conserve un instantané jusqu'à la fin, et ``idle_in_transaction_session_timeout`` peut interrompre une exploration lente
    * - ``query_timeout``
      - Non
      - Délai d'attente de la requête, en secondes. ``0`` signifie aucune limite (valeur par défaut de JDBC). Si le paramètre est absent, aucun délai n'est défini
