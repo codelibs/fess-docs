@@ -51,7 +51,7 @@ Behaviour Changes
    * - Link-only sharing no longer grants a search role
      - A ``domain`` or ``anyone`` permission with ``allowFileDiscovery=false`` means "anyone with the link", which Drive itself does not make discoverable by search.
    * - A document whose ACL resolves to nothing is skipped instead of being indexed with no roles
-     - Set ``default_permissions`` to keep indexing such documents. A document with no role would not appear in anyone's search results even if it were indexed.
+     - Set ``default_permissions`` to keep indexing such documents. A document with no role would not appear in anyone's search results even if it were indexed. A document that this data store configuration indexed earlier for such a file is removed from the index, in a full crawl as well as an incremental one. It is not removed when the file is skipped because the crawling account was refused the permissions of its shared drive.
    * - ``fields`` no longer defaults to ``*`` but to an explicit field list
      - A crawl script that references an unusual field now reads null. Set ``fields=*`` to restore the previous projection.
    * - Google Docs are exported as Markdown instead of plain text, and Google Sheets as TSV instead of CSV
@@ -799,6 +799,7 @@ The Drive ACL of the document resolved to no search role at all, so it was skipp
 than indexed. A document with no role would not appear in anyone's search results even if it
 were indexed. A skipped document is not a crawl failure, so it appears only in the crawler log
 and not in the failure URL list.
+A document that this data store configuration indexed earlier for such a file is removed from the index, in a full crawl as well as an incremental one. It is not removed when the file is skipped because the crawling account was refused the permissions of its shared drive.
 
 1. Set ``default_permissions`` to index such documents under a fallback permission
 2. Verify that the account named by ``impersonate_user`` is a domain administrator, so
@@ -905,6 +906,7 @@ Each Drive permission becomes a |Fess| search role:
 
 When the result is empty, ``default_permissions`` is used instead -- as a fallback, not as
 an addition. When ``default_permissions`` is unset too, the document is skipped.
+A document that this data store configuration indexed earlier for such a file is removed from the index, in a full crawl as well as an incremental one. It is not removed when the file is skipped because the crawling account was refused the permissions of its shared drive.
 
 Reflect Google Drive Sharing Permissions
 ----------------------------------------

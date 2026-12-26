@@ -252,7 +252,7 @@ En 15.11, une exploration qui échoue ou qui est arrêtée ne supprime pas les d
      - —
    * - :doc:`Google Drive <ds-gsuite>`
      - Oui, avec ``incremental=true``
-     - En exploration incrémentale, la suppression et la mise à la corbeille sont prises en compte à l'exploration suivante, et les documents n'expirent pas. Les changements d'autorisation des dossiers parents, par exemple, s'appliquent lors du parcours complet périodique (``full_walk_interval_hours``, 23 heures par défaut). Des documents restent dans l'index lorsqu'un Drive partagé est retiré ou que les autorisations d'un fichier déjà indexé ne peuvent plus être déterminées (sans ``default_permissions``). Une exécution avec ``incremental=false`` les supprime. Sans exploration incrémentale : expiration
+     - En exploration incrémentale, la suppression et la mise à la corbeille sont prises en compte à l'exploration suivante, et les documents n'expirent pas. Les changements d'autorisation des dossiers parents, par exemple, s'appliquent lors du parcours complet périodique (``full_walk_interval_hours``, 23 heures par défaut). Un fichier dont les autorisations ne donnent aucun résultat, ou dont Drive refuse de lister les autorisations propres, est supprimé de l'index lorsqu'il est exploré, y compris lors d'une exploration complète. Des documents restent dans l'index lorsqu'un Drive partagé est retiré ; une exécution avec ``incremental=false`` les supprime. Ils restent également lorsque les autorisations d'un Drive partagé sont refusées au compte d'exploration et que ``default_permissions`` n'est pas défini. Sans exploration incrémentale : expiration
      - —
    * - :doc:`Git <ds-git>`
      - Oui (différence avec le commit précédent)
@@ -260,7 +260,7 @@ En 15.11, une exploration qui échoue ou qui est arrêtée ne supprime pas les d
      - —
    * - :doc:`Liste CSV <ds-csv>`
      - Traite les URL indiquées par les lignes du CSV (``create``, ``modify``, ``delete``)
-     - Suppression par une ligne ``delete``. Un document qu'aucune ligne ne renouvelle est supprimé après son expiration
+     - Suppression par une ligne ``delete``. Avec ``delete_processed_file=true`` (par défaut), les documents n'ont pas de date d'expiration et restent jusqu'à ce qu'une ligne ``delete`` les supprime, sauf si ``time_to_live`` est défini ou si le script définit ``expires``. Avec ``delete_processed_file=false`` : expiration
      - —
 
 Un connecteur marqué « Expiration » supprime aussi les documents après une exploration réussie si vous ajoutez le paramètre ``keep_expires_docs=false``.

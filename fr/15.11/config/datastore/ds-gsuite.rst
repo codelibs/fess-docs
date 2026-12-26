@@ -51,7 +51,7 @@ Changements de comportement
    * - Le partage par lien seul n'accorde plus de rôle de recherche
      - Une permission ``domain`` ou ``anyone`` avec ``allowFileDiscovery=false`` signifie « toute personne disposant du lien », ce que Drive lui-même ne rend pas non plus détectable par la recherche.
    * - Un document dont l'ACL ne donne rien est ignoré au lieu d'être indexé sans rôle
-     - Définissez ``default_permissions`` pour continuer à indexer ces documents. Un document sans rôle n'apparaîtrait dans les résultats de recherche de personne, même s'il était indexé.
+     - Définissez ``default_permissions`` pour continuer à indexer ces documents. Un document sans rôle n'apparaîtrait dans les résultats de recherche de personne, même s'il était indexé. Un document que cette configuration de magasin de données avait indexé auparavant pour un tel fichier est supprimé de l'index, lors d'une exploration complète comme d'une exploration incrémentale. Il n'est pas supprimé lorsque le fichier est ignoré parce que les autorisations de son Drive partagé ont été refusées au compte d'exploration.
    * - ``fields`` ne vaut plus ``*`` par défaut, mais une liste de champs explicite
      - Un script d'exploration qui référence un champ inhabituel lit désormais null. Définissez ``fields=*`` pour rétablir la projection précédente.
    * - Les Google Docs sont exportés en Markdown au lieu de texte brut, et les Google Sheets en TSV au lieu de CSV
@@ -810,6 +810,7 @@ L'ACL Drive du document n'a donné aucun rôle de recherche, le document a donc 
 lieu d'être indexé. Un document sans rôle n'apparaîtrait dans les résultats de recherche de
 personne, même s'il était indexé. Un document ignoré n'est pas un échec d'exploration ; il
 n'apparaît donc que dans le journal du robot d'exploration, et non dans la liste des URL en échec.
+Un document que cette configuration de magasin de données avait indexé auparavant pour un tel fichier est supprimé de l'index, lors d'une exploration complète comme d'une exploration incrémentale. Il n'est pas supprimé lorsque le fichier est ignoré parce que les autorisations de son Drive partagé ont été refusées au compte d'exploration.
 
 1. Définissez ``default_permissions`` pour indexer ces documents avec une permission de repli
 2. Vérifiez que le compte désigné par ``impersonate_user`` est administrateur du domaine,
@@ -920,6 +921,7 @@ Chaque permission Drive devient un rôle de recherche |Fess| :
 Lorsque le résultat est vide, ``default_permissions`` est utilisé à la place — comme valeur
 de repli, et non comme ajout. Lorsque ``default_permissions`` n'est pas défini non plus, le
 document est ignoré.
+Un document que cette configuration de magasin de données avait indexé auparavant pour un tel fichier est supprimé de l'index, lors d'une exploration complète comme d'une exploration incrémentale. Il n'est pas supprimé lorsque le fichier est ignoré parce que les autorisations de son Drive partagé ont été refusées au compte d'exploration.
 
 Reflet des permissions de partage Google Drive
 ----------------------------------------------

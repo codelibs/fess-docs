@@ -252,7 +252,7 @@ En 15.11, un rastreo que falla o se detiene no elimina los documentos que no ha 
      - —
    * - :doc:`Google Drive <ds-gsuite>`
      - Sí, con ``incremental=true``
-     - En el rastreo incremental, la eliminación y el envío a la papelera se aplican en el siguiente rastreo, y los documentos no caducan. Los cambios de permisos de carpetas superiores y similares se aplican en el recorrido completo periódico (``full_walk_interval_hours``, 23 horas de forma predeterminada). Los documentos permanecen en el índice cuando se quita una unidad compartida o cuando ya no se pueden determinar los permisos de un archivo indexado (y no se ha definido ``default_permissions``). Una ejecución con ``incremental=false`` los elimina. Sin rastreo incremental: caducidad
+     - En el rastreo incremental, la eliminación y el envío a la papelera se aplican en el siguiente rastreo, y los documentos no caducan. Los cambios de permisos de carpetas superiores y similares se aplican en el recorrido completo periódico (``full_walk_interval_hours``, 23 horas de forma predeterminada). Un archivo cuyos permisos no dan ningún resultado, o cuyos propios permisos Drive se niega a listar, se elimina del índice cuando se rastrea, también en un rastreo completo. Los documentos permanecen en el índice cuando se quita una unidad compartida; una ejecución con ``incremental=false`` los elimina. También permanecen cuando se le deniegan a la cuenta de rastreo los permisos de una unidad compartida y no se ha definido ``default_permissions``. Sin rastreo incremental: caducidad
      - —
    * - :doc:`Git <ds-git>`
      - Sí (diferencia con el commit anterior)
@@ -260,7 +260,7 @@ En 15.11, un rastreo que falla o se detiene no elimina los documentos que no ha 
      - —
    * - :doc:`Lista CSV <ds-csv>`
      - Procesa las URL indicadas en las filas del CSV (``create``, ``modify``, ``delete``)
-     - Se elimina con una fila ``delete``. Un documento que ninguna fila renueva se elimina cuando caduca
+     - Se elimina con una fila ``delete``. Con ``delete_processed_file=true`` (predeterminado), los documentos no tienen fecha de caducidad y permanecen hasta que una fila ``delete`` los elimina, salvo que se defina ``time_to_live`` o que el script establezca ``expires``. Con ``delete_processed_file=false``: caducidad
      - —
 
 Un conector con "Caducidad" también elimina documentos al terminar con éxito si añade el parámetro ``keep_expires_docs=false``.
