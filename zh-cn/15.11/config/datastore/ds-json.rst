@@ -219,8 +219,8 @@ JSON连接器提供从本地文件系统上的JSON文件或通过HTTP获取的JS
 ::
 
     urls=https://api.example.com/v1/articles
-    auth.type=bearer
-    auth.token=xxxxxxxx
+    auth_type=bearer
+    bearer.token=xxxxxxxx
     paging.type=cursor
     paging.next_pointer=/meta/next_cursor
     root_path=/data
@@ -238,9 +238,18 @@ JSON连接器提供从本地文件系统上的JSON文件或通过HTTP获取的JS
    * - ``urls``
      -
      - ``http`` / ``https`` 的URL（可指定多个：逗号分隔）。URL中不能指定用户名。
-   * - ``auth.type``
+   * - ``auth_type``
      - ``none``
-     - ``none`` 、 ``bearer`` （ ``auth.token`` ）、 ``basic`` （ ``auth.username`` 、 ``auth.password`` ）、 ``header`` （ ``auth.header`` 为请求头名称， ``auth.token`` 为其值）之一。
+     - ``none`` 、 ``bearer`` 、 ``basic`` 、 ``api_key`` 之一。
+   * - ``bearer.token``
+     -
+     - ``bearer`` 使用的令牌。
+   * - ``basic.username`` 、 ``basic.password``
+     -
+     - ``basic`` 使用的用户名和密码。
+   * - ``api_key.header`` 、 ``api_key.token``
+     -
+     - ``api_key`` 使用的请求头名称，以及通过该请求头发送的密钥。
    * - ``header.<名称>``
      -
      - 要添加的请求头。
@@ -272,10 +281,10 @@ JSON连接器提供从本地文件系统上的JSON文件或通过HTTP获取的JS
 - ``page`` 和 ``offset`` 在收到没有记录的响应时结束。
 - ``cursor`` 和 ``link`` 在没有下一个值时结束。
 - 不会请求协议、主机或端口不同的下一页URL。也不会跟随重定向。
-- ``urls`` 中的所有URL都会发送相同的 ``auth.*`` 和 ``header.*`` 。
+- ``urls`` 中的所有URL都会发送相同的认证信息和 ``header.*`` 。
   请仅指定允许向其发送这些信息的服务器。
-- 请将凭据指定在 ``auth.token`` 或 ``auth.password`` 中。使用这些名称的参数会由
-  |Fess| 进行加密。脚本中无法引用 ``urls`` 、 ``auth.*`` 、 ``header.*`` 。
+- 请将凭据指定在 ``bearer.token`` 、 ``basic.password`` 或 ``api_key.token`` 中。使用这些名称的参数会由
+  |Fess| 进行加密。脚本中无法引用 ``urls`` 、 ``header.*`` 、 ``auth_type`` 、 ``basic.*`` 、 ``bearer.*`` 、 ``api_key.*`` 。
 - 不支持增量获取、OAuth和 ``POST`` 。也没有代理设置。
 
 获取失败时
@@ -429,8 +438,8 @@ JSON对象的顶层字段在脚本中可作为 **无前缀的变量**
 参数错误与报错
 ==========================
 
-若为 ``format`` 、 ``include_pattern`` 、 ``exclude_pattern`` 指定了无法使用的值，或 ``urls`` 、 ``auth.*`` 、 ``paging.*`` 、 ``role.*`` 、 ``default_permissions`` 的设置有误，则会在读取数据之前结束爬取，并记录失败URL（例： ``JsonDataStore:format`` ）。
-``urls`` 、 ``auth.*`` 、 ``paging.*`` 的错误记录为 ``JsonDataStore:urls`` ，
+若为 ``format`` 、 ``include_pattern`` 、 ``exclude_pattern`` 指定了无法使用的值，或 ``urls`` 、认证、 ``paging.*`` 、 ``role.*`` 、 ``default_permissions`` 的设置有误，则会在读取数据之前结束爬取，并记录失败URL（例： ``JsonDataStore:format`` ）。
+``urls`` 、认证、 ``paging.*`` 的错误记录为 ``JsonDataStore:urls`` ，
 ``role.*`` 和 ``default_permissions`` 的错误记录为 ``JsonDataStore:role`` 。
 
 若为 ``max_depth`` 指定了非数值，则会在记录到日志后使用默认值。
