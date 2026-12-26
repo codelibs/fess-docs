@@ -82,6 +82,15 @@ Entwicklungs- und Betriebstools
    * - :doc:`ds-git`
      - fess-ds-git
      - Crawlt Quellcode aus Git-Repositories
+   * - :doc:`ds-github`
+     - fess-ds-github
+     - Crawlt GitHub-Issues, Pull Requests und Textdateien
+   * - :doc:`ds-gitlab`
+     - fess-ds-gitlab
+     - Crawlt GitLab-Issues, Merge Requests, Dateien und Wikis
+   * - :doc:`ds-redmine`
+     - fess-ds-redmine
+     - Crawlt Redmine-Tickets und Wiki-Seiten
    * - :doc:`ds-salesforce`
      - fess-ds-salesforce
      - Crawlt Salesforce-Objekte

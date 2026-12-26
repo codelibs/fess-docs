@@ -34,6 +34,9 @@ Data Store Connector Guide
    :caption: Development & Operations Tools
 
    ds-git
+   ds-github
+   ds-gitlab
+   ds-redmine
    ds-salesforce
 
 .. toctree::

@@ -34,6 +34,9 @@
    :caption: 開発・運用ツール
 
    ds-git
+   ds-github
+   ds-gitlab
+   ds-redmine
    ds-salesforce
 
 .. toctree::

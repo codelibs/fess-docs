@@ -34,6 +34,9 @@
    :caption: 开发运维工具
 
    ds-git
+   ds-github
+   ds-gitlab
+   ds-redmine
    ds-salesforce
 
 .. toctree::

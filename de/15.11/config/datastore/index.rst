@@ -34,6 +34,9 @@ Die Datenspeicher-Konnektoren von |Fess| ermöglichen es, Inhalte aus verschiede
    :caption: Entwicklungs- und Betriebstools
 
    ds-git
+   ds-github
+   ds-gitlab
+   ds-redmine
    ds-salesforce
 
 .. toctree::

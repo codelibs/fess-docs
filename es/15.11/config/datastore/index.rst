@@ -34,6 +34,9 @@ Los conectores de almacén de datos de |Fess| permiten obtener contenido de dive
    :caption: Herramientas de Desarrollo y Operaciones
 
    ds-git
+   ds-github
+   ds-gitlab
+   ds-redmine
    ds-salesforce
 
 .. toctree::

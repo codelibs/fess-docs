@@ -83,6 +83,15 @@ Herramientas de Desarrollo y Operaciones
    * - :doc:`ds-git`
      - fess-ds-git
      - Rastrea código fuente de repositorios Git
+   * - :doc:`ds-github`
+     - fess-ds-github
+     - Rastrea incidencias, pull requests y archivos de texto de GitHub
+   * - :doc:`ds-gitlab`
+     - fess-ds-gitlab
+     - Rastrea incidencias, merge requests, archivos y wikis de GitLab
+   * - :doc:`ds-redmine`
+     - fess-ds-redmine
+     - Rastrea peticiones y páginas Wiki de Redmine
    * - :doc:`ds-salesforce`
      - fess-ds-salesforce
      - Rastrea objetos de Salesforce

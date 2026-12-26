@@ -34,6 +34,9 @@
    :caption: 개발·운영 도구
 
    ds-git
+   ds-github
+   ds-gitlab
+   ds-redmine
    ds-salesforce
 
 .. toctree::
