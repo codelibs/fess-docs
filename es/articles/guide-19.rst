@@ -129,22 +129,21 @@ Ejecutar en Docker (OpenAI y Gemini)
 ====================================
 
 docker-fess incluye archivos Compose de superposición para conectar un LLM.
-En el directorio donde colocó los archivos Compose en :doc:`guide-02`, descargue el archivo de la v15.10.0.
+En el directorio donde colocó los archivos Compose en :doc:`guide-02`, descargue el archivo de la v15.10.0-2.
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-openai.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-openai.yaml
 
-Guarde la clave de API en una variable de entorno del shell e inicie indicando los tres archivos. OpenAI retiró el 2026-12-11 ``gpt-5-mini``, el modelo predeterminado del archivo de v15.10.0, por lo que también debe establecer ``OPENAI_MODEL``.
+Guarde la clave de API en una variable de entorno del shell e inicie indicando los tres archivos.
 
 ::
 
     $ export OPENAI_API_KEY="sk-..."
-    $ export OPENAI_MODEL="gpt-5.4-mini"
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 ``compose-openai.yaml`` añade las siguientes variables de entorno a ``fess01``.
-La clave de API y el nombre del modelo se toman de ``OPENAI_API_KEY`` y ``OPENAI_MODEL`` del shell (``gpt-5-mini`` si no está definida), por lo que no es necesario escribir la clave en el archivo.
+La clave de API y el nombre del modelo se toman de ``OPENAI_API_KEY`` y ``OPENAI_MODEL`` del shell (``gpt-5.4-mini`` si no está definida), por lo que no es necesario escribir la clave en el archivo.
 
 .. code-block:: yaml
 
@@ -153,14 +152,14 @@ La clave de API y el nombre del modelo se toman de ``OPENAI_API_KEY`` y ``OPENAI
         environment:
           - "FESS_PLUGINS=fess-llm-openai:15.10.0"
           - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5.4-mini} -Dfess.system.rag.llm.name=openai"
 
 Los plugins de ``FESS_PLUGINS`` se instalan al iniciar el contenedor, antes que el propio |Fess|, así que no hace falta reiniciar por separado.
 Si ``fess01`` ya está en ejecución, este comando vuelve a crear ``fess01`` y la configuración que había cambiado en [General] se pierde junto con el contenedor.
 Indique también los mismos tres archivos en los comandos posteriores, como ``ps``, ``logs`` y ``down``.
 
 Para Gemini, descargue ``compose-gemini.yaml``, defina ``GEMINI_API_KEY`` e indíquelo de la misma forma como tercer archivo.
-Este archivo establece el modelo a partir de ``GEMINI_MODEL`` (``gemini-2.5-flash`` si no está definida), por lo que se usa ``gemini-2.5-flash`` en lugar del modelo predeterminado del plugin. Google retiró ``gemini-2.5-flash`` el 2026-12-01, por lo que debe establecer ``GEMINI_MODEL=gemini-3.5-flash-lite``.
+Este archivo establece el modelo a partir de ``GEMINI_MODEL`` (``gemini-3.5-flash-lite`` si no está definida), por lo que se usa ``gemini-3.5-flash-lite`` en lugar del modelo predeterminado del plugin.
 
 .. note::
 
@@ -194,7 +193,7 @@ La URL apunta a ``ollama01`` porque el valor predeterminado ``http://localhost:1
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-ollama.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-ollama.yaml
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-ollama.yaml up -d
     $ docker exec -it ollama01 ollama pull gemma4:e4b
 
@@ -367,4 +366,4 @@ Referencias
 - `Chat API <https://fess.codelibs.org/es/stable/api/api-chat.html>`__
 - `Modo de búsqueda IA (para usuarios) <https://fess.codelibs.org/es/stable/user/chat-search.html>`__
 - `Complemento <https://fess.codelibs.org/es/stable/admin/plugin-guide.html>`__
-- `Directorio compose de docker-fess (v15.10.0) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__
+- `Directorio compose de docker-fess (v15.10.0-2) <https://github.com/codelibs/docker-fess/tree/v15.10.0-2/compose>`__

@@ -56,8 +56,8 @@ Requiere Docker Compose 2.24.4 o posterior. Para leer el script antes de ejecuta
 .. code-block:: bash
 
     mkdir fess-docker && cd fess-docker
-    curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose.yaml
-    curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose-opensearch3.yaml
+    curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 **Paso 2: Iniciar los contenedores**
 

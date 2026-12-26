@@ -52,8 +52,8 @@ Download the following files:
 
     $ mkdir fess-docker
     $ cd fess-docker
-    $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+    $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 Method 2: Clone Repository with Git
 -----------------------------------
@@ -62,7 +62,7 @@ If Git is installed, you can also clone the entire repository:
 
 ::
 
-    $ git clone --depth 1 --branch v15.10.0 https://github.com/codelibs/docker-fess.git
+    $ git clone --depth 1 --branch v15.10.0-2 https://github.com/codelibs/docker-fess.git
     $ cd docker-fess/compose
 
 Step 2: Review Docker Compose Files
@@ -249,8 +249,7 @@ Example using OpenAI::
 .. note::
 
    The model to use can be changed with the ``GEMINI_MODEL`` and ``OPENAI_MODEL`` environment variables
-   (the defaults are ``gemini-2.5-flash`` and ``gpt-5-mini``, respectively).
-   OpenAI shut down ``gpt-5-mini`` on 2026-12-11 and Google retired ``gemini-2.5-flash`` on 2026-12-01, so set ``GEMINI_MODEL=gemini-3.5-flash-lite`` and ``OPENAI_MODEL=gpt-5.4-mini``.
+   (the defaults are ``gemini-3.5-flash-lite`` and ``gpt-5.4-mini``, respectively).
 
 Example using Ollama::
 
@@ -474,7 +473,7 @@ The ``docker-fess`` repository also includes Compose files and directories for o
    * - ``compose-dashboards3.yaml``
      - Adds OpenSearch Dashboards (port 5601, for data visualization)
    * - ``compose-shelfgate.yaml``
-     - Adds `shelfgate <https://github.com/codelibs/shelfgate>`__ (object storage) and uses it as the storage destination for |Fess|'s storage feature. Set the environment variable ``SHELFGATE_SECRET_KEY`` to a secret key of at least 8 characters before starting. The ``v15.10.0`` tag does not contain it; put `the file from the main branch <https://github.com/codelibs/docker-fess/blob/main/compose/compose-shelfgate.yaml>`__ in the same directory as ``compose.yaml``
+     - Adds `shelfgate <https://github.com/codelibs/shelfgate>`__ (object storage) and uses it as the storage destination for |Fess|'s storage feature. Set the environment variable ``SHELFGATE_SECRET_KEY`` to a secret key of at least 8 characters before starting.
    * - ``vanilla/``
      - A configuration that combines |Fess| with a plain OpenSearch that does not include the CodeLibs plugins (``SEARCH_ENGINE_TYPE=vanilla``, which requires a |Fess| 15.9 or later image; use ``cloud`` with older images). Some features, such as dictionary management, are unavailable (see :doc:`../config/search-engine-type`)
    * - ``snapshot/``

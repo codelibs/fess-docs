@@ -94,15 +94,8 @@ AI 搜索模式和语义搜索默认处于禁用状态。
 ::
 
     $ mkdir fess-offline && cd fess-offline
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
-
-在 ``compose-opensearch3.yaml`` 中修改 OpenSearch 的端口设置，使其只能从服务器本身访问（参见下文的“端口与认证”）。
-
-.. code-block:: yaml
-
-    ports:
-      - "127.0.0.1:9200:9200"
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 2. 构建包含所需插件的镜像
 -------------------------
@@ -189,11 +182,11 @@ AI 搜索模式和语义搜索默认处于禁用状态。
 在其他人能够访问服务器之前，请检查以下几点。
 
 - **端口 8080**\ （|Fess|）在主机的所有网络接口上发布。该 Compose 配置使用明文 HTTP 提供服务
-- **端口 9200**\ （OpenSearch）在 ``v15.10.0`` 标签的 Compose 文件中发布到所有网络接口，并且其中禁用了 OpenSearch 安全插件。任何能够访问该端口的人都可以无需登录即读取、修改和删除数据。docker-fess 的 ``main`` 分支上的文件将其绑定到 ``127.0.0.1``
+- **端口 9200**\ （OpenSearch）在 ``v15.10.0-2`` 标签的 Compose 文件中只发布到 ``127.0.0.1``\ 。其中禁用了 OpenSearch 安全插件，因此任何能够访问该端口的人都可以无需登录即读取、修改和删除数据。``v15.10.0`` 标签的文件将其发布到所有网络接口；如果使用这些文件，请将其绑定到 ``127.0.0.1``
 - **默认情况下搜索无需登录**\ 。新建的爬取配置在 **权限** 中填有 ``{role}guest``\ ，因此任何能够访问端口 8080 的人都可以搜到其爬取的内容。请在 **系统** → **通用** 中启用 **需要登录**\ ，或者修改权限。启用 **需要登录** 后，普通的已登录用户不拥有 ``guest`` 角色，因此请为文档赋予这些用户拥有的角色（:doc:`guide-05`）
 - **管理员账户** 初始为 ``admin``\ ，密码为 ``admin``\ 。首次登录时，|Fess| 会要求您设置新密码
 - 用于加密所保存密码的 **加密密钥** 带有一个公开的默认值。请在登记认证信息之前设置您自己的密钥（`安全配置 <https://fess.codelibs.org/zh-cn/stable/install/security.html>`__）。使用 Docker 时，请在 ``fess01`` 的 ``environment`` 下添加 ``FESS_CONFIG_APP_CIPHER_KEY``\ （16、24 或 32 个字符），并从此保持同一个值：使用其他密钥无法解密已保存的密码
-- 在此配置中 **Ollama** 没有认证。上面的覆盖配置文件未为其发布端口。docker-fess 的 ``compose-ollama.yaml`` 将端口 11434 发布到所有网络接口
+- 在此配置中 **Ollama** 没有认证。上面的覆盖配置文件未为其发布端口。docker-fess 的 ``compose-ollama.yaml`` 将端口 11434 只发布到 ``127.0.0.1``
 
 .. warning::
 

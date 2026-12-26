@@ -39,10 +39,10 @@ Añada los archivos para Dashboards al directorio donde colocó ``compose.yaml``
 ::
 
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-dashboards3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-dashboards3.yaml
     $ mkdir dashboards
-    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/Dockerfile
-    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/opensearch_dashboards.yml
+    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/dashboards/Dockerfile
+    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/dashboards/opensearch_dashboards.yml
 
 Inicie especificando los tres archivos Compose.
 
@@ -51,7 +51,7 @@ Inicie especificando los tres archivos Compose.
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-dashboards3.yaml up -d
 
 En el primer ``up`` se construye, a partir de ``opensearch-dashboards:3.10.0``, una imagen sin el plugin ``securityDashboards``.
-El contenedor se conecta a ``OPENSEARCH_HOSTS='["http://search01:9200"]'`` en la red ``search_net`` y publica el puerto 5601.
+El contenedor se conecta a ``OPENSEARCH_HOSTS='["http://search01:9200"]'`` en la red ``search_net`` y publica el puerto 5601 en ``127.0.0.1``, por lo que solo el propio servidor puede abrirlo.
 
 Abra ``http://localhost:5601`` en el navegador; si aparece la página de inicio, ya está en marcha.
 Para detenerlo o comprobar su estado, especifique también los tres archivos con ``-f``.
@@ -355,5 +355,5 @@ Referencias
 - `Configuración de Visualización de Registros de Búsqueda <https://fess.codelibs.org/es/stable/config/admin-opensearch-dashboards.html>`__
 - `General <https://fess.codelibs.org/es/stable/admin/general-guide.html>`__
 - `Instalación con Docker (Detalles) <https://fess.codelibs.org/es/stable/install/install-docker.html>`__
-- `Archivos Compose de docker-fess (GitHub) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__
+- `Archivos Compose de docker-fess (GitHub) <https://github.com/codelibs/docker-fess/tree/v15.10.0-2/compose>`__
 - `OpenSearch Dashboards <https://opensearch.org/docs/latest/dashboards/index/>`__

@@ -57,8 +57,8 @@ OpenSearch에 저장되는 크롤 설정 등은 볼륨에 남습니다.
 ::
 
     fess-infra/
-    ├── compose.yaml               docker-fess v15.10.0의 파일
-    ├── compose-opensearch3.yaml   docker-fess v15.10.0의 파일
+    ├── compose.yaml               docker-fess v15.10.0-2의 파일
+    ├── compose-opensearch3.yaml   docker-fess v15.10.0-2의 파일
     ├── compose-site.yaml          자신의 환경에 맞춘 차이
     ├── dict/
     │   └── synonym.txt            동의어 사전
@@ -72,14 +72,14 @@ Docker 구성을 버전까지 고정하기
 Compose 파일 가져오기
 ---------------------
 
-docker-fess의 ``v15.10.0`` 태그의 파일을 가져옵니다.
+docker-fess의 ``v15.10.0-2`` 태그의 파일을 가져옵니다.
 ``compose.yaml``\ 은 이미지 ``ghcr.io/codelibs/fess:15.10.0``\ 을, ``compose-opensearch3.yaml``\ 은 ``ghcr.io/codelibs/fess-opensearch:3.10.1``\ 을 가리키므로 버전이 고정됩니다.
 
 ::
 
     $ mkdir fess-infra && cd fess-infra
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 이 두 파일은 편집하지 않고, 자신의 환경에 맞춘 차이는 별도 파일에 작성합니다.
 docker-fess 버전을 올릴 때 파일을 다시 가져오기만 하면 됩니다.

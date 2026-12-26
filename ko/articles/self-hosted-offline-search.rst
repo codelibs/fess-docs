@@ -94,15 +94,8 @@ Groovy 스크립트, S3 및 GCS 스토리지, 싱글 사인온용 플러그인�
 ::
 
     $ mkdir fess-offline && cd fess-offline
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
-
-``compose-opensearch3.yaml``\ 에서 OpenSearch의 포트를 변경하여 서버 자체에서만 접근할 수 있게 합니다(아래 "포트와 인증" 참조).
-
-.. code-block:: yaml
-
-    ports:
-      - "127.0.0.1:9200:9200"
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 2. 플러그인을 포함한 이미지 빌드하기
 ------------------------------------
@@ -189,11 +182,11 @@ Docker를 사용하지 않는 경우, ``fess-setup``\ 으로 플러그인을 설
 다른 사람이 서버에 접속할 수 있게 하기 전에 다음 사항을 확인하십시오.
 
 - **8080 포트**\ (|Fess|)는 호스트의 모든 인터페이스에 공개됩니다. Compose 구성은 암호화되지 않은 HTTP로 서비스합니다
-- **9200 포트**\ (OpenSearch)는 ``v15.10.0`` 태그의 Compose 파일에서 모든 인터페이스에 공개되며, 그 파일에서는 OpenSearch 보안 플러그인이 비활성화되어 있습니다. 이 포트에 접속할 수 있는 사람은 누구나 로그인하지 않고 데이터를 읽고, 변경하고, 삭제할 수 있습니다. docker-fess의 ``main`` 브랜치에 있는 파일은 ``127.0.0.1``\ 에 바인딩합니다
+- **9200 포트**\ (OpenSearch)는 ``v15.10.0-2`` 태그의 Compose 파일에서 ``127.0.0.1``\ 에만 공개됩니다. 그 파일에서는 OpenSearch 보안 플러그인이 비활성화되어 있으므로, 이 포트에 접속할 수 있는 사람은 누구나 로그인하지 않고 데이터를 읽고, 변경하고, 삭제할 수 있습니다. ``v15.10.0`` 태그의 파일은 모든 인터페이스에 공개하므로, 그 파일을 사용한다면 ``127.0.0.1``\ 에 바인딩하십시오
 - **검색에는** 기본적으로 **로그인이 필요 없습니다**. 새 크롤링 설정의 **권한**\ 에는 ``{role}guest``\ 가 들어 있으므로, 8080 포트에 접속할 수 있는 사람은 누구나 크롤링한 내용을 찾을 수 있습니다. **시스템** → **일반**\ 에서 **로그인 필요**\ 를 켜거나 권한을 변경하십시오. **로그인 필요**\ 를 켜면 일반 로그인 사용자는 ``guest`` 역할을 가지지 않으므로, 해당 사용자가 가진 역할을 문서에 부여하십시오(:doc:`guide-05`)
 - **관리자**\ 는 처음에 ``admin``, 비밀번호 ``admin``\ 입니다. 첫 로그인 시 |Fess|\ 가 새 비밀번호 설정을 요구합니다
 - 저장된 비밀번호를 암호화하는 **암호화 키**\ 의 기본값은 공개되어 있습니다. 자격 증명을 등록하기 전에 직접 키를 설정하십시오(`보안 <https://fess.codelibs.org/ko/stable/install/security.html>`__). Docker에서는 ``fess01``\ 의 ``environment`` 아래에 ``FESS_CONFIG_APP_CIPHER_KEY``\ (16, 24 또는 32자)를 추가하고, 그 이후에도 같은 값을 유지하십시오. 저장된 비밀번호는 다른 키로는 복호화할 수 없습니다
-- **Ollama**\ 는 이 구성에서 인증이 없습니다. 위의 오버레이는 Ollama의 포트를 공개하지 않습니다. docker-fess의 ``compose-ollama.yaml``\ 은 11434 포트를 모든 인터페이스에 공개합니다
+- **Ollama**\ 는 이 구성에서 인증이 없습니다. 위의 오버레이는 Ollama의 포트를 공개하지 않습니다. docker-fess의 ``compose-ollama.yaml``\ 은 11434 포트를 ``127.0.0.1``\ 에만 공개합니다
 
 .. warning::
 

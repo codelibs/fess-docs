@@ -322,7 +322,7 @@ If you want to delegate administration to each tenant, or contracts require sepa
 
     $ git clone https://github.com/codelibs/docker-fess.git
     $ cd docker-fess
-    $ git checkout v15.10.0
+    $ git checkout v15.10.0-2
     $ cd compose/multi-instance
     $ docker compose -f compose.yaml -f compose-fess01.yaml -f compose-fess02.yaml up -d
 
@@ -353,4 +353,4 @@ References
 - `Label <https://fess.codelibs.org/stable/admin/labeltype-guide.html>`__
 - `Theme <https://fess.codelibs.org/stable/admin/theme-guide.html>`__
 - `Search <https://fess.codelibs.org/stable/admin/searchlist-guide.html>`__
-- `docker-fess multi-instance (v15.10.0) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose/multi-instance>`__
+- `docker-fess multi-instance (v15.10.0-2) <https://github.com/codelibs/docker-fess/tree/v15.10.0-2/compose/multi-instance>`__

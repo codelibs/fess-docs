@@ -57,8 +57,8 @@ In diesem Artikel verwalten wir die folgenden Dateien mit Git.
 ::
 
     fess-infra/
-    ├── compose.yaml               Datei aus docker-fess v15.10.0
-    ├── compose-opensearch3.yaml   Datei aus docker-fess v15.10.0
+    ├── compose.yaml               Datei aus docker-fess v15.10.0-2
+    ├── compose-opensearch3.yaml   Datei aus docker-fess v15.10.0-2
     ├── compose-site.yaml          Abweichungen für die eigene Umgebung
     ├── dict/
     │   └── synonym.txt            Synonym-Wörterbuch
@@ -72,14 +72,14 @@ Docker-Aufbau auf eine Version festlegen
 Compose-Dateien abrufen
 -----------------------
 
-Rufen Sie die Dateien des Tags ``v15.10.0`` von docker-fess ab.
+Rufen Sie die Dateien des Tags ``v15.10.0-2`` von docker-fess ab.
 ``compose.yaml`` verweist auf das Image ``ghcr.io/codelibs/fess:15.10.0`` und ``compose-opensearch3.yaml`` auf ``ghcr.io/codelibs/fess-opensearch:3.10.1``, damit sind die Versionen festgelegt.
 
 ::
 
     $ mkdir fess-infra && cd fess-infra
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 Bearbeiten Sie diese beiden Dateien nicht, sondern schreiben Sie die Abweichungen Ihrer Umgebung in eine separate Datei.
 Bei einem Versionswechsel von docker-fess müssen Sie dann nur die Dateien neu abrufen.

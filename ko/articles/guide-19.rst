@@ -129,22 +129,21 @@ Docker에서 실행하기(OpenAI·Gemini)
 ==================================
 
 docker-fess에는 LLM을 연결하기 위한 오버레이용 Compose 파일이 준비되어 있습니다.
-:doc:`guide-02`\ 에서 Compose 파일을 둔 디렉터리에서 v15.10.0의 파일을 받습니다.
+:doc:`guide-02`\ 에서 Compose 파일을 둔 디렉터리에서 v15.10.0-2의 파일을 받습니다.
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-openai.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-openai.yaml
 
-API 키를 셸의 환경 변수에 넣고, 세 파일을 지정하여 시작합니다. v15.10.0 파일의 기본 모델 ``gpt-5-mini`` 는 OpenAI가 2026-12-11에 종료했으므로 ``OPENAI_MODEL`` 도 지정합니다.
+API 키를 셸의 환경 변수에 넣고, 세 파일을 지정하여 시작합니다.
 
 ::
 
     $ export OPENAI_API_KEY="sk-..."
-    $ export OPENAI_MODEL="gpt-5.4-mini"
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 ``compose-openai.yaml``\ 은 ``fess01``\ 에 다음 환경 변수를 추가합니다.
-API 키와 모델 이름은 셸의 ``OPENAI_API_KEY``\ 와 ``OPENAI_MODEL``\ (설정하지 않으면 ``gpt-5-mini``\ )에서 설정되므로, 파일에 키를 적을 필요가 없습니다.
+API 키와 모델 이름은 셸의 ``OPENAI_API_KEY``\ 와 ``OPENAI_MODEL``\ (설정하지 않으면 ``gpt-5.4-mini``\ )에서 설정되므로, 파일에 키를 적을 필요가 없습니다.
 
 .. code-block:: yaml
 
@@ -153,14 +152,14 @@ API 키와 모델 이름은 셸의 ``OPENAI_API_KEY``\ 와 ``OPENAI_MODEL``\ (�
         environment:
           - "FESS_PLUGINS=fess-llm-openai:15.10.0"
           - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5.4-mini} -Dfess.system.rag.llm.name=openai"
 
 ``FESS_PLUGINS``\ 의 플러그인은 컨테이너 시작 시 |Fess|\ 보다 먼저 설치되므로, 따로 재시작할 필요가 없습니다.
 이미 ``fess01``\ 이 실행 중이라면 이 명령으로 ``fess01``\ 이 다시 만들어지며, [일반]에서 변경했던 설정은 컨테이너와 함께 사라집니다.
 이후의 ``ps``\ ·\ ``logs``\ ·\ ``down`` 등의 명령에도 같은 세 파일을 지정하십시오.
 
 Gemini의 경우에는 ``compose-gemini.yaml``\ 을 받고 ``GEMINI_API_KEY``\ 를 설정하여, 같은 방법으로 세 번째 파일로 지정합니다.
-이 파일은 모델을 ``GEMINI_MODEL``\ (설정하지 않으면 ``gemini-2.5-flash``\ )에서 설정하므로, 플러그인의 기본 모델이 아니라 ``gemini-2.5-flash``\ 가 사용됩니다. Google은 ``gemini-2.5-flash`` 를 2026-12-01에 폐기했으므로 ``GEMINI_MODEL=gemini-3.5-flash-lite`` 를 지정하십시오.
+이 파일은 모델을 ``GEMINI_MODEL``\ (설정하지 않으면 ``gemini-3.5-flash-lite``\ )에서 설정하므로, 플러그인의 기본 모델이 아니라 ``gemini-3.5-flash-lite``\ 가 사용됩니다.
 
 .. note::
 
@@ -194,7 +193,7 @@ URL을 ``ollama01``\ 로 향하게 하는 것은, 기본값인 ``http://localhos
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-ollama.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-ollama.yaml
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-ollama.yaml up -d
     $ docker exec -it ollama01 ollama pull gemma4:e4b
 
@@ -367,4 +366,4 @@ AI 검색 모드는 일반 검색에서 상위에 온 문서(기본값 5건, ``r
 - `Chat API <https://fess.codelibs.org/ko/stable/api/api-chat.html>`__
 - `AI 검색 모드(사용자용) <https://fess.codelibs.org/ko/stable/user/chat-search.html>`__
 - `플러그인 <https://fess.codelibs.org/ko/stable/admin/plugin-guide.html>`__
-- `docker-fess의 compose 디렉터리(v15.10.0) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__
+- `docker-fess의 compose 디렉터리(v15.10.0-2) <https://github.com/codelibs/docker-fess/tree/v15.10.0-2/compose>`__

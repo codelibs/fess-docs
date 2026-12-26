@@ -411,8 +411,8 @@ Versión Docker
 
 1. Obtenga el archivo Compose de la nueva versión::
 
-       $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-       $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+       $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+       $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 2. Obtenga la nueva imagen::
 
@@ -431,7 +431,7 @@ anterior, actualícelo siguiendo estos procedimientos.
    Este procedimiento corresponde a los casos en que OpenSearch se gestiona manualmente en las versiones
    ZIP y RPM/DEB. En la versión Docker, al obtener las nuevas imágenes en el Paso 3, OpenSearch
    y los plugins se actualizan conjuntamente, por lo que este paso no es necesario, siempre que los
-   archivos de Compose procedan de la etiqueta 15.10 (``v15.10.0``, como en el Paso 3). Con archivos de
+   archivos de Compose procedan de la etiqueta 15.10 (``v15.10.0-2``, como en el Paso 3). Con archivos de
    Compose que siguen en una etiqueta 15.9, las imágenes se quedan en |Fess| 15.9.0 y OpenSearch 3.9.0;
    cambie las dos etiquetas de imagen a la vez (o use los archivos 15.10), porque |Fess| y OpenSearch de
    versiones distintas no forman una pareja compatible. Los nombres de los volúmenes no cambian, por lo

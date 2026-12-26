@@ -76,14 +76,14 @@ Die Compose-Dateien für 15.10.0 herunterladen
 ---------------------------------------------
 
 Die Compose-Dateien im Standard-Branch von docker-fess werden mit jeder neuen Version aktualisiert.
-Um die Version auf 15.10.0 festzulegen, laden Sie die Dateien des Tags ``v15.10.0`` herunter.
+Um die Version auf 15.10.0 festzulegen, laden Sie die Dateien des Tags ``v15.10.0-2`` herunter.
 
 ::
 
     $ mkdir fess-docker
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 ``compose.yaml`` definiert nur ``fess01``; ``search01``, von dem ``fess01`` abhängt, befindet sich in ``compose-opensearch3.yaml``.
 Deshalb geben Sie bei allen folgenden ``docker compose``-Befehlen jedes Mal beide Dateien mit ``-f`` an.

@@ -94,15 +94,8 @@ Groovy スクリプト、S3 と GCS のストレージ、シングルサイン�
 ::
 
     $ mkdir fess-offline && cd fess-offline
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
-
-``compose-opensearch3.yaml`` で、OpenSearch のポートがそのサーバー自身からしか到達できないように変更します（後述の「ポートと認証」を参照）。
-
-.. code-block:: yaml
-
-    ports:
-      - "127.0.0.1:9200:9200"
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 2. プラグインを含むイメージを作成する
 -------------------------------------
@@ -189,11 +182,11 @@ Docker を使わない場合に、``fess-setup`` でプラグインをインス�
 ほかの人がサーバーに到達できるようにする前に、次の点を確認してください。
 
 - **ポート 8080** （|Fess|）は、ホストのすべてのインターフェースで公開されます。Compose の構成は、暗号化されていない HTTP で提供します
-- **ポート 9200** （OpenSearch）は、``v15.10.0`` タグの Compose ファイルではすべてのインターフェースで公開され、OpenSearch のセキュリティプラグインは無効になっています。このポートに到達できる人は誰でも、ログインせずにデータの読み取り、変更、削除ができます。docker-fess の ``main`` ブランチのファイルでは、``127.0.0.1`` にバインドされています
+- **ポート 9200** （OpenSearch）は、``v15.10.0-2`` タグの Compose ファイルでは ``127.0.0.1`` にのみ公開されます。OpenSearch のセキュリティプラグインは無効になっているため、このポートに到達できる人は誰でも、ログインせずにデータの読み取り、変更、削除ができます。``v15.10.0`` タグのファイルはすべてのインターフェースで公開するので、そのファイルを使う場合は ``127.0.0.1`` にバインドしてください
 - **検索にログインは不要**\ です（既定）。新しいクロール設定の **パーミッション** には ``{role}guest`` が入っているため、ポート 8080 に到達できる人は誰でも、クロールした内容を見つけられます。**システム** → **全般** の **ログインが必要** を有効にするか、パーミッションを変更してください。**ログインが必要** を有効にすると、通常のログインユーザーは ``guest`` ロールを持たないため、そのユーザーが持つロールを文書に付与してください（:doc:`guide-05`）
 - **管理者**\ は、最初はユーザー名 ``admin``\ 、パスワード ``admin`` です。初回ログイン時に、|Fess| は新しいパスワードの設定を求めます
 - 保存するパスワードを暗号化する\ **暗号鍵**\ の既定値は公開されています。認証情報を登録する前に、独自の値を設定してください（`セキュリティ <https://fess.codelibs.org/ja/stable/install/security.html>`__）。Docker では、``fess01`` の ``environment`` に ``FESS_CONFIG_APP_CIPHER_KEY``\ （16、24、32 文字のいずれか）を追加し、以降は同じ値を使い続けてください。別の鍵では、保存済みのパスワードを復号できません
-- この構成の **Ollama** には認証がありません。上のオーバーレイは Ollama のポートを公開しません。docker-fess の ``compose-ollama.yaml`` は、ポート 11434 をすべてのインターフェースで公開します
+- この構成の **Ollama** には認証がありません。上のオーバーレイは Ollama のポートを公開しません。docker-fess の ``compose-ollama.yaml`` は、ポート 11434 を ``127.0.0.1`` にのみ公開します
 
 .. warning::
 

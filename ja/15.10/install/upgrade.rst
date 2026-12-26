@@ -402,8 +402,8 @@ Docker 版
 
 1. 新しいバージョンの Compose ファイルを取得::
 
-       $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-       $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+       $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+       $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 2. 新しいイメージを取得::
 
@@ -422,7 +422,7 @@ Docker 版
    この手順は ZIP 版および RPM/DEB 版で OpenSearch を手動運用している場合の手順です。
    Docker 版では、ステップ 3 で新しいイメージを取得すると OpenSearch とプラグインも
    まとめて更新されるため、本ステップは不要です。ただし、Compose ファイルが 15.10 のタグ
-   （ステップ 3 の ``v15.10.0`` ）のものである場合に限ります。Compose ファイルがまだ 15.9 のタグのままだと、
+   （ステップ 3 の ``v15.10.0-2`` ）のものである場合に限ります。Compose ファイルがまだ 15.9 のタグのままだと、
    イメージは |Fess| 15.9.0 と OpenSearch 3.9.0 のままです。リリースの異なる |Fess| と OpenSearch は
    サポート対象の組み合わせではないため、イメージのタグは両方をそろえて変更するか、15.10 のファイルを
    使ってください。ボリューム名は変わらないため、OpenSearch 3.9.0 のボリュームは移行の手順なしに 3.10.1 で

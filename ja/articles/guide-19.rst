@@ -129,22 +129,21 @@ Docker で動かす（OpenAI・Gemini）
 =================================
 
 docker-fess には、LLM をつなぐための重ね合わせ用 Compose ファイルが用意されています。
-:doc:`guide-02` で Compose ファイルを置いたディレクトリで、v15.10.0 のファイルを取得します。
+:doc:`guide-02` で Compose ファイルを置いたディレクトリで、v15.10.0-2 のファイルを取得します。
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-openai.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-openai.yaml
 
-API キーをシェルの環境変数に入れて、3 つのファイルを指定して起動します。v15.10.0 のファイルの既定モデル ``gpt-5-mini`` は OpenAI が 2026-12-11 に停止したため、``OPENAI_MODEL`` も指定します。
+API キーをシェルの環境変数に入れて、3 つのファイルを指定して起動します。
 
 ::
 
     $ export OPENAI_API_KEY="sk-..."
-    $ export OPENAI_MODEL="gpt-5.4-mini"
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 ``compose-openai.yaml`` は ``fess01`` に次の環境変数を足します。
-API キーとモデル名は、シェルの ``OPENAI_API_KEY`` と ``OPENAI_MODEL``\ （未設定なら ``gpt-5-mini``\ ）から設定されるため、ファイルにキーを書く必要はありません。
+API キーとモデル名は、シェルの ``OPENAI_API_KEY`` と ``OPENAI_MODEL``\ （未設定なら ``gpt-5.4-mini``\ ）から設定されるため、ファイルにキーを書く必要はありません。
 
 .. code-block:: yaml
 
@@ -153,14 +152,14 @@ API キーとモデル名は、シェルの ``OPENAI_API_KEY`` と ``OPENAI_MODE
         environment:
           - "FESS_PLUGINS=fess-llm-openai:15.10.0"
           - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5.4-mini} -Dfess.system.rag.llm.name=openai"
 
 ``FESS_PLUGINS`` のプラグインは、コンテナの起動時に |Fess| より先に導入されるため、別途再起動する必要はありません。
 すでに ``fess01`` が動いている場合、このコマンドで ``fess01`` は作り直され、［全般］で変更していた設定はコンテナと一緒に消えます。
 以降の ``ps``\ ・``logs``\ ・``down`` などのコマンドにも、同じ 3 つのファイルを指定してください。
 
 Gemini の場合は ``compose-gemini.yaml`` を取得し、``GEMINI_API_KEY`` を設定して、同じように 3 つ目のファイルとして指定します。
-このファイルはモデルを ``GEMINI_MODEL``\ （未設定なら ``gemini-2.5-flash``\ ）から設定するので、プラグインの既定モデルではなく ``gemini-2.5-flash`` が使われます。``gemini-2.5-flash`` は Google が 2026-12-01 に廃止したため、``GEMINI_MODEL=gemini-3.5-flash-lite`` を指定してください。
+このファイルはモデルを ``GEMINI_MODEL``\ （未設定なら ``gemini-3.5-flash-lite``\ ）から設定するので、プラグインの既定モデルではなく ``gemini-3.5-flash-lite`` が使われます。
 
 .. note::
 
@@ -194,7 +193,7 @@ URL を ``ollama01`` に向けているのは、既定の ``http://localhost:114
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-ollama.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-ollama.yaml
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-ollama.yaml up -d
     $ docker exec -it ollama01 ollama pull gemma4:e4b
 
@@ -367,4 +366,4 @@ AI 検索モードは、通常の検索で上位に来た文書（既定 5 件�
 - `Chat API <https://fess.codelibs.org/ja/stable/api/api-chat.html>`__
 - `AI検索モード（利用者向け） <https://fess.codelibs.org/ja/stable/user/chat-search.html>`__
 - `プラグイン <https://fess.codelibs.org/ja/stable/admin/plugin-guide.html>`__
-- `docker-fess の compose ディレクトリ（v15.10.0） <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__
+- `docker-fess の compose ディレクトリ（v15.10.0-2） <https://github.com/codelibs/docker-fess/tree/v15.10.0-2/compose>`__

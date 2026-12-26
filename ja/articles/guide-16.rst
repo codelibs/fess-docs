@@ -57,8 +57,8 @@ OpenSearch に保存されるクロール設定などはボリュームに残り
 ::
 
     fess-infra/
-    ├── compose.yaml               docker-fess v15.10.0 のファイル
-    ├── compose-opensearch3.yaml   docker-fess v15.10.0 のファイル
+    ├── compose.yaml               docker-fess v15.10.0-2 のファイル
+    ├── compose-opensearch3.yaml   docker-fess v15.10.0-2 のファイル
     ├── compose-site.yaml          自分の環境向けの差分
     ├── dict/
     │   └── synonym.txt            同義語辞書
@@ -72,14 +72,14 @@ Docker 構成を版ごと固定する
 Compose ファイルを取得する
 --------------------------
 
-docker-fess の ``v15.10.0`` タグのファイルを取得します。
+docker-fess の ``v15.10.0-2`` タグのファイルを取得します。
 ``compose.yaml`` はイメージ ``ghcr.io/codelibs/fess:15.10.0`` を、 ``compose-opensearch3.yaml`` は ``ghcr.io/codelibs/fess-opensearch:3.10.1`` を指しており、版が固定されます。
 
 ::
 
     $ mkdir fess-infra && cd fess-infra
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 この 2 つのファイルは編集せず、自分の環境の差分は別のファイルに書きます。
 docker-fess の版を上げるときに、ファイルを取得し直すだけで済みます。

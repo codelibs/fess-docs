@@ -52,8 +52,8 @@ Docker Compose を使用した起動には、以下のファイルが必要で�
 
     $ mkdir fess-docker
     $ cd fess-docker
-    $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+    $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 方法 2: Git でリポジトリをクローン
 ----------------------------------
@@ -62,7 +62,7 @@ Git がインストールされている場合は、リポジトリ全体をク�
 
 ::
 
-    $ git clone --depth 1 --branch v15.10.0 https://github.com/codelibs/docker-fess.git
+    $ git clone --depth 1 --branch v15.10.0-2 https://github.com/codelibs/docker-fess.git
     $ cd docker-fess/compose
 
 ステップ 2: Docker Compose ファイルの確認
@@ -249,8 +249,7 @@ OpenAI を使う例::
 .. note::
 
    使用するモデルは、``GEMINI_MODEL`` および ``OPENAI_MODEL`` 環境変数で変更できます
-   （既定値はそれぞれ ``gemini-2.5-flash`` と ``gpt-5-mini`` です）。
-   OpenAI は ``gpt-5-mini`` を 2026-12-11 に停止し、Google は ``gemini-2.5-flash`` を 2026-12-01 に廃止したため、``GEMINI_MODEL=gemini-3.5-flash-lite`` と ``OPENAI_MODEL=gpt-5.4-mini`` を指定してください。
+   （既定値はそれぞれ ``gemini-3.5-flash-lite`` と ``gpt-5.4-mini`` です）。
 
 Ollama を使う例::
 
@@ -474,7 +473,7 @@ Docker 環境で設定を反映させるには、以下の方法があります�
    * - ``compose-dashboards3.yaml``
      - OpenSearch Dashboards を追加（ポート 5601、データ可視化用）
    * - ``compose-shelfgate.yaml``
-     - `shelfgate <https://github.com/codelibs/shelfgate>`__ （オブジェクトストレージ）を追加し、|Fess| のストレージ機能の保存先として利用。起動前に環境変数 ``SHELFGATE_SECRET_KEY`` に 8 文字以上のシークレットキーを設定します。 ``v15.10.0`` タグには含まれないため、 `main ブランチのファイル <https://github.com/codelibs/docker-fess/blob/main/compose/compose-shelfgate.yaml>`__ を ``compose.yaml`` と同じディレクトリに置いてください
+     - `shelfgate <https://github.com/codelibs/shelfgate>`__ （オブジェクトストレージ）を追加し、|Fess| のストレージ機能の保存先として利用。起動前に環境変数 ``SHELFGATE_SECRET_KEY`` に 8 文字以上のシークレットキーを設定します。
    * - ``vanilla/``
      - CodeLibs のプラグインを含まない素の OpenSearch と組み合わせる構成（ ``SEARCH_ENGINE_TYPE=vanilla`` 。|Fess| 15.9 以降のイメージで指定でき、それより前のイメージでは ``cloud`` を指定します）。辞書管理などの一部機能は利用できません（ :doc:`../config/search-engine-type` を参照）
    * - ``snapshot/``
