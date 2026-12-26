@@ -1,6 +1,13 @@
+.. meta::
+   :robots: noindex, follow
+
 ============================================================
-使用 Fess 构建基于 Elasticsearch 的搜索服务器 ~ FSS 篇
+使用 Fess 构建基于 OpenSearch 的搜索服务器 ~ FSS 篇
 ============================================================
+
+.. warning::
+
+   **本文内容已过时。** 本文针对 Fess 的早期版本编写。FSS 会调用 ``/api/v1``\ ，而自 Fess 15.7 起，``/api/v1`` 仅由 ``fess-webapp-v1-api`` 插件提供。最新的操作步骤请参阅 :doc:`guide-03`\ 。
 
 前言
 ========
@@ -27,7 +34,7 @@ FSS JS 是什么
 
 FSS JS 是用于显示 Fess 搜索结果的 JavaScript 文件。通过将此 JavaScript 文件部署到网站上，即可显示搜索结果。
 FSS JS 可以通过"https://fss-generator.codelibs.org/"上的 FSS JS Generator 生成并获取。
-FSS JS 支持 Fess 11.3 及以上版本，因此在构建 Fess 时请安装 Fess 11.3 及以上版本。关于 Fess 的构建方法，请参阅\ `入门篇 <https://fess.codelibs.org/ja/articles/article-1.html>`__\ 。
+FSS JS 支持 Fess 11.3 及以上版本，因此在构建 Fess 时请安装 Fess 11.3 及以上版本。关于 Fess 的构建方法，请参阅\ :doc:`入门篇 <article-1>`\ 。
 
 
 FSS JS Generator 可以指定搜索表单的配色和字体。
@@ -104,11 +111,11 @@ JavaScript 标签的嵌入方法为：在 search.html 中希望显示搜索结�
 
 本文介绍了仅通过放置 JavaScript 标签，即可将 Fess 的搜索结果嵌入网站的方法。
 通过 FSS，从 GSS 的迁移也只需替换现有的 JavaScript 标签即可实现。
-FSS JS 还提供了其他显示方式以及将搜索日志与 Google Analytics 联动的方法等。关于其他设置方法，请参阅 `FSS的[手册] <https://fss-generator.codelibs.org/ja/docs/manual>`__ 。
+FSS JS 还提供了其他显示方式以及将搜索日志与 Google Analytics 联动的方法等。关于其他设置方法，请参阅 `FSS的[手册] <https://fss-generator.codelibs.org/docs/manual>`__ 。
 
 参考资料
 ========
-- `Fess Site Search <https://fss-generator.codelibs.org/ja/>`__
+- `Fess Site Search <https://fss-generator.codelibs.org/>`__
 
 .. |image0| image:: ../../resources/images/ja/article/5/FSS-JS-Generator1.png
 .. |image1| image:: ../../resources/images/ja/article/5/FSS-JS-Generator2.png

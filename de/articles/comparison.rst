@@ -83,6 +83,7 @@ Datenspeicher-Konnektoren
 
 Für 15.10 sind die folgenden Datenspeicher-Plugins veröffentlicht.
 Die Konfiguration ist in der Referenz des jeweiligen Konnektors beschrieben.
+Was die einzelnen Plugins importieren und ob sie die Berechtigungen der Quelle übernehmen, erfahren Sie unter :doc:`connectors`.
 
 .. list-table::
    :header-rows: 1
@@ -240,7 +241,9 @@ Weiterführende Artikel
 - Aufbau von Fess und Wegweiser durch die Artikel: :doc:`guide-01`
 - Fess zuerst lokal ausprobieren: :doc:`guide-02`
 - Suche in eine bestehende Website einbinden: :doc:`guide-03`
+- Alle Quellen ansehen, die Fess crawlen kann: :doc:`connectors`
 - Daten aus Datenbanken oder SaaS durchsuchen: :doc:`datastore-basics`
+- Fess in einem Netzwerk ohne Internetzugang betreiben: :doc:`self-hosted-offline-search`
 - Berechtigungen des Dateiservers in den Suchergebnissen berücksichtigen: :doc:`file-server-search`
 - Generative KI auf Grundlage interner Dokumente antworten lassen: :doc:`guide-19`
 - Auf wachsende Datenmengen vorbereiten: :doc:`guide-14`

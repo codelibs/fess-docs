@@ -1,6 +1,13 @@
+.. meta::
+   :robots: noindex, follow
+
 ========================================================
-Fess로 만드는 Elasticsearch 기반 검색 서버 〜 API 편
+Fess로 만드는 OpenSearch 기반 검색 서버 〜 API 편
 ========================================================
+
+.. warning::
+
+   **이 글은 오래된 내용입니다.** Fess 15.3을 대상으로 작성되었습니다. 샘플 코드는 ``/api/v1/documents``\ 를 호출합니다. Fess 15.7부터 검색 API는 ``/api/v2/search``\ 이며, ``/api/v1``\ 은 ``fess-webapp-v1-api`` 플러그인에서만 제공합니다. 최신 절차는 :doc:`guide-11`\ 와 :doc:`검색 API 레퍼런스 <../15.10/api/api-search>`\ 를 참조하세요.
 
 들어가며
 ========
@@ -9,15 +16,15 @@ Fess로 만드는 Elasticsearch 기반 검색 서버 〜 API 편
 API를 이용하는 것으로 기존 웹 시스템에도 Fess를 검색 서버로 이용하여 HTML만의 변경으로 조합하는 것도 가능해집니다.
 
 본 기사에서는 Fess 15.3.0을 이용하여 설명합니다.
-Fess 구축 방법에 관해서는\ `도입편 <https://fess.codelibs.org/ja/articles/article-1.html>`__\ 을 참조하세요.
+Fess 구축 방법에 관해서는\ :doc:`도입편 <article-1>`\ 을 참조하세요.
 
 대상 독자
-========
+=========
 
 -  기존 웹 시스템에 검색 기능을 추가하고 싶은 분
 
 필요한 환경
-==========
+===========
 
 이 기사의 내용에 관해서는 다음 환경에서 동작 확인을 하고 있습니다.
 
@@ -30,7 +37,7 @@ Fess는 평소의 HTML에 의한 검색 표현 외에 API로서 JSON에 의한 �
 API를 이용하는 것으로 Fess 서버를 구축해 두고, 기존 시스템에서 검색 결과만을 문의해 가는 것도 간단하게 실현할 수 있습니다.
 검색 결과를 개발 언어에 의존하지 않는 형식으로 다룰 수 있으므로 Fess를 Java 이외의 시스템에도 통합하기 쉽다고 생각합니다.
 
-Fess가 제공하는 API가 어떤 응답을 반환하는지에 관해서는 `JSON 응답 <https://fess.codelibs.org/ja/15.3/api/api-search.html>`__ 을 참조하세요.
+Fess가 제공하는 API가 어떤 응답을 반환하는지에 관해서는 `JSON 응답 <https://fess.codelibs.org/ko/15.3/api/api-search.html>`__ 을 참조하세요.
 
 Fess는 내부 검색 엔진으로 OpenSearch를 이용하고 있습니다.
 OpenSearch도 JSON에 의한 API를 제공하고 있지만 Fess의 API는 다른 것입니다.
@@ -286,7 +293,7 @@ navi의 값은 검색 처리 함수를 호출할 때 전달되며, 그 값은 �
 이러한 이벤트에서도 20과 마찬가지로 검색 처리 함수를 호출합니다.
 
 검색 처리 함수 doSearch
---------------------
+-----------------------
 
 3의 검색 처리 함수 doSearch에 대해 설명합니다.
 
@@ -310,7 +317,7 @@ success의 인수에는 Fess 서버로부터 반환된 검색 결과의 오브�
 
 먼저 10에서 레스폰스의 상태 내용을 확인하고 있습니다.
 정상적으로 검색 리퀘스트가 처리된 경우에는 0이 설정되어 있습니다.
-Fess의 JSON 응답 상세는\ `Fess 사이트 <https://fess.codelibs.org/ja/15.3/api/api-search.html>`__\ 를 확인하세요.
+Fess의 JSON 응답 상세는\ `Fess 사이트 <https://fess.codelibs.org/ko/15.3/api/api-search.html>`__\ 를 확인하세요.
 
 검색 리퀘스트가 정상적으로 처리되어 검색 결과가 히트하지 않은 경우에는 11의 조건문 내에서 subheader 영역의 내용을 비우고, result 영역에서 검색 결과가 히트하지 않았다는 메시지를 표시합니다.
 
@@ -355,12 +362,12 @@ Fess의 JSON API를 이용하여 jQuery 기반의 클라이언트 검색 사이�
 JSON API를 이용하는 것으로 브라우저 기반의 애플리케이션에 한정되지 않고 별도의 애플리케이션에서 호출하여 Fess를 이용하는 시스템도 구축할 수 있습니다.
 
 또한, 본 기사의 샘플 코드에서는 기존 API 엔드포인트 형식을 나타내고 있지만, Fess 15.3에서는 ``/api/v1/documents`` 엔드포인트 이용이 권장됩니다.
-상세는 `API 사양 <https://fess.codelibs.org/ja/15.3/api/api-search.html>`__ 을 참조하세요.
+상세는 `API 사양 <https://fess.codelibs.org/ko/15.3/api/api-search.html>`__ 을 참조하세요.
 
 참고 자료
-========
+=========
 
--  `Fess <https://fess.codelibs.org/ja/>`__
+-  `Fess <https://fess.codelibs.org/ko/>`__
 
 -  `jQuery <http://jquery.com/>`__
 

@@ -1,9 +1,88 @@
-========
+=========
 게재 기사
-========
+=========
 
-게재 기사 목록
-============
+처음 두 절의 페이지는 한국어로 되어 있으니 여기부터 읽어 보세요.
+마지막 절의 글은 **일본어**\ 로 작성되어 있습니다.
+
+선정과 도입 계획
+================
+
+- :doc:`articles/use-cases`
+
+- :doc:`articles/file-server-search`
+
+- :doc:`articles/connectors`
+
+- :doc:`articles/self-hosted-offline-search`
+
+- :doc:`articles/datastore-basics`
+
+- :doc:`articles/comparison`
+
+- :doc:`articles/self-hosted-glean-alternative`
+
+- :doc:`articles/migration-from-elastic-and-kendra`
+
+실천 가이드 시리즈
+==================
+
+#. :doc:`articles/guide-01`
+
+#. :doc:`articles/guide-02`
+
+#. :doc:`articles/guide-03`
+
+#. :doc:`articles/guide-04`
+
+#. :doc:`articles/guide-05`
+
+#. :doc:`articles/guide-06`
+
+#. :doc:`articles/guide-07`
+
+#. :doc:`articles/guide-08`
+
+#. :doc:`articles/guide-09`
+
+#. :doc:`articles/guide-10`
+
+#. :doc:`articles/guide-11`
+
+#. :doc:`articles/guide-12`
+
+#. :doc:`articles/guide-13`
+
+#. :doc:`articles/guide-14`
+
+#. :doc:`articles/guide-15`
+
+#. :doc:`articles/guide-16`
+
+#. :doc:`articles/guide-17`
+
+#. :doc:`articles/guide-18`
+
+#. :doc:`articles/guide-19`
+
+#. :doc:`articles/guide-20`
+
+#. :doc:`articles/guide-21`
+
+#. :doc:`articles/guide-22`
+
+#. :doc:`articles/guide-23`
+
+일본어 글
+=========
+
+.. note::
+
+   이 절의 글은 모두 일본어로 작성되어 있으며, 여기에서는 제목만 번역했습니다.
+   상당수는 Fess의 이전 버전을 대상으로 작성되었습니다.
+
+마이나비 연재(일본어)
+---------------------
 
 - `【제58회】OpenAPI 대응 검색 API <https://news.mynavi.jp/techplus/article/_ossfess-58/>`__
 
@@ -121,10 +200,13 @@
 
 - `【제1회】전문 검색 서버 Fess 도입하기 <https://news.mynavi.jp/itsearch/article/bizapp/3154>`__
 
+기타 글(일본어)
+---------------
+
 - `「Fess로 만드는 Apache Solr 기반 전문 검색 서버 ~ 역할 기반 검색 편」 (CodeZine) <http://codezine.jp/article/detail/5605>`__
 
 - `「Fess로 만드는 Apache Solr 기반 전문 검색 서버 ~ 모바일 편」 (CodeZine) <http://codezine.jp/article/detail/4527>`__
 
-- `「5분만에 간단 구축! 전문 검색 서버 Fess를 시험해보자」 (マイコミジャーナル) <http://journal.mycom.co.jp/articles/2009/11/20/fess/index.html>`__
+- `「5분만에 간단 구축! 전문 검색 서버 Fess를 시험해보자」 (マイコミジャーナル) <https://news.mynavi.jp/techplus/article/20091120-fess/>`__
 
 - `「Fess로 만드는 Apache Solr 기반 전문 검색 서버 ~ 도입 편」 (CodeZine) <http://codezine.jp/article/detail/4526>`__

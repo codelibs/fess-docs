@@ -1,6 +1,13 @@
+.. meta::
+   :robots: noindex, follow
+
 ====================================================================
-使用Fess创建基于Elasticsearch的搜索服务器 ～ 基于角色的搜索篇
+使用Fess创建基于OpenSearch的搜索服务器 ～ 基于角色的搜索篇
 ====================================================================
+
+.. warning::
+
+   **本文内容已过时。** 本文针对 Fess 15.3 编写。最新的操作步骤请参阅 :doc:`guide-05`\ 。
 
 前言
 ========
@@ -8,7 +15,7 @@
 本文将介绍 Fess 的特色功能之一——基于角色的搜索功能。
 
 本文使用 Fess 15.3.0 进行说明。
-关于 Fess 的构建方法,请参考\ `导入篇 <https://fess.codelibs.org/ja/articles/article-1.html>`__\ 。
+关于 Fess 的构建方法,请参考\ :doc:`导入篇 <article-1>`\ 。
 
 目标读者
 ========
@@ -53,7 +60,7 @@ Fess 的基于角色的搜索默认情况下可以根据 Fess 管理的用户信
 ====================================
 
 假设已安装 Fess 15.3.0。
-如果尚未安装,请参考\ `导入篇 <https://fess.codelibs.org/ja/articles/article-1.html>`__\ 进行安装。
+如果尚未安装,请参考\ :doc:`导入篇 <article-1>`\ 进行安装。
 
 本次将说明使用 Fess 用户管理功能的角色搜索。
 
@@ -65,7 +72,7 @@ Fess 的基于角色的搜索默认情况下可以根据 Fess 管理的用户信
 创建角色
 ------------
 
-首先访问管理界面。
+首先访问管理控制台。
 \http://localhost:8080/admin/
 
 从 用户 > 角色 > 新建 输入名称「sales」,创建 sales 角色。
@@ -111,8 +118,8 @@ Fess 的基于角色的搜索默认情况下可以根据 Fess 管理的用户信
 
 通过本次设置,可以使用 admin、taro、hanako 三个用户登录 Fess。
 请依次确认可以登录。
-访问 \http://localhost:8080/admin/,使用 admin 用户登录后会正常显示管理界面。
-然后退出 admin 用户。点击管理界面右上角的按钮。
+访问 \http://localhost:8080/admin/,使用 admin 用户登录后会正常显示管理控制台。
+然后退出 admin 用户。点击管理控制台右上角的按钮。
 
 退出按钮
 |image2|
@@ -184,7 +191,7 @@ eng 角色的搜索界面
 参考资料
 ========
 
--  `Fess <https://fess.codelibs.org/ja/>`__
+-  `Fess <https://fess.codelibs.org/zh-cn/>`__
 
 .. |image0| image:: ../../resources/images/zh-cn/article/3/role-1.png
 .. |image2| image:: ../../resources/images/en/article/3/logout.png

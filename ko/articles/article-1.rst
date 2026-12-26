@@ -1,6 +1,13 @@
+.. meta::
+   :robots: noindex, follow
+
 ===============================================
 Fess로 만드는 엔터프라이즈 검색 환경 〜 도입편
 ===============================================
+
+.. warning::
+
+   **이 글은 오래된 내용입니다.** Fess 15.3을 대상으로 작성되었습니다. 최신 절차는 :doc:`../quick-start`\ 와 :doc:`guide-02`\ 를 참조하세요.
 
 들어가며
 ========
@@ -10,15 +17,15 @@ Fess로 만드는 엔터프라이즈 검색 환경 〜 도입편
 그 해결책으로서 방대한 정보에서 검색할 수 있는 전문 검색 서버를 도입하는 것 등을 들 수 있습니다.
 
 Fess는 쉽게 도입할 수 있는 Java 기반의 오픈소스 전문 검색 서버입니다.
-Fess의 검색 엔진 부분에는 Elasticsearch를 이용하고 있습니다.
-Elasticsearch는 Lucene 기반의 확장 가능하고 유연한 설계의 고기능 검색 엔진입니다.
-한편으로, Elasticsearch로 전문 검색 시스템을 구축하려고 할 경우, 크롤러 부분 등 다양한 기능을 직접 구현할 필요가 있습니다.
+Fess의 검색 엔진 부분에는 OpenSearch를 이용하고 있습니다.
+OpenSearch는 Lucene 기반의 확장 가능하고 유연한 설계의 고기능 검색 엔진입니다.
+한편으로, OpenSearch로 전문 검색 시스템을 구축하려고 할 경우, 크롤러 부분 등 다양한 기능을 직접 구현할 필요가 있습니다.
 Fess에서는 크롤러 부분에 Fess Crawler를 이용하여 웹이나 파일 시스템 상의 다양한 종류의 문서를 수집하여 검색 대상으로 할 수 있습니다.
 
 이에, 본 기사에서는 Fess를 이용한 검색 서버 구축에 대해 소개합니다.
 
 대상 독자
-========
+=========
 
 -  엔터프라이즈 검색/검색 시스템을 구축해 보고 싶은 분
 
@@ -26,10 +33,10 @@ Fess에서는 크롤러 부분에 Fess Crawler를 이용하여 웹이나 파일 
 
 - 사내 검색을 실현하여 지식을 활용할 수 있는 환경을 만들고 싶은 분
 
--  Lucene이나 Elasticsearch 등의 검색 소프트웨어에 관심이 있는 분
+-  Lucene이나 OpenSearch 등의 검색 소프트웨어에 관심이 있는 분
 
 필요한 환경
-==========
+===========
 
 이 기사의 내용에 관해서는 다음 환경에서 동작 확인을 하고 있습니다.
 
@@ -41,7 +48,7 @@ Fess란
 =========
 
 Fess는 웹이나 파일 시스템을 대상으로 하는 오픈소스 전문 검색 시스템입니다.
-GitHub의 CodeLibs 프로젝트에서 `Fess 사이트 <https://fess.codelibs.org/ja/>`__\ 로부터 Apache 라이센스로 제공되고 있습니다.
+GitHub의 CodeLibs 프로젝트에서 `Fess 사이트 <https://fess.codelibs.org/ko/>`__\ 로부터 Apache 라이센스로 제공되고 있습니다.
 
 Fess의 특징
 -----------
@@ -82,7 +89,7 @@ Fess Crawler는 웹 상에 있는 문서나 파일 시스템 상에 있는 문�
 
 Fess에서는 Fess Crawler를 이용하여 웹 상 및 파일 시스템 상의 문서를 순회하여 텍스트 정보를 수집합니다.
 대응하는 파일 포맷도 Fess Crawler가 다룰 수 있는 것을 검색 대상으로 할 수 있습니다.
-Fess Crawler로 크롤 실행하기 위한 파라미터 등은 Fess의 관리 UI에서 설정하는 것이 가능합니다.
+Fess Crawler로 크롤 실행하기 위한 파라미터 등은 Fess의 관리 화면에서 설정하는 것이 가능합니다.
 
 설치와 시작
 ==================
@@ -217,7 +224,7 @@ OpenSearch 디렉터리 구성
 ==============================
 
 시작 직후 상태에서는 검색하기 위한 인덱스가 작성되어 있지 않기 때문에 검색해도 아무런 결과가 반환되지 않습니다.
-따라서 먼저 인덱스를 작성할 필요가 있습니다. 여기서는 https://fess.codelibs.org/ja/ 이하를 대상으로 인덱스를 작성하여 검색을 수행하기까지를 예로 들어 설명합니다.
+따라서 먼저 인덱스를 작성할 필요가 있습니다. 여기서는 https://fess.codelibs.org/ko/ 이하를 대상으로 인덱스를 작성하여 검색을 수행하기까지를 예로 들어 설명합니다.
 
 관리 페이지 로그인
 ----------------------
@@ -237,8 +244,8 @@ OpenSearch 디렉터리 구성
 [신규 작성] 선택
 |image4|
 
-웹 크롤 설정으로, 이번에는 https://fess.codelibs.org/ja/ 이하의 페이지 그룹을 10초 간격의 2 스레드로 크롤하여(10초에 2페이지 정도를 크롤), 100페이지 정도를 검색 대상으로 합니다.
-설정 항목은 URL : \https://fess.codelibs.org/ja/ , 크롤 대상 URL : \https://fess.codelibs.org/ja/.\* , 최대 접속 수 : 100 , 스레드 수 : 2 , 간격 : 10000 밀리초로 하고, 그 외는 기본값으로 합니다.
+웹 크롤 설정으로, 이번에는 https://fess.codelibs.org/ko/ 이하의 페이지 그룹을 10초 간격의 2 스레드로 크롤하여(10초에 2페이지 정도를 크롤), 100페이지 정도를 검색 대상으로 합니다.
+설정 항목은 URL : \https://fess.codelibs.org/ko/ , 크롤 대상 URL : \https://fess.codelibs.org/ko/.\* , 최대 접속 수 : 100 , 스레드 수 : 2 , 간격 : 10000 밀리초로 하고, 그 외는 기본값으로 합니다.
 
 웹 크롤 설정
 |image5|
@@ -267,7 +274,7 @@ OpenSearch 디렉터리 구성
 |image9|
 
 검색 실행 예
-----------
+------------
 
 크롤 완료 후, 검색하면 아래 이미지와 같은 결과가 반환됩니다.
 
@@ -342,13 +349,14 @@ JSP 파일에서 이용하는 CSS 파일을 변경하고 싶은 경우 "app/css"
 기존 시스템에 사이트 검색 기능을 추가하고 싶은 경우에도 도입할 수 있으므로 꼭 시도해 보세요.
 
 참고 자료
-========
+=========
 
--  `Fess <https://fess.codelibs.org/ja/>`__
+-  `Fess <https://fess.codelibs.org/ko/>`__
 
 -  `OpenSearch <https://opensearch.org/>`__
 
 -  `LastaFlute <https://lastaflute.dbflute.org/>`__
+
 .. |image1| image:: ../../resources/images/en/article/1/fess-download.png
 .. |image2| image:: ../../resources/images/en/article/1/top.png
 .. |image3| image:: ../../resources/images/en/article/1/login.png

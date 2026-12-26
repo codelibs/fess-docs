@@ -83,6 +83,7 @@ Docker 이미지에는 SSO 플러그인 4종, ``fess-storage-s3``, ``fess-storag
 
 15.10용으로는 다음 데이터스토어 플러그인이 공개되어 있습니다.
 설정 방법은 각 커넥터의 레퍼런스에 있습니다.
+각 플러그인이 무엇을 가져오는지, 원본의 권한을 이어받는지 여부는 :doc:`connectors`\ 를 참조하십시오.
 
 .. list-table::
    :header-rows: 1
@@ -240,7 +241,9 @@ Fess는 직접 설치하여 운영하는 소프트웨어입니다.
 - Fess의 구성과 글 전체를 읽어 나가는 방법을 알고 싶다: :doc:`guide-01`
 - 우선 직접 실행해 보고 싶다: :doc:`guide-02`
 - 기존 사이트에 검색을 넣고 싶다: :doc:`guide-03`
+- Fess가 크롤링할 수 있는 모든 데이터 소스를 확인하고 싶다: :doc:`connectors`
 - 데이터베이스나 SaaS의 데이터를 검색하고 싶다: :doc:`datastore-basics`
+- 인터넷에 연결되지 않은 네트워크에서 실행하고 싶다: :doc:`self-hosted-offline-search`
 - 파일 서버의 접근 권한을 검색 결과에 반영하고 싶다: :doc:`file-server-search`
 - 생성형 AI가 사내 문서를 바탕으로 답변하게 하고 싶다: :doc:`guide-19`
 - 규모 확대에 대비하고 싶다: :doc:`guide-14`

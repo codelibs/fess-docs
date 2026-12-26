@@ -1,6 +1,13 @@
+.. meta::
+   :robots: noindex, follow
+
 ===========================================================
-Fess로 만드는 Elasticsearch 기반 검색 서버 ~ FSS 편
+Fess로 만드는 OpenSearch 기반 검색 서버 ~ FSS 편
 ===========================================================
+
+.. warning::
+
+   **이 글은 오래된 내용입니다.** Fess의 이전 릴리스를 대상으로 작성되었습니다. FSS는 ``/api/v1``\ 을 호출하는데, Fess 15.7부터 ``/api/v1``\ 은 ``fess-webapp-v1-api`` 플러그인에서만 제공합니다. 최신 절차는 :doc:`guide-03`\ 를 참조하세요.
 
 들어가며
 ========
@@ -10,7 +17,7 @@ Fess Site Search(FSS)가 제공하는 태그와 JavaScript 파일을 이용하�
 
 
 대상 독자
-========
+=========
 
 - 기존 웹사이트에 검색 기능을 추가하고 싶은 분
 
@@ -27,7 +34,7 @@ FSS JS란
 
 FSS JS는 Fess의 검색 결과를 표시하는 JavaScript 파일입니다. 이 JavaScript 파일을 웹사이트에 배치하면 검색 결과를 표시할 수 있게 됩니다.
 FSS JS는 "https://fss-generator.codelibs.org/"의 FSS JS Generator에서 생성하여 입수할 수 있습니다.
-FSS JS는 Fess 11.3 이상의 버전에 대응하고 있으므로, Fess 구축 시 Fess 11.3 이상의 버전을 설치하세요. Fess 구축 방법에 대해서는\ `도입편 <https://fess.codelibs.org/ja/articles/article-1.html>`__\ 을 참조하세요.
+FSS JS는 Fess 11.3 이상의 버전에 대응하고 있으므로, Fess 구축 시 Fess 11.3 이상의 버전을 설치하세요. Fess 구축 방법에 대해서는\ :doc:`도입편 <article-1>`\ 을 참조하세요.
 
 
 FSS JS Generator에서는 검색 폼의 배색이나 글꼴을 지정할 수 있습니다.
@@ -104,11 +111,11 @@ search.html에 접속하면 검색 폼이 표시됩니다.
 
 JavaScript 태그를 배치하는 것만으로 Fess의 검색 결과를 사이트에 통합하는 방법을 소개했습니다.
 FSS를 통해 GSS에서의 이전도 기존 JavaScript 태그를 교체하는 것만으로 실현할 수 있습니다.
-FSS JS에는 다른 표시 방법이나 검색 로그를 Google Analytics와 연동하는 방법 등도 있습니다. 그 외의 설정 방법에 대해서는 `FSS [매뉴얼] <https://fss-generator.codelibs.org/ja/docs/manual>`__ 을 참조하세요.
+FSS JS에는 다른 표시 방법이나 검색 로그를 Google Analytics와 연동하는 방법 등도 있습니다. 그 외의 설정 방법에 대해서는 `FSS [매뉴얼] <https://fss-generator.codelibs.org/docs/manual>`__ 을 참조하세요.
 
 참고 자료
-========
-- `Fess Site Search <https://fss-generator.codelibs.org/ja/>`__
+=========
+- `Fess Site Search <https://fss-generator.codelibs.org/>`__
 
 .. |image0| image:: ../../resources/images/ja/article/5/FSS-JS-Generator1.png
 .. |image1| image:: ../../resources/images/ja/article/5/FSS-JS-Generator2.png

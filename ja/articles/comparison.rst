@@ -83,6 +83,7 @@ Docker イメージには SSO の 4 プラグイン、\ ``fess-storage-s3``\ ・
 
 15.10 向けには、次のデータストアプラグインが公開されています。
 設定方法は各コネクタのリファレンスにあります。
+各プラグインが何を取り込むか、また取り込み元の権限を引き継ぐかは、:doc:`connectors` を参照してください。
 
 .. list-table::
    :header-rows: 1
@@ -240,7 +241,9 @@ Fess は、自分たちで導入して運用するソフトウェアです。
 - Fess の構成と、記事全体の読み進め方を知りたい: :doc:`guide-01`
 - まず手元で動かしたい: :doc:`guide-02`
 - 既存のサイトに検索を組み込みたい: :doc:`guide-03`
+- Fess がクロールできるすべてのデータソースを確認したい: :doc:`connectors`
 - データベースや SaaS のデータを検索したい: :doc:`datastore-basics`
+- インターネットに接続できないネットワークで動かしたい: :doc:`self-hosted-offline-search`
 - 国産のエンタープライズ検索製品と機能を比べたい: :doc:`comparison-enterprise-search`
 - ファイルサーバーのアクセス権を検索結果に反映したい: :doc:`file-server-search`
 - 生成 AI に社内文書から回答させたい: :doc:`guide-19`

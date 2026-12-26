@@ -1,130 +1,212 @@
+=======================
+Veröffentlichte Artikel
+=======================
+
+Beginnen Sie auf Deutsch mit den Seiten in den ersten beiden Abschnitten.
+Die Artikel im letzten Abschnitt sind auf **Japanisch** verfasst.
+
+Auswahl und Planung
+===================
+
+- :doc:`articles/use-cases`
+
+- :doc:`articles/file-server-search`
+
+- :doc:`articles/connectors`
+
+- :doc:`articles/self-hosted-offline-search`
+
+- :doc:`articles/datastore-basics`
+
+- :doc:`articles/comparison`
+
+- :doc:`articles/self-hosted-glean-alternative`
+
+- :doc:`articles/migration-from-elastic-and-kendra`
+
+Praxisleitfaden-Reihe
 =====================
-Veroeffentlichte Artikel
-=====================
 
-Artikelübersicht
-================
+#. :doc:`articles/guide-01`
 
-- `【第58回】OpenAPI対応の検索API <https://news.mynavi.jp/techplus/article/_ossfess-58/>`__
+#. :doc:`articles/guide-02`
 
-- `【第57回】SSL証明書の適用方法 <https://news.mynavi.jp/techplus/article/_ossfess-57/>`__
+#. :doc:`articles/guide-03`
 
-- `【第56回】スクリーンショットをサムネイル表示する <https://news.mynavi.jp/techplus/article/_ossfess-56/>`__
+#. :doc:`articles/guide-04`
 
-- `【第55回】コンテンツプロキシー機能 <https://news.mynavi.jp/techplus/article/_ossfess-55/>`__
+#. :doc:`articles/guide-05`
 
-- `【第54回】検索ログの確認方法 <https://news.mynavi.jp/techplus/article/_ossfess-54/>`__
+#. :doc:`articles/guide-06`
 
-- `【第53回】OpenAPI対応の検索APIをJavaScriptで利用する <https://news.mynavi.jp/techplus/article/_ossfess-53/>`__
+#. :doc:`articles/guide-07`
 
-- `【第52回】セマンティック検索の利用方法 <https://news.mynavi.jp/techplus/article/_ossfess-52/>`__
+#. :doc:`articles/guide-08`
 
-- `【第51回】クロール完了通知をSlackに送信する <https://news.mynavi.jp/techplus/article/_ossfess-51/>`__
+#. :doc:`articles/guide-09`
 
-- `【第50回】JavaScriptで生成されるページのクロール <https://news.mynavi.jp/techplus/article/_ossfess-50/>`__
+#. :doc:`articles/guide-10`
 
-- `【第49回】CSVファイルリストのクロール（SMB認証の利用） <https://news.mynavi.jp/techplus/article/_ossfess-49/>`__
+#. :doc:`articles/guide-11`
 
-- `【第48回】SAMLによるシングルサインオン <https://news.mynavi.jp/techplus/article/_ossfess-48/>`__
+#. :doc:`articles/guide-12`
 
-- `【第47回】MinIOでストレージ管理とクロール <https://news.mynavi.jp/techplus/article/_ossfess-47/>`__
+#. :doc:`articles/guide-13`
 
-- `【第46回】Amazon S3のクロール <https://news.mynavi.jp/techplus/article/_ossfess-46/>`__
+#. :doc:`articles/guide-14`
 
-- `【第45回】Compose V2での起動方法 <https://news.mynavi.jp/techplus/article/_ossfess-45/>`__
+#. :doc:`articles/guide-15`
 
-- `【第44回】FessでOpenSearchを使用する <https://news.mynavi.jp/techplus/article/_ossfess-44/>`__
+#. :doc:`articles/guide-16`
 
-- `【第43回】Elasticsearch 8の利用方法 <https://news.mynavi.jp/techplus/article/_ossfess-43/>`__
+#. :doc:`articles/guide-17`
 
-- `【第42回】アクセストークンを使った検索APIの利用方法 <https://news.mynavi.jp/techplus/article/_ossfess-42/>`__
+#. :doc:`articles/guide-18`
 
-- `【第41回】Microsoft Teamsのクロール <https://news.mynavi.jp/itsearch/article/bizapp/5880>`__
+#. :doc:`articles/guide-19`
 
-- `【第40回】各種機能の設定方法（ドキュメントブースト、関連コンテンツ、関連クエリー） <https://news.mynavi.jp/itsearch/article/bizapp/5804>`__
+#. :doc:`articles/guide-20`
 
-- `【第39回】各種機能の設定方法（パスマッピング、リクエストヘッダー、重複ホスト） <https://news.mynavi.jp/itsearch/article/bizapp/5686>`__
+#. :doc:`articles/guide-21`
 
-- `【第38回】各種機能の設定方法（ラベル、キーマッチ） <https://news.mynavi.jp/itsearch/article/bizapp/5646>`__
+#. :doc:`articles/guide-22`
 
-- `【第37回】AWS Elasticsearch Serviceの利用方法 <https://news.mynavi.jp/itsearch/article/devsoft/5557>`__
+#. :doc:`articles/guide-23`
 
-- `【第36回】Elastic Cloudの利用方法 <https://news.mynavi.jp/itsearch/article/devsoft/5507>`__
+Japanischsprachige Artikel
+==========================
 
-- `【第35回】SharePoint Serverのクロール <https://news.mynavi.jp/itsearch/article/devsoft/5457>`__
+.. note::
 
-- `【第34回】OpenID Connectでの認証方法 <https://news.mynavi.jp/itsearch/article/devsoft/5338>`__
+   Alle Artikel in diesem Abschnitt sind auf Japanisch verfasst; hier sind nur ihre Titel übersetzt.
+   Viele davon wurden für frühere Versionen von Fess geschrieben.
 
-- `【第33回】入力支援環境の構築方法 <https://news.mynavi.jp/itsearch/article/devsoft/5292>`__
+MyNavi-Serie (Japanisch)
+------------------------
 
-- `【第32回】インデックスの管理 <https://news.mynavi.jp/itsearch/article/devsoft/5233>`__
+- `Teil 58: OpenAPI-konforme Such-API <https://news.mynavi.jp/techplus/article/_ossfess-58/>`__
 
-- `【第31回】Office 365のクロール <https://news.mynavi.jp/itsearch/article/bizapp/5180>`__
+- `Teil 57: SSL-Zertifikate anwenden <https://news.mynavi.jp/techplus/article/_ossfess-57/>`__
 
-- `【第30回】Azure ADでの認証方法 <https://news.mynavi.jp/itsearch/article/bizapp/5136>`__
+- `Teil 56: Screenshots als Vorschaubilder anzeigen <https://news.mynavi.jp/techplus/article/_ossfess-56/>`__
 
-- `【第29回】Dockerでの使い方 <https://news.mynavi.jp/itsearch/article/devsoft/5058>`__
+- `Teil 55: Content-Proxy-Funktion <https://news.mynavi.jp/techplus/article/_ossfess-55/>`__
 
-- `【第28回】ログファイルの参照方法 <https://news.mynavi.jp/itsearch/article/devsoft/5032>`__
+- `Teil 54: Suchprotokolle prüfen <https://news.mynavi.jp/techplus/article/_ossfess-54/>`__
 
-- `【第27回】Fessのクラスタ化 <https://news.mynavi.jp/itsearch/article/devsoft/4994>`__
+- `Teil 53: Die OpenAPI-konforme Such-API mit JavaScript nutzen <https://news.mynavi.jp/techplus/article/_ossfess-53/>`__
 
-- `【第26回】位置情報の検索 <https://news.mynavi.jp/itsearch/article/devsoft/4963>`__
+- `Teil 52: Semantische Suche verwenden <https://news.mynavi.jp/techplus/article/_ossfess-52/>`__
 
-- `【第25回】Tesseract OCRを利用する <https://news.mynavi.jp/itsearch/article/devsoft/4928>`__
+- `Teil 51: Benachrichtigungen über den Abschluss des Crawls an Slack senden <https://news.mynavi.jp/techplus/article/_ossfess-51/>`__
 
-- `【第24回】GitBucketのクロール <https://news.mynavi.jp/itsearch/article/devsoft/4924>`__
+- `Teil 50: Von JavaScript erzeugte Seiten crawlen <https://news.mynavi.jp/techplus/article/_ossfess-50/>`__
 
-- `【第23回】サジェスト機能の使い方 <https://news.mynavi.jp/itsearch/article/bizapp/4890>`__
+- `Teil 49: CSV-Dateilisten crawlen (mit SMB-Authentifizierung) <https://news.mynavi.jp/techplus/article/_ossfess-49/>`__
 
-- `【第22回】Dropboxのクロール <https://news.mynavi.jp/itsearch/article/bizapp/4844>`__
+- `Teil 48: Single Sign-On mit SAML <https://news.mynavi.jp/techplus/article/_ossfess-48/>`__
 
-- `【第21回】Slackのメッセージのクロール <https://news.mynavi.jp/itsearch/article/bizapp/4808>`__
+- `Teil 47: Speicherverwaltung und Crawling mit MinIO <https://news.mynavi.jp/techplus/article/_ossfess-47/>`__
 
-- `【第20回】検索ログを可視化する <https://news.mynavi.jp/itsearch/article/devsoft/4781>`__
+- `Teil 46: Amazon S3 crawlen <https://news.mynavi.jp/techplus/article/_ossfess-46/>`__
 
-- `【第19回】CSVファイルのクロール <https://news.mynavi.jp/itsearch/article/devsoft/4761>`__
+- `Teil 45: Start mit Compose V2 <https://news.mynavi.jp/techplus/article/_ossfess-45/>`__
 
-- `【第18回】Google Driveのクロール <https://news.mynavi.jp/itsearch/article/devsoft/4732>`__
+- `Teil 44: OpenSearch mit Fess verwenden <https://news.mynavi.jp/techplus/article/_ossfess-44/>`__
 
-- `【第17回】データベースのクロール <https://news.mynavi.jp/itsearch/article/devsoft/4659>`__
+- `Teil 43: Elasticsearch 8 verwenden <https://news.mynavi.jp/techplus/article/_ossfess-43/>`__
 
-- `【第16回】検索APIの利用方法 <https://news.mynavi.jp/itsearch/article/devsoft/4613>`__
+- `Teil 42: Die Such-API mit Zugriffstoken verwenden <https://news.mynavi.jp/techplus/article/_ossfess-42/>`__
 
-- `【第15回】認証が必要なファイルサーバのクロール <https://news.mynavi.jp/itsearch/article/devsoft/4569>`__
+- `Teil 41: Microsoft Teams crawlen <https://news.mynavi.jp/itsearch/article/bizapp/5880>`__
 
-- `【第14回】管理用APIの使い方 <https://news.mynavi.jp/itsearch/article/devsoft/4514>`__
+- `Teil 40: Verschiedene Funktionen konfigurieren (Dokument-Boost, verwandte Inhalte, verwandte Abfragen) <https://news.mynavi.jp/itsearch/article/bizapp/5804>`__
 
-- `【第13回】検索結果にサムネイル画像を表示する方法 <https://news.mynavi.jp/itsearch/article/devsoft/4456>`__
+- `Teil 39: Verschiedene Funktionen konfigurieren (Pfadzuordnung, Anforderungsheader, doppelte Hosts) <https://news.mynavi.jp/itsearch/article/bizapp/5686>`__
 
-- `【第12回】仮想ホスト機能の使い方 <https://news.mynavi.jp/itsearch/article/devsoft/4394>`__
+- `Teil 38: Verschiedene Funktionen konfigurieren (Labels, Schlüsselübereinstimmung) <https://news.mynavi.jp/itsearch/article/bizapp/5646>`__
 
-- `【第11回】Fessでシングルサインオン <https://news.mynavi.jp/itsearch/article/devsoft/4357>`__
+- `Teil 37: AWS Elasticsearch Service verwenden <https://news.mynavi.jp/itsearch/article/devsoft/5557>`__
 
-- `【第10回】Windows環境での構築方法 <https://news.mynavi.jp/itsearch/article/bizapp/4320>`__
+- `Teil 36: Elastic Cloud verwenden <https://news.mynavi.jp/itsearch/article/devsoft/5507>`__
 
-- `【第9回】FessでActive Directory連携 <https://news.mynavi.jp/itsearch/article/bizapp/4283>`__
+- `Teil 35: SharePoint Server crawlen <https://news.mynavi.jp/itsearch/article/devsoft/5457>`__
 
-- `【第8回】ロールベース検索 <https://news.mynavi.jp/itsearch/article/hardware/4201>`__
+- `Teil 34: Authentifizierung mit OpenID Connect <https://news.mynavi.jp/itsearch/article/devsoft/5338>`__
 
-- `【第7回】認証のあるサイトのクロール <https://news.mynavi.jp/itsearch/article/hardware/4158>`__
+- `Teil 33: Eine Umgebung für die Eingabeunterstützung aufbauen <https://news.mynavi.jp/itsearch/article/devsoft/5292>`__
 
-- `【第6回】日本語の全文検索でのAnalyzer <https://news.mynavi.jp/itsearch/article/devsoft/3671>`__
+- `Teil 32: Indexverwaltung <https://news.mynavi.jp/itsearch/article/devsoft/5233>`__
 
-- `【第5回】全文検索のトークナイズ処理 <https://news.mynavi.jp/itsearch/article/devsoft/3539>`__
+- `Teil 31: Office 365 crawlen <https://news.mynavi.jp/itsearch/article/bizapp/5180>`__
 
-- `【第4回】Fessを使って自然言語処理 <https://news.mynavi.jp/itsearch/article/bizapp/3445>`__
+- `Teil 30: Authentifizierung mit Azure AD <https://news.mynavi.jp/itsearch/article/bizapp/5136>`__
 
-- `【第3回】設定だけでできるWebスクレイピング <https://news.mynavi.jp/itsearch/article/bizapp/3341>`__
+- `Teil 29: Docker verwenden <https://news.mynavi.jp/itsearch/article/devsoft/5058>`__
 
-- `【第2回】Google Site Searchからの簡単移行 <https://news.mynavi.jp/itsearch/article/bizapp/3260>`__
+- `Teil 28: Protokolldateien einsehen <https://news.mynavi.jp/itsearch/article/devsoft/5032>`__
 
-- `【第1回】全文検索サーバFessを導入しよう <https://news.mynavi.jp/itsearch/article/bizapp/3154>`__
+- `Teil 27: Fess im Cluster betreiben <https://news.mynavi.jp/itsearch/article/devsoft/4994>`__
 
-- `「Fessで作るApache Solrベースの全文検索サーバー ～ ロールベース検索編」 (CodeZine) <http://codezine.jp/article/detail/5605>`__
+- `Teil 26: Standortbezogene Suche <https://news.mynavi.jp/itsearch/article/devsoft/4963>`__
 
-- `「Fessで作るApache Solrベースの全文検索サーバー ～ モバイル編」 (CodeZine) <http://codezine.jp/article/detail/4527>`__
+- `Teil 25: Tesseract OCR verwenden <https://news.mynavi.jp/itsearch/article/devsoft/4928>`__
 
-- `「5分で簡単構築! 全文検索サーバFessを試してみよう」 (マイコミジャーナル) <http://journal.mycom.co.jp/articles/2009/11/20/fess/index.html>`__
+- `Teil 24: GitBucket crawlen <https://news.mynavi.jp/itsearch/article/devsoft/4924>`__
 
-- `「Fessで作るApache Solrベースの全文検索サーバー ～ 導入編」 (CodeZine) <http://codezine.jp/article/detail/4526>`__
+- `Teil 23: Die Vorschlagsfunktion verwenden <https://news.mynavi.jp/itsearch/article/bizapp/4890>`__
+
+- `Teil 22: Dropbox crawlen <https://news.mynavi.jp/itsearch/article/bizapp/4844>`__
+
+- `Teil 21: Slack-Nachrichten crawlen <https://news.mynavi.jp/itsearch/article/bizapp/4808>`__
+
+- `Teil 20: Suchprotokolle visualisieren <https://news.mynavi.jp/itsearch/article/devsoft/4781>`__
+
+- `Teil 19: CSV-Dateien crawlen <https://news.mynavi.jp/itsearch/article/devsoft/4761>`__
+
+- `Teil 18: Google Drive crawlen <https://news.mynavi.jp/itsearch/article/devsoft/4732>`__
+
+- `Teil 17: Datenbanken crawlen <https://news.mynavi.jp/itsearch/article/devsoft/4659>`__
+
+- `Teil 16: Die Such-API verwenden <https://news.mynavi.jp/itsearch/article/devsoft/4613>`__
+
+- `Teil 15: Dateiserver mit erforderlicher Authentifizierung crawlen <https://news.mynavi.jp/itsearch/article/devsoft/4569>`__
+
+- `Teil 14: Die Verwaltungs-API verwenden <https://news.mynavi.jp/itsearch/article/devsoft/4514>`__
+
+- `Teil 13: Vorschaubilder in den Suchergebnissen anzeigen <https://news.mynavi.jp/itsearch/article/devsoft/4456>`__
+
+- `Teil 12: Die Funktion für virtuelle Hosts verwenden <https://news.mynavi.jp/itsearch/article/devsoft/4394>`__
+
+- `Teil 11: Single Sign-On mit Fess <https://news.mynavi.jp/itsearch/article/devsoft/4357>`__
+
+- `Teil 10: Einrichtung in einer Windows-Umgebung <https://news.mynavi.jp/itsearch/article/bizapp/4320>`__
+
+- `Teil 9: Anbindung von Fess an Active Directory <https://news.mynavi.jp/itsearch/article/bizapp/4283>`__
+
+- `Teil 8: Rollenbasierte Suche <https://news.mynavi.jp/itsearch/article/hardware/4201>`__
+
+- `Teil 7: Websites mit Authentifizierung crawlen <https://news.mynavi.jp/itsearch/article/hardware/4158>`__
+
+- `Teil 6: Analyzer für die japanische Volltextsuche <https://news.mynavi.jp/itsearch/article/devsoft/3671>`__
+
+- `Teil 5: Tokenisierung für die Volltextsuche <https://news.mynavi.jp/itsearch/article/devsoft/3539>`__
+
+- `Teil 4: Verarbeitung natürlicher Sprache mit Fess <https://news.mynavi.jp/itsearch/article/bizapp/3445>`__
+
+- `Teil 3: Web-Scraping allein durch Konfiguration <https://news.mynavi.jp/itsearch/article/bizapp/3341>`__
+
+- `Teil 2: Einfache Migration von Google Site Search <https://news.mynavi.jp/itsearch/article/bizapp/3260>`__
+
+- `Teil 1: Den Volltextsuchserver Fess einführen <https://news.mynavi.jp/itsearch/article/bizapp/3154>`__
+
+Weitere Artikel (Japanisch)
+---------------------------
+
+- `„Volltextsuchserver auf Basis von Apache Solr mit Fess – Rollenbasierte Suche“ (CodeZine) <http://codezine.jp/article/detail/5605>`__
+
+- `„Volltextsuchserver auf Basis von Apache Solr mit Fess – Mobile“ (CodeZine) <http://codezine.jp/article/detail/4527>`__
+
+- `„Den Volltextsuchserver Fess in 5 Minuten ausprobieren!“ (MyNavi Journal) <https://news.mynavi.jp/techplus/article/20091120-fess/>`__
+
+- `„Volltextsuchserver auf Basis von Apache Solr mit Fess – Installation“ (CodeZine) <http://codezine.jp/article/detail/4526>`__

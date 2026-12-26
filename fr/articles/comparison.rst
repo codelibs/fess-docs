@@ -83,6 +83,7 @@ Connecteurs DataStore
 
 Les plugins DataStore suivants sont publiés pour 15.10.
 La configuration est décrite dans la référence de chaque connecteur.
+Pour savoir ce que chaque plugin importe et s'il reprend les permissions de la source, voir :doc:`connectors`.
 
 .. list-table::
    :header-rows: 1
@@ -240,7 +241,9 @@ Articles à lire ensuite
 - Comprendre l'architecture de Fess et comment parcourir les articles : :doc:`guide-01`
 - Faire fonctionner Fess en local pour commencer : :doc:`guide-02`
 - Ajouter une recherche à un site existant : :doc:`guide-03`
+- Voir toutes les sources que Fess peut explorer : :doc:`connectors`
 - Rechercher des données de bases de données ou de SaaS : :doc:`datastore-basics`
+- Fonctionner sur un réseau sans accès à Internet : :doc:`self-hosted-offline-search`
 - Refléter les permissions du serveur de fichiers dans les résultats de recherche : :doc:`file-server-search`
 - Faire répondre une IA générative à partir des documents internes : :doc:`guide-19`
 - Se préparer à la montée en charge : :doc:`guide-14`

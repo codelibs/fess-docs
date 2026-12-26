@@ -118,7 +118,7 @@ Il n'est pas nécessaire d'installer OpenSearch au préalable : l'étape 2 s'en 
 .. note::
 
    OpenSearch ne publie de versions officielles que pour Linux et Windows. Sur macOS,
-   ``fess-setup install opensearch`` se termine par une erreur ; utilisez Docker (méthode 1), ou consultez
+   ``fess-setup install opensearch`` se termine par une erreur ; utilisez Docker, ou consultez
    :doc:`15.10/install/install-linux` pour installer OpenSearch avec Homebrew.
 
 Étape 1 : Téléchargement et extraction
