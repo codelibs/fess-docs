@@ -173,9 +173,11 @@ El filtrado mediante ``file_suffixes`` también se aplica a los archivos especif
 directamente en ``files``. Los archivos cuya extensión no coincide se omiten, y el motivo
 se anota en el registro.
 
-Las rutas inexistentes, los directorios especificados en ``files`` y los archivos
-especificados en ``directories`` se anotan como advertencias en el registro, y el rastreo
-continúa.
+El rastreo falla cuando ``files`` o ``directories`` no se pueden leer por completo: una ruta
+inexistente, un directorio especificado en ``files``, un archivo especificado en ``directories``,
+un directorio que no se puede listar, un archivo que no se puede leer, o un archivo o registro que
+no se puede analizar. Cada caso se registra en las URL fallidas y todo lo demás se lee igualmente.
+Los documentos de rastreos anteriores se conservan. Un directorio vacío no es un fallo.
 
 ``format``
 ----------
@@ -414,9 +416,8 @@ sesión.
    especifique. Así, un rastreo que finaliza normalmente elimina los documentos que no
    ha vuelto a registrar, incluidos los de los registros que fallaron en el script.
 
-   Con ``files`` o ``directories`` no se establece, porque un archivo ausente o dañado
-   no hace fallar el rastreo. Si especifica usted mismo ``keep_expires_docs=false``,
-   también se eliminan los documentos de todo lo que no se haya leído.
+   Con ``files`` o ``directories`` no se establece. Si especifica usted mismo
+   ``keep_expires_docs=false``, tiene el mismo efecto.
 
 Configuración de scripts
 ------------------------
@@ -494,7 +495,7 @@ Errores en los parámetros
 
 Si se especifica un valor no válido para ``format``, ``include_pattern`` o
 ``exclude_pattern``, o si la configuración de ``urls``, de la autenticación, ``paging.*``,
-``role.*`` o ``default_permissions`` es incorrecta, el rastreo finaliza antes de leer
+``role.*`` o ``default_permissions`` es incorrecta, el rastreo falla antes de leer
 ningún dato, y se registra una URL fallida (por ejemplo, ``JsonDataStore:format``).
 Los errores de ``urls``, de la autenticación y de ``paging.*`` se registran como
 ``JsonDataStore:urls``, y los de ``role.*`` y ``default_permissions`` como

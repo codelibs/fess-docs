@@ -21,7 +21,7 @@ Prerequisites
 
 1. Plugin installation is required
 2. A Dropbox developer account and application creation is required
-3. Access token acquisition is required
+3. Acquisition of an access token or a refresh token is required
 
 Installing the Plugin
 ---------------------
@@ -74,11 +74,23 @@ Parameter List
      - Required
      - Description
    * - ``access_token``
-     - Yes
-     - Dropbox access token (generated in App Console)
+     - Unless ``refresh_token`` is used
+     - Dropbox access token (generated in App Console). It expires after about four hours, so use ``refresh_token`` for scheduled crawls. Not used when ``refresh_token`` is set
+   * - ``refresh_token``
+     - No
+     - Dropbox refresh token, used to get access tokens as they are needed (see "Refresh Token Authentication")
+   * - ``app_key``
+     - With ``refresh_token``
+     - App key of your Dropbox app
+   * - ``app_secret``
+     - With ``refresh_token``
+     - App secret of your Dropbox app
    * - ``basic_plan``
      - No
      - Set to ``true`` for individual accounts, ``false`` for team accounts (default: ``false``)
+   * - ``use_team_folder_members``
+     - No
+     - When ``true``, the files of a team folder get only the roles of the members of that folder instead of those of every team member (default: ``false``). See "Team Folder Members"
    * - ``proxy_host``
      - No
      - Host name of the HTTP proxy to connect to Dropbox through. When it is not set, Dropbox is accessed directly. The JVM proxy settings (such as ``-Dhttps.proxyHost``) are not used because the Dropbox SDK ignores them, so set this parameter in an environment that reaches the outside only through a proxy. It applies to both the Dropbox and the Dropbox Paper data stores. There is no parameter for proxy authentication
@@ -292,6 +304,43 @@ Set the obtained token in the parameters:
 
     access_token=sl.your-dropbox-token-here
 
+Refresh Token Authentication
+----------------------------
+
+.. note::
+   The refresh token authentication is new, and its parameters and behavior may change. If it does not work as you expect, please report it in `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__.
+
+When ``refresh_token``, ``app_key`` and ``app_secret`` are set, the data store gets access tokens by itself. The three have to be set together. Scripts cannot read them.
+
+::
+
+    refresh_token=<REFRESH_TOKEN>
+    app_key=<APP_KEY>
+    app_secret=<APP_SECRET>
+
+Get a refresh token as follows (see also the Dropbox `OAuth Guide <https://developers.dropbox.com/oauth-guide>`__).
+
+1. Open your app in the `App Console <https://www.dropbox.com/developers/apps>`__, select the permissions the crawl needs on the "Permissions" tab, and note the app key and the app secret.
+2. Open the following URL, with your app key, in a browser and allow the access. ``token_access_type=offline`` is what makes Dropbox issue a refresh token. An authorization code is then shown.
+
+   ::
+
+       https://www.dropbox.com/oauth2/authorize?client_id=<APP_KEY>&response_type=code&token_access_type=offline
+
+3. Exchange the authorization code, which can be used only once, for the tokens.
+
+   ::
+
+       curl https://api.dropboxapi.com/oauth2/token \
+           -d grant_type=authorization_code \
+           -d code=<AUTHORIZATION_CODE> \
+           -d client_id=<APP_KEY> \
+           -d client_secret=<APP_SECRET>
+
+4. Set the ``refresh_token`` value of the response to the ``refresh_token`` parameter.
+
+After you change the permissions of the app, get a new refresh token.
+
 Individual Account Settings
 ============================
 
@@ -431,7 +480,7 @@ Authentication Errors
 **Check**:
 
 1. Verify access token is correctly copied
-2. Verify token has not expired (use long-lived tokens)
+2. Verify the token has not expired (an access token expires after about four hours; use ``refresh_token`` for scheduled crawls)
 3. Verify required permissions are granted in Dropbox App Console
 4. Verify app is not disabled
 
@@ -523,7 +572,17 @@ For a team account (``basic_plan=false``), ``file.roles`` and ``paper.roles`` co
 the email address of the team member the file was retrieved from (for team folder files, by default,
 all team members) and the values of ``default_permissions``. With ``basic_plan=true`` they contain
 only the values of ``default_permissions``, and if none is set, the documents appear in no one's
-search results. Dropbox sharing settings are not reflected.
+search results. Except with ``use_team_folder_members=true``, Dropbox sharing settings are not reflected.
+
+Team Folder Members
+-------------------
+
+By default, the files of a team folder get the roles of every team member. With ``use_team_folder_members=true``, they get only the roles of those who are members of that folder, directly or through a group (``DropboxDataStore`` with a team account only).
+
+- The ``sharing.read`` and ``groups.read`` permissions are required to list the members of a folder and of a group.
+- A team folder whose members cannot be listed is not indexed and the crawl fails. The documents of earlier crawls are kept.
+- If no team member is a member of the team folder itself (for example, when members are added only to folders inside it), its files get no member role and can be found only through ``default_permissions``. A warning is logged.
+- The members are taken from the team folder itself. A folder inside it with its own members gets the members of the team folder.
 
 Reference Information
 =====================

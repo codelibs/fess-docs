@@ -147,7 +147,7 @@ Parameter List
      - Database password
    * - ``fetch_size``
      - No
-     - JDBC fetch size. ``MIN_VALUE`` asks MySQL to read the result set one row at a time; other drivers reject a negative value, and the crawl continues with the driver default after a warning. A negative or non-numeric value is reported and ignored
+     - JDBC fetch size. ``MIN_VALUE`` asks MySQL to read the result set one row at a time; other drivers reject a negative value, and the crawl continues with the driver default after a warning. A negative or non-numeric value is reported and ignored. When it is set, the query runs in one transaction for the whole crawl: PostgreSQL holds a snapshot until the crawl ends, and ``idle_in_transaction_session_timeout`` can end a slow crawl
    * - ``query_timeout``
      - No
      - Query timeout in seconds. ``0`` means no limit, which is the JDBC default. No timeout is set when the parameter is absent

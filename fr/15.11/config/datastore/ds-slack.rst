@@ -90,7 +90,7 @@ Liste des paramètres
      - OAuth Access Token de l'application Slack
    * - ``channels``
      - Non
-     - Canaux cibles de l'exploration (séparés par des virgules, ou ``*all``). Si non spécifié, tous les canaux sont récupérés (même comportement que ``*all``)
+     - Canaux cibles de l'exploration (séparés par des virgules, ou ``*all``). Si non spécifié, tous les canaux sont récupérés (même comportement que ``*all``). L'exploration échoue si un canal spécifié est introuvable
    * - ``file_crawl``
      - Non
      - Explorer également les fichiers (par défaut : ``false``)
@@ -346,7 +346,7 @@ Un canal privé n'est pas indexé du tout lors d'une exploration donnée si l'un
 présente (il s'agit d'un comportement « fail-closed » : le risque est une sous-indexation,
 jamais une exposition accidentelle du contenu à tout le monde) :
 
-- La récupération de la liste des membres du canal a échoué
+- La récupération de la liste des membres du canal a échoué (dans ce cas, l'exploration échoue aussi)
 - La liste des membres est revenue vide (cela se produit lorsque l'utilisateur bot du jeton d'exploration n'est lui-même pas membre de ce canal privé)
 - Le canal a des membres, mais aucune de leurs adresses e-mail n'a pu être résolue (le plus
   souvent parce que le scope ``users:read.email`` est manquant)
@@ -537,6 +537,12 @@ Le connecteur Slack classe les erreurs de l'API Slack en trois catégories :
   le comportement de nouvelle tentative)
 - **Erreurs propres à un canal** (``channel_not_found``, ``not_in_channel``, etc.) : seul ce
   canal est ignoré avec un avertissement, et l'exploration se poursuit avec le canal suivant
+
+Une exploration qui n'a pas pu lire certaines données (erreur sur la liste des canaux, sur les messages ou les
+fichiers d'un canal, sur les réponses d'un fil ou sur la liste des membres d'un canal privé, ou canal indiqué
+dans ``channels`` introuvable) traite le reste puis échoue à la fin. Ce qui a été ignoré est enregistré parmi
+les URL en échec, et les documents des explorations précédentes ne sont pas supprimés comme obsolètes.
+``not_in_channel`` n'est pas traité de cette façon.
 
 Dans les versions précédentes, une erreur fatale pouvait tout de même être rapportée comme une exploration « réussie » qui indexait silencieusement zéro document, ou seulement une partie d'entre
 eux. Cette répartition en trois catégories garantit désormais que les erreurs fatales et

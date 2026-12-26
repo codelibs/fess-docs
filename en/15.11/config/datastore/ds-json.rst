@@ -178,9 +178,11 @@ Filtering by ``file_suffixes`` also applies to files specified directly in
 ``files``. Files whose suffix does not match are skipped, with the reason
 logged.
 
-Non-existent paths, directories specified in ``files``, and files specified
-in ``directories`` are all recorded as warnings in the log, and the crawl
-itself continues.
+The crawl fails when ``files`` or ``directories`` cannot be read completely: a non-existent path,
+a directory specified in ``files``, a file specified in ``directories``, a directory that cannot be
+listed, a file that cannot be read, or a file or record that cannot be parsed. Each is recorded in
+the failure URLs and everything else is still read. The documents of earlier crawls are kept. An
+empty directory is not a failure.
 
 ``format``
 ----------
@@ -429,9 +431,8 @@ searchable without logging in.
    crawl that completes normally then deletes the documents that it did not
    register again, including those of records that failed in the script.
 
-   With ``files`` or ``directories``, it is not set, because a missing or broken
-   file does not fail the crawl. If you specify ``keep_expires_docs=false``
-   yourself, the documents of everything that was not read are deleted too.
+   With ``files`` or ``directories``, it is not set. Specifying
+   ``keep_expires_docs=false`` yourself has the same effect.
 
 Script Settings
 ----------------
@@ -511,7 +512,7 @@ Incorrect Parameters and Errors
 If an unusable value is specified for ``format``, ``include_pattern``, or
 ``exclude_pattern``, or if the settings of ``urls``, authentication,
 ``paging.*``, ``role.*``, or ``default_permissions`` are incorrect, the
-crawl ends before any data is read, and a failure URL (e.g.,
+crawl fails before any data is read, and a failure URL (e.g.,
 ``JsonDataStore:format``) is recorded. Errors in ``urls``, authentication, and
 ``paging.*`` are recorded as ``JsonDataStore:urls``, and errors in
 ``role.*`` and ``default_permissions`` as ``JsonDataStore:role``.

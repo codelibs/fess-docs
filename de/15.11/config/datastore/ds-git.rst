@@ -316,6 +316,8 @@ Wenn eine Datei umbenannt wird (``ChangeType.RENAME``), wird das Dokument unter 
 .. note::
    Die automatische Löschung entfernter Dateien ist nur wirksam, wenn ``base_url`` gesetzt ist. Wenn ``base_url`` nicht gesetzt ist, ist die Dokument-URL leer, sodass keine Löschung durchgeführt wird.
 
+Kann das Dokument einer gelöschten oder umbenannten Datei nicht gelöscht werden, wird eine Fehler-URL erfasst und ``prev_commit_id`` nicht aktualisiert, sodass der nächste Lauf denselben Unterschied erneut verarbeitet.
+
 Anwendungsbeispiele
 ===================
 

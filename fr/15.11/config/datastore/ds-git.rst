@@ -317,6 +317,8 @@ Lorsqu'un fichier est renommé (``ChangeType.RENAME``), le document à l'ancien 
 .. note::
    La suppression automatique des fichiers supprimés n'est effective que lorsque ``base_url`` est défini. Si ``base_url`` n'est pas défini, l'URL du document est vide et la suppression n'est pas effectuée.
 
+Si le document d'un fichier supprimé ou renommé ne peut pas être supprimé, une URL en échec est enregistrée et ``prev_commit_id`` n'est pas mis à jour ; l'exécution suivante traite alors de nouveau la même différence.
+
 Exemples d'utilisation
 ======================
 

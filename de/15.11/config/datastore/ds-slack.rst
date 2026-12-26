@@ -89,7 +89,7 @@ Parameterliste
      - OAuth-Zugriffstoken der Slack-App
    * - ``channels``
      - Nein
-     - Zu crawlende Kanäle (kommagetrennt oder ``*all``). Wenn nicht angegeben, werden alle Kanäle abgerufen (gleiches Verhalten wie ``*all``)
+     - Zu crawlende Kanäle (kommagetrennt oder ``*all``). Wenn nicht angegeben, werden alle Kanäle abgerufen (gleiches Verhalten wie ``*all``). Wird ein angegebener Kanal nicht gefunden, schlägt der Crawl fehl
    * - ``file_crawl``
      - Nein
      - Auch Dateien crawlen (Standard: ``false``)
@@ -345,7 +345,7 @@ Ein privater Kanal wird in einem gegebenen Crawl überhaupt nicht indexiert, wen
 folgenden Fälle zutrifft (dies ist ein „Fail-Closed“-Verhalten: das Risiko besteht in einer
 Unter-Indexierung, niemals darin, Inhalte versehentlich für alle offenzulegen):
 
-- Das Abrufen der Mitgliederliste des Kanals ist fehlgeschlagen
+- Das Abrufen der Mitgliederliste des Kanals ist fehlgeschlagen (in diesem Fall schlägt auch der Crawl fehl)
 - Die Mitgliederliste kam leer zurück (dies passiert, wenn der Bot-Benutzer des crawlenden
   Tokens selbst kein Mitglied des privaten Kanals ist)
 - Der Kanal hat Mitglieder, aber für keinen von ihnen konnte eine E-Mail-Adresse aufgelöst
@@ -536,6 +536,12 @@ Der Slack-Konnektor unterscheidet bei Slack-API-Fehlern drei Arten:
   siehe „API-Ratenbegrenzung“ weiter unten)
 - **Kanalbezogene Fehler** (``channel_not_found``, ``not_in_channel`` usw.): Nur dieser Kanal
   wird mit einer Warnung übersprungen, das Crawling der übrigen Kanäle wird fortgesetzt
+
+Ein Crawl, bei dem Daten nicht gelesen werden konnten (Fehler bei der Kanalliste, bei den Nachrichten oder
+Dateien eines Kanals, bei den Antworten eines Threads oder der Mitgliederliste eines privaten Kanals, oder ein
+in ``channels`` angegebener Kanal, der nicht gefunden wird), verarbeitet den Rest und schlägt dann am Ende
+fehl. Das Ausgelassene wird als Fehler-URL erfasst, und die Dokumente früherer Crawls werden nicht als veraltet
+gelöscht. ``not_in_channel`` wird nicht so behandelt.
 
 In früheren Versionen konnte ein fataler Fehler dennoch als „erfolgreicher“ Crawl gemeldet
 werden, der stillschweigend null oder nur einen Teil der Dokumente indexierte. Diese

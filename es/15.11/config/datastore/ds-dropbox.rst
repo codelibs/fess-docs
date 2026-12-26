@@ -21,7 +21,7 @@ Requisitos Previos
 
 1. Se requiere instalación del plugin
 2. Se requiere una cuenta de desarrollador de Dropbox y la creación de una aplicación
-3. Se requiere obtener un token de acceso
+3. Se requiere obtener un token de acceso o un token de actualización
 
 Instalación del Plugin
 ----------------------
@@ -74,11 +74,23 @@ Lista de Parámetros
      - Requerido
      - Descripción
    * - ``access_token``
-     - Sí
-     - Token de acceso de Dropbox (generado en App Console)
+     - Si no se usa ``refresh_token``
+     - Token de acceso de Dropbox (generado en App Console). Caduca al cabo de unas cuatro horas, por lo que para rastreos programados use ``refresh_token``. No se usa cuando ``refresh_token`` está configurado
+   * - ``refresh_token``
+     - No
+     - Token de actualización de Dropbox, con el que se obtienen tokens de acceso cuando se necesitan (véase "Autenticación con token de actualización")
+   * - ``app_key``
+     - Con ``refresh_token``
+     - App key de su aplicación de Dropbox
+   * - ``app_secret``
+     - Con ``refresh_token``
+     - App secret de su aplicación de Dropbox
    * - ``basic_plan``
      - No
      - ``true`` para cuenta individual, ``false`` para cuenta de equipo (predeterminado: ``false``)
+   * - ``use_team_folder_members``
+     - No
+     - Si es ``true``, los archivos de una carpeta de equipo reciben solo los roles de los miembros de esa carpeta en lugar de los de todos los miembros del equipo (predeterminado: ``false``). Véase "Miembros de las carpetas de equipo"
    * - ``proxy_host``
      - No
      - Nombre de host del proxy HTTP a través del cual se conecta a Dropbox. Si no se define, se accede a Dropbox directamente. Los ajustes de proxy de la JVM (como ``-Dhttps.proxyHost``) no se usan porque el SDK de Dropbox los ignora, así que defina este parámetro en entornos que solo salen al exterior a través de un proxy. Se aplica a los almacenes de datos Dropbox y Dropbox Paper. No hay un parámetro para la autenticación del proxy
@@ -294,6 +306,43 @@ Configure el token obtenido en los parámetros:
 
     access_token=sl.your-dropbox-token-here
 
+Autenticación con token de actualización
+----------------------------------------
+
+.. note::
+   La autenticación con token de actualización es nueva y sus parámetros y comportamiento pueden cambiar. Si no funciona como espera, infórmelo en `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__.
+
+Cuando se configuran ``refresh_token``, ``app_key`` y ``app_secret``, el almacén de datos obtiene los tokens de acceso por sí mismo. Los tres deben configurarse juntos. Los scripts no pueden leerlos.
+
+::
+
+    refresh_token=<REFRESH_TOKEN>
+    app_key=<APP_KEY>
+    app_secret=<APP_SECRET>
+
+Obtenga un token de actualización de la siguiente manera (consulte también la `OAuth Guide <https://developers.dropbox.com/oauth-guide>`__ de Dropbox).
+
+1. Abra su aplicación en la `App Console <https://www.dropbox.com/developers/apps>`__, seleccione en la pestaña "Permissions" los permisos que necesita el rastreo y anote el App key y el App secret.
+2. Abra en un navegador la siguiente URL, con su App key, y permita el acceso. ``token_access_type=offline`` es lo que hace que Dropbox emita un token de actualización. A continuación se muestra un código de autorización.
+
+   ::
+
+       https://www.dropbox.com/oauth2/authorize?client_id=<APP_KEY>&response_type=code&token_access_type=offline
+
+3. Canjee el código de autorización, que solo puede usarse una vez, por los tokens.
+
+   ::
+
+       curl https://api.dropboxapi.com/oauth2/token \
+           -d grant_type=authorization_code \
+           -d code=<AUTHORIZATION_CODE> \
+           -d client_id=<APP_KEY> \
+           -d client_secret=<APP_SECRET>
+
+4. Configure el valor ``refresh_token`` de la respuesta en el parámetro ``refresh_token``.
+
+Si cambia los permisos de la aplicación, obtenga un nuevo token de actualización.
+
 Configuración para Cuenta Individual
 =====================================
 
@@ -433,7 +482,7 @@ Errores de Autenticación
 **Verifique**:
 
 1. Verifique que el token de acceso se haya copiado correctamente
-2. Verifique que el token no haya expirado (utilice un token de larga duración)
+2. Verifique que el token no haya expirado (un token de acceso caduca al cabo de unas cuatro horas; para rastreos programados use ``refresh_token``)
 3. Verifique que los permisos requeridos estén otorgados en Dropbox App Console
 4. Verifique que la aplicación no esté desactivada
 
@@ -526,7 +575,17 @@ correspondiente a la dirección de correo del miembro del equipo del que se obtu
 (para los archivos de carpetas de equipo, de forma predeterminada, todos los miembros del equipo) y los valores de
 ``default_permissions``. Con ``basic_plan=true`` contienen solo los valores de
 ``default_permissions`` y, si no se define ninguno, los documentos no aparecen en los resultados
-de nadie. La configuración de uso compartido de Dropbox no se refleja.
+de nadie. Salvo con ``use_team_folder_members=true``, la configuración de uso compartido de Dropbox no se refleja.
+
+Miembros de las carpetas de equipo
+----------------------------------
+
+De forma predeterminada, los archivos de una carpeta de equipo reciben los roles de todos los miembros del equipo. Con ``use_team_folder_members=true``, reciben solo los roles de quienes son miembros de esa carpeta, directamente o a través de un grupo (solo ``DropboxDataStore`` con una cuenta de equipo).
+
+- Para listar los miembros de una carpeta y de un grupo se requieren los permisos ``sharing.read`` y ``groups.read``.
+- Una carpeta de equipo cuyos miembros no se pueden listar no se indexa y el rastreo falla. Los documentos de rastreos anteriores se conservan.
+- Si ningún miembro del equipo es miembro de la propia carpeta de equipo (por ejemplo, cuando los miembros se añaden solo a carpetas situadas dentro de ella), sus archivos no reciben ningún rol de miembro y solo se pueden encontrar mediante ``default_permissions``. Se registra una advertencia.
+- Los miembros se toman de la propia carpeta de equipo. Una carpeta interior con miembros propios recibe los miembros de la carpeta de equipo.
 
 Información de Referencia
 ==========================

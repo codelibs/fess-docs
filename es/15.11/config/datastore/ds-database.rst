@@ -147,7 +147,7 @@ Lista de Parámetros
      - Contraseña de la base de datos
    * - ``fetch_size``
      - No
-     - Tamaño de recuperación JDBC. ``MIN_VALUE`` indica a MySQL que lea el conjunto de resultados fila a fila; otros controladores rechazan los valores negativos y el rastreo continúa con el valor predeterminado del controlador tras emitir una advertencia. Los valores negativos o no numéricos se ignoran con una advertencia
+     - Tamaño de recuperación JDBC. ``MIN_VALUE`` indica a MySQL que lea el conjunto de resultados fila a fila; otros controladores rechazan los valores negativos y el rastreo continúa con el valor predeterminado del controlador tras emitir una advertencia. Los valores negativos o no numéricos se ignoran con una advertencia. Si se especifica, la consulta se ejecuta en una sola transacción durante todo el rastreo: PostgreSQL mantiene una instantánea hasta que termina, y ``idle_in_transaction_session_timeout`` puede interrumpir un rastreo lento
    * - ``query_timeout``
      - No
      - Tiempo de espera de la consulta en segundos. ``0`` significa sin límite (el valor predeterminado de JDBC). Si el parámetro no se especifica, no se establece ningún tiempo de espera

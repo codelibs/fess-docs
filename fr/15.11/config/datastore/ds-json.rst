@@ -173,9 +173,11 @@ Le filtrage par ``file_suffixes`` s'applique également aux fichiers spécifiés
 ``files``. Les fichiers dont le suffixe ne correspond pas sont ignorés, et la raison en est
 indiquée dans le journal.
 
-Un chemin inexistant, un répertoire spécifié dans ``files``, ou un fichier spécifié dans
-``directories`` sont, dans tous les cas, consignés dans le journal comme avertissement, et l'exploration
-elle-même se poursuit.
+L'exploration échoue lorsque ``files`` ou ``directories`` ne peuvent pas être lus entièrement : un chemin
+inexistant, un répertoire spécifié dans ``files``, un fichier spécifié dans ``directories``, un
+répertoire impossible à lister, un fichier illisible, ou un fichier ou un enregistrement impossible à
+analyser. Chaque cas est enregistré parmi les URL en échec et tout le reste est tout de même lu. Les
+documents des explorations précédentes sont conservés. Un répertoire vide n'est pas un échec.
 
 ``format``
 ----------
@@ -417,10 +419,8 @@ documents peuvent être recherchés sans se connecter.
    qu'elle n'a pas enregistrés de nouveau, y compris ceux des enregistrements qui ont
    échoué dans le script.
 
-   Avec ``files`` ou ``directories``, il n'est pas défini, car un fichier absent ou
-   endommagé ne fait pas échouer l'exploration. Si vous spécifiez vous-même
-   ``keep_expires_docs=false``, les documents de tout ce qui n'a pas été lu sont également
-   supprimés.
+   Avec ``files`` ou ``directories``, il n'est pas défini. Si vous spécifiez vous-même
+   ``keep_expires_docs=false``, il a le même effet.
 
 Configuration du script
 -----------------------
@@ -500,7 +500,7 @@ Paramètres incorrects et erreurs
 
 Si une valeur non valide est spécifiée pour ``format``, ``include_pattern`` ou
 ``exclude_pattern``, ou si la configuration de ``urls``, de l'authentification, ``paging.*``, ``role.*``
-ou ``default_permissions`` est erronée, l'exploration se termine avant même la lecture des
+ou ``default_permissions`` est erronée, l'exploration échoue avant même la lecture des
 données, et une URL en échec (exemple : ``JsonDataStore:format``) est enregistrée. Les erreurs
 concernant ``urls``, l'authentification et ``paging.*`` sont enregistrées sous ``JsonDataStore:urls``,
 et celles concernant ``role.*`` et ``default_permissions`` sous ``JsonDataStore:role``.
