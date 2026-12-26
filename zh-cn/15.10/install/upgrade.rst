@@ -394,8 +394,8 @@ Docker 版
 
 1. 获取新版本的 Compose 文件::
 
-       $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-       $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+       $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+       $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 2. 获取新镜像::
 
@@ -413,7 +413,7 @@ Docker 版
 
    本步骤适用于 ZIP 版及 RPM/DEB 版中手动运维 OpenSearch 的情况。
    对于 Docker 版，在步骤 3 中获取新镜像时，OpenSearch 和插件也会一并更新，
-   因此无需执行本步骤，前提是 Compose 文件来自 15.10 标签（与步骤 3 相同，为 ``v15.10.0``\ ）。
+   因此无需执行本步骤，前提是 Compose 文件来自 15.10 标签（与步骤 3 相同，为 ``v15.10.0-2``\ ）。
    如果 Compose 文件仍停留在 15.9 标签，镜像会保持为 |Fess| 15.9.0 和 OpenSearch 3.9.0；
    请同时更改两者的镜像标签（或使用 15.10 的文件），因为不同版本的 |Fess| 和 OpenSearch
    不是受支持的组合。卷名不会改变，因此 OpenSearch 3.9.0 的卷无需任何迁移步骤即可在 3.10.1 下启动。

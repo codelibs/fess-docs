@@ -52,8 +52,8 @@ Compose 文件及启动步骤由 `docker-fess <https://github.com/codelibs/docke
 
     $ mkdir fess-docker
     $ cd fess-docker
-    $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+    $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 方法 2: 使用 Git 克隆仓库
 -------------------------
@@ -62,7 +62,7 @@ Compose 文件及启动步骤由 `docker-fess <https://github.com/codelibs/docke
 
 ::
 
-    $ git clone --depth 1 --branch v15.10.0 https://github.com/codelibs/docker-fess.git
+    $ git clone --depth 1 --branch v15.10.0-2 https://github.com/codelibs/docker-fess.git
     $ cd docker-fess/compose
 
 步骤 2: 确认 Docker Compose 文件
@@ -249,8 +249,7 @@ Ollama 会直接使用 ``rag.llm.name`` 的默认值 (``ollama``)，因此无需
 .. note::
 
    使用的模型可以通过 ``GEMINI_MODEL`` 和 ``OPENAI_MODEL`` 环境变量更改
-   （默认值分别为 ``gemini-2.5-flash`` 和 ``gpt-5-mini``）。
-   OpenAI 已于 2026-12-11 停用 ``gpt-5-mini`` ，Google 已于 2026-12-01 淘汰 ``gemini-2.5-flash`` ，因此请设置 ``GEMINI_MODEL=gemini-3.5-flash-lite`` 和 ``OPENAI_MODEL=gpt-5.4-mini`` 。
+   （默认值分别为 ``gemini-3.5-flash-lite`` 和 ``gpt-5.4-mini``）。
 
 使用 Ollama 的示例::
 
@@ -474,7 +473,7 @@ Ollama 会直接使用 ``rag.llm.name`` 的默认值 (``ollama``)，因此无需
    * - ``compose-dashboards3.yaml``
      - 添加 OpenSearch Dashboards（端口 5601，用于数据可视化）
    * - ``compose-shelfgate.yaml``
-     - 添加 `shelfgate <https://github.com/codelibs/shelfgate>`__ （对象存储），并将其用作 |Fess| 存储功能的保存位置。启动前请将环境变量 ``SHELFGATE_SECRET_KEY`` 设置为至少 8 个字符的密钥。 ``v15.10.0`` 标签中不包含该文件，请将 `main 分支中的文件 <https://github.com/codelibs/docker-fess/blob/main/compose/compose-shelfgate.yaml>`__ 放到与 ``compose.yaml`` 相同的目录
+     - 添加 `shelfgate <https://github.com/codelibs/shelfgate>`__ （对象存储），并将其用作 |Fess| 存储功能的保存位置。启动前请将环境变量 ``SHELFGATE_SECRET_KEY`` 设置为至少 8 个字符的密钥。
    * - ``vanilla/``
      - 与不含 CodeLibs 插件的原生 OpenSearch 组合使用的构成（ ``SEARCH_ENGINE_TYPE=vanilla`` ，需要 |Fess| 15.9 及更高版本的镜像，更早的镜像请使用 ``cloud`` ）。词典管理等部分功能不可用（请参阅 :doc:`../config/search-engine-type` ）
    * - ``snapshot/``

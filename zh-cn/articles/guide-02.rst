@@ -76,14 +76,14 @@
 ------------------------------
 
 docker-fess 默认分支的 Compose 文件会随新版本的发布而更新。
-为了将版本固定为 15.10.0，请获取 ``v15.10.0`` 标签的文件。
+为了将版本固定为 15.10.0，请获取 ``v15.10.0-2`` 标签的文件。
 
 ::
 
     $ mkdir fess-docker
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 ``compose.yaml`` 中只定义了 ``fess01``，``fess01`` 所依赖的 ``search01`` 位于 ``compose-opensearch3.yaml`` 中。
 因此，之后的每条 ``docker compose`` 命令都要用 ``-f`` 指定这 2 个文件。

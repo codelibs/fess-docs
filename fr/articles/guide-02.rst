@@ -76,14 +76,14 @@ Récupérer les fichiers Compose pour 15.10.0
 -------------------------------------------
 
 Les fichiers Compose de la branche par défaut de docker-fess sont mis à jour à chaque nouvelle version.
-Pour figer la version à 15.10.0, récupérez les fichiers du tag ``v15.10.0``.
+Pour figer la version à 15.10.0, récupérez les fichiers du tag ``v15.10.0-2``.
 
 ::
 
     $ mkdir fess-docker
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 ``compose.yaml`` ne définit que ``fess01`` ; ``search01``, dont dépend ``fess01``, se trouve dans ``compose-opensearch3.yaml``.
 C'est pourquoi toutes les commandes ``docker compose`` qui suivent indiquent à chaque fois les deux fichiers avec ``-f``.

@@ -39,10 +39,10 @@ docker-fess 中的 OpenSearch Dashboards 与 OpenSearch 一样，采用移除了
 ::
 
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-dashboards3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-dashboards3.yaml
     $ mkdir dashboards
-    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/Dockerfile
-    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/opensearch_dashboards.yml
+    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/dashboards/Dockerfile
+    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/dashboards/opensearch_dashboards.yml
 
 指定 3 个 Compose 文件启动。
 
@@ -51,7 +51,7 @@ docker-fess 中的 OpenSearch Dashboards 与 OpenSearch 一样，采用移除了
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-dashboards3.yaml up -d
 
 首次 ``up`` 时，会基于 ``opensearch-dashboards:3.10.0`` 构建一个移除了 ``securityDashboards`` 插件的镜像。
-容器在网络 ``search_net`` 上连接到 ``OPENSEARCH_HOSTS='["http://search01:9200"]'``，并公开端口 5601。
+容器在网络 ``search_net`` 上连接到 ``OPENSEARCH_HOSTS='["http://search01:9200"]'``，并在 ``127.0.0.1`` 上公开端口 5601，因此只能从服务器本身打开。
 
 在浏览器中打开 ``http://localhost:5601``，如果显示主页，说明已经启动。
 停止或查看状态时，也请用 ``-f`` 指定这 3 个文件。
@@ -355,5 +355,5 @@ docker-fess 的容器默认使用 UTC，因此在两边核对每日数字时，�
 - `搜索日志可视化配置 <https://fess.codelibs.org/zh-cn/stable/config/admin-opensearch-dashboards.html>`__
 - `常规 <https://fess.codelibs.org/zh-cn/stable/admin/general-guide.html>`__
 - `使用 Docker 安装（详细） <https://fess.codelibs.org/zh-cn/stable/install/install-docker.html>`__
-- `docker-fess 的 Compose 文件（GitHub） <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__
+- `docker-fess 的 Compose 文件（GitHub） <https://github.com/codelibs/docker-fess/tree/v15.10.0-2/compose>`__
 - `OpenSearch Dashboards <https://opensearch.org/docs/latest/dashboards/index/>`__

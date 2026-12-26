@@ -57,8 +57,8 @@ docker-fess 的 ``fess01`` 容器没有卷，因此 ``system.properties`` 会在
 ::
 
     fess-infra/
-    ├── compose.yaml               docker-fess v15.10.0 的文件
-    ├── compose-opensearch3.yaml   docker-fess v15.10.0 的文件
+    ├── compose.yaml               docker-fess v15.10.0-2 的文件
+    ├── compose-opensearch3.yaml   docker-fess v15.10.0-2 的文件
     ├── compose-site.yaml          针对自己环境的差异
     ├── dict/
     │   └── synonym.txt            同义词词典
@@ -72,14 +72,14 @@ docker-fess 的 ``fess01`` 容器没有卷，因此 ``system.properties`` 会在
 获取 Compose 文件
 -----------------
 
-获取 docker-fess ``v15.10.0`` 标签下的文件。
+获取 docker-fess ``v15.10.0-2`` 标签下的文件。
 ``compose.yaml`` 指向镜像 ``ghcr.io/codelibs/fess:15.10.0``，``compose-opensearch3.yaml`` 指向 ``ghcr.io/codelibs/fess-opensearch:3.10.1``，因此版本是固定的。
 
 ::
 
     $ mkdir fess-infra && cd fess-infra
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 不要编辑这两个文件，自己环境的差异写在另一个文件中。
 这样在升级 docker-fess 时，只需重新获取这些文件即可。

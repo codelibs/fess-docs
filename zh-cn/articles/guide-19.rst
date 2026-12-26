@@ -129,22 +129,21 @@ Bedrock 需要 AWS 凭证和区域设置。
 ==================================
 
 docker-fess 提供了用于连接 LLM 的叠加用 Compose 文件。
-在 :doc:`guide-02` 中放置 Compose 文件的目录下，下载 v15.10.0 的文件。
+在 :doc:`guide-02` 中放置 Compose 文件的目录下，下载 v15.10.0-2 的文件。
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-openai.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-openai.yaml
 
-将 API 密钥放入 shell 的环境变量，指定三个文件启动。v15.10.0 文件的默认模型 ``gpt-5-mini`` 已于 2026-12-11 被 OpenAI 停用，因此还要设置 ``OPENAI_MODEL`` 。
+将 API 密钥放入 shell 的环境变量，指定三个文件启动。
 
 ::
 
     $ export OPENAI_API_KEY="sk-..."
-    $ export OPENAI_MODEL="gpt-5.4-mini"
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 ``compose-openai.yaml`` 会为 ``fess01`` 添加以下环境变量。
-API 密钥和模型名取自 shell 的 ``OPENAI_API_KEY`` 和 ``OPENAI_MODEL``\ （未设置时为 ``gpt-5-mini``\ ），因此无需在文件中写入密钥。
+API 密钥和模型名取自 shell 的 ``OPENAI_API_KEY`` 和 ``OPENAI_MODEL``\ （未设置时为 ``gpt-5.4-mini``\ ），因此无需在文件中写入密钥。
 
 .. code-block:: yaml
 
@@ -153,14 +152,14 @@ API 密钥和模型名取自 shell 的 ``OPENAI_API_KEY`` 和 ``OPENAI_MODEL``\ 
         environment:
           - "FESS_PLUGINS=fess-llm-openai:15.10.0"
           - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5.4-mini} -Dfess.system.rag.llm.name=openai"
 
 ``FESS_PLUGINS`` 中的插件会在容器启动时先于 |Fess| 安装，因此无需另行重启。
 如果 ``fess01`` 已在运行，此命令会重新创建 ``fess01``\ ，在 [通用] 中更改过的设置会随容器一起丢失。
 之后的 ``ps``\ 、\ ``logs``\ 、\ ``down`` 等命令也请指定同样的三个文件。
 
 使用 Gemini 时，下载 ``compose-gemini.yaml``\ ，设置 ``GEMINI_API_KEY``\ ，并以同样的方式将其指定为第三个文件。
-该文件从 ``GEMINI_MODEL``\ （未设置时为 ``gemini-2.5-flash``\ ）设置模型，因此使用的是 ``gemini-2.5-flash``\ ，而不是插件的默认模型。Google 已于 2026-12-01 淘汰 ``gemini-2.5-flash`` ，因此请设置 ``GEMINI_MODEL=gemini-3.5-flash-lite`` 。
+该文件从 ``GEMINI_MODEL``\ （未设置时为 ``gemini-3.5-flash-lite``\ ）设置模型，因此使用的是 ``gemini-3.5-flash-lite``\ ，而不是插件的默认模型。
 
 .. note::
 
@@ -194,7 +193,7 @@ LLM 插件使用 |Fess| 通用的代理设置。
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-ollama.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-ollama.yaml
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-ollama.yaml up -d
     $ docker exec -it ollama01 ollama pull gemma4:e4b
 
@@ -367,4 +366,4 @@ AI 搜索模式以普通搜索中排名靠前的文档（默认 5 件，\ ``rag.
 - `Chat API <https://fess.codelibs.org/zh-cn/stable/api/api-chat.html>`__
 - `AI搜索模式（面向用户） <https://fess.codelibs.org/zh-cn/stable/user/chat-search.html>`__
 - `插件 <https://fess.codelibs.org/zh-cn/stable/admin/plugin-guide.html>`__
-- `docker-fess 的 compose 目录（v15.10.0） <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__
+- `docker-fess 的 compose 目录（v15.10.0-2） <https://github.com/codelibs/docker-fess/tree/v15.10.0-2/compose>`__

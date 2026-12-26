@@ -94,15 +94,8 @@ If the two machines differ, specify the platform, for example ``--platform linux
 ::
 
     $ mkdir fess-offline && cd fess-offline
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
-
-In ``compose-opensearch3.yaml``, change the port of OpenSearch so that it is reachable only from the server itself (see "Ports and Authentication" below).
-
-.. code-block:: yaml
-
-    ports:
-      - "127.0.0.1:9200:9200"
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 2. Build an image with your plugins
 -----------------------------------
@@ -189,11 +182,11 @@ Ports and Authentication
 Check these points before other people can reach the server.
 
 - **Port 8080** (|Fess|) is published on all interfaces of the host. The Compose setup serves plain HTTP
-- **Port 9200** (OpenSearch) is published on all interfaces by the Compose files of the ``v15.10.0`` tag, and the OpenSearch security plugin is disabled there. Anyone who can reach the port can read, change, and delete the data without logging in. The files on the ``main`` branch of docker-fess bind it to ``127.0.0.1``
+- **Port 9200** (OpenSearch) is published only on ``127.0.0.1`` by the Compose files of the ``v15.10.0-2`` tag. The OpenSearch security plugin is disabled there, so anyone who can reach the port can read, change, and delete the data without logging in. The files of the ``v15.10.0`` tag publish it on all interfaces; if you use them, bind it to ``127.0.0.1``
 - **Search needs no login** by default. A new crawl configuration has ``{role}guest`` in **Permissions**, so anyone who can reach port 8080 can find what it crawls. Turn on **Login Required** in **System** → **General**, or change the permissions. With **Login Required** on, ordinary logged-in users do not have the ``guest`` role, so give the documents roles that those users have (:doc:`guide-05`)
 - **The administrator** starts as ``admin`` with the password ``admin``. At the first login, |Fess| asks you to set a new one
 - **The cipher key** that encrypts stored passwords has a public default value. Set your own before you register credentials (`Security <https://fess.codelibs.org/stable/install/security.html>`__). With Docker, add ``FESS_CONFIG_APP_CIPHER_KEY`` (16, 24, or 32 characters) under ``environment`` of ``fess01``, and keep the same value from then on: stored passwords cannot be decrypted with another key
-- **Ollama** has no authentication in this setup. The overlay above publishes no port for it. The ``compose-ollama.yaml`` of docker-fess publishes port 11434 on all interfaces
+- **Ollama** has no authentication in this setup. The overlay above publishes no port for it. The ``compose-ollama.yaml`` of docker-fess publishes port 11434 on ``127.0.0.1`` only
 
 .. warning::
 

@@ -65,8 +65,8 @@ Download
    .. code-block:: bash
 
        mkdir fess && cd fess
-       curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose.yaml
-       curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose-opensearch3.yaml
+       curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+       curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
        docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 
    Nach wenigen Minuten: http://localhost:8080/ (Admin: admin/admin)

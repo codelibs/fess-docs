@@ -57,8 +57,8 @@ Docker Compose 2.24.4 以降が必要です。実行前にスクリプトの内�
 ::
 
     $ mkdir fess-docker && cd fess-docker
-    $ curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose.yaml
-    $ curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose-opensearch3.yaml
+    $ curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 **2. コンテナの起動**
 

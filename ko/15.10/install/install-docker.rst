@@ -52,8 +52,8 @@ Docker Compose를 사용한 시작에는 다음 파일이 필요합니다.
 
     $ mkdir fess-docker
     $ cd fess-docker
-    $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+    $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 방법 2: Git으로 리포지토리 복제
 ----------------------------------
@@ -62,7 +62,7 @@ Git이 설치되어 있는 경우 리포지토리 전체를 클론할 수도 있
 
 ::
 
-    $ git clone --depth 1 --branch v15.10.0 https://github.com/codelibs/docker-fess.git
+    $ git clone --depth 1 --branch v15.10.0-2 https://github.com/codelibs/docker-fess.git
     $ cd docker-fess/compose
 
 단계 2: Docker Compose 파일 확인
@@ -249,8 +249,7 @@ OpenAI를 사용하는 예::
 .. note::
 
    사용할 모델은 ``GEMINI_MODEL`` 및 ``OPENAI_MODEL`` 환경 변수로 변경할 수 있습니다
-   (기본값은 각각 ``gemini-2.5-flash`` 와 ``gpt-5-mini`` 입니다).
-   OpenAI는 ``gpt-5-mini`` 를 2026-12-11에 종료했고 Google은 ``gemini-2.5-flash`` 를 2026-12-01에 폐기했으므로 ``GEMINI_MODEL=gemini-3.5-flash-lite`` 와 ``OPENAI_MODEL=gpt-5.4-mini`` 를 지정하십시오.
+   (기본값은 각각 ``gemini-3.5-flash-lite`` 와 ``gpt-5.4-mini`` 입니다).
 
 Ollama를 사용하는 예::
 
@@ -474,7 +473,7 @@ Docker 환경에서 설정을 반영시키려면 다음 방법이 있습니다.
    * - ``compose-dashboards3.yaml``
      - OpenSearch Dashboards를 추가(포트 5601, 데이터 시각화용)
    * - ``compose-shelfgate.yaml``
-     - `shelfgate <https://github.com/codelibs/shelfgate>`__ (오브젝트 스토리지)를 추가하여 |Fess|\ 의 스토리지 기능의 저장 위치로 이용. 시작하기 전에 환경 변수 ``SHELFGATE_SECRET_KEY`` 에 8자 이상의 비밀 키를 설정합니다. ``v15.10.0`` 태그에는 포함되어 있지 않으므로 `main 브랜치의 파일 <https://github.com/codelibs/docker-fess/blob/main/compose/compose-shelfgate.yaml>`__ 을 ``compose.yaml`` 과 같은 디렉터리에 두십시오
+     - `shelfgate <https://github.com/codelibs/shelfgate>`__ (오브젝트 스토리지)를 추가하여 |Fess|\ 의 스토리지 기능의 저장 위치로 이용. 시작하기 전에 환경 변수 ``SHELFGATE_SECRET_KEY`` 에 8자 이상의 비밀 키를 설정합니다.
    * - ``vanilla/``
      - CodeLibs 플러그인을 포함하지 않는 순정 OpenSearch와 조합하는 구성(``SEARCH_ENGINE_TYPE=vanilla``. |Fess| 15.9 이상의 이미지에서 지정할 수 있으며, 그보다 이전 이미지에서는 ``cloud`` 를 지정합니다). 사전 관리 등 일부 기능은 이용 불가( :doc:`../config/search-engine-type` 참조)
    * - ``snapshot/``

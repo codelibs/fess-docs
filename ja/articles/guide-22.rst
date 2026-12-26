@@ -39,10 +39,10 @@ OpenSearch Dashboards を起動する
 ::
 
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-dashboards3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-dashboards3.yaml
     $ mkdir dashboards
-    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/Dockerfile
-    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/opensearch_dashboards.yml
+    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/dashboards/Dockerfile
+    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/dashboards/opensearch_dashboards.yml
 
 3 つの Compose ファイルを指定して起動します。
 
@@ -51,7 +51,7 @@ OpenSearch Dashboards を起動する
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-dashboards3.yaml up -d
 
 初回の ``up`` で、``opensearch-dashboards:3.10.0`` から ``securityDashboards`` プラグインを削除したイメージがビルドされます。
-コンテナはネットワーク ``search_net`` 上で ``OPENSEARCH_HOSTS='["http://search01:9200"]'`` に接続し、ポート 5601 を公開します。
+コンテナはネットワーク ``search_net`` 上で ``OPENSEARCH_HOSTS='["http://search01:9200"]'`` に接続し、ポート 5601 を ``127.0.0.1`` に公開します。そのため、開けるのはそのサーバー自身からだけです。
 
 ブラウザーで ``http://localhost:5601`` を開き、ホーム画面が表示されれば起動しています。
 停止や状態確認でも、``-f`` で 3 つのファイルを指定してください。
@@ -355,5 +355,5 @@ OpenSearch Dashboards ではこれらがすべて見えるので、冒頭のア�
 - `検索ログ可視化の設定 <https://fess.codelibs.org/ja/stable/config/admin-opensearch-dashboards.html>`__
 - `全般 <https://fess.codelibs.org/ja/stable/admin/general-guide.html>`__
 - `Docker でのインストール (詳細) <https://fess.codelibs.org/ja/stable/install/install-docker.html>`__
-- `docker-fess の Compose ファイル（GitHub） <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__
+- `docker-fess の Compose ファイル（GitHub） <https://github.com/codelibs/docker-fess/tree/v15.10.0-2/compose>`__
 - `OpenSearch Dashboards <https://opensearch.org/docs/latest/dashboards/index/>`__

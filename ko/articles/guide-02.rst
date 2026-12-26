@@ -76,14 +76,14 @@ Linux 또는 WSL2에서는 OpenSearch 기동에 필요한 ``vm.max_map_count``\ 
 -------------------------------
 
 docker-fess 기본 브랜치의 Compose 파일은 새 버전 릴리스에 맞춰 갱신됩니다.
-버전을 15.10.0으로 고정하기 위해 ``v15.10.0`` 태그의 파일을 가져옵니다.
+버전을 15.10.0으로 고정하기 위해 ``v15.10.0-2`` 태그의 파일을 가져옵니다.
 
 ::
 
     $ mkdir fess-docker
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 ``compose.yaml``\ 에는 ``fess01``\ 만 정의되어 있고, ``fess01``\ 이 의존하는 ``search01``\ 은 ``compose-opensearch3.yaml``\ 에 있습니다.
 따라서 이후의 ``docker compose`` 명령에는 매번 2개의 파일을 ``-f``\ 로 지정합니다.

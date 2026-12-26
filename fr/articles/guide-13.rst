@@ -322,7 +322,7 @@ Si vous souhaitez confier l'administration à chaque locataire, ou si des obliga
 
     $ git clone https://github.com/codelibs/docker-fess.git
     $ cd docker-fess
-    $ git checkout v15.10.0
+    $ git checkout v15.10.0-2
     $ cd compose/multi-instance
     $ docker compose -f compose.yaml -f compose-fess01.yaml -f compose-fess02.yaml up -d
 
@@ -353,4 +353,4 @@ Références
 - `Étiquette <https://fess.codelibs.org/fr/stable/admin/labeltype-guide.html>`__
 - `Thème <https://fess.codelibs.org/fr/stable/admin/theme-guide.html>`__
 - `Recherche <https://fess.codelibs.org/fr/stable/admin/searchlist-guide.html>`__
-- `docker-fess multi-instance (v15.10.0) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose/multi-instance>`__
+- `docker-fess multi-instance (v15.10.0-2) <https://github.com/codelibs/docker-fess/tree/v15.10.0-2/compose/multi-instance>`__

@@ -129,22 +129,21 @@ Running on Docker (OpenAI and Gemini)
 =====================================
 
 docker-fess provides overlay Compose files for connecting an LLM.
-In the directory where you placed the Compose files in :doc:`guide-02`, download the v15.10.0 file.
+In the directory where you placed the Compose files in :doc:`guide-02`, download the v15.10.0-2 file.
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-openai.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-openai.yaml
 
-Put the API key in a shell environment variable and start with the three files specified. OpenAI shut down ``gpt-5-mini``, the default model of the v15.10.0 file, on 2026-12-11, so set ``OPENAI_MODEL`` as well.
+Put the API key in a shell environment variable and start with the three files specified.
 
 ::
 
     $ export OPENAI_API_KEY="sk-..."
-    $ export OPENAI_MODEL="gpt-5.4-mini"
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 ``compose-openai.yaml`` adds the following environment variables to ``fess01``.
-The API key and model name are taken from the shell's ``OPENAI_API_KEY`` and ``OPENAI_MODEL`` (``gpt-5-mini`` if unset), so you do not need to write the key in the file.
+The API key and model name are taken from the shell's ``OPENAI_API_KEY`` and ``OPENAI_MODEL`` (``gpt-5.4-mini`` if unset), so you do not need to write the key in the file.
 
 .. code-block:: yaml
 
@@ -153,14 +152,14 @@ The API key and model name are taken from the shell's ``OPENAI_API_KEY`` and ``O
         environment:
           - "FESS_PLUGINS=fess-llm-openai:15.10.0"
           - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5.4-mini} -Dfess.system.rag.llm.name=openai"
 
 Plugins in ``FESS_PLUGINS`` are installed when the container starts, before |Fess| itself, so no separate restart is needed.
 If ``fess01`` is already running, this command recreates ``fess01``, and any settings you changed under [General] are lost along with the container.
 Specify the same three files for subsequent commands such as ``ps``, ``logs`` and ``down`` as well.
 
 For Gemini, download ``compose-gemini.yaml``, set ``GEMINI_API_KEY``, and specify it as the third file in the same way.
-This file sets the model from ``GEMINI_MODEL`` (``gemini-2.5-flash`` if unset), so ``gemini-2.5-flash`` is used instead of the plugin's default model. Google retired ``gemini-2.5-flash`` on 2026-12-01, so set ``GEMINI_MODEL=gemini-3.5-flash-lite``.
+This file sets the model from ``GEMINI_MODEL`` (``gemini-3.5-flash-lite`` if unset), so ``gemini-3.5-flash-lite`` is used instead of the plugin's default model.
 
 .. note::
 
@@ -194,7 +193,7 @@ The URL points to ``ollama01`` because the default ``http://localhost:11434`` wo
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-ollama.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-ollama.yaml
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-ollama.yaml up -d
     $ docker exec -it ollama01 ollama pull gemma4:e4b
 
@@ -367,4 +366,4 @@ References
 - `Chat API <https://fess.codelibs.org/stable/api/api-chat.html>`__
 - `AI Search Mode (for users) <https://fess.codelibs.org/stable/user/chat-search.html>`__
 - `Plugin <https://fess.codelibs.org/stable/admin/plugin-guide.html>`__
-- `compose directory of docker-fess (v15.10.0) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__
+- `compose directory of docker-fess (v15.10.0-2) <https://github.com/codelibs/docker-fess/tree/v15.10.0-2/compose>`__

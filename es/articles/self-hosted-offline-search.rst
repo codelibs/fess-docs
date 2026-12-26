@@ -94,15 +94,8 @@ Si las dos máquinas son distintas, especifique la plataforma, por ejemplo ``--p
 ::
 
     $ mkdir fess-offline && cd fess-offline
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
-
-En ``compose-opensearch3.yaml``, cambie el puerto de OpenSearch para que solo sea accesible desde el propio servidor (consulte "Puertos y autenticación" más abajo).
-
-.. code-block:: yaml
-
-    ports:
-      - "127.0.0.1:9200:9200"
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 2. Crear una imagen con sus plugins
 -----------------------------------
@@ -189,11 +182,11 @@ Puertos y autenticación
 Compruebe estos puntos antes de que otras personas puedan acceder al servidor.
 
 - El **puerto 8080** (|Fess|) se publica en todas las interfaces del host. La configuración de Compose sirve HTTP sin cifrar
-- El **puerto 9200** (OpenSearch) lo publican en todas las interfaces los archivos de Compose de la etiqueta ``v15.10.0``, y el plugin de seguridad de OpenSearch está deshabilitado en ellos. Cualquiera que pueda acceder al puerto puede leer, modificar y eliminar los datos sin iniciar sesión. Los archivos de la rama ``main`` de docker-fess lo vinculan a ``127.0.0.1``
+- El **puerto 9200** (OpenSearch) lo publican solo en ``127.0.0.1`` los archivos de Compose de la etiqueta ``v15.10.0-2``. El plugin de seguridad de OpenSearch está deshabilitado en ellos, por lo que cualquiera que pueda acceder al puerto puede leer, modificar y eliminar los datos sin iniciar sesión. Los archivos de la etiqueta ``v15.10.0`` lo publican en todas las interfaces; si los usa, vincúlelo a ``127.0.0.1``
 - **La búsqueda no requiere inicio de sesión** de forma predeterminada. Una configuración de rastreo nueva tiene ``{role}guest`` en **Permisos**, así que cualquiera que pueda acceder al puerto 8080 puede encontrar lo que rastrea. Active **Requiere inicio de sesión** en **Sistema** → **General** o cambie los permisos. Con **Requiere inicio de sesión** activado, los usuarios corrientes con sesión iniciada no tienen el rol ``guest``, así que asigne a los documentos roles que esos usuarios tengan (:doc:`guide-05`)
 - **El administrador** empieza como ``admin`` con la contraseña ``admin``. En el primer inicio de sesión, |Fess| le pide que establezca una nueva
 - **La clave de cifrado** que cifra las contraseñas almacenadas tiene un valor predeterminado público. Establezca la suya antes de registrar credenciales (`Seguridad <https://fess.codelibs.org/es/stable/install/security.html>`__). Con Docker, añada ``FESS_CONFIG_APP_CIPHER_KEY`` (16, 24 o 32 caracteres) en ``environment`` de ``fess01`` y conserve el mismo valor a partir de entonces: las contraseñas almacenadas no se pueden descifrar con otra clave
-- **Ollama** no tiene autenticación en esta configuración. La superposición anterior no publica ningún puerto para él. El archivo ``compose-ollama.yaml`` de docker-fess publica el puerto 11434 en todas las interfaces
+- **Ollama** no tiene autenticación en esta configuración. La superposición anterior no publica ningún puerto para él. El archivo ``compose-ollama.yaml`` de docker-fess publica el puerto 11434 solo en ``127.0.0.1``
 
 .. warning::
 

@@ -162,8 +162,8 @@ Office 文書や PDF などは、ファイル名だけでなく本文も検索�
 ::
 
     $ mkdir fess-docker && cd fess-docker
-    $ curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose.yaml
-    $ curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose-opensearch3.yaml
+    $ curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 
 数分後、 ``http://localhost:8080/`` で検索画面、 ``http://localhost:8080/admin`` で管理画面が開きます。管理画面には admin/admin でログインし、最初に管理者のパスワードを変更してください。詳しい手順は `簡単構築ガイド <https://fess.codelibs.org/ja/quick-start.html>`__ と `Docker でのインストール <https://fess.codelibs.org/ja/stable/install/install-docker.html>`__ にあります。

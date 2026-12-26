@@ -57,8 +57,8 @@ Dans cet article, nous gérons les fichiers suivants avec Git.
 ::
 
     fess-infra/
-    ├── compose.yaml               fichier de docker-fess v15.10.0
-    ├── compose-opensearch3.yaml   fichier de docker-fess v15.10.0
+    ├── compose.yaml               fichier de docker-fess v15.10.0-2
+    ├── compose-opensearch3.yaml   fichier de docker-fess v15.10.0-2
     ├── compose-site.yaml          différences propres à votre environnement
     ├── dict/
     │   └── synonym.txt            dictionnaire de synonymes
@@ -72,14 +72,14 @@ Figer la configuration Docker sur une version
 Récupérer les fichiers Compose
 ------------------------------
 
-Récupérez les fichiers du tag ``v15.10.0`` de docker-fess.
+Récupérez les fichiers du tag ``v15.10.0-2`` de docker-fess.
 ``compose.yaml`` désigne l'image ``ghcr.io/codelibs/fess:15.10.0`` et ``compose-opensearch3.yaml`` l'image ``ghcr.io/codelibs/fess-opensearch:3.10.1`` : les versions sont ainsi figées.
 
 ::
 
     $ mkdir fess-infra && cd fess-infra
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 Ne modifiez pas ces deux fichiers ; écrivez les différences propres à votre environnement dans un fichier séparé.
 Lors d'une montée de version de docker-fess, il suffit alors de récupérer à nouveau les fichiers.

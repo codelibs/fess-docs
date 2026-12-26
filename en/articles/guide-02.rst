@@ -76,14 +76,14 @@ Getting the Compose Files for 15.10.0
 -------------------------------------
 
 The Compose files on the default branch of docker-fess are updated whenever a new version is released.
-To pin the version to 15.10.0, get the files from the ``v15.10.0`` tag.
+To pin the version to 15.10.0, get the files from the ``v15.10.0-2`` tag.
 
 ::
 
     $ mkdir fess-docker
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 ``compose.yaml`` defines only ``fess01``; ``search01``, which ``fess01`` depends on, is in ``compose-opensearch3.yaml``.
 For this reason, every ``docker compose`` command from here on specifies both files with ``-f``.

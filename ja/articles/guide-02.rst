@@ -76,14 +76,14 @@ Linux または WSL2 では、OpenSearch の起動に必要な ``vm.max_map_coun
 ---------------------------------------
 
 docker-fess の既定ブランチの Compose ファイルは、新しい版のリリースに合わせて更新されます。
-版を 15.10.0 に固定するため、``v15.10.0`` タグのファイルを取得します。
+版を 15.10.0 に固定するため、``v15.10.0-2`` タグのファイルを取得します。
 
 ::
 
     $ mkdir fess-docker
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 ``compose.yaml`` には ``fess01`` だけが定義されており、``fess01`` が依存する ``search01`` は ``compose-opensearch3.yaml`` にあります。
 そのため、以降の ``docker compose`` コマンドには、毎回 2 つのファイルを ``-f`` で指定します。

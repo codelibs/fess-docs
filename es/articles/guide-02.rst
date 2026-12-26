@@ -76,14 +76,14 @@ Obtener los archivos Compose para 15.10.0
 -----------------------------------------
 
 Los archivos Compose de la rama predeterminada de docker-fess se actualizan con cada nueva versión.
-Para fijar la versión en 15.10.0, obtenga los archivos de la etiqueta ``v15.10.0``.
+Para fijar la versión en 15.10.0, obtenga los archivos de la etiqueta ``v15.10.0-2``.
 
 ::
 
     $ mkdir fess-docker
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 
 ``compose.yaml`` solo define ``fess01``; ``search01``, del que depende ``fess01``, está en ``compose-opensearch3.yaml``.
 Por eso, en todos los comandos ``docker compose`` que siguen se indican siempre los dos archivos con ``-f``.
