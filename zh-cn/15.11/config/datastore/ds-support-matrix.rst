@@ -252,7 +252,7 @@
      - —
    * - :doc:`Google Drive <ds-gsuite>`
      - 支持（ ``incremental=true`` ）
-     - 增量爬取时，删除和移入回收站在下次爬取时反映，文档不带有效期限。上级文件夹等的权限变更在定期全量遍历（ ``full_walk_interval_hours`` ，默认 23 小时）时反映。删除了共享云端硬盘，或已索引文件的权限无法再解析（且未指定 ``default_permissions`` ）时，文档会残留。以 ``incremental=false`` 执行一次即可删除。不使用增量爬取时为有效期限
+     - 增量爬取时，删除和移入回收站在下次爬取时反映，文档不带有效期限。上级文件夹等的权限变更在定期全量遍历（ ``full_walk_interval_hours`` ，默认 23 小时）时反映。权限解析结果为空的文件，或 Drive 拒绝列出其自身权限的文件，会在被爬取时从索引中删除（全量爬取时也一样）。删除了共享云端硬盘时，文档会残留，以 ``incremental=false`` 执行一次即可删除。当爬取账号无权获取共享云端硬盘的权限且未指定 ``default_permissions`` 时，文档也会残留。不使用增量爬取时为有效期限
      - —
    * - :doc:`Git <ds-git>`
      - 支持（与上次提交的差异）
@@ -260,7 +260,7 @@
      - —
    * - :doc:`CSV 列表 <ds-csv>`
      - 处理 CSV 行（ ``create`` 、 ``modify`` 、 ``delete`` ）指定的 URL
-     - 用 ``delete`` 行删除。没有任何行更新的文档在有效期限到期后删除
+     - 用 ``delete`` 行删除。 ``delete_processed_file=true`` （默认）时，文档不带有效期限，除非指定了 ``time_to_live`` 或脚本设置了 ``expires`` ，否则会一直保留到被 ``delete`` 行删除。 ``delete_processed_file=false`` 时为有效期限
      - —
 
 即使是“有效期限”的连接器，在参数中指定 ``keep_expires_docs=false`` 后，也会在爬取成功时删除。

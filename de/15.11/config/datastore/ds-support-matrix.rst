@@ -252,7 +252,7 @@ In 15.11 entfernt ein fehlgeschlagener oder abgebrochener Crawl keine nicht gele
      - —
    * - :doc:`Google Drive <ds-gsuite>`
      - Ja, mit ``incremental=true``
-     - Beim inkrementellen Crawling wirken Löschen und Verschieben in den Papierkorb beim nächsten Crawl, und die Dokumente laufen nicht ab. Geänderte Berechtigungen übergeordneter Ordner usw. gelten ab dem regelmäßigen vollständigen Durchlauf (``full_walk_interval_hours``, standardmäßig 23 Stunden). Dokumente bleiben im Index, wenn eine geteilte Ablage entfernt wird oder die Berechtigungen einer bereits indizierten Datei nicht mehr ermittelt werden können (und ``default_permissions`` fehlt). Ein einmaliger Lauf mit ``incremental=false`` entfernt sie. Ohne inkrementelles Crawling: Ablaufdatum
+     - Beim inkrementellen Crawling wirken Löschen und Verschieben in den Papierkorb beim nächsten Crawl, und die Dokumente laufen nicht ab. Geänderte Berechtigungen übergeordneter Ordner usw. gelten ab dem regelmäßigen vollständigen Durchlauf (``full_walk_interval_hours``, standardmäßig 23 Stunden). Eine Datei, für die sich keine Berechtigungen ergeben oder deren eigene Berechtigungen Drive nicht auflisten lässt, wird beim Crawlen aus dem Index entfernt, auch bei einem vollständigen Crawl. Dokumente bleiben im Index, wenn eine geteilte Ablage entfernt wird; ein einmaliger Lauf mit ``incremental=false`` entfernt sie. Sie bleiben auch dann, wenn dem crawlenden Konto die Berechtigungen einer geteilten Ablage verweigert werden und ``default_permissions`` nicht gesetzt ist. Ohne inkrementelles Crawling: Ablaufdatum
      - —
    * - :doc:`Git <ds-git>`
      - Ja (Unterschied zum vorherigen Commit)
@@ -260,7 +260,7 @@ In 15.11 entfernt ein fehlgeschlagener oder abgebrochener Crawl keine nicht gele
      - —
    * - :doc:`CSV-Liste <ds-csv>`
      - Verarbeitet die URLs aus CSV-Zeilen (``create``, ``modify``, ``delete``)
-     - Entfernt durch eine ``delete``-Zeile. Ein Dokument, das keine Zeile erneuert, wird nach Ablauf entfernt
+     - Entfernt durch eine ``delete``-Zeile. Mit ``delete_processed_file=true`` (Standard) haben die Dokumente kein Ablaufdatum und bleiben erhalten, bis eine ``delete``-Zeile sie entfernt, sofern weder ``time_to_live`` gesetzt ist noch das Skript ``expires`` setzt. Mit ``delete_processed_file=false``: Ablaufdatum
      - —
 
 Auch ein Konnektor mit "Ablaufdatum" entfernt Dokumente bei erfolgreichem Crawl, wenn Sie den Parameter ``keep_expires_docs=false`` angeben.

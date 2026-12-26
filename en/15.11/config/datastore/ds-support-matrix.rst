@@ -252,7 +252,7 @@ In 15.11, a crawl that fails or is stopped does not remove the documents it did 
      - —
    * - :doc:`Google Drive <ds-gsuite>`
      - Yes, with ``incremental=true``
-     - An incremental crawl applies deletion and moves to the trash on the next crawl, and its documents do not expire. Permission changes on parent folders and the like apply at the periodic full walk (``full_walk_interval_hours``, 23 hours by default). Documents stay in the index when a shared drive is removed, or when the permissions of an indexed file can no longer be resolved (and ``default_permissions`` is not set). Running once with ``incremental=false`` removes them. Without incremental crawl: expiry
+     - An incremental crawl applies deletion and moves to the trash on the next crawl, and its documents do not expire. Permission changes on parent folders and the like apply at the periodic full walk (``full_walk_interval_hours``, 23 hours by default). A file whose permissions resolve to nothing, or whose own permissions Drive refuses to list, is removed from the index when it is crawled, in a full crawl too. Documents stay in the index when a shared drive is removed; running once with ``incremental=false`` removes them. They also stay when the crawling account is refused the permissions of a shared drive and ``default_permissions`` is not set. Without incremental crawl: expiry
      - —
    * - :doc:`Git <ds-git>`
      - Yes (difference from the previous commit)
@@ -260,7 +260,7 @@ In 15.11, a crawl that fails or is stopped does not remove the documents it did 
      - —
    * - :doc:`CSV list <ds-csv>`
      - Processes the URLs given by CSV rows (``create``, ``modify``, ``delete``)
-     - Removed by a ``delete`` row. A document that no row renews is removed after it expires
+     - Removed by a ``delete`` row. With ``delete_processed_file=true`` (the default), documents have no expiration date and stay until a ``delete`` row removes them, unless ``time_to_live`` is set or the script sets ``expires``. With ``delete_processed_file=false``: expiry
      - —
 
 A connector marked "Expiry" also removes documents on a successful crawl if you add the parameter ``keep_expires_docs=false``.
