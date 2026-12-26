@@ -20,6 +20,8 @@ Verfügbare Konnektoren
 |Fess| bietet Konnektoren für verschiedene Datenquellen an.
 Viele Konnektoren werden als Plugins bereitgestellt und können bei Bedarf installiert werden.
 
+Wie die einzelnen Konnektoren Berechtigungen, inkrementelles Crawling und Löschungen behandeln, zeigt :doc:`ds-support-matrix`.
+
 Cloud-Speicher
 --------------
 

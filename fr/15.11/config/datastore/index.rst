@@ -9,6 +9,7 @@ Les connecteurs de magasin de données de |Fess| permettent de récupérer du co
    :caption: Aperçu
 
    ds-overview
+   ds-support-matrix
 
 .. toctree::
    :maxdepth: 2

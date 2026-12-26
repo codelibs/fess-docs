@@ -21,6 +21,8 @@ Available Connectors
 |Fess| provides connectors for various data sources.
 Many connectors are available as plugins and can be installed as needed.
 
+For how each connector handles permissions, incremental crawl and deletion, see :doc:`ds-support-matrix`.
+
 Cloud Storage
 -------------
 

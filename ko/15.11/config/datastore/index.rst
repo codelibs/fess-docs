@@ -9,6 +9,7 @@
    :caption: 개요
 
    ds-overview
+   ds-support-matrix
 
 .. toctree::
    :maxdepth: 2

@@ -21,6 +21,8 @@ Connecteurs disponibles
 |Fess| fournit des connecteurs pour diverses sources de données.
 La plupart des connecteurs sont fournis sous forme de plugins et peuvent être installés selon les besoins.
 
+Pour savoir comment chaque connecteur traite les autorisations, l'exploration incrémentale et la suppression, consultez :doc:`ds-support-matrix`.
+
 Stockage cloud
 --------------
 

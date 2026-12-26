@@ -21,6 +21,8 @@ Conectores Disponibles
 |Fess| proporciona conectores para diversas fuentes de datos.
 Muchos conectores se proporcionan como plugins y pueden instalarse según sea necesario.
 
+Para saber cómo trata cada conector los permisos, el rastreo incremental y la eliminación, consulte :doc:`ds-support-matrix`.
+
 Almacenamiento en la Nube
 -------------------------
 

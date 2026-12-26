@@ -9,6 +9,7 @@ Los conectores de almacén de datos de |Fess| permiten obtener contenido de dive
    :caption: Descripción General
 
    ds-overview
+   ds-support-matrix
 
 .. toctree::
    :maxdepth: 2
