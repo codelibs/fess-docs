@@ -83,6 +83,15 @@ Outils de développement et opérations
    * - :doc:`ds-git`
      - fess-ds-git
      - Exploration du code source des dépôts Git
+   * - :doc:`ds-github`
+     - fess-ds-github
+     - Exploration des issues, pull requests et fichiers texte GitHub
+   * - :doc:`ds-gitlab`
+     - fess-ds-gitlab
+     - Exploration des issues, merge requests, fichiers et wikis GitLab
+   * - :doc:`ds-redmine`
+     - fess-ds-redmine
+     - Exploration des demandes et pages Wiki Redmine
    * - :doc:`ds-salesforce`
      - fess-ds-salesforce
      - Exploration des objets Salesforce

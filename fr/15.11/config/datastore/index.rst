@@ -34,6 +34,9 @@ Les connecteurs de magasin de données de |Fess| permettent de récupérer du co
    :caption: Outils de développement et opérations
 
    ds-git
+   ds-github
+   ds-gitlab
+   ds-redmine
    ds-salesforce
 
 .. toctree::

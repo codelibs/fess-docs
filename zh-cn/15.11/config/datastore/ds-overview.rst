@@ -82,6 +82,15 @@
    * - :doc:`ds-git`
      - fess-ds-git
      - 爬取Git仓库的源代码
+   * - :doc:`ds-github`
+     - fess-ds-github
+     - 爬取GitHub的Issue、拉取请求和文本文件
+   * - :doc:`ds-gitlab`
+     - fess-ds-gitlab
+     - 爬取GitLab的议题、合并请求、文件和Wiki
+   * - :doc:`ds-redmine`
+     - fess-ds-redmine
+     - 爬取Redmine的问题和Wiki页面
    * - :doc:`ds-salesforce`
      - fess-ds-salesforce
      - 爬取Salesforce对象

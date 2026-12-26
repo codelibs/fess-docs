@@ -83,6 +83,15 @@
    * - :doc:`ds-git`
      - fess-ds-git
      - Git 리포지토리의 소스 코드를 크롤링
+   * - :doc:`ds-github`
+     - fess-ds-github
+     - GitHub의 이슈, 풀 리퀘스트, 텍스트 파일을 크롤링
+   * - :doc:`ds-gitlab`
+     - fess-ds-gitlab
+     - GitLab의 이슈, 머지 리퀘스트, 파일, Wiki를 크롤링
+   * - :doc:`ds-redmine`
+     - fess-ds-redmine
+     - Redmine의 일감과 Wiki 페이지를 크롤링
    * - :doc:`ds-salesforce`
      - fess-ds-salesforce
      - Salesforce 오브젝트를 크롤링

@@ -83,6 +83,15 @@
    * - :doc:`ds-git`
      - fess-ds-git
      - Gitリポジトリのソースコードをクロール
+   * - :doc:`ds-github`
+     - fess-ds-github
+     - GitHubのIssue、プルリクエスト、テキストファイルをクロール
+   * - :doc:`ds-gitlab`
+     - fess-ds-gitlab
+     - GitLabのIssue、マージリクエスト、ファイル、Wikiをクロール
+   * - :doc:`ds-redmine`
+     - fess-ds-redmine
+     - RedmineのチケットとWikiページをクロール
    * - :doc:`ds-salesforce`
      - fess-ds-salesforce
      - Salesforceのオブジェクトをクロール

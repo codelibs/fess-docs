@@ -83,6 +83,15 @@ Development & Operations Tools
    * - :doc:`ds-git`
      - fess-ds-git
      - Crawl source code from Git repositories
+   * - :doc:`ds-github`
+     - fess-ds-github
+     - Crawl GitHub issues, pull requests and text files
+   * - :doc:`ds-gitlab`
+     - fess-ds-gitlab
+     - Crawl GitLab issues, merge requests, files and wikis
+   * - :doc:`ds-redmine`
+     - fess-ds-redmine
+     - Crawl Redmine issues and Wiki pages
    * - :doc:`ds-salesforce`
      - fess-ds-salesforce
      - Crawl Salesforce objects
