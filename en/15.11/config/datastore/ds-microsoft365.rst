@@ -6,7 +6,7 @@ Overview
 ========
 
 The Microsoft 365 Connector provides functionality to retrieve data from Microsoft 365 services
-(OneDrive, OneNote, Teams, SharePoint) and register it in the |Fess| index.
+(OneDrive, OneNote, Teams, SharePoint, Outlook mail) and register it in the |Fess| index.
 
 This feature requires the ``fess-ds-microsoft365`` plugin.
 
@@ -25,6 +25,7 @@ Supported Services
 - **SharePoint Document Libraries**: Document library metadata
 - **SharePoint Lists**: Lists and list items
 - **SharePoint Pages**: Site pages, news articles
+- **Outlook mail** (Experimental): Message bodies of the mailboxes you name (see "Outlook Mail (Experimental)" below)
 
 Prerequisites
 =============
@@ -77,7 +78,7 @@ Basic Settings
    * - Name
      - Microsoft 365 OneDrive
    * - Handler Name
-     - OneDriveDataStore / OneNoteDataStore / TeamsDataStore / SharePointDocLibDataStore / SharePointListDataStore / SharePointPageDataStore
+     - OneDriveDataStore / OneNoteDataStore / TeamsDataStore / SharePointDocLibDataStore / SharePointListDataStore / SharePointPageDataStore / OutlookDataStore
    * - Enabled
      - On
 
@@ -233,6 +234,16 @@ Required permissions:
 - ``Sites.Read.All``
 
 Or ``Sites.Selected`` (when site_id is specified, configuration is required per site)
+
+OutlookDataStore
+----------------
+
+Required permissions:
+
+- ``User.Read.All``
+- ``Mail.Read``
+
+``Mail.Read`` can be limited to the mailboxes you crawl: instead of consenting it in Microsoft Entra ID, assign the Exchange Online RBAC role ``Application Mail.Read`` to the application with a management scope that holds those mailboxes (see `Role Based Access Control for Applications <https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac>`__). Do not also consent ``Mail.Read`` in Entra ID: the two grants add up, so the application could read every mailbox. ``Mail.ReadBasic`` does not return message bodies.
 
 Script Configuration
 ====================
@@ -425,6 +436,34 @@ Available fields:
 - ``page.promotion_state`` - Promotion state
 - ``page.roles`` - Access permissions
 
+Outlook Mail
+------------
+
+::
+
+    title=mail.title
+    content=mail.from + "\n" + mail.to + "\n" + mail.cc + "\n" + mail.content
+    created=mail.created_date_time
+    last_modified=mail.last_modified_date_time
+    url=mail.web_url
+    role=mail.roles
+
+Available fields:
+
+- ``mail.title`` - Subject
+- ``mail.content`` - Body as text
+- ``mail.from`` - Sender, as ``Name <address>``
+- ``mail.to`` - Recipients, comma-separated
+- ``mail.cc`` - Cc recipients, comma-separated (Bcc is not read)
+- ``mail.mailbox`` - User principal name of the mailbox
+- ``mail.id`` - Message ID
+- ``mail.web_url`` - Link which opens the message in Outlook on the web
+- ``mail.roles`` - Access permissions
+- ``mail.received_date_time`` - Date and time the message was received
+- ``mail.sent_date_time`` - Date and time the message was sent
+- ``mail.created_date_time`` - Creation date and time
+- ``mail.last_modified_date_time`` - Last modified date and time
+
 Additional Parameters by Data Store
 =====================================
 
@@ -512,6 +551,74 @@ SharePoint Pages
     ignore_error=false
     ignore_system_pages=true
     page_type_filter=
+
+Outlook Mail
+------------
+
+::
+
+    mailboxes=user1@contoso.com,support@contoso.com
+    default_permissions=
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 15 60
+
+   * - Parameter
+     - Required
+     - Description
+   * - ``mailboxes``
+     - Yes
+     - Comma-separated list of the mailboxes to crawl: user principal names or object IDs. There is no setting for all mailboxes
+   * - ``default_permissions``
+     - No
+     - Permissions added to every message of this data store configuration. Everyone named here can read every mailbox of the configuration
+
+``tenant``, ``client_id`` and ``client_secret`` are also required; ``username`` and ``password`` are not accepted. The proxy parameters apply. ``number_of_threads``, ``ignore_error``, ``include_pattern`` and ``exclude_pattern`` are not used: mailboxes are read one at a time.
+
+Outlook Mail (Experimental)
+===========================
+
+``OutlookDataStore`` indexes the message bodies of the mailboxes named in ``mailboxes``, one document per message and mailbox. It is part of the ``fess-ds-microsoft365`` plugin 15.11 or later.
+
+.. note::
+
+   This data store is new and is positioned as experimental. Parameters and behavior may change in the future. Please send bug reports and feature requests to the repository's `GitHub Issues <https://github.com/codelibs/fess-ds-microsoft365/issues>`__.
+
+Who Can Read a Message
+----------------------
+
+Every message is indexed with the roles of:
+
+- the account of its mailbox (its object ID and its user principal name; a user who signs in to |Fess| under another name, for example an Active Directory short name, does not match)
+- ``default_permissions``
+- the "Permissions" field of the data store configuration
+
+Delegates, members and folder sharing are not read from Microsoft 365. Keep ``role=mail.roles`` in the script; without it, a document has just the "Permissions" field, and a message which would be indexed without any role makes the crawl fail.
+
+.. warning::
+
+   Remove ``{role}guest`` from the "Permissions" field, which the "Create New" screen pre-fills. With a guest role in "Permissions" or ``default_permissions``, the crawl stops with an error before it reads anything.
+
+- **Personal mailboxes**: leave "Permissions" and ``default_permissions`` empty, so that only the owner finds the messages.
+- **A shared mailbox**: give it a data store configuration of its own and name its readers in "Permissions". Its own account is given a role like any mailbox; with sign-in blocked for that account, as Microsoft recommends for shared mailboxes, nobody has that role.
+- Everyone in "Permissions" or ``default_permissions`` can read every mailbox of the configuration, so do not mix personal and shared mailboxes in one configuration.
+
+What Is Read
+------------
+
+All mail folders of each mailbox are read, except drafts and the messages directly in Junk Email or Deleted Items. Messages in subfolders of those two folders are indexed. The same message in two mailboxes is two documents, each with its own readers.
+
+Limitations of Outlook Mail
+---------------------------
+
+- There is no date limit and no incremental crawl: every run reads and indexes every message, and changes and deletions show up at the next run.
+- A crawl in which a mailbox or a message fails ends with an error, records a failure URL and deletes no old documents. While something keeps failing, deleted mail, removed mailboxes and removed readers stay searchable until one crawl succeeds: fix the entry or remove it.
+- Readers are those of the last successful crawl. A user principal name which is later given to another person matches the old documents until then.
+- A message which is moved or deleted while its mailbox is being listed can make another one be missed until the next run.
+- Only the message body is indexed, not attachments. Encrypted or rights-protected mail may have no readable text.
+- Calendars, contacts, Microsoft 365 group mailboxes and archive mailboxes are not crawled.
+- ``keep_expires_docs`` is ``false`` unless you set it, so that documents with outdated roles are removed by the next successful crawl.
 
 Usage Examples
 ==============

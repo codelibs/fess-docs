@@ -5,7 +5,7 @@ Microsoft 365 커넥터
 개요
 ====
 
-Microsoft 365 커넥터는 Microsoft 365 서비스(OneDrive, OneNote, Teams, SharePoint)에서 데이터를 가져와
+Microsoft 365 커넥터는 Microsoft 365 서비스(OneDrive, OneNote, Teams, SharePoint, Outlook 메일)에서 데이터를 가져와
 |Fess| 인덱스에 등록하는 기능을 제공합니다.
 
 이 기능을 사용하려면 ``fess-ds-microsoft365`` 플러그인이 필요합니다.
@@ -25,6 +25,7 @@ Microsoft 365 커넥터는 Microsoft 365 서비스(OneDrive, OneNote, Teams, Sha
 - **SharePoint Document Libraries**: 문서 라이브러리 메타데이터
 - **SharePoint Lists**: 목록과 목록 항목
 - **SharePoint Pages**: 사이트 페이지, 뉴스 기사
+- **Outlook 메일**\ (Experimental): 지정한 사서함의 메시지 본문(아래 "Outlook 메일(Experimental)" 참조)
 
 전제 조건
 =========
@@ -77,7 +78,7 @@ Microsoft 365 커넥터는 Microsoft 365 서비스(OneDrive, OneNote, Teams, Sha
    * - 이름
      - Microsoft 365 OneDrive
    * - 핸들러 이름
-     - OneDriveDataStore / OneNoteDataStore / TeamsDataStore / SharePointDocLibDataStore / SharePointListDataStore / SharePointPageDataStore
+     - OneDriveDataStore / OneNoteDataStore / TeamsDataStore / SharePointDocLibDataStore / SharePointListDataStore / SharePointPageDataStore / OutlookDataStore
    * - 활성화
      - 켬
 
@@ -233,6 +234,16 @@ SharePointListDataStore / SharePointPageDataStore
 - ``Sites.Read.All``
 
 또는 ``Sites.Selected`` (site_id 지정 시, 사이트마다 설정 필요)
+
+OutlookDataStore
+----------------
+
+필수 권한:
+
+- ``User.Read.All``
+- ``Mail.Read``
+
+``Mail.Read``\ 는 크롤링하는 사서함으로 제한할 수 있습니다. Microsoft Entra ID에서 동의하는 대신, 해당 사서함을 포함하는 관리 범위를 지정하여 Exchange Online RBAC 역할 ``Application Mail.Read``\ 를 애플리케이션에 할당합니다(`애플리케이션의 역할 기반 액세스 제어 <https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac>`__ 참조). Entra ID에서 ``Mail.Read`` 동의를 함께 사용하지 마십시오. 두 권한은 합산되므로 애플리케이션이 모든 사서함을 읽을 수 있게 됩니다. ``Mail.ReadBasic``\ 은 메시지 본문을 반환하지 않습니다.
 
 스크립트 설정
 =============
@@ -424,6 +435,34 @@ SharePoint Pages
 - ``page.promotion_state`` - 프로모션 상태
 - ``page.roles`` - 액세스 권한
 
+Outlook 메일
+------------
+
+::
+
+    title=mail.title
+    content=mail.from + "\n" + mail.to + "\n" + mail.cc + "\n" + mail.content
+    created=mail.created_date_time
+    last_modified=mail.last_modified_date_time
+    url=mail.web_url
+    role=mail.roles
+
+사용 가능한 필드:
+
+- ``mail.title`` - 제목
+- ``mail.content`` - 본문(텍스트)
+- ``mail.from`` - 보낸 사람(``이름 <주소>`` 형식)
+- ``mail.to`` - 받는 사람(쉼표 구분)
+- ``mail.cc`` - 참조(Cc, 쉼표 구분. Bcc는 읽지 않습니다)
+- ``mail.mailbox`` - 사서함의 사용자 계정 이름(UPN)
+- ``mail.id`` - 메시지 ID
+- ``mail.web_url`` - 웹용 Outlook에서 메시지를 여는 링크
+- ``mail.roles`` - 액세스 권한
+- ``mail.received_date_time`` - 받은 일시
+- ``mail.sent_date_time`` - 보낸 일시
+- ``mail.created_date_time`` - 생성 일시
+- ``mail.last_modified_date_time`` - 최종 수정 일시
+
 데이터 스토어별 추가 파라미터
 ==============================
 
@@ -511,6 +550,74 @@ SharePoint Pages
     ignore_error=false
     ignore_system_pages=true
     page_type_filter=
+
+Outlook 메일
+------------
+
+::
+
+    mailboxes=user1@contoso.com,support@contoso.com
+    default_permissions=
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 15 60
+
+   * - 파라미터
+     - 필수
+     - 설명
+   * - ``mailboxes``
+     - 예
+     - 크롤링할 사서함의 쉼표 구분 목록(사용자 계정 이름 또는 개체 ID). 모든 사서함을 대상으로 하는 설정은 없습니다
+   * - ``default_permissions``
+     - 아니오
+     - 이 데이터 스토어 설정의 모든 메시지에 추가하는 권한. 여기에 지정한 사람은 설정의 모든 사서함을 읽을 수 있습니다
+
+``tenant``, ``client_id``, ``client_secret``\ 도 필수입니다. ``username``\ 과 ``password``\ 는 지정할 수 없습니다. 프록시 파라미터는 적용됩니다. ``number_of_threads``, ``ignore_error``, ``include_pattern``, ``exclude_pattern``\ 은 사용하지 않으며, 사서함은 하나씩 읽습니다.
+
+Outlook 메일(Experimental)
+==========================
+
+``OutlookDataStore``\ 는 ``mailboxes``\ 에 지정한 사서함의 메시지 본문을 메시지와 사서함별로 하나의 문서로 색인합니다. ``fess-ds-microsoft365`` 플러그인 15.11 이상에 포함됩니다.
+
+.. note::
+
+   이 데이터 스토어는 새로 만들어진 것이며 실험적(Experimental) 단계입니다. 앞으로 파라미터나 동작이 변경될 수 있습니다. 문제 보고와 기능 요청은 리포지토리의 `GitHub Issues <https://github.com/codelibs/fess-ds-microsoft365/issues>`__\ 에 남겨 주십시오.
+
+메시지를 읽을 수 있는 사용자
+----------------------------
+
+각 메시지는 다음의 역할로 색인합니다:
+
+- 해당 사서함의 계정(개체 ID와 사용자 계정 이름. Active Directory의 짧은 이름처럼 다른 이름으로 |Fess|\ 에 로그인하는 사용자는 일치하지 않습니다)
+- ``default_permissions``
+- 데이터 스토어 설정의 "권한" 필드
+
+대리인, 멤버, 폴더 공유는 Microsoft 365에서 읽지 않습니다. 스크립트의 ``role=mail.roles``\ 는 유지하십시오. 없으면 문서의 역할은 "권한" 필드뿐이며, 역할이 하나도 없이 색인될 메시지가 있으면 크롤링이 실패합니다.
+
+.. warning::
+
+   새로 만들기 화면이 "권한" 필드에 미리 입력하는 ``{role}guest``\ 를 삭제하십시오. "권한" 또는 ``default_permissions``\ 에 게스트 역할이 있으면 크롤링은 아무것도 읽기 전에 오류로 중단됩니다.
+
+- **개인 사서함**: "권한"과 ``default_permissions``\ 를 비워 두면 소유자만 메시지를 검색할 수 있습니다.
+- **공유 사서함**: 전용 데이터 스토어 설정을 만들고 읽을 사람을 "권한"에 지정합니다. 공유 사서함 자체의 계정에도 다른 사서함과 마찬가지로 역할이 부여됩니다. Microsoft가 공유 사서함에 권장하는 대로 해당 계정의 로그인을 차단했다면 그 역할을 가진 사람은 없습니다.
+- "권한"이나 ``default_permissions``\ 에 지정한 사람은 설정의 모든 사서함을 읽을 수 있으므로, 개인 사서함과 공유 사서함을 하나의 설정에 섞지 마십시오.
+
+읽는 범위
+---------
+
+각 사서함의 모든 메일 폴더를 읽습니다. 임시 보관함과, 정크 메일 및 지운 편지함 바로 아래의 메시지는 제외합니다. 이 두 폴더의 하위 폴더에 있는 메시지는 색인합니다. 같은 메시지가 두 사서함에 있으면 각각의 열람자를 가진 두 개의 문서가 됩니다.
+
+Outlook 메일의 제한 사항
+------------------------
+
+- 날짜 제한과 증분 크롤링은 없습니다. 실행할 때마다 모든 메시지를 읽어 색인하며, 변경과 삭제는 다음 실행에 반영됩니다.
+- 사서함이나 메시지가 실패한 크롤링은 오류로 끝나고, 장애 URL을 기록하며, 이전 문서를 삭제하지 않습니다. 실패가 계속되는 동안에는 삭제한 메일, 제외한 사서함, 제거한 열람자가 크롤링이 성공할 때까지 검색할 수 있는 상태로 남습니다. 해당 항목을 수정하거나 제거하십시오.
+- 열람자는 마지막으로 성공한 크롤링 시점의 것입니다. 나중에 다른 사람에게 부여된 사용자 계정 이름은 그때까지 이전 문서와 일치합니다.
+- 사서함 목록을 가져오는 동안 메시지가 이동되거나 삭제되면 다른 메시지가 다음 실행까지 누락될 수 있습니다.
+- 메시지 본문만 색인하며 첨부 파일은 색인하지 않습니다. 암호화되었거나 권한이 보호된 메일은 읽을 수 있는 본문이 없을 수 있습니다.
+- 일정, 연락처, Microsoft 365 그룹 사서함, 보관 사서함은 크롤링하지 않습니다.
+- 지정하지 않으면 ``keep_expires_docs``\ 는 ``false``\ 이며, 오래된 역할을 가진 문서는 다음에 성공한 크롤링에서 삭제됩니다.
 
 사용 예
 =======
