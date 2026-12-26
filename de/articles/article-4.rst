@@ -73,7 +73,8 @@ Die oben genannten Informationen sind in der folgenden Tabelle zusammengefasst.
 
 Zum Einbetten des JavaScript-Tags platzieren Sie den folgenden Code an der Stelle in search.html, an der die Suchergebnisse angezeigt werden sollen.
 
-..
+.. code-block:: html
+
   <script>
     (function() {
       var fess = document.createElement('script');
@@ -99,7 +100,8 @@ Nach Eingabe eines Suchbegriffs können die Suchergebnisse wie folgt dargestellt
 
 Um ein Suchformular auf anderen Seiten zu platzieren und die Suchergebnisse anzuzeigen, fügen Sie das folgende Suchformular auf den jeweiligen Seiten ein und konfigurieren Sie es so, dass es zu „`https://www.n2sm.net/search.html?q=Suchbegriff`" weiterleitet.
 
-..
+.. code-block:: html
+
   <form action="https://www.n2sm.net/search.html" method="get">
     <input type="text" name="q">
     <input type="submit" value="Suche">

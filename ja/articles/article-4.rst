@@ -73,7 +73,8 @@ FSS JS Generatorでは検索フォームの配色や文字のフォントを指�
 
 javascriptタグの埋め込みはsearch.html内の検索結果を表示したい箇所に以下のタグを配置します。
 
-..
+.. code-block:: html
+
   <script>
     (function() {
       var fess = document.createElement('script');
@@ -99,7 +100,8 @@ search.htmlにアクセスすると検索フォームが表示されます。
 
 他のページに検索フォームを配置して検索結果を表示するためには、以下のような検索フォームを各ページに配置して、「`https://www.n2sm.net/search.html?q=検索語`」へ遷移するように設定してください。
 
-..
+.. code-block:: html
+
   <form action="https://www.n2sm.net/search.html" method="get">
     <input type="text" name="q">
     <input type="submit" value="検索">
