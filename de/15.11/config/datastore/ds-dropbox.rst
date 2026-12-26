@@ -90,7 +90,7 @@ Parameterliste
      - Bei Einzelkonto auf ``true``, bei Teamkonto auf ``false`` setzen (Standard: ``false``)
    * - ``use_team_folder_members``
      - Nein
-     - Bei ``true`` erhalten die Dateien eines Teamordners nur die Rollen der Mitglieder dieses Ordners statt die aller Teammitglieder (Standard: ``false``). Siehe „Mitglieder von Teamordnern“
+     - Die Dateien eines Teamordners erhalten nur die Rollen der Mitglieder dieses Ordners, direkt oder über eine Gruppe. Mit ``false`` erhalten sie die Rollen aller Teammitglieder (Standard: ``true``). Siehe „Mitglieder von Teamordnern“
    * - ``proxy_host``
      - Nein
      - Hostname des HTTP-Proxys, über den die Verbindung zu Dropbox hergestellt wird. Ist er nicht gesetzt, wird direkt auf Dropbox zugegriffen. Die Proxy-Einstellungen der JVM (etwa ``-Dhttps.proxyHost``) werden nicht verwendet, da das Dropbox-SDK sie ignoriert; setzen Sie diesen Parameter daher in Umgebungen, die nur über einen Proxy nach außen gelangen. Er gilt für die Datenspeicher Dropbox und Dropbox Paper. Für die Proxy-Authentifizierung gibt es keinen Parameter
@@ -273,6 +273,7 @@ Wählen Sie im Tab „Permissions“ die erforderlichen Berechtigungen aus:
 **Zusätzlich erforderliche Berechtigungen für Teamkonten (**\ ``basic_plan=false``\ **)**:
 
 - ``members.read`` - Lesen der Teammitgliederliste
+- ``groups.read`` - Lesen der Gruppenmitglieder (Teamordner, zu deren Mitgliedern eine Gruppe gehört)
 - Zugriffsberechtigungen für Teamdaten/Teamspaces (erforderlich für das Crawling von Dateien einzelner Mitglieder und Teamordnern)
 
 .. note::
@@ -564,17 +565,17 @@ Skript:
 
 Bei einem Team-Konto (``basic_plan=false``) enthalten ``file.roles`` und ``paper.roles`` die Rolle
 zur E-Mail-Adresse des Teammitglieds, bei dem die Datei abgerufen wurde (bei Dateien in
-Teamordnern standardmäßig alle Teammitglieder), sowie die Werte von ``default_permissions``. Mit
+Teamordnern standardmäßig die Ordnermitglieder), sowie die Werte von ``default_permissions``. Mit
 ``basic_plan=true`` enthalten sie nur die Werte von ``default_permissions``; ist keiner gesetzt,
-erscheinen die Dokumente in den Suchergebnissen von niemandem. Außer mit
-``use_team_folder_members=true`` werden die Dropbox-Freigabeeinstellungen nicht übernommen.
+erscheinen die Dokumente in den Suchergebnissen von niemandem. Abgesehen von den Mitgliedern der
+Teamordner werden die Dropbox-Freigabeeinstellungen nicht übernommen.
 
 Mitglieder von Teamordnern
 --------------------------
 
-Standardmäßig erhalten die Dateien eines Teamordners die Rollen aller Teammitglieder. Mit ``use_team_folder_members=true`` erhalten sie nur die Rollen derjenigen, die direkt oder über eine Gruppe Mitglied dieses Ordners sind (nur ``DropboxDataStore`` mit Teamkonto).
+Standardmäßig erhalten die Dateien eines Teamordners nur die Rollen derjenigen, die direkt oder über eine Gruppe Mitglied dieses Ordners sind. Mit ``use_team_folder_members=false`` erhalten sie die Rollen aller Teammitglieder (nur ``DropboxDataStore`` mit Teamkonto).
 
-- Zum Auflisten der Mitglieder eines Ordners und einer Gruppe sind die Berechtigungen ``sharing.read`` und ``groups.read`` erforderlich.
+- Zum Auflisten der Mitglieder eines Ordners und einer Gruppe sind die Berechtigungen ``sharing.read`` und ``groups.read`` erforderlich. Ohne sie schlägt der Crawl fehl. Ein Token erhält keine Berechtigung, die der App erst nach seiner Ausstellung hinzugefügt wurde; beziehen Sie daher ein neues.
 - Ein Teamordner, dessen Mitglieder nicht aufgelistet werden können, wird nicht indexiert, und der Crawl schlägt fehl. Die Dokumente früherer Crawls bleiben erhalten.
 - Ist kein Teammitglied Mitglied des Teamordners selbst (zum Beispiel, wenn Mitglieder nur zu Unterordnern hinzugefügt wurden), erhalten seine Dateien keine Mitgliederrolle und sind nur über ``default_permissions`` auffindbar. Es wird eine Warnung protokolliert.
 - Die Mitglieder werden vom Teamordner selbst übernommen. Ein Unterordner mit eigenen Mitgliedern erhält die Mitglieder des Teamordners.

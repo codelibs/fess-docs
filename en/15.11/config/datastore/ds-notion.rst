@@ -237,7 +237,8 @@ Error Handling
 
 - The crawl aborts only on HTTP ``401`` (the token cannot authenticate) or on a ``429`` response that names ``public_api_request_blocked`` (Notion's rate limiter is blocking the integration).
   The crawl also aborts if Notion's search fails while neither ``root_page_ids`` nor ``database_ids`` is set, because there is nothing to start from.
-- Any other failure is handled per document: a ``404`` or ``403`` for one page, database, comment thread or block, or running out of ``max_retry_count`` on one request, is logged and skipped, and the crawl continues.
+- Any other failure to read data lets the crawl go on and makes it fail at its end. This covers running out of ``max_retry_count``, ``408``, ``409``, an unexpected ``400``, a response which cannot be parsed, any error on the second or a later page of a listing, any error on a configured root (``root_page_ids``, or a ``database_ids`` database and its data sources), and an attachment download which fails with anything other than ``403`` or ``404``. ``ignore_error`` does not change this.
+- An item which the integration cannot read is skipped and does not fail the crawl: ``403``, ``404`` or ``423`` on a page, database, comment thread, block or attachment below the roots, a block type which the API does not support, and a database without a data source the integration can read (such as a linked database).
 - Every per-document failure is recorded under "System Info" -> "Failure URL" with the URL of that document (the Notion URL of a page, ``<page URL>#<block ID>`` for an attachment).
   The signed download URL of an attachment is never recorded or logged.
 - With ``keep_expires_docs=false`` in the parameters, documents of the data store that were not re-indexed in a crawl are deleted at the end of it.

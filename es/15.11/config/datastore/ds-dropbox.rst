@@ -90,7 +90,7 @@ Lista de Parámetros
      - ``true`` para cuenta individual, ``false`` para cuenta de equipo (predeterminado: ``false``)
    * - ``use_team_folder_members``
      - No
-     - Si es ``true``, los archivos de una carpeta de equipo reciben solo los roles de los miembros de esa carpeta en lugar de los de todos los miembros del equipo (predeterminado: ``false``). Véase "Miembros de las carpetas de equipo"
+     - Los archivos de una carpeta de equipo reciben solo los roles de los miembros de esa carpeta, directamente o a través de un grupo. Con ``false`` reciben los roles de todos los miembros del equipo (predeterminado: ``true``). Véase "Miembros de las carpetas de equipo"
    * - ``proxy_host``
      - No
      - Nombre de host del proxy HTTP a través del cual se conecta a Dropbox. Si no se define, se accede a Dropbox directamente. Los ajustes de proxy de la JVM (como ``-Dhttps.proxyHost``) no se usan porque el SDK de Dropbox los ignora, así que defina este parámetro en entornos que solo salen al exterior a través de un proxy. Se aplica a los almacenes de datos Dropbox y Dropbox Paper. No hay un parámetro para la autenticación del proxy
@@ -275,6 +275,7 @@ En la pestaña "Permissions", seleccione los permisos requeridos:
 **Permisos adicionales requeridos para cuentas de equipo (**\ ``basic_plan=false``\ **)**:
 
 - ``members.read`` - Lectura de la lista de miembros del equipo
+- ``groups.read`` - Lectura de los miembros de los grupos (carpetas de equipo que tienen un grupo entre sus miembros)
 - Permisos de acceso a datos de equipo y espacios de equipo (necesarios para rastrear archivos por miembro y carpetas de equipo)
 
 .. note::
@@ -568,17 +569,17 @@ Script:
 
 En una cuenta de equipo (``basic_plan=false``), ``file.roles`` y ``paper.roles`` contienen el rol
 correspondiente a la dirección de correo del miembro del equipo del que se obtuvo el archivo
-(para los archivos de carpetas de equipo, de forma predeterminada, todos los miembros del equipo) y los valores de
+(para los archivos de carpetas de equipo, de forma predeterminada, los miembros de la carpeta) y los valores de
 ``default_permissions``. Con ``basic_plan=true`` contienen solo los valores de
 ``default_permissions`` y, si no se define ninguno, los documentos no aparecen en los resultados
-de nadie. Salvo con ``use_team_folder_members=true``, la configuración de uso compartido de Dropbox no se refleja.
+de nadie. Aparte de los miembros de las carpetas de equipo, la configuración de uso compartido de Dropbox no se refleja.
 
 Miembros de las carpetas de equipo
 ----------------------------------
 
-De forma predeterminada, los archivos de una carpeta de equipo reciben los roles de todos los miembros del equipo. Con ``use_team_folder_members=true``, reciben solo los roles de quienes son miembros de esa carpeta, directamente o a través de un grupo (solo ``DropboxDataStore`` con una cuenta de equipo).
+De forma predeterminada, los archivos de una carpeta de equipo reciben solo los roles de quienes son miembros de esa carpeta, directamente o a través de un grupo. Con ``use_team_folder_members=false``, reciben los roles de todos los miembros del equipo (solo ``DropboxDataStore`` con una cuenta de equipo).
 
-- Para listar los miembros de una carpeta y de un grupo se requieren los permisos ``sharing.read`` y ``groups.read``.
+- Para listar los miembros de una carpeta y de un grupo se requieren los permisos ``sharing.read`` y ``groups.read``. Sin ellos, el rastreo falla. Un token no recibe un permiso añadido a la aplicación después de su emisión, así que obtenga uno nuevo.
 - Una carpeta de equipo cuyos miembros no se pueden listar no se indexa y el rastreo falla. Los documentos de rastreos anteriores se conservan.
 - Si ningún miembro del equipo es miembro de la propia carpeta de equipo (por ejemplo, cuando los miembros se añaden solo a carpetas situadas dentro de ella), sus archivos no reciben ningún rol de miembro y solo se pueden encontrar mediante ``default_permissions``. Se registra una advertencia.
 - Los miembros se toman de la propia carpeta de equipo. Una carpeta interior con miembros propios recibe los miembros de la carpeta de equipo.
