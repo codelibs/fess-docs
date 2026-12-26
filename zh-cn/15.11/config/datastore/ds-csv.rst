@@ -673,6 +673,23 @@ CsvListDataStore
 
    ``CsvListDataStore`` 在处理完成后会自动 **删除** CSV文件（ ``delete_processed_file`` 的默认值为 ``true``\ ）。处理过程中发生错误时，文件将被重命名为 ``.txt``\ （重命名失败时则直接删除）。若不希望删除文件，请指定 ``delete_processed_file=false``\ 。
 
+文档的有效期与删除
+------------------
+
+``delete_processed_file`` 同时决定文档保留多长时间。
+
+``delete_processed_file=true``\ （默认）：CSV文件是事件文件，每个事件只读取一次。
+
+- 文档不设有效期，因此“删除以前的文档”不会删除它们。文档通过 ``delete`` 行删除。若要删除某个数据存储配置的全部文档，请在管理界面中删除。
+- ``delete_old_docs`` 始终为 ``false``\ ，因此 |Fess| 不会删除以往爬取的文档。指定 ``delete_old_docs=true`` 会被忽略并输出警告。
+- 如果数据存储配置中设置了 ``time_to_live``\ ，文档将按设置过期。脚本中设置的 ``expires`` 值也会保留。
+
+``delete_processed_file=false``\ ：CSV文件是全部文件的清单，每次爬取都会重新读取。有效期和 ``delete_old_docs`` 的行为与 ``CsvDataStore`` 相同，因此要保留某个文档，其对应的行必须保留在文件中。
+
+.. note::
+
+   15.10及更早版本的插件在 ``delete_processed_file=true`` 时登记的文档仍带有有效期。如果在到期前没有重新发送对应的行，到期后这些文档会被删除。
+
 CSV行格式（事件类型）
 ---------------------
 

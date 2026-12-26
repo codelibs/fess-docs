@@ -709,6 +709,23 @@ Paramètres supplémentaires
 
    ``CsvListDataStore`` **supprime** automatiquement les fichiers CSV une fois leur traitement terminé (``delete_processed_file`` vaut ``true`` par défaut). En cas d'erreur pendant le traitement, le fichier est renommé avec l'extension ``.txt`` à la place (s'il est impossible de le renommer, il est supprimé). Si vous ne souhaitez pas que les fichiers soient supprimés, spécifiez ``delete_processed_file=false``.
 
+Expiration et suppression des documents
+---------------------------------------
+
+``delete_processed_file`` détermine aussi la durée de conservation des documents.
+
+``delete_processed_file=true`` (par défaut) : les fichiers CSV sont des fichiers d'événements, et chaque événement n'est lu qu'une seule fois.
+
+- Les documents n'ont pas de date d'expiration ; « Supprimer les anciens documents » ne les supprime donc pas. Une ligne ``delete`` supprime un document. Pour supprimer tous les documents d'une configuration de magasin de données, supprimez-les dans la console d'administration.
+- ``delete_old_docs`` vaut toujours ``false`` : |Fess| ne supprime pas les documents des explorations précédentes. ``delete_old_docs=true`` est ignoré avec un avertissement.
+- Si la configuration de magasin de données définit ``time_to_live``, ses documents expirent comme configuré. Une valeur ``expires`` définie par le script est également conservée.
+
+``delete_processed_file=false`` : les fichiers CSV recensent tous les fichiers, et chaque exploration les relit. Les dates d'expiration et ``delete_old_docs`` fonctionnent comme avec ``CsvDataStore`` : une ligne doit donc rester dans les fichiers pour que son document soit conservé.
+
+.. note::
+
+   Les documents indexés avec ``delete_processed_file=true`` par le plugin 15.10 ou antérieur conservent une date d'expiration. Ils sont supprimés une fois celle-ci passée, sauf si leurs lignes sont renvoyées avant.
+
 Format de ligne CSV (type d'événement)
 ----------------------------------------
 
