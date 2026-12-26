@@ -186,7 +186,7 @@ OpenSearch 无法启动
 
 2. 停止使用中的进程，或更改 Fess 的端口号
 
-    有关更改端口号，请参阅 :doc:端口与网络配置 <../config/setup-port-network>。
+    有关更改端口号，请参阅 :doc:`端口与网络配置 <../config/setup-port-network>`。
 
 连接问题
 ========
@@ -529,7 +529,7 @@ Windows 特有的问题
 
        $ tar czf fess-logs.tar.gz /path/to/fess/logs/
 
-4. **配置文件**（删除机密信息后）::
+4. **配置文件**\ （删除机密信息后）::
 
        $ tar czf fess-config.tar.gz /path/to/fess/app/WEB-INF/conf/
 

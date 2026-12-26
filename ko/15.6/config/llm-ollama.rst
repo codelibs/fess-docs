@@ -30,14 +30,14 @@ Ollama에서 이용 가능한 주요 모델:
 - ``phi3:3.8b`` - Microsoft사의 Phi-3(3.8B 파라미터)
 
 .. note::
-   이용 가능한 모델의 최신 목록은 `Ollama Library <https://ollama.com/library>`__에서 확인할 수 있습니다.
+   이용 가능한 모델의 최신 목록은 `Ollama Library <https://ollama.com/library>`__\ 에서 확인할 수 있습니다.
 
 전제조건
 ========
 
 Ollama를 사용하기 전에 다음을 확인하세요.
 
-1. **Ollama 설치**: `https://ollama.com/ <https://ollama.com/>`__에서 다운로드하여 설치
+1. **Ollama 설치**: `https://ollama.com/ <https://ollama.com/>`__\ 에서 다운로드하여 설치
 2. **모델 다운로드**: 사용할 모델을 Ollama에 다운로드
 3. **Ollama 서버 시작**: Ollama가 실행 중인지 확인
 
@@ -116,7 +116,7 @@ Ollama를 이용하려면 ``fess-llm-ollama`` 플러그인 설치가 필요합�
     # 사용할 모델
     rag.llm.ollama.model=gemma4:e4b
 
-``system.properties``(관리 화면 > 시스템 > 전반 에서도 설정 가능):
+``system.properties``\ (관리 화면 > 시스템 > 전반 에서도 설정 가능):
 
 ::
 
@@ -208,7 +208,7 @@ Ollama 클라이언트에서 사용 가능한 모든 설정 항목입니다. 모
 프롬프트 타입별 설정
 ======================
 
-|Fess|에서는 프롬프트 타입별로 LLM 파라미터를 커스터마이즈할 수 있습니다.
+|Fess|\ 에서는 프롬프트 타입별로 LLM 파라미터를 커스터마이즈할 수 있습니다.
 설정은 ``fess_config.properties`` 에 기술합니다.
 
 프롬프트 타입별로 다음 파라미터를 설정할 수 있습니다:
@@ -490,7 +490,7 @@ Ollama는 GPU 가속을 지원합니다. NVIDIA GPU를 사용하면
 디버그 설정
 ------------
 
-문제를 조사할 때는 |Fess|의 로그 레벨을 조정하여 Ollama 관련 상세 로그를 출력할 수 있습니다.
+문제를 조사할 때는 |Fess|\ 의 로그 레벨을 조정하여 Ollama 관련 상세 로그를 출력할 수 있습니다.
 
 ``app/WEB-INF/classes/log4j2.xml``:
 

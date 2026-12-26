@@ -366,7 +366,7 @@ Keycloakのアカウントは既定で複数のレルムロールを持つため
 .. note::
    これらの設定にかかわらず、ResponseまたはAssertionのいずれかは署名されている必要があります。
    IdPが署名する要素に対して署名を要求するには、``saml.security.want_messages_signed`` または ``saml.security.want_assertions_signed`` を使用してください。
-   署名は、署名対象の要素をその要素自身のIDで参照し、``rsa-sha256`` 、``rsa-sha384`` または ``rsa-sha512``（あるいはそのECDSA版）を使用している必要があります。
+   署名は、署名対象の要素をその要素自身のIDで参照し、``rsa-sha256`` 、``rsa-sha384`` または ``rsa-sha512``\ （あるいはそのECDSA版）を使用している必要があります。
    SHA-1の署名は ``saml.security.allow_deprecated_alg=true`` を設定しない限り拒否されるため、IdPがSHA-256以上で署名していることを確認してください。
 
 .. note::
@@ -583,7 +583,7 @@ IdPから返されたSAMLレスポンスは、記録されたIDと対応付け�
 - IdP側のACS URLが正しく設定されているか確認してください
 - ``saml.sp.base.url`` の値がIdP側の設定と一致しているか確認してください
 - IdPからのSAMLアサーションはクロスサイトのPOSTで送信されます。``tomcat_config.properties`` の
-  ``tomcat.sameSiteCookies`` が ``lax``（既定値）の場合、ブラウザはセッションCookieを送信しないため、
+  ``tomcat.sameSiteCookies`` が ``lax``\ （既定値）の場合、ブラウザはセッションCookieを送信しないため、
   その場で1回だけログインに失敗します。この場合は ``tomcat.sameSiteCookies = none`` を設定してください
   （``SameSite=None`` はHTTPSが必須です）
 - IdPでのログインに時間がかかった場合、アサーションが戻ってきた時点でAuthnRequestのIDは残っていないため、
@@ -598,7 +598,7 @@ DestinationまたはRecipientの検証に失敗する
 
 署名されたResponseの ``Destination`` と、SubjectConfirmationの ``Recipient`` は、
 |Fess| のAssertion Consumer ServiceのURLである必要があります。このURLは |Fess| に届いたリクエストではなく
-``saml.sp.base.url``（または ``saml.sp.assertion_consumer_service.url``）から導出されるため、
+``saml.sp.base.url``\ （または ``saml.sp.assertion_consumer_service.url``）から導出されるため、
 TLSを終端するリバースプロキシがあっても比較には影響しません。
 
 - ``saml.sp.base.url`` に、スキームとポートを含む外部から見えるURLを設定してください

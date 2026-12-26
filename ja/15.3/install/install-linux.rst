@@ -233,7 +233,7 @@ RPM 版は、Red Hat Enterprise Linux、CentOS、Fedora などの RPM ベース�
        $ sudo /sbin/chkconfig --add opensearch
        $ sudo /sbin/chkconfig --add fess
 
-   **systemd を使用する場合**（推奨）::
+   **systemd を使用する場合**\ （推奨）::
 
        $ sudo systemctl daemon-reload
        $ sudo systemctl enable opensearch.service

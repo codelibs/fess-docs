@@ -62,7 +62,7 @@ fess_config.properties
 JVM 系统属性
 -------------
 
-以下属性在 ``fess.in.sh``（或 ``fess.in.bat``）中作为 JVM 选项设置::
+以下属性在 ``fess.in.sh``\ （或 ``fess.in.bat``）中作为 JVM 选项设置::
 
     # 指定使用的 searcher（逗号分隔）
     -Drank.fusion.searchers=default,semantic

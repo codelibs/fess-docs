@@ -6,7 +6,7 @@ OpenAI 설정
 ====
 
 OpenAI는 GPT-4를 비롯한 고성능 대규모 언어 모델(LLM)을 제공하는 클라우드 서비스입니다.
-|Fess|에서는 OpenAI API를 사용하여 AI 검색 모드 기능을 구현할 수 있습니다.
+|Fess|\ 에서는 OpenAI API를 사용하여 AI 검색 모드 기능을 구현할 수 있습니다.
 
 OpenAI를 사용하면 최첨단 AI 모델을 통한 고품질 응답 생성이 가능합니다.
 
@@ -31,24 +31,24 @@ OpenAI에서 이용 가능한 주요 모델:
 - ``o4-mini`` - 차세대 추론 특화 경량 모델
 
 .. note::
-   이용 가능한 모델의 최신 정보는 `OpenAI Models <https://platform.openai.com/docs/models>`__에서 확인할 수 있습니다.
+   이용 가능한 모델의 최신 정보는 `OpenAI Models <https://platform.openai.com/docs/models>`__\ 에서 확인할 수 있습니다.
 
 .. note::
-   o1/o3/o4계열 또는 gpt-5계열 모델을 사용하는 경우, |Fess|는 OpenAI API의 ``max_completion_tokens`` 파라미터를 자동으로 사용합니다. 설정 변경은 필요 없습니다.
+   o1/o3/o4계열 또는 gpt-5계열 모델을 사용하는 경우, |Fess|\ 는 OpenAI API의 ``max_completion_tokens`` 파라미터를 자동으로 사용합니다. 설정 변경은 필요 없습니다.
 
 전제조건
 ========
 
 OpenAI를 사용하기 전에 다음을 준비하세요.
 
-1. **OpenAI 계정**: `https://platform.openai.com/ <https://platform.openai.com/>`__에서 계정 생성
+1. **OpenAI 계정**: `https://platform.openai.com/ <https://platform.openai.com/>`__\ 에서 계정 생성
 2. **API 키**: OpenAI 대시보드에서 API 키 생성
 3. **결제 설정**: API 사용에는 요금이 발생하므로 결제 정보 설정
 
 API 키 발급
 -------------
 
-1. `OpenAI Platform <https://platform.openai.com/>`__에 로그인
+1. `OpenAI Platform <https://platform.openai.com/>`__\ 에 로그인
 2. "API keys" 섹션으로 이동
 3. "Create new secret key" 클릭
 4. 키 이름을 입력하고 생성
@@ -100,7 +100,7 @@ API 키 발급
     # 사용할 모델
     rag.llm.openai.model=gpt-5-mini
 
-``system.properties``(관리 화면 > 시스템 > 전반 에서도 설정 가능):
+``system.properties``\ (관리 화면 > 시스템 > 전반 에서도 설정 가능):
 
 ::
 
@@ -132,7 +132,7 @@ API 키 발급
     # 동시 요청 수 제한
     rag.llm.openai.max.concurrent.requests=5
 
-``system.properties``(관리 화면 > 시스템 > 전반 에서도 설정 가능):
+``system.properties``\ (관리 화면 > 시스템 > 전반 에서도 설정 가능):
 
 ::
 
@@ -236,7 +236,7 @@ OpenAI 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
 프롬프트 타입별 설정
 ======================
 
-|Fess|에서는 프롬프트 종류별로 개별 파라미터를 설정할 수 있습니다. 설정은 ``fess_config.properties`` 에서 수행합니다.
+|Fess|\ 에서는 프롬프트 종류별로 개별 파라미터를 설정할 수 있습니다. 설정은 ``fess_config.properties`` 에서 수행합니다.
 
 설정 패턴
 ------------
@@ -401,10 +401,10 @@ OpenAI 공식 엔드포인트( ``https://api.openai.com`` )는 ``Authorization: 
 추론 모델 지원
 ==============
 
-o1/o3/o4계열 또는 gpt-5계열 추론 모델을 사용하는 경우, |Fess|는 자동으로 OpenAI API의 ``max_completion_tokens`` 파라미터를 ``max_tokens`` 대신 사용합니다. 추가 설정 변경은 필요 없습니다.
+o1/o3/o4계열 또는 gpt-5계열 추론 모델을 사용하는 경우, |Fess|\ 는 자동으로 OpenAI API의 ``max_completion_tokens`` 파라미터를 ``max_tokens`` 대신 사용합니다. 추가 설정 변경은 필요 없습니다.
 
 .. note::
-   추론 모델(o1/o3/o4/gpt-5계열)에서는 ``temperature`` 설정이 무시되고 고정값(1)이 사용됩니다. 또한 추론 모델 사용 시 기본 ``max_tokens``가 ``reasoning.token.multiplier``(기본값: 4)배로 증가합니다.
+   추론 모델(o1/o3/o4/gpt-5계열)에서는 ``temperature`` 설정이 무시되고 고정값(1)이 사용됩니다. 또한 추론 모델 사용 시 기본 ``max_tokens``\ 가 ``reasoning.token.multiplier``\ (기본값: 4)배로 증가합니다.
 
 추론 모델용 추가 파라미터
 ----------------------------
@@ -420,7 +420,7 @@ o1/o3/o4계열 또는 gpt-5계열 추론 모델을 사용하는 경우, |Fess|�
      - 기본값
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
      - o계열 모델의 추론 effort 설정(``low``, ``medium``, ``high``)
-     - ``low``(intent/evaluation/docnotfound/unclear/noresults/queryregeneration), 미설정(기타)
+     - ``low``\ (intent/evaluation/docnotfound/unclear/noresults/queryregeneration), 미설정(기타)
    * - ``rag.llm.openai.{promptType}.top.p``
      - 토큰 선택의 확률 임계값(0.0~1.0)
      - (미설정)
@@ -431,7 +431,7 @@ o1/o3/o4계열 또는 gpt-5계열 추론 모델을 사용하는 경우, |Fess|�
      - 존재 페널티(-2.0~2.0)
      - (미설정)
 
-``{promptType}``에는 ``intent``, ``evaluation``, ``answer``, ``summary`` 등의 프롬프트 타입이 들어갑니다.
+``{promptType}``\ 에는 ``intent``, ``evaluation``, ``answer``, ``summary`` 등의 프롬프트 타입이 들어갑니다.
 
 설정 예
 ------
@@ -586,12 +586,12 @@ Microsoft Azure를 통해 OpenAI 모델을 사용하는 경우 API 엔드포인�
 OpenAI API는 사용량에 따라 요금이 부과됩니다.
 
 .. note::
-   최신 가격은 `OpenAI Pricing <https://openai.com/pricing>`__에서 확인하세요.
+   최신 가격은 `OpenAI Pricing <https://openai.com/pricing>`__\ 에서 확인하세요.
 
 동시 요청 제어
 ==================
 
-|Fess|에서는 OpenAI API로의 동시 요청 수를 ``fess_config.properties`` 의 ``rag.llm.openai.max.concurrent.requests`` 로 제어할 수 있습니다. 기본값은 ``5`` 입니다.
+|Fess|\ 에서는 OpenAI API로의 동시 요청 수를 ``fess_config.properties`` 의 ``rag.llm.openai.max.concurrent.requests`` 로 제어할 수 있습니다. 기본값은 ``5`` 입니다.
 
 ::
 
@@ -665,7 +665,7 @@ OpenAI 계정의 Tier에 따라 ``rag.llm.openai.max.concurrent.requests`` 를 �
 디버그 설정
 ------------
 
-문제를 조사할 때는 |Fess|의 로그 레벨을 조정하여 OpenAI 관련 상세 로그를 출력할 수 있습니다.
+문제를 조사할 때는 |Fess|\ 의 로그 레벨을 조정하여 OpenAI 관련 상세 로그를 출력할 수 있습니다.
 
 ``app/WEB-INF/classes/log4j2.xml``:
 

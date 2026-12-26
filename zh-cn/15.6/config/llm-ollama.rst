@@ -116,7 +116,7 @@ Docker
     # 使用的模型
     rag.llm.ollama.model=gemma4:e4b
 
-``system.properties``（也可在管理界面 > 系统 > 通用中配置）:
+``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）:
 
 ::
 

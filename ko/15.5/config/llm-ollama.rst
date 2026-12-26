@@ -6,7 +6,7 @@ Ollama 설정
 ====
 
 Ollama는 로컬 환경에서 대규모 언어 모델(LLM)을 실행하기 위한 오픈소스 플랫폼입니다.
-|Fess|의 기본 LLM 프로바이더로 설정되어 있으며, 프라이빗 환경에서의 사용에 적합합니다.
+|Fess|\ 의 기본 LLM 프로바이더로 설정되어 있으며, 프라이빗 환경에서의 사용에 적합합니다.
 
 Ollama를 사용하면 데이터를 외부로 전송하지 않고 AI 검색 모드 기능을 이용할 수 있습니다.
 
@@ -30,14 +30,14 @@ Ollama에서 이용 가능한 주요 모델:
 - ``phi3:3.8b`` - Microsoft사의 Phi-3(3.8B 파라미터)
 
 .. note::
-   이용 가능한 모델의 최신 목록은 `Ollama Library <https://ollama.com/library>`__에서 확인할 수 있습니다.
+   이용 가능한 모델의 최신 목록은 `Ollama Library <https://ollama.com/library>`__\ 에서 확인할 수 있습니다.
 
 전제조건
 ========
 
 Ollama를 사용하기 전에 다음을 확인하세요.
 
-1. **Ollama 설치**: `https://ollama.com/ <https://ollama.com/>`__에서 다운로드하여 설치
+1. **Ollama 설치**: `https://ollama.com/ <https://ollama.com/>`__\ 에서 다운로드하여 설치
 2. **모델 다운로드**: 사용할 모델을 Ollama에 다운로드
 3. **Ollama 서버 시작**: Ollama가 실행 중인지 확인
 
@@ -80,7 +80,7 @@ Docker
 기본 설정
 ========
 
-``app/WEB-INF/conf/fess_config.properties``에 다음 설정을 추가합니다.
+``app/WEB-INF/conf/fess_config.properties``\ 에 다음 설정을 추가합니다.
 
 최소 구성
 --------
@@ -147,7 +147,7 @@ Ollama 클라이언트에서 사용 가능한 모든 설정 항목입니다.
 Docker 구성
 --------------
 
-|Fess|와 Ollama를 모두 Docker에서 실행하는 경우의 구성 예입니다.
+|Fess|\ 와 Ollama를 모두 Docker에서 실행하는 경우의 구성 예입니다.
 
 ``docker-compose.yml``:
 
@@ -177,7 +177,7 @@ Docker 구성
       ollama_data:
 
 .. note::
-   Docker Compose 환경에서는 호스트명으로 ``ollama``를 사용합니다(``localhost``가 아님).
+   Docker Compose 환경에서는 호스트명으로 ``ollama``\ 를 사용합니다(``localhost``\ 가 아님).
 
 원격 Ollama 서버
 ----------------------
@@ -285,7 +285,7 @@ Ollama는 GPU 가속을 지원합니다. NVIDIA GPU를 사용하면
 디버그 설정
 ------------
 
-문제를 조사할 때는 |Fess|의 로그 레벨을 조정하여 Ollama 관련 상세 로그를 출력할 수 있습니다.
+문제를 조사할 때는 |Fess|\ 의 로그 레벨을 조정하여 Ollama 관련 상세 로그를 출력할 수 있습니다.
 
 ``app/WEB-INF/classes/log4j2.xml``:
 

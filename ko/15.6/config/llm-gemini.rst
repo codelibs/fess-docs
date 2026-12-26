@@ -6,7 +6,7 @@ Google Gemini 설정
 ====
 
 Google Gemini는 Google사가 제공하는 최첨단 대규모 언어 모델(LLM)입니다.
-|Fess|에서는 Google AI API(Generative Language API)를 사용하여 Gemini 모델을 통한 AI 검색 모드 기능을 구현할 수 있습니다.
+|Fess|\ 에서는 Google AI API(Generative Language API)를 사용하여 Gemini 모델을 통한 AI 검색 모드 기능을 구현할 수 있습니다.
 
 Gemini를 사용하면 Google의 최신 AI 기술을 활용한 고품질 응답 생성이 가능합니다.
 
@@ -30,7 +30,7 @@ Gemini에서 이용 가능한 주요 모델:
 - ``gemini-2.5-pro`` - 안정 버전의 고추론 모델
 
 .. note::
-   이용 가능한 모델의 최신 정보는 `Google AI for Developers <https://ai.google.dev/models/gemini>`__에서 확인할 수 있습니다.
+   이용 가능한 모델의 최신 정보는 `Google AI for Developers <https://ai.google.dev/models/gemini>`__\ 에서 확인할 수 있습니다.
 
 전제조건
 ========
@@ -38,13 +38,13 @@ Gemini에서 이용 가능한 주요 모델:
 Gemini를 사용하기 전에 다음을 준비하세요.
 
 1. **Google 계정**: Google 계정 필요
-2. **Google AI Studio 액세스**: `https://aistudio.google.com/ <https://aistudio.google.com/>`__에 액세스
+2. **Google AI Studio 액세스**: `https://aistudio.google.com/ <https://aistudio.google.com/>`__\ 에 액세스
 3. **API 키**: Google AI Studio에서 API 키 생성
 
 API 키 발급
 -------------
 
-1. `Google AI Studio <https://aistudio.google.com/>`__에 액세스
+1. `Google AI Studio <https://aistudio.google.com/>`__\ 에 액세스
 2. "Get API key" 클릭
 3. "Create API key" 선택
 4. 프로젝트 선택 또는 새로 생성
@@ -108,7 +108,7 @@ LLM 프로바이더는 관리 화면(관리 화면 > 시스템 > 전반)에서 �
     # 사용할 모델
     rag.llm.gemini.model=gemini-3.1-flash-lite-preview
 
-``system.properties``(관리 화면 > 시스템 > 전반 에서도 설정 가능):
+``system.properties``\ (관리 화면 > 시스템 > 전반 에서도 설정 가능):
 
 ::
 
@@ -134,7 +134,7 @@ LLM 프로바이더는 관리 화면(관리 화면 > 시스템 > 전반)에서 �
     # 타임아웃 설정
     rag.llm.gemini.timeout=60000
 
-``system.properties``(관리 화면 > 시스템 > 전반 에서도 설정 가능):
+``system.properties``\ (관리 화면 > 시스템 > 전반 에서도 설정 가능):
 
 ::
 
@@ -224,7 +224,7 @@ Gemini API로의 요청은 다음 HTTP 상태 코드에 대해 자동으로 재�
 프롬프트 타입별 설정
 ======================
 
-|Fess|에서는 프롬프트 종류별로 LLM 파라미터를 세밀하게 설정할 수 있습니다.
+|Fess|\ 에서는 프롬프트 종류별로 LLM 파라미터를 세밀하게 설정할 수 있습니다.
 프롬프트 타입별 설정은 ``fess_config.properties`` 에 기술합니다.
 
 설정 형식
@@ -481,7 +481,7 @@ Google Cloud Platform을 사용하는 경우 Vertex AI를 통해 Gemini를 사�
 Vertex AI를 사용하는 경우 API 엔드포인트와 인증 방법이 다릅니다.
 
 .. note::
-   현재 |Fess|는 Google AI API(generativelanguage.googleapis.com)를 사용합니다.
+   현재 |Fess|\ 는 Google AI API(generativelanguage.googleapis.com)를 사용합니다.
    Vertex AI를 통한 사용이 필요한 경우 커스텀 구현이 필요할 수 있습니다.
 
 모델 선택 가이드
@@ -559,12 +559,12 @@ Google AI API는 사용량에 따라 요금이 부과됩니다(무료 할당량 
      - $5.00
 
 .. note::
-   최신 가격 및 무료 할당량 정보는 `Google AI Pricing <https://ai.google.dev/pricing>`__에서 확인하세요.
+   최신 가격 및 무료 할당량 정보는 `Google AI Pricing <https://ai.google.dev/pricing>`__\ 에서 확인하세요.
 
 동시 요청 제어
 ==================
 
-|Fess|에서는 Gemini로의 동시 요청 수를 제어할 수 있습니다.
+|Fess|\ 에서는 Gemini로의 동시 요청 수를 제어할 수 있습니다.
 ``fess_config.properties`` 에서 다음 프로퍼티를 설정하세요.
 
 ::
@@ -640,7 +640,7 @@ Google 문서를 확인하세요.
 디버그 설정
 ------------
 
-문제를 조사할 때는 |Fess|의 로그 레벨을 조정하여 Gemini 관련 상세 로그를 출력할 수 있습니다.
+문제를 조사할 때는 |Fess|\ 의 로그 레벨을 조정하여 Gemini 관련 상세 로그를 출력할 수 있습니다.
 
 ``app/WEB-INF/classes/log4j2.xml``:
 

@@ -261,7 +261,7 @@ https://www.dropbox.com/developers/apps にアクセス:
 - ``files.content.read`` - ファイルおよびPaperドキュメントのコンテンツ読み取り
 - ``sharing.read`` - 共有情報の読み取り
 
-**チームアカウント（``basic_plan=false``）で追加で必要な権限**:
+**チームアカウント**\ （``basic_plan=false``）\ **で追加で必要な権限**:
 
 - ``members.read`` - チームメンバー一覧の読み取り
 - チームデータ／チームスペースへのアクセス権限（メンバー単位のファイルおよびチームフォルダのクロールに必要）

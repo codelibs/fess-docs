@@ -596,7 +596,7 @@ Docker 版::
 
 15.11 移除了 ``content_chunker.search.enabled`` （系统属性）和 ``rank.fusion.engine.enabled``
 （ ``fess_config.properties`` ），两者都会被忽略。取而代之的是 ``fess_config.properties`` 中的
-``rank.fusion.mode`` 。其默认值为 ``keyword`` ，因此**此前启用了语义搜索的环境，在设置该模式之前只会进行关键词搜索**。
+``rank.fusion.mode`` 。其默认值为 ``keyword`` ，因此\ **此前启用了语义搜索的环境，在设置该模式之前只会进行关键词搜索**。
 需要重启才能生效。使用 Docker 时，请在 ``FESS_JAVA_OPTS`` 中添加
 ``-Dfess.config.rank.fusion.mode=hybrid`` 。
 
@@ -957,7 +957,7 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过“�
 
 15.10 新增了一个可选的存储，将 HTTP 会话保存在搜索引擎中，以便多个 |Fess| 节点共享会话。只有当节点上的环境变量 ``FESS_SESSION_STORE`` 为 ``opensearch`` 时才会启用；否则，每个节点仍像以前一样将会话保存在内存中（请参阅 :doc:`../config/session-store`）。
 
-即使该存储处于关闭状态，|Fess| 也会在启动时创建索引 ``fess_config.session``（如果尚不存在）。15.11 创建该索引时不将其加入 ``fess_config`` 别名，因此该别名与 15.9 一样有 26 个索引。由 15.10 创建的索引仍保留在别名中，此时有 27 个索引。无论哪种情况，该索引都不包含在备份导出中，因此即使会话被保存，``fess_config.bulk`` 中也不含任何会话记录。
+即使该存储处于关闭状态，|Fess| 也会在启动时创建索引 ``fess_config.session``\ （如果尚不存在）。15.11 创建该索引时不将其加入 ``fess_config`` 别名，因此该别名与 15.9 一样有 26 个索引。由 15.10 创建的索引仍保留在别名中，此时有 27 个索引。无论哪种情况，该索引都不包含在备份导出中，因此即使会话被保存，``fess_config.bulk`` 中也不含任何会话记录。
 
 .. _upgrade-1510-passkey:
 

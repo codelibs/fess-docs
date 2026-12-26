@@ -261,7 +261,7 @@ Wählen Sie im Tab "Permissions" die erforderlichen Berechtigungen aus:
 - ``files.content.read`` - Lesen von Datei- und Paper-Dokumentinhalten
 - ``sharing.read`` - Lesen von Freigabeinformationen
 
-**Zusätzlich erforderliche Berechtigungen für Teamkonten (``basic_plan=false``)**:
+**Zusätzlich erforderliche Berechtigungen für Teamkonten** (``basic_plan=false``):
 
 - ``members.read`` - Lesen der Teammitgliederliste
 - Zugriffsberechtigungen für Teamdaten/Teamspaces (erforderlich für das Crawling von Dateien einzelner Mitglieder und Teamordnern)

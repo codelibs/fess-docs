@@ -291,7 +291,7 @@ Dépannage
 L'API ne fonctionne pas
 ------------------------
 
-1. **Vérifier que |Fess| est en cours d'exécution**
+1. **Vérifier que** |Fess| **est en cours d'exécution**
 
    Vérifiez que http://localhost:8080/ est accessible.
 

@@ -24,7 +24,7 @@
 구조
 ------
 
-1. 사용자가 ``tenant1.example.com``에 접속
+1. 사용자가 ``tenant1.example.com``\ 에 접속
 2. |Fess|\ 가 호스트명 식별
 3. 해당하는 가상 호스트 설정 적용
 4. 테넌트 고유의 콘텐츠와 UI 표시
@@ -33,7 +33,7 @@
 ========================
 
 가상 호스트 기능을 활성화하려면 ``virtual.host.headers`` 속성을 설정합니다.
-이 속성은 ``fess_config.properties``에서 정의합니다.
+이 속성은 ``fess_config.properties``\ 에서 정의합니다.
 
 설정 형식
 --------
@@ -66,7 +66,7 @@
 
 1. 관리 화면에 로그인
 2. "크롤러" -> "웹"에서 크롤 설정 생성
-3. "가상 호스트" 필드에서 ``virtual.host.headers``에서 정의한 가상 호스트 키를 선택
+3. "가상 호스트" 필드에서 ``virtual.host.headers``\ 에서 정의한 가상 호스트 키를 선택
 4. 이 설정으로 크롤된 콘텐츠는 지정한 가상 호스트에서만 검색 가능
 
 접근 제어
@@ -203,7 +203,7 @@ Nginx를 사용한 리버스 프록시 설정 예:
     index.document.search.index=fess_tenant2.search
 
 .. note::
-   ``index.document.search.index``는 인스턴스당 하나의 값만 설정할 수 있습니다.
+   ``index.document.search.index``\ 는 인스턴스당 하나의 값만 설정할 수 있습니다.
    인덱스 레벨의 완전한 분리를 위해서는 테넌트별로 별도의 |Fess| 인스턴스를 실행하거나
    커스텀 구현이 필요합니다. 일반적인 멀티테넌시에서는 가상 호스트 기능에 의한 논리적 분리로 충분합니다.
 

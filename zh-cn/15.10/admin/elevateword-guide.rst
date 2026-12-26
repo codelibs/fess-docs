@@ -109,7 +109,7 @@ CSV内容
 "fess","ふぇす","{role}role1","label1","100"
 
 .. note::
-   在 Permissions 列中，请使用 ``{role}``、``{user}``、``{group}`` 之一作为前缀，例如 ``{role}role1``（多个值以逗号分隔）。像 ``role1`` 这样没有前缀的值不会被视为角色，该词汇也不会建议给拥有该角色的用户。包含 ``(deny)`` 的行不会被注册（参见上文的“权限”）。
+   在 Permissions 列中，请使用 ``{role}``、``{user}``、``{group}`` 之一作为前缀，例如 ``{role}role1``\ （多个值以逗号分隔）。像 ``role1`` 这样没有前缀的值不会被视为角色，该词汇也不会建议给拥有该角色的用户。包含 ``(deny)`` 的行不会被注册（参见上文的“权限”）。
 
 
 .. |image0| image:: ../../../resources/images/zh-cn/15.10/admin/elevateword-1.png

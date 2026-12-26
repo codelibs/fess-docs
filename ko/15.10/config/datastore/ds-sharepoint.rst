@@ -409,7 +409,7 @@ Edition)가 REST/OData API(2013의 경우 XML/Atom API)로 제공하는 문서 �
    바이트 크기)와는 값의 성격이 다르므로, 이 커넥터의 ``content_length`` 를 그것들과
    비교하지 마세요.
 
-**동적 키: ``val_*``**
+**동적 키:** ``val_*``
 
 목록 항목의 ``FieldValuesAsText`` (SharePoint가 해당 항목에 대해 반환하는 원시 필드 값
 맵으로, ``odata.metadata`` 등 OData 메타데이터 키도 포함됨)의 각 키는 두 가지 이름으로
@@ -464,7 +464,7 @@ Kerberos(SPNEGO)
     auth.kerberos.krb5_conf={krb5.conf 경로. java.security.krb5.conf 가 아직 설정되지 않은 경우에만 적용}
     auth.kerberos.debug={true 또는 false. Krb5LoginModule 디버그 출력. 기본값은 false}
 
-- **``krb5.conf`` 는 ``jvm.crawler.options`` 에 설정합니다**
+- ``krb5.conf`` **는** ``jvm.crawler.options`` **에 설정합니다**
   (예: ``-Djava.security.krb5.conf=/path/to/krb5.conf``). 데이터 스토어 크롤링은
   크롤러의 **자식 프로세스** 에서 실행되므로, webapp 쪽에만 영향을 주는 설정을 해도
   효과가 없고, webapp을 재시작해도 반영되지 않습니다 — 반영하려면 크롤링 잡을 다시
@@ -473,29 +473,29 @@ Kerberos(SPNEGO)
   (이 프로퍼티는 JVM 전역이며, 하나의 크롤러 JVM이 크롤링 잡의 모든 데이터 설정을
   실행하기 때문입니다). 덮어쓰지 않은 경우에는 두 경로를 모두 명시한 경고가 로그에
   출력됩니다.
-- **``krb5.conf`` 의 ``[libdefaults]`` 에 ``udp_preference_limit = 1`` 을 설정하세요.**
+- ``krb5.conf`` **의** ``[libdefaults]`` **에** ``udp_preference_limit = 1`` **을 설정하세요.**
   설정하지 않으면 JDK는 먼저 UDP로 시도하며, KDC가 응답하지 않는 경우(도달 불가,
   방화벽이 UDP 88을 차단, 응답이 데이터그램 크기를 초과 등) TCP로 폴백하기 전에 30초
   간격으로 3회 재시도합니다. 로그에 아무것도 남지 않은 채 인증 1회당 약 1분 반씩
   크롤링이 멈춘 것처럼 보인다면 대개 이것이 원인입니다.
-- **프린시펄은 항상 ``user@REALM`` 형식으로 작성하세요.** ``default_realm`` 은 JVM
+- **프린시펄은 항상** ``user@REALM`` **형식으로 작성하세요.** ``default_realm`` 은 JVM
   전역 설정이며, 서로 다른 렐름에 속한 여러 SharePoint 팜이 하나의 ``krb5.conf`` 를
   공유해야 하는 경우도 있으므로, 렐름을 생략한 ``user`` 는 그 파일이 우연히 지정하고
   있는 렐름을 기준으로 해석되어 버립니다.
-- **``auth.kerberos.use_canonical_hostname`` 은 기본값이 ``false``** 입니다. Apache
+- ``auth.kerberos.use_canonical_hostname`` **은 기본값이** ``false`` 입니다. Apache
   HttpClient 자체의 기본값과는 의도적으로 다릅니다. 활성화하면 서비스 프린시펄 이름을
   만들기 전에 대상 호스트가 역방향 DNS 조회를 거치는데, 대체 액세스 매핑이나 로드
   밸런서 뒤에서는 어떤 SPN도 등록되어 있지 않은 이름이 만들어질 수 있으며, 그 결과로
   발생하는 실패는 DNS가 원인이라는 것을 전혀 알려주지 않습니다. SPN이 실제로 정규
   이름으로 등록되어 있는 경우에만 활성화하세요.
-- **IIS Extended Protection이 ``tokenChecking=Require`` 로 설정되어 있으면 동작할 수
+- **IIS Extended Protection이** ``tokenChecking=Require`` **로 설정되어 있으면 동작할 수
   없습니다.** Apache HttpClient는 4.5 계열과 5.x 계열 모두 채널 바인딩을 지원하지
   않습니다. IIS의 기본값은 ``None`` 이므로 보통은 문제가 되지 않지만, ``Require`` 로
   설정된 경우에는 우회 방법이 없습니다.
 - **티켓은 크롤링용 HTTP 클라이언트를 만들 때 한 번만 획득되며, 이후 갱신되지
   않습니다.** 티켓 유효 기간보다 오래 걸리는 크롤링은 도중부터 인증에 실패하기
   시작합니다.
-- **``auth.kerberos.password`` 는 ``auth.ntlm.password`` 와 마찬가지로 평문으로
+- ``auth.kerberos.password`` **는** ``auth.ntlm.password`` **와 마찬가지로 평문으로
   저장·표시됩니다.** Fess에는 데이터 스토어 핸들러 파라미터를 마스킹하는 기능이 없어,
   데이터 설정 편집 화면은 이를 일반 텍스트 영역으로 렌더링합니다. 가능하면
   ``auth.kerberos.keytab`` 을 사용하고, 키탭 파일에는 제한적인 권한을 설정하세요.
@@ -526,7 +526,7 @@ OAuth를 연결할지 판단할 때는 ``auth.oauth.client_id`` 의 존재 여�
 ``client_secret``, ``tenant``, ``realm`` 은 무조건 읽어 들이며, 생략하면 그대로 빈
 값이 되어 전용 검증 메시지 없이 토큰 취득이 실패할 수 있습니다.
 
-**``sp.version=2013`` 과 OAuth의 조합은 한 번도 동작한 적이 없습니다.** 이 플러그인이
+``sp.version=2013`` **과 OAuth의 조합은 한 번도 동작한 적이 없습니다.** 이 플러그인이
 SharePoint 2013을 대상으로 수행하는 모든 API 호출은 XML/Atom 클라이언트를 경유하는데,
 그 클라이언트의 어떤 코드 경로도 OAuth 토큰을 요청에 부여하지 않습니다 — 따라서 둘 다
 설정하면 모든 요청이 미인증 상태로 전송됩니다. 크롤링은 이 사실을 그대로 경고로 로그에
@@ -641,7 +641,7 @@ HTTP 커넥션 풀 크기도 이 값에 맞춰 조정됩니다. Apache HttpClien
 값을 올리지 않으면 세 번째 이후의 스레드는 요청을 보내는 대신 커넥션을 기다리며
 크롤링 시간을 소모하게 됩니다.
 
-**``readInterval`` 은 이 값을 무엇으로 설정하든, 문서 전달 속도를 1건씩의 간격으로
+``readInterval`` **은 이 값을 무엇으로 설정하든, 문서 전달 속도를 1건씩의 간격으로
 계속 제어합니다.** 스레드는 크롤링의 탐색과 가져오기를 더 빠르게 하지만, 문서가
 인덱서에 도달하는 속도를 더 빠르게 하지는 않습니다. 이는 의도된 설계입니다 —
 운영자가 설정한 간격을 스레드 수로 나눠 버리면, 그 간격으로 제한하려던 부하를
@@ -804,12 +804,12 @@ HTTP 커넥션 풀 크기도 이 값에 맞춰 조정됩니다. Apache HttpClien
   목록·폴더·파일을 완전히 나열합니다. ``delete_old_docs`` 는 이번 전체 크롤링에서
   다시 발견되지 않은 문서를 이후에 삭제할지 여부만 제어하는 사후 정리 기능일 뿐,
   증분 가져오기가 아닙니다.
-- **파일/폴더 이름 중의 ``%`` 와 ``#``** 은 기본(``2013`` 이외의) 코드 경로에서
+- **파일/폴더 이름 중의** ``%`` **와** ``#`` 은 기본(``2013`` 이외의) 코드 경로에서
   지원됩니다. 이 두 문자를 파일/폴더 이름에 사용할 수 있는 것은 SharePoint Server
   2019와 Subscription Edition뿐이며, 2016은 명시적으로 거부하고 2013도 거부합니다.
   기본 코드 경로는 디코딩된 경로를 받는 ``...ByServerRelativePath(decodedUrl=...)``
   계열 엔드포인트로 이런 파일에 접근하며, 색인에 등록하는 링크에서도 이 두 문자를
-  이스케이프합니다. **``sp.version=2013`` 으로는 이런 파일에 접근할 수 없습니다.**
+  이스케이프합니다. ``sp.version=2013`` **으로는 이런 파일에 접근할 수 없습니다.**
   예전의 ``...ByServerRelativeUrl(...)`` 계열 엔드포인트를 사용하는데, 이 엔드포인트는
   인자를 이미 인코딩된 URL로 해석하기 때문입니다. 이는 결함이 아니라 의도적인
   제한입니다. SharePoint 2013 팜 자체가 그런 이름을 보관할 수 없으므로, 문제가 되는
@@ -820,7 +820,7 @@ HTTP 커넥션 풀 크기도 이 값에 맞춰 조정됩니다. Apache HttpClien
   과 `File names - expanded support for special characters
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2016>`__
   을 참조하세요.
-- **IIS Extended Protection의 ``tokenChecking=Require`` 는 지원할 수 없습니다.**
+- **IIS Extended Protection의** ``tokenChecking=Require`` **는 지원할 수 없습니다.**
   Apache HttpClient는 4.5 계열과 5.x 계열 모두 Extended Protection의 ``Require``
   설정이 의존하는 채널 바인딩을 구현하지 않습니다. IIS는 이 설정의 기본값이
   ``None`` 이므로 대부분의 팜에는 영향이 없지만, ``Require`` 로 설정된 팜에 대한
@@ -831,12 +831,12 @@ HTTP 커넥션 풀 크기도 이 값에 맞춰 조정됩니다. Apache HttpClien
   이를 일반 텍스트 영역으로 렌더링합니다. Kerberos를 사용할 수 있는 환경에서는
   ``auth.kerberos.password`` 보다 ``auth.kerberos.keytab`` 을 우선하고, 키탭
   파일에는 제한적인 권한을 설정하세요.
-- **``sp.version=2013`` 과 OAuth의 조합은 한 번도 동작한 적이 없습니다.** SharePoint
+- ``sp.version=2013`` **과 OAuth의 조합은 한 번도 동작한 적이 없습니다.** SharePoint
   2013을 대상으로 하는 모든 API 호출은 XML/Atom 클라이언트를 경유하며, 그
   클라이언트의 어떤 코드 경로도 OAuth 토큰을 요청에 부여하지 않으므로, 둘 다
   설정하면 모든 요청이 미인증 상태로 전송됩니다. SharePoint 2013에는
   ``auth.ntlm.*`` 를 사용하세요.
-- **``/sites/`` 및 ``site.path`` 로 설정한 하나의 관리되는 경로 이외는 자동으로
+- ``/sites/`` **및** ``site.path`` **로 설정한 하나의 관리되는 경로 이외는 자동으로
   발견되지 않습니다.** ``site.crawl_subsites`` 는 설정한 루트 사이트로부터의
   재귀만 수행하며, ``site.path`` 는 설정한 그 하나의 관리되는 경로에만 도달할
   뿐, 팜에 있는 모든 관리되는 경로를 아우르지는 않습니다.

@@ -56,7 +56,7 @@ Virtual Host
 ::::::::::::
 
 Specify the virtual host.
-For details, see :doc:the virtual host section of the configuration guide <../config/virtual-host>.
+For details, see :doc:`the virtual host section of the configuration guide <../config/virtual-host>`.
 
 Popular Word Response
 :::::::::::::::::::::

@@ -28,7 +28,7 @@ Dropbox 커넥터는 Dropbox 클라우드 스토리지에서 파일을 가져와
 
 관리 화면의 "시스템" → "플러그인"에서 설치합니다:
 
-1. Maven Central에서 ``fess-ds-dropbox-X.X.X.jar``를 다운로드
+1. Maven Central에서 ``fess-ds-dropbox-X.X.X.jar``\ 를 다운로드
 2. 플러그인 관리 화면에서 업로드하여 설치
 3. |Fess| 재시작
 
@@ -261,15 +261,15 @@ https://www.dropbox.com/developers/apps 에 접속:
 -------------------------
 
 개인 계정(팀 계정이 아닌 경우)에서는
-``basic_plan`` 파라미터를 ``true``로 설정하세요:
+``basic_plan`` 파라미터를 ``true``\ 로 설정하세요:
 
 ::
 
     access_token=sl.your-dropbox-token-here
     basic_plan=true
 
-``false``(기본값)인 경우 팀 계정으로 동작하여 팀 멤버와 팀 폴더의 파일을 크롤링합니다.
-``true``인 경우 개인 계정으로 동작하여 계정 내 파일을 직접 크롤링합니다.
+``false``\ (기본값)인 경우 팀 계정으로 동작하여 팀 멤버와 팀 폴더의 파일을 크롤링합니다.
+``true``\ 인 경우 개인 계정으로 동작하여 계정 내 파일을 직접 크롤링합니다.
 
 사용 예
 ======
@@ -422,8 +422,8 @@ Paper 문서를 가져올 수 없음
 
 **확인 사항**:
 
-1. 핸들러 이름이 ``DropboxPaperDataStore``인지 확인
-2. 권한에 ``files.content.read``가 포함되어 있는지 확인
+1. 핸들러 이름이 ``DropboxPaperDataStore``\ 인지 확인
+2. 권한에 ``files.content.read``\ 가 포함되어 있는지 확인
 3. Paper 문서가 실제로 존재하는지 확인
 
 대량의 파일이 있는 경우
@@ -464,7 +464,7 @@ Dropbox 공유 설정을 Fess 권한에 반영할 수 있습니다:
     filename=file.name
     last_modified=file.client_modified
 
-``file.roles`` 또는 ``paper.roles``에 Dropbox 공유 정보가 포함됩니다.
+``file.roles`` 또는 ``paper.roles``\ 에 Dropbox 공유 정보가 포함됩니다.
 
 참고 정보
 ========

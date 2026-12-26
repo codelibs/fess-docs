@@ -261,7 +261,7 @@ https://www.dropbox.com/developers/apps 에 접속:
 - ``files.content.read`` - 파일 및 Paper 문서 콘텐츠 읽기
 - ``sharing.read`` - 공유 정보 읽기
 
-**팀 계정 (``basic_plan=false``) 에서 추가로 필요한 권한**:
+**팀 계정** (``basic_plan=false``) **에서 추가로 필요한 권한**:
 
 - ``members.read`` - 팀 멤버 목록 읽기
 - 팀 데이터/팀 스페이스 액세스 권한 (멤버 단위 파일 및 팀 폴더 크롤링에 필요)

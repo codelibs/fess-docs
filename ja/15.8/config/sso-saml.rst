@@ -549,7 +549,7 @@ IdPから返されたSAMLレスポンスは、記録されたIDと対応付け�
 - IdP側のACS URLが正しく設定されているか確認してください
 - ``saml.sp.base.url`` の値がIdP側の設定と一致しているか確認してください
 - IdPからのSAMLアサーションはクロスサイトのPOSTで送信されます。``tomcat_config.properties`` の
-  ``tomcat.sameSiteCookies`` が ``lax``（既定値）の場合、ブラウザはセッションCookieを送信しないため、
+  ``tomcat.sameSiteCookies`` が ``lax``\ （既定値）の場合、ブラウザはセッションCookieを送信しないため、
   その場で1回だけログインに失敗します。この場合は ``tomcat.sameSiteCookies = none`` を設定してください
   （``SameSite=None`` はHTTPSが必須です）
 - IdPでのログインに時間がかかった場合、アサーションが戻ってきた時点でAuthnRequestのIDは残っていないため、

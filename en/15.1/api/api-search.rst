@@ -187,7 +187,7 @@ The response will be as follows:
 Searching All Documents
 =======================
 
-To search all documents, send the following request: ``http://<Server Name>/api/v1/documents/all?q=search_term```
+To search all documents, send the following request: ``http://<Server Name>/api/v1/documents/all?q=search_term``
 
 To use this feature, you need to set ``api.search.scroll`` to true in the ``fess_config.properties`` file.
 

@@ -78,7 +78,7 @@ Dropboxコネクタは、Dropboxのクラウドストレージからファイル
      - Dropboxのアクセストークン（App Consoleで生成）
    * - ``basic_plan``
      - いいえ
-     - Basicプランの場合は ``true``（デフォルト: ``false``）
+     - Basicプランの場合は ``true``\ （デフォルト: ``false``）
 
 スクリプト設定
 --------------

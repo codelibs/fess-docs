@@ -292,7 +292,7 @@ Troubleshooting
 API Not Working
 ---------------
 
-1. **Verify |Fess| is running**
+1. **Verify** |Fess| **is running**
 
    Confirm that http://localhost:8080/ is accessible.
 
