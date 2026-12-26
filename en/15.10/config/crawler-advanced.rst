@@ -1130,7 +1130,7 @@ S3 Crawler
    is not part of the distribution. Install it from the System > Plugin page in the
    administration screen, or with ``bin/fess-setup install plugin fess-storage-s3``.
 
-Configuration for crawling S3 and S3-compatible storage (such as MinIO).
+Configuration for crawling S3 and S3-compatible storage (such as shelfgate).
 Add the following to "Configuration Parameters" in the file crawl settings.
 
 .. list-table::

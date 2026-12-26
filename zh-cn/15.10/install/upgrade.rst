@@ -1166,7 +1166,7 @@ Google Cloud Storage 的 SDK 不再包含在发行包中， ``gcs://`` 爬取与
 路径处理。存储页面同样会记录警告，并把失败作为错误显示出来，文字中包含需要安装的插件
 名称；此前它只显示一个空的文件列表。
 
-如果不使用 Google Cloud Storage，则无需处理。Amazon S3 以及 MinIO 等兼容 S3 的存储也以
+如果不使用 Google Cloud Storage，则无需处理。Amazon S3 以及兼容 S3 的存储也以
 同样的方式移至插件，请参阅下一节。
 
 Amazon S3 移至插件
@@ -1185,7 +1185,7 @@ S3，因此即使从未显式指定 ``s3``\ ，在安装插件之前管理界面
 ``storage.*`` 的取值位于 ``WEB-INF/conf/system.properties``\ ，因此会保留下来，现有的
 ``crawler.file.protocols`` 也不会被升级覆盖。
 
-如果不使用 Amazon S3 或 MinIO 等兼容 S3 的存储，则无需处理。
+如果不使用 Amazon S3 或兼容 S3 的存储，则无需处理。
 
 SSO 认证移至插件
 ----------------

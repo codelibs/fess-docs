@@ -5,7 +5,7 @@ Storage
 Overview
 ========
 
-On the storage page, you can manage files on Amazon S3, Google Cloud Storage, or S3-compatible storage (such as MinIO).
+On the storage page, you can manage files on Amazon S3, Google Cloud Storage, or S3-compatible storage (such as shelfgate).
 
 Management Operations
 =====================
@@ -50,12 +50,16 @@ GCS Settings
    the distribution. Install it from the System > Plugin page in the administration screen,
    or with ``bin/fess-setup install plugin fess-storage-gcs``.
 
-MinIO (S3-compatible) Settings
+S3-Compatible Storage Settings
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- Endpoint: MinIO server endpoint URL
-- Access Key: MinIO access key
-- Secret Key: MinIO secret key
+- Endpoint: The endpoint URL of the storage server (e.g. ``http://shelfgate01:9000``)
+- Access Key: The access key of the storage server
+- Secret Key: The secret key of the storage server
+
+`shelfgate <https://github.com/codelibs/shelfgate>`__ is an S3-compatible storage
+server that stores objects as plain files. With Docker, ``compose-shelfgate.yaml`` starts it
+together with |Fess| and with these items already set. See :doc:`../install/install-docker`.
 
 
 Display Method

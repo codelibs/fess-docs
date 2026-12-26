@@ -647,7 +647,7 @@ Google Chat Webhook URLs
 
 - S3: 为空时使用 AWS 默认端点
 - GCS: 为空时使用 Google Cloud 默认端点
-- MinIO 等: MinIO 服务器的端点 URL
+- S3 兼容存储（如 shelfgate）：存储服务器的端点 URL
 
 访问密钥
 ::::::::::

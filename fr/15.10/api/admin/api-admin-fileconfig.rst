@@ -395,7 +395,7 @@ Le champ ``paths`` accepte les protocoles suivants (la liste des protocoles pris
      - ``smb1://server/share/path``
    * - FTP
      - ``ftp://server/path``
-   * - Amazon S3 / Stockage objet compatible S3 (MinIO, etc.)
+   * - Amazon S3 / Stockage objet compatible S3 (shelfgate, etc.)
      - ``s3://bucket/path``
    * - Google Cloud Storage
      - ``gcs://bucket/path``

@@ -1512,7 +1512,7 @@ gespeicherter Pfad als lokaler Dateipfad gelesen wird. Auch die Speicherseite pr
 eine Warnung und zeigt den Fehler mit dem Namen des zu installierenden Plugins an, wo sie
 vorher nur eine leere Dateiliste anzeigte.
 
-Ohne Google Cloud Storage ist nichts zu tun. Amazon S3 und S3-kompatible Speicher wie MinIO
+Ohne Google Cloud Storage ist nichts zu tun. Amazon S3 und S3-kompatible Speicher
 sind auf dieselbe Weise als Plugin ausgeliefert; siehe den nächsten Abschnitt.
 
 Amazon S3 wird als Plugin ausgeliefert
@@ -1535,7 +1535,7 @@ nach der Installation des Plugins, auch wenn Sie ``s3`` nie selbst angegeben hab
 ``storage.*``-Werte bleiben erhalten, weil sie in ``WEB-INF/conf/system.properties`` liegen,
 und ein vorhandenes ``crawler.file.protocols`` wird durch das Upgrade ebenfalls nicht ersetzt.
 
-Ohne Amazon S3 oder S3-kompatible Speicher wie MinIO ist nichts zu tun.
+Ohne Amazon S3 oder S3-kompatible Speicher ist nichts zu tun.
 
 Die SSO-Authentifizierung wird als Plugins ausgeliefert
 -------------------------------------------------------

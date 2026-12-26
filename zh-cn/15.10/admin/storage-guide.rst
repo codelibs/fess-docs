@@ -5,7 +5,7 @@
 概述
 ====
 
-存储页面可以管理 Amazon S3、Google Cloud Storage 或 S3 兼容存储（如 MinIO）上的文件。
+存储页面可以管理 Amazon S3、Google Cloud Storage 或 S3 兼容存储（如 shelfgate）上的文件。
 
 管理方法
 ======
@@ -48,12 +48,16 @@ GCS 设置
    Google Cloud Storage 支持由 ``fess-storage-gcs`` 插件提供，该插件不随发行包分发。请从管理
    界面的「系统 > 插件」页面安装，或执行 ``bin/fess-setup install plugin fess-storage-gcs`` 。
 
-MinIO（S3 兼容）设置
-~~~~~~~~~~~~~~~~~~~~
+S3 兼容存储设置
+~~~~~~~~~~~~~~~
 
-- 端点: MinIO 服务器的端点 URL
-- 访问密钥: MinIO 访问密钥
-- 密钥: MinIO 密钥
+- 端点：存储服务器的端点 URL（例如 ``http://shelfgate01:9000`` ）
+- 访问密钥：存储服务器的访问密钥
+- 密钥：存储服务器的密钥
+
+`shelfgate <https://github.com/codelibs/shelfgate>`__ 是将对象保存为普通文件的 S3 兼容存储服务器。
+使用 Docker 时，可以通过 ``compose-shelfgate.yaml`` 将其与 |Fess| 一起启动，上述项目会自动设置好。
+详情请参阅 :doc:`../install/install-docker` 。
 
 
 显示方法

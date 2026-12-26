@@ -5,7 +5,7 @@ Stockage
 Présentation
 ============
 
-La page Stockage permet de gérer les fichiers sur Amazon S3, Google Cloud Storage ou un stockage compatible S3 (comme MinIO).
+La page Stockage permet de gérer les fichiers sur Amazon S3, Google Cloud Storage ou un stockage compatible S3 (comme shelfgate).
 
 Gestion
 =======
@@ -51,12 +51,17 @@ Paramètres GCS
    fait pas partie de la distribution. Installez-le depuis la page **Système > Plugin** de
    l'écran d'administration ou avec ``bin/fess-setup install plugin fess-storage-gcs``.
 
-Paramètres MinIO (compatible S3)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Paramètres du stockage compatible S3
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- Point de terminaison : URL du point de terminaison du serveur MinIO
-- Clé d'accès : Clé d'accès MinIO
-- Clé secrète : Clé secrète MinIO
+- Point de terminaison : URL du point de terminaison du serveur de stockage (par exemple ``http://shelfgate01:9000``)
+- Clé d'accès : Clé d'accès du serveur de stockage
+- Clé secrète : Clé secrète du serveur de stockage
+
+`shelfgate <https://github.com/codelibs/shelfgate>`__ est un serveur de stockage compatible
+S3 qui conserve les objets sous forme de fichiers ordinaires. Avec Docker,
+``compose-shelfgate.yaml`` le démarre avec |Fess|, ces éléments étant déjà configurés.
+Voir :doc:`../install/install-docker`.
 
 
 Affichage

@@ -473,8 +473,8 @@ The ``docker-fess`` repository also includes Compose files and directories for o
      - Purpose
    * - ``compose-dashboards3.yaml``
      - Adds OpenSearch Dashboards (port 5601, for data visualization)
-   * - ``compose-minio.yaml``
-     - Adds MinIO (object storage) and uses it as the storage destination for |Fess|'s storage feature
+   * - ``compose-shelfgate.yaml``
+     - Adds `shelfgate <https://github.com/codelibs/shelfgate>`__ (object storage) and uses it as the storage destination for |Fess|'s storage feature. Set the environment variable ``SHELFGATE_SECRET_KEY`` to a secret key of at least 8 characters before starting. The ``v15.10.0`` tag does not contain it; put `the file from the main branch <https://github.com/codelibs/docker-fess/blob/main/compose/compose-shelfgate.yaml>`__ in the same directory as ``compose.yaml``
    * - ``vanilla/``
      - A configuration that combines |Fess| with a plain OpenSearch that does not include the CodeLibs plugins (``SEARCH_ENGINE_TYPE=vanilla``, which requires a |Fess| 15.9 or later image; use ``cloud`` with older images). Some features, such as dictionary management, are unavailable (see :doc:`../config/search-engine-type`)
    * - ``snapshot/``

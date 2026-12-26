@@ -1251,7 +1251,7 @@ elle aussi un avertissement et affiche l'échec comme une erreur nommant le plug
 là où elle n'affichait auparavant qu'une liste de fichiers vide.
 
 Rien à faire si vous n'utilisez pas Google Cloud Storage. Amazon S3 et les stockages
-compatibles S3 tels que MinIO sont passés dans un plugin de la même manière ; voir la section
+compatibles S3 sont passés dans un plugin de la même manière ; voir la section
 suivante.
 
 Amazon S3 passe dans un plugin
@@ -1274,7 +1274,7 @@ l'installation du plugin, même si vous n'avez jamais indiqué ``s3`` vous-même
 ``storage.*`` sont conservées, car elles se trouvent dans ``WEB-INF/conf/system.properties``,
 et un ``crawler.file.protocols`` existant n'est pas non plus remplacé par la mise à niveau.
 
-Rien à faire si vous n'utilisez pas Amazon S3 ni un stockage compatible S3 tel que MinIO.
+Rien à faire si vous n'utilisez pas Amazon S3 ni un stockage compatible S3.
 
 L'authentification SSO passe dans des plugins
 ---------------------------------------------

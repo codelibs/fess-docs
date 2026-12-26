@@ -1480,7 +1480,7 @@ read as a local file path. The storage page logs a warning as well and shows the
 error naming the plugin to install, where before it rendered an empty file list.
 
 Nothing is needed if you do not use Google Cloud Storage. Amazon S3 and S3-compatible
-storage such as MinIO moved to a plugin in the same way; see the next section.
+storage moved to a plugin in the same way; see the next section.
 
 Amazon S3 Moved to a Plugin
 ---------------------------
@@ -1500,7 +1500,7 @@ does not work until the plugin is installed even if you never named ``s3`` yours
 ``storage.*`` values are kept, because they live in ``WEB-INF/conf/system.properties``, and an
 existing ``crawler.file.protocols`` is not replaced by the upgrade either.
 
-Nothing is needed if you do not use Amazon S3 or S3-compatible storage such as MinIO.
+Nothing is needed if you do not use Amazon S3 or S3-compatible storage.
 
 SSO Authentication Moved to Plugins
 -----------------------------------

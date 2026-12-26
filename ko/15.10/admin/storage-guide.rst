@@ -5,7 +5,7 @@
 개요
 ====
 
-스토리지 페이지에서는 Amazon S3 호환 객체 스토리지인 MinIO의 파일을 관리할 수 있습니다.
+스토리지 페이지에서는 Amazon S3, Google Cloud Storage, S3 호환 스토리지(shelfgate 등)의 파일을 관리할 수 있습니다.
 
 관리 방법
 ======
