@@ -104,7 +104,7 @@ RPM / DEB 包请运行 ``/usr/share/fess/bin/fess-setup init``。命令会生成
 
        SEARCH_ENGINE_HTTP_URL=https://opensearch:9200
 
-   Windows ZIP 版不读取此变量。请删除 ``bin\fess.in.bat`` 中以下行的 ``REM``\ （如果 Fess 已注册为 Windows 服务，请重新注册服务）::
+   Windows ZIP 版不读取此变量。请删除 ``bin\fess.in.bat`` 中以下行的 ``REM``\ （如果 |Fess| 已注册为 Windows 服务，请重新注册服务）::
 
        set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.search_engine.http_address=https://opensearch:9200
 
@@ -149,7 +149,7 @@ Nginx 配置示例::
 
     session.cookie.secure=true
 
-**方法 2: 在 Fess 自身配置 HTTPS**
+**方法 2: 在** |Fess| **自身配置 HTTPS**
 
 在 ``tomcat_config.properties`` 中添加以下内容::
 
@@ -323,7 +323,7 @@ Nginx 访问限制示例::
 最小权限原则
 ------------
 
-- 不要以 root 用户运行 Fess 和 OpenSearch
+- 不要以 root 用户运行 |Fess| 和 OpenSearch
 - 使用专用用户账号运行
 - 授予最小必要的文件系统权限
 

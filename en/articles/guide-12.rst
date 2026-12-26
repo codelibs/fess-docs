@@ -7,12 +7,12 @@ Introduction
 
 The product master lives in an internal database, the customer list in a CSV file that the core business system writes out every night, and the records of opportunities and inquiries in Salesforce.
 Business data like this can often be found only through the screens of each system.
-With the Fess data store plugins, you can import this data record by record and search it from the same search page as the documents on your file servers and internal sites.
+With the |Fess| data store plugins, you can import this data record by record and search it from the same search page as the documents on your file servers and internal sites.
 
 This article explains how to configure the import of each of the three sources, and how to narrow results by source, schedule the runs and check the results.
 The steps common to all data stores, such as installing plugins, writing the handler name, parameters and script, and creating jobs, are covered in :doc:`datastore-basics`.
 Read that article before continuing.
-The settings in this article are based on Fess 15.10 and version 15.10.0 of each plugin.
+The settings in this article are based on |Fess| 15.10 and version 15.10.0 of each plugin.
 
 What We Will Build
 ==================
@@ -38,19 +38,19 @@ What We Will Build
      - ``SalesforceDataStore``
      - A connected app, and a key pair for signing the JWT
 
-If you run Fess with Docker, list the three plugins, separated by spaces, in the ``environment`` of ``fess01`` in ``compose.yaml``.
+If you run |Fess| with Docker, list the three plugins, separated by spaces, in the ``environment`` of ``fess01`` in ``compose.yaml``.
 
 .. code-block:: yaml
 
     environment:
       - "FESS_PLUGINS=fess-ds-db:15.10.0 fess-ds-csv:15.10.0 fess-ds-salesforce:15.10.0"
 
-If you install them from the admin console or with ``fess-setup``, you need to restart Fess.
+If you install them from the admin console or with ``fess-setup``, you need to restart |Fess|.
 
 Decide First: Who Can See the Results
 =====================================
 
-None of the three plugins carries the access rights (ACLs) of the original system over into Fess.
+None of the three plugins carries the access rights (ACLs) of the original system over into |Fess|.
 The roles of the imported documents are determined solely by the value of the "Permissions" field in the data store configuration.
 This field contains ``{role}guest`` from the start, so as it is, even users who are not logged in can search the data.
 
@@ -67,15 +67,15 @@ Placing the JDBC Driver
 
 ``fess-ds-db`` does not include any JDBC driver.
 Obtain the driver jar file that matches your database (``postgresql-<version>.jar`` for PostgreSQL, ``mysql-connector-j-<version>.jar`` for MySQL) and put it on the crawler's class path.
-Data store crawling runs in a crawler process separate from Fess itself, and its class path includes the jars in the following two directories.
+Data store crawling runs in a crawler process separate from |Fess| itself, and its class path includes the jars in the following two directories.
 
 - ``app/WEB-INF/lib/``
 - ``app/WEB-INF/env/crawler/lib/``
 
-With the ZIP package they are under the directory where you extracted Fess; with RPM / DEB they are under ``/usr/share/fess/``.
-After placing the file, restart Fess.
+With the ZIP package they are under the directory where you extracted |Fess|; with RPM / DEB they are under ``/usr/share/fess/``.
+After placing the file, restart |Fess|.
 
-In the Docker image, too, Fess is located in ``/usr/share/fess/``.
+In the Docker image, too, |Fess| is located in ``/usr/share/fess/``.
 A jar copied into the container disappears when the container is recreated, so mount just the single jar file into ``fess01`` in ``compose.yaml``.
 
 .. code-block:: yaml
@@ -120,7 +120,7 @@ If you build the link URL and the body inside the SQL, the script only needs to 
 ``concat_ws`` skips NULL columns when concatenating, so the body does not become NULL even for products with an empty description.
 In MySQL, ``CONCAT_WS`` behaves the same way, but ``CONCAT`` returns NULL for the whole result if any argument is NULL.
 
-If you run Fess with Docker, ``localhost`` in ``url`` refers to the Fess container itself, not to the database server.
+If you run |Fess| with Docker, ``localhost`` in ``url`` refers to the |Fess| container itself, not to the database server.
 Write the host name or IP address of the database.
 
 Mapping Column Names to the Script
@@ -155,7 +155,7 @@ The encoding is MS932 (the Windows variant of Shift_JIS), and the first row hold
 Where to Put the Files
 ----------------------
 
-Write the CSV files to a path that can be read from the server where the Fess crawler runs.
+Write the CSV files to a path that can be read from the server where the |Fess| crawler runs.
 With Docker, mount the output directory into ``fess01`` read-only.
 
 .. code-block:: yaml
@@ -212,7 +212,7 @@ The username-password OAuth flow used by ``oauth_password`` may be disabled, dep
 
 Salesforce's screens and names may change, so also check the description of the JWT bearer flow in the Salesforce help for details.
 
-Fess can import only the records and fields that the user used for crawling can read.
+|Fess| can import only the records and fields that the user used for crawling can read.
 If you specify a field that user cannot read in ``contents`` (described below), retrieval of that object fails.
 
 Parameters and Script

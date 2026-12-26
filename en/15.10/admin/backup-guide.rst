@@ -27,12 +27,12 @@ To download your configuration, click the index name.
 fess_config.bulk
 ::::::::::::::::
 
-fess_config.bulk contains configuration information for Fess.
+fess_config.bulk contains configuration information for |Fess|.
 
 fess_basic_config.bulk
 ::::::::::::::::::::::
 
-fess_basic_config.bulk contains Fess configuration information excluding crawl information, failure URLs, job logs, the thumbnail queue, user tags, and similar data.
+fess_basic_config.bulk contains |Fess| configuration information excluding crawl information, failure URLs, job logs, the thumbnail queue, user tags, and similar data.
 
 fess_user.bulk
 ::::::::::::::

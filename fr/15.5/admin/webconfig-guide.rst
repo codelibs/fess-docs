@@ -137,7 +137,7 @@ Pour créer une configuration de crawl Web qui crawle les pages sous https://fes
    * - Élément de configuration
      - Valeur de configuration
    * - Nom
-     - Fess
+     - |Fess|
    * - URL
      - https://fess.codelibs.org/
    * - URL à crawler
@@ -148,7 +148,7 @@ Les autres valeurs de configuration utilisent les valeurs par défaut.
 Crawl Web de site avec authentification Web
 -------------------------------------------
 
-Fess prend en charge le crawl pour l'authentification BASIC, DIGEST et NTLM.
+|Fess| prend en charge le crawl pour l'authentification BASIC, DIGEST et NTLM.
 Pour plus de détails sur l'authentification Web, consultez la page d'authentification Web.
 
 Redmine

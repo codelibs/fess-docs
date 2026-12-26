@@ -20,7 +20,7 @@ Au lieu de réfléchir à des mots-clés, vous pouvez poser des questions comme 
 
 Exemples :
 
-- "Comment installer Fess ?"
+- "Comment installer |Fess| ?"
 - "Comment crawler des fichiers ?"
 - "Que faire si les résultats de recherche ne s'affichent pas ?"
 
@@ -105,7 +105,7 @@ Les questions spécifiques obtiennent de meilleures réponses que les questions 
    * - Question vague
      - Question spécifique
    * - Comment configurer ?
-     - Comment modifier les paramètres mémoire de Fess ?
+     - Comment modifier les paramètres mémoire de |Fess| ?
    * - Il y a une erreur
      - J'obtiens une erreur "index non trouvé" lors de la recherche
    * - À propos du crawl
@@ -118,15 +118,15 @@ Inclure la situation ou l'objectif permet d'obtenir des réponses plus appropri�
 
 Bons exemples :
 
-- "J'utilise Fess dans un environnement Docker. Comment changer l'emplacement de sauvegarde des logs ?"
-- "C'est ma première utilisation de Fess. Par quoi dois-je commencer ?"
+- "J'utilise |Fess| dans un environnement Docker. Comment changer l'emplacement de sauvegarde des logs ?"
+- "C'est ma première utilisation de |Fess|. Par quoi dois-je commencer ?"
 
 Poser des questions par étapes
 ----------------
 
 Les problèmes complexes deviennent plus faciles à comprendre en posant des questions par étapes.
 
-1. "Puis-je crawler des partages de fichiers avec Fess ?"
+1. "Puis-je crawler des partages de fichiers avec |Fess| ?"
 2. "Comment me connecter via le protocole SMB ?"
 3. "Que faire pour les dossiers partagés nécessitant une authentification ?"
 

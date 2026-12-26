@@ -7,9 +7,9 @@
 
 일본어 회의록, 영어 기술 사양서, 중국어 시장 보고서가 같은 파일 서버나 사내 사이트에 함께 있으면 "영어 문서는 찾아지는데 일본어 활용형으로는 걸리지 않는다", "중국어 문서만 찾고 싶다", "영어로 쓰인 자료를 일본어 단어로 찾고 싶다"와 같은 목소리가 나옵니다.
 
-Fess는 특별한 설정 없이도 어떤 언어의 문서든 검색할 수 있습니다.
+|Fess|\ 는 특별한 설정 없이도 어떤 언어의 문서든 검색할 수 있습니다.
 다만 어떤 언어의 분석이 어디에서 작동하는지 모른 채 사전에 항목을 추가해도 결과는 달라지지 않습니다.
-이 글에서는 Fess 15.10이 다국어 문서를 어떻게 인덱싱하고 검색하는지를 설정 파일의 실제 값을 바탕으로 설명합니다.
+이 글에서는 |Fess| 15.10이 다국어 문서를 어떻게 인덱싱하고 검색하는지를 설정 파일의 실제 값을 바탕으로 설명합니다.
 그런 다음 다음과 같은 작업을 할 수 있게 합니다.
 
 - 문서마다 판정된 언어를 확인하고, ``lang:``\ 으로 언어를 좁혀 검색한다
@@ -22,8 +22,8 @@ Fess는 특별한 설정 없이도 어떤 언어의 문서든 검색할 수 있�
 인덱스의 구조: 공통 필드와 언어별 필드
 ======================================
 
-Fess의 인덱스에는 본문과 제목이 두 가지 형태로 들어갑니다.
-정의는 Fess에 포함된 ``fess_indices/fess.json``\ (애널라이저)과 ``fess_indices/fess/doc.json``\ (매핑)에 있습니다.
+|Fess|\ 의 인덱스에는 본문과 제목이 두 가지 형태로 들어갑니다.
+정의는 |Fess|\ 에 포함된 ``fess_indices/fess.json``\ (애널라이저)과 ``fess_indices/fess/doc.json``\ (매핑)에 있습니다.
 
 .. list-table::
    :header-rows: 1
@@ -153,7 +153,7 @@ API에서는 ``q``\ 에 같은 식을 쓰거나 ``fields.lang=en``\ 을 붙입�
 - 한자가 많고 가나가 적은 짧은 일본어 문서는 ``zh-cn`` 등으로 판정될 수 있습니다
 
 모든 HTML 또는 모든 파일을 하나의 언어로 취급하는 설정도 있습니다.
-``crawler.document.html.default.lang``\ 과 ``crawler.document.file.default.lang``\ 에 값을 넣으면 ``<html lang>``\ 도 자동 판정도 사용하지 않고, Fess 전체의 크롤링에서 그 언어로 고정됩니다.
+``crawler.document.html.default.lang``\ 과 ``crawler.document.file.default.lang``\ 에 값을 넣으면 ``<html lang>``\ 도 자동 판정도 사용하지 않고, |Fess| 전체의 크롤링에서 그 언어로 고정됩니다.
 문서의 언어가 섞여 있는 환경에서는 비워 두십시오.
 
 검색 언어 정하기: ``query.default.languages``
@@ -172,7 +172,7 @@ API에서는 ``q``\ 에 같은 식을 쓰거나 ``fields.lang=en``\ 을 붙입�
 그 대신 "우선 언어"로 특정 언어를 상위로 끌어올리는 조작은 효과가 없어집니다.
 일본어 문서가 중심이라면 ``query.default.languages=ja``\ 처럼 한 언어만 지정하는 방법도 있습니다.
 
-설정은 ``fess_config.properties``\ 에 쓰고 Fess를 재시작합니다.
+설정은 ``fess_config.properties``\ 에 쓰고 |Fess|\ 를 재시작합니다.
 파일 위치는 ZIP 버전에서는 ``app/WEB-INF/classes/fess_config.properties``, RPM/DEB 버전에서는 ``/etc/fess/fess_config.properties``\ 입니다.
 Docker에서는 ``compose.yaml``\ 의 ``fess01``\ 의 ``environment``\ 에 JVM 옵션으로 추가하고 컨테이너를 다시 만듭니다.
 

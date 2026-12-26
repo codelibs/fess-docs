@@ -190,7 +190,7 @@ Eclipse には以下のプラグインがデフォルトで含まれています
 1. Eclipse を起動
 2. ``File`` > ``Import`` を選択
 3. ``Maven`` > ``Existing Maven Projects`` を選択
-4. Fess のソースコードディレクトリを指定
+4. |Fess| のソースコードディレクトリを指定
 5. ``Finish`` をクリック
 
 実行構成の設定
@@ -200,7 +200,7 @@ Eclipse には以下のプラグインがデフォルトで含まれています
 2. ``Java Application`` を右クリックして ``New Configuration`` を選択
 3. 以下を設定：
 
-   - **Name**: Fess Boot
+   - **Name**: |Fess| Boot
    - **Project**: fess
    - **Main class**: ``org.codelibs.fess.FessBoot``
 
@@ -223,7 +223,7 @@ IntelliJ IDEA のインストール
 
 1. IntelliJ IDEA を起動
 2. ``Open`` を選択
-3. Fess のソースコードディレクトリの ``pom.xml`` を選択
+3. |Fess| のソースコードディレクトリの ``pom.xml`` を選択
 4. ``Open as Project`` をクリック
 5. Maven プロジェクトとして自動的にインポートされます
 
@@ -234,7 +234,7 @@ IntelliJ IDEA のインストール
 2. ``+`` ボタンをクリックして ``Application`` を選択
 3. 以下を設定：
 
-   - **Name**: Fess Boot
+   - **Name**: |Fess| Boot
    - **Module**: fess
    - **Main class**: ``org.codelibs.fess.FessBoot``
    - **JRE**: Java 21
@@ -265,7 +265,7 @@ VS Code のインストール
 
 1. VS Code を起動
 2. ``File`` > ``Open Folder`` を選択
-3. Fess のソースコードディレクトリを選択
+3. |Fess| のソースコードディレクトリを選択
 
 ソースコードの取得
 ==============
@@ -289,7 +289,7 @@ SSH を使用する場合：
 
 .. tip::
 
-   フォークして開発する場合は、まず GitHub で Fess リポジトリをフォークし、
+   フォークして開発する場合は、まず GitHub で |Fess| リポジトリをフォークし、
    フォークしたリポジトリをクローンします：
 
    .. code-block:: bash
@@ -304,7 +304,7 @@ SSH を使用する場合：
 OpenSearch プラグインのダウンロード
 ---------------------------------
 
-Fess の実行には、OpenSearch 用のプラグインが必要です。
+|Fess| の実行には、OpenSearch 用のプラグインが必要です。
 以下のコマンドでダウンロードします：
 
 .. code-block:: bash
@@ -341,8 +341,8 @@ Fess の実行には、OpenSearch 用のプラグインが必要です。
     [INFO] Total time: xx:xx min
     [INFO] Finished at: 2024-xx-xxTxx:xx:xx+09:00
 
-Fess の実行
-==========
+|Fess| の実行
+=============
 
 コマンドラインからの実行
 --------------------
@@ -384,7 +384,7 @@ VS Code の場合
 起動の確認
 --------
 
-Fess の起動には 1〜2 分かかります。
+|Fess| の起動には 1〜2 分かかります。
 起動が完了すると、ブラウザーで以下にアクセスして動作を確認できます：
 
 - **検索画面**: http://localhost:8080/
@@ -438,7 +438,7 @@ VS Code の場合
 リモートデバッグ
 --------------
 
-コマンドラインから起動した Fess にデバッガーを接続することもできます。
+コマンドラインから起動した |Fess| にデバッガーを接続することもできます。
 
 ``bin/fess.in.sh`` の ``FESS_JAVA_OPTS`` に以下を追加して起動：
 

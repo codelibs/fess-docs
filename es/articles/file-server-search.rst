@@ -10,8 +10,8 @@ La búsqueda de Windows solo funciona dentro de una única carpeta compartida, p
 La búsqueda de texto completo integrada en un NAS tampoco funciona entre distintos dispositivos.
 
 Una forma de resolver este problema es instalar un servidor de búsqueda de texto completo dedicado a los servidores de archivos.
-Esta página resume los puntos que conviene comprobar antes de adoptar Fess, un servidor de búsqueda de texto completo de código abierto, para buscar en servidores de archivos.
-El contenido corresponde a Fess 15.10.
+Esta página resume los puntos que conviene comprobar antes de adoptar |Fess|, un servidor de búsqueda de texto completo de código abierto, para buscar en servidores de archivos.
+El contenido corresponde a |Fess| 15.10.
 
 Público objetivo
 ================
@@ -20,12 +20,12 @@ Público objetivo
 - Quienes están considerando la búsqueda de texto completo y quieren saber si es posible con código abierto
 - Quienes quieren introducir la búsqueda sin romper los permisos de acceso existentes
 
-Fess se publica bajo la Apache License 2.0 y puede utilizarse sin costes de licencia.
+|Fess| se publica bajo la Apache License 2.0 y puede utilizarse sin costes de licencia.
 
 Dónde pueden estar los archivos que se buscan
 =============================================
 
-El rastreo de archivos de Fess admite los siguientes protocolos.
+El rastreo de archivos de |Fess| admite los siguientes protocolos.
 En la consola de administración, vaya a [Rastreador] > [Sistema de archivos] e indique en "Rutas" la ubicación donde empieza el rastreo.
 
 .. list-table:: Protocolos admitidos
@@ -37,7 +37,7 @@ En la consola de administración, vaya a [Rastreador] > [Sistema de archivos] e 
      - Uso principal
    * - ``file``
      - ``file:/home/share/documents/``
-     - Directorios del servidor donde se ejecuta Fess, incluidos los volúmenes NAS montados
+     - Directorios del servidor donde se ejecuta |Fess|, incluidos los volúmenes NAS montados
    * - ``smb``
      - ``smb://fileserver.example.com/share/``
      - Recursos compartidos de Windows y NAS que comparten archivos mediante SMB
@@ -54,12 +54,12 @@ En la consola de administración, vaya a [Rastreador] > [Sistema de archivos] e 
      - ``gcs://bucket-name/prefix/``
      - Google Cloud Storage (requiere el plugin ``fess-storage-gcs``)
 
-Los protocolos que gestiona el propio Fess se determinan con el ajuste ``crawler.file.protocols``, cuyo valor predeterminado en 15.10 es ``file,smb,smb1,ftp``.
-En 15.9, ``s3`` y ``gcs`` se separaron del propio Fess y pasaron a ser plugins.
-La imagen de Docker incluye ambos plugins; en un Fess instalado desde el ZIP o los paquetes RPM/DEB, instálelos desde [Sistema] > [Plugin] y reinicie Fess antes de usarlos.
+Los protocolos que gestiona el propio |Fess| se determinan con el ajuste ``crawler.file.protocols``, cuyo valor predeterminado en 15.10 es ``file,smb,smb1,ftp``.
+En 15.9, ``s3`` y ``gcs`` se separaron del propio |Fess| y pasaron a ser plugins.
+La imagen de Docker incluye ambos plugins; en un |Fess| instalado desde el ZIP o los paquetes RPM/DEB, instálelos desde [Sistema] > [Plugin] y reinicie |Fess| antes de usarlos.
 
 Para buscar en recursos compartidos de Windows, use ``smb``.
-Salvo que configure otra cosa en Fess, ``smb`` negocia con el servidor la versión de conexión dentro del rango de SMB1 a SMB 3.1.1.
+Salvo que configure otra cosa en |Fess|, ``smb`` negocia con el servidor la versión de conexión dentro del rango de SMB1 a SMB 3.1.1.
 ``smb1`` se conecta mediante otra implementación (el antiguo jcifs) y no es una opción para instalaciones nuevas.
 
 Conservar los permisos de acceso existentes
@@ -68,16 +68,16 @@ Conservar los permisos de acceso existentes
 Al introducir la búsqueda en los servidores de archivos, la mayor preocupación es que "aparezcan en los resultados documentos que no deberían verse".
 Si las carpetas compartidas de recursos humanos o de contabilidad aparecen en los resultados de búsqueda de todos los empleados, el propio sistema de búsqueda deja de ser utilizable.
 
-Fess resuelve esto incorporando a la búsqueda los permisos de acceso del servidor de archivos.
+|Fess| resuelve esto incorporando a la búsqueda los permisos de acceso del servidor de archivos.
 Sin embargo, una configuración de rastreo recién creada todavía no filtra los resultados según los permisos. Revise sin falta el mecanismo siguiente y la próxima sección, "Eliminar {role}guest de los permisos".
 
 Cómo funciona
 -------------
 
-1. Durante el rastreo, Fess lee la ACL (lista de control de acceso) de cada archivo
+1. Durante el rastreo, |Fess| lee la ACL (lista de control de acceso) de cada archivo
 2. Las cuentas y grupos a los que se permite leer el archivo, y las cuentas y grupos a los que se les deniega, se registran como "roles" del documento en el campo ``role``
 3. Los valores escritos en "Permisos" de la configuración de rastreo se añaden al mismo campo ``role``
-4. Al buscar, Fess los compara con los roles del usuario que ha iniciado sesión y devuelve solo los documentos para los que tiene permiso
+4. Al buscar, |Fess| los compara con los roles del usuario que ha iniciado sesión y devuelve solo los documentos para los que tiene permiso
 
 En el campo ``role``, los usuarios se registran con ``1`` y los grupos con ``2`` delante del nombre (por ejemplo, ``1taro`` y ``2sales``).
 A las entradas de denegación se les antepone además ``D`` (por ejemplo, ``D2contractors``).
@@ -126,7 +126,7 @@ Los usuarios que tienen el rol ``guest``, como el usuario integrado ``admin``, s
 
 .. note::
 
-   Con Docker, la configuración guardada en [Sistema] > [General], incluido "Requiere inicio de sesión", se pierde al volver a crear el contenedor de Fess.
+   Con Docker, la configuración guardada en [Sistema] > [General], incluido "Requiere inicio de sesión", se pierde al volver a crear el contenedor de |Fess|.
    Haga una copia de seguridad y restáurela como se describe en :doc:`guide-15`.
    Para mantener activado **Requiere inicio de sesión**, añada ``FESS_SYSTEM_LOGIN_REQUIRED=true`` en ``environment`` de ``fess01``.
 
@@ -134,10 +134,10 @@ Hacer coincidir los nombres del lado del inicio de sesión
 ---------------------------------------------------------
 
 Para que este mecanismo funcione de principio a fin, los usuarios que buscan también deben tener los mismos roles.
-En el documento consta "los miembros de este grupo pueden leerlo", así que la comparación no es posible si el usuario que busca no puede indicar a Fess a qué grupos pertenece.
+En el documento consta "los miembros de este grupo pueden leerlo", así que la comparación no es posible si el usuario que busca no puede indicar a |Fess| a qué grupos pertenece.
 
 Por ello, la búsqueda que respeta los permisos requiere la integración con Active Directory o LDAP.
-La configuración consiste en usar para iniciar sesión en Fess el mismo directorio que utilizan los servidores de archivos para la autenticación.
+La configuración consiste en usar para iniciar sesión en |Fess| el mismo directorio que utilizan los servidores de archivos para la autenticación.
 LDAP se configura en [Sistema] > [General].
 El procedimiento y el planteamiento de los roles se explican en :doc:`guide-05`.
 
@@ -160,7 +160,7 @@ Notas por protocolo
 ``file``
    Si el sistema de archivos no proporciona ACL (como ocurre en los sistemas de archivos habituales de Linux), solo se registran dos roles: el usuario y el grupo propietarios.
    El permiso de lectura concedido a "otros" no se convierte en un rol.
-   Si monta un NAS en el servidor de Fess y lo rastrea con ``file``, se registra el propietario visible en el punto de montaje, no las ACL del NAS.
+   Si monta un NAS en el servidor de |Fess| y lo rastrea con ``file``, se registra el propietario visible en el punto de montaje, no las ACL del NAS.
    Los servidores de archivos en los que quiera filtrar por ACL, rastréelos directamente con ``smb`` sin montarlos.
 
 ``ftp``
@@ -169,7 +169,7 @@ Notas por protocolo
 Qué formatos de archivo se leen hasta su contenido
 ==================================================
 
-Fess utiliza Apache Tika para extraer el texto del contenido de los archivos.
+|Fess| utiliza Apache Tika para extraer el texto del contenido de los archivos.
 Como se puede buscar en el texto y no solo en el nombre del archivo, es posible encontrar incluso "documentos cuyo título no se recuerda".
 
 Los principales formatos admitidos son los siguientes.
@@ -184,7 +184,7 @@ Los principales formatos admitidos son los siguientes.
 Para ver la lista completa, consulte `Archivos objetivo de búsqueda <https://fess.codelibs.org/es/supported-files.html>`__.
 
 Los archivos que no contienen texto, como los PDF de imagen y los documentos escaneados, no permiten buscar en su contenido tal cual.
-En Fess 15.10 se puede habilitar el OCR con Tesseract, que lee el texto de archivos de imagen, de imágenes incrustadas en documentos de Office y de PDF que no contienen texto.
+En |Fess| 15.10 se puede habilitar el OCR con Tesseract, que lee el texto de archivos de imagen, de imágenes incrustadas en documentos de Office y de PDF que no contienen texto.
 El OCR está deshabilitado de forma predeterminada.
 Instale ``tesseract`` en el host donde se ejecuta el rastreador y establezca ``crawler.document.ocr.enabled=true``.
 Los PDF en los que solo algunas páginas son imágenes escaneadas no están cubiertos.
@@ -194,8 +194,8 @@ Como el OCR alarga el tiempo de rastreo, se recomienda comprobar primero cuánto
 Arquitectura y escala
 =====================
 
-Fess utiliza OpenSearch para almacenar el índice de búsqueda.
-A pequeña escala, Fess y OpenSearch pueden funcionar juntos en el mismo servidor; cuando aumenten los archivos objetivo, puede separar OpenSearch en un clúster.
+|Fess| utiliza OpenSearch para almacenar el índice de búsqueda.
+A pequeña escala, |Fess| y OpenSearch pueden funcionar juntos en el mismo servidor; cuando aumenten los archivos objetivo, puede separar OpenSearch en un clúster.
 
 Al estimar la escala, la estimación será más precisa si, además del número de archivos, comprueba lo siguiente.
 
@@ -210,7 +210,7 @@ En carpetas con muchos documentos grandes, decida antes de la implantación si v
 Para saber cómo configurarlos, consulte la sección sobre la configuración del tamaño de archivo en `Configuración del rastreador <https://fess.codelibs.org/es/stable/config/crawler-basic.html>`__.
 
 También hay que prestar atención al intervalo de rastreo.
-Fess elimina del índice los documentos que no se han actualizado mediante un rastreo durante un determinado número de días.
+|Fess| elimina del índice los documentos que no se han actualizado mediante un rastreo durante un determinado número de días.
 Ese número de días es "Eliminar documentos anteriores" en [Sistema] > [General], y su valor predeterminado es 3 días.
 El trabajo predeterminado "Default Crawler" se ejecuta a diario, por lo que no hay problema; pero si lo reduce, por ejemplo, a una vez por semana, haga que este número de días sea mayor que el intervalo de ejecución.
 
@@ -224,7 +224,7 @@ Al comparar herramientas de búsqueda para servidores de archivos, la elección 
    :widths: 30 70
 
    * - Punto que comprobar
-     - En el caso de Fess
+     - En el caso de |Fess|
    * - ¿Puede buscar en varios servidores y NAS a la vez?
      - Registrando varias configuraciones de rastreo, puede buscar en todos ellos desde un único cuadro de búsqueda
    * - ¿Puede buscar en el contenido de los archivos?
@@ -239,7 +239,7 @@ Al comparar herramientas de búsqueda para servidores de archivos, la elección 
 Pasos de la implantación
 ========================
 
-1. **Ponerlo en marcha** — Inicie Fess siguiendo la `Guía de configuración rápida <https://fess.codelibs.org/es/quick-start.html>`__ o :doc:`guide-02`
+1. **Ponerlo en marcha** — Inicie |Fess| siguiendo la `Guía de configuración rápida <https://fess.codelibs.org/es/quick-start.html>`__ o :doc:`guide-02`
 2. **Crear una configuración de rastreo** — En [Rastreador] > [Sistema de archivos], registre un nombre y las rutas. Si va a filtrar por ACL, elimine ``{role}guest`` de "Permisos" antes de guardar
 3. **Configurar las credenciales** — Registre la cuenta para acceder a las carpetas compartidas en [Rastreador] > [Autenticación de archivos] y seleccione la configuración del paso 2 en "Configuración de rastreo de archivos"
 4. **Comprobar los permisos de la cuenta de rastreo** — En el servidor de archivos, compruebe que la cuenta puede leer tanto el contenido como los permisos de acceso de las carpetas objetivo
@@ -268,7 +268,7 @@ Si en el paso 3 los nombres del campo ``role`` no coinciden con los del lado de 
 Resumen
 =======
 
-- Fess es un servidor de búsqueda de código abierto que permite la búsqueda de texto completo en servidores de archivos (SMB, FTP, local). S3 y GCS se admiten mediante plugins
+- |Fess| es un servidor de búsqueda de código abierto que permite la búsqueda de texto completo en servidores de archivos (SMB, FTP, local). S3 y GCS se admiten mediante plugins
 - En los archivos rastreados mediante SMB, los permisos de acceso registrados en las ACL se usan para filtrar los resultados de búsqueda. La lectura de las ACL está habilitada de forma predeterminada
 - Si no elimina ``{role}guest`` de "Permisos" en la configuración de rastreo, los usuarios que no han iniciado sesión verán todos los documentos
 - La búsqueda que respeta los permisos requiere la integración con Active Directory o LDAP y que los nombres coincidan en ambos lados
@@ -280,9 +280,9 @@ Artículos recomendados
 
 - Pasos para buscar a la vez en varios servidores de archivos y sitios web internos: :doc:`guide-04`
 - Diseño del filtrado de resultados con roles y grupos: :doc:`guide-05`
-- Probar Fess en local con Docker: :doc:`guide-02`
-- Qué más puede rastrear Fess: :doc:`connectors`
-- Ejecutar Fess sin acceso a Internet: :doc:`self-hosted-offline-search`
+- Probar |Fess| en local con Docker: :doc:`guide-02`
+- Qué más puede rastrear |Fess|: :doc:`connectors`
+- Ejecutar |Fess| sin acceso a Internet: :doc:`self-hosted-offline-search`
 
 Referencias
 ===========

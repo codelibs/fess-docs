@@ -5,7 +5,7 @@ Digging into Search Logs with OpenSearch Dashboards
 Introduction
 ============
 
-In Fess 15.10, [System Info] > [Search Log] in the admin console shows the zero-hit rate, the click-through rate, the distribution of click positions, response times, search counts by day of week and hour, and search counts by role and group.
+In |Fess| 15.10, [System Info] > [Search Log] in the admin console shows the zero-hit rate, the click-through rate, the distribution of click positions, response times, search counts by day of week and hour, and search counts by role and group.
 Each table can be downloaded as CSV.
 The workflow of finding problematic search terms and fixing them with synonyms or Key Match is described in :doc:`guide-08`.
 
@@ -17,17 +17,17 @@ On the other hand, this screen cannot produce aggregations like the following:
 - A dashboard of charts sliced the way you choose
 
 Search logs and click logs are stored in OpenSearch indices, so you can aggregate them directly in OpenSearch Dashboards.
-This article starts OpenSearch Dashboards with the docker-fess Compose files, imports the dashboard bundled with Fess, checks the log fields, and then builds the four aggregations listed above.
+This article starts OpenSearch Dashboards with the docker-fess Compose files, imports the dashboard bundled with |Fess|, checks the log fields, and then builds the four aggregations listed above.
 
 Before You Start: Restricting Access
 ====================================
 
 In docker-fess, OpenSearch Dashboards runs without the security plugin, just like OpenSearch itself.
 Anyone who can reach port 5601 can read every field of the search logs (user IDs, IP addresses and so on) without logging in.
-On top of that, from Dev Tools they can modify or delete any index, including the Fess indices for users and settings.
+On top of that, from Dev Tools they can modify or delete any index, including the |Fess| indices for users and settings.
 
 For this reason, make port 5601 (and 9200) reachable only from administrators' machines.
-If you want to show search log statistics to people other than administrators, do not expose OpenSearch Dashboards; instead, create a role named ``admin-searchlog-view`` under [User] > [Role] in Fess and assign it to those people.
+If you want to show search log statistics to people other than administrators, do not expose OpenSearch Dashboards; instead, create a role named ``admin-searchlog-view`` under [User] > [Role] in |Fess| and assign it to those people.
 This role can view [System Info] > [Search Log] but cannot delete logs.
 
 Starting OpenSearch Dashboards
@@ -60,7 +60,7 @@ Saved objects such as dashboards are stored in the ``.kibana`` index in OpenSear
 Importing the Bundled Dashboard
 ===============================
 
-Fess ships with a dashboard definition for search logs, ``fess_log.ndjson``.
+|Fess| ships with a dashboard definition for search logs, ``fess_log.ndjson``.
 With Docker, copy it out of the container.
 In the ZIP distribution, it is at ``extension/kibana/fess_log.ndjson`` in the extracted directory.
 
@@ -109,11 +109,11 @@ If fields are added later (for example, when the first search filtered by a labe
 Handling Time
 -------------
 
-Fess stores dates and times in UTC.
+|Fess| stores dates and times in UTC.
 By default, OpenSearch Dashboards displays them in the browser's time zone, and also splits days according to it.
 To view them in a different time zone, change ``dateFormat:tz`` under [Dashboards Management] > [Advanced settings] to your time zone, for example ``Asia/Tokyo``.
 
-The [Search Log] screen in Fess splits days by the server's time zone.
+The [Search Log] screen in |Fess| splits days by the server's time zone.
 docker-fess containers use UTC by default, so when you compare daily figures between the two, they may differ by the offset between the day boundaries.
 
 Log Fields
@@ -161,7 +161,7 @@ The fields most often used in aggregations are as follows.
      - The cookie value that identifies the user, the IP address, the browser, the referrer and the virtual host
 
 The click log (``fess_log.click_log``) is recorded when a link in the search results is opened via ``/go/``.
-However, it is not recorded for requests where the browser has no Fess session (does not send a valid session cookie).
+However, it is not recorded for requests where the browser has no |Fess| session (does not send a valid session cookie).
 
 .. list-table::
    :header-rows: 1
@@ -338,7 +338,7 @@ Troubleshooting
    * - Counts are higher than on the [Search Log] screen
      - Whether ``fess_log*`` is also counting click or chat logs. Whether the access type filter and the time zone used for day boundaries are the same
    * - The number of clicks is low
-     - Links do not go through ``/go/``, "Search Log" under [General] is disabled, or the browser opens ``/go/`` without a Fess session. Also check the prerequisites in :doc:`guide-08`
+     - Links do not go through ``/go/``, "Search Log" under [General] is disabled, or the browser opens ``/go/`` without a |Fess| session. Also check the prerequisites in :doc:`guide-08`
 
 Further Reading
 ===============

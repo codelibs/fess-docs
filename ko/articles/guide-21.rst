@@ -10,11 +10,11 @@
 
 멀티모달 검색 플러그인 ``fess-webapp-multimodal``\ 을 사용하면 "산의 석양"이나 "강아지" 같은 말로, 찍혀 있는 내용이 가까운 이미지를 검색할 수 있습니다.
 이 플러그인은 Experimental 기능인 시맨틱 검색을 사용합니다(`Experimental(실험적) 기능 <https://fess.codelibs.org/ko/stable/config/experimental-features.html>`__).
-이 글에서는 Fess 15.10으로 다음을 진행합니다.
+이 글에서는 |Fess| 15.10으로 다음을 진행합니다.
 
 - 검증용 Docker 환경 ``docker-multimodalsearch``\ 를 15.10 버전으로 기동하고, 이미지를 크롤링하여 검색한다
 - 이미지가 벡터로 검색되었는지를 검색 API 응답으로 확인한다
-- 기존 Fess에 도입할 때 필요한 설정과 막히기 쉬운 부분을 짚어 둔다
+- 기존 |Fess|\ 에 도입할 때 필요한 설정과 막히기 쉬운 부분을 짚어 둔다
 
 할 수 있는 것과 할 수 없는 것
 =============================
@@ -38,7 +38,7 @@
    * - 영어 이외의 검색어(한국어 등)
      - 다국어를 지원하는 CLIP 모델을 사용합니다. ``docker-multimodalsearch``\ 의 기본 모델은 다국어 모델로, README에서는 영어에 한정되지 않는다고 설명합니다(README에서는 일본어를 예로 듭니다)
    * - 텍스트 시맨틱 검색
-     - 같은 Fess에서 함께 사용할 수 없습니다(후술)
+     - 같은 |Fess|\ 에서 함께 사용할 수 없습니다(후술)
 
 OCR은 `OCR(이미지 내 문자 인식) 설정 <https://fess.codelibs.org/ko/stable/config/crawler-ocr.html>`__\ 을 참조하십시오.
 
@@ -48,7 +48,7 @@ OCR은 `OCR(이미지 내 문자 인식) 설정 <https://fess.codelibs.org/ko/st
 CLIP은 텍스트와 이미지를 같은 벡터 공간으로 변환하는 모델입니다.
 "강아지"라는 텍스트의 벡터는 강아지가 찍힌 이미지의 벡터 가까이에 놓이므로, 벡터끼리의 거리로 이미지를 검색할 수 있습니다.
 
-Fess 15.8 이후에는 벡터의 저장과 검색을 Fess 본체가 담당합니다.
+|Fess| 15.8 이후에는 벡터의 저장과 검색을 |Fess| 본체가 담당합니다.
 플러그인이 추가하는 것은 CLIP 서버와 주고받는 부분뿐입니다.
 
 .. list-table::
@@ -79,7 +79,7 @@ docker-multimodalsearch로 시험하기
    * - 서비스
      - 역할
    * - ``fess01``
-     - Fess 본체. 이미지는 ``ghcr.io/codelibs/fess:15.10.0-noble``\ 이며, 기동 시 플러그인 ``fess-webapp-multimodal:15.10.0``\ 을 설치합니다. 검색 화면에는 이미지 갤러리형 테마 ``mosaic``\ 을 사용합니다
+     - |Fess| 본체. 이미지는 ``ghcr.io/codelibs/fess:15.10.0-noble``\ 이며, 기동 시 플러그인 ``fess-webapp-multimodal:15.10.0``\ 을 설치합니다. 검색 화면에는 이미지 갤러리형 테마 ``mosaic``\ 을 사용합니다
    * - ``search01``
      - OpenSearch 3.10.1. 포트 9200은 호스트의 루프백(127.0.0.1)에만 공개됩니다
    * - ``clip_server``
@@ -107,10 +107,10 @@ docker-multimodalsearch로 시험하기
     $ cd docker-multimodalsearch
     $ cp .env.example .env
 
-``.env``\ 의 ``FESS_THEMES_REF=15.10.x``\ 는 테마를 ``fess-themes``\ 의 Fess 15.10용 브랜치 ``15.10.x``\ 에서 가져오는 지정입니다.
+``.env``\ 의 ``FESS_THEMES_REF=15.10.x``\ 는 테마를 ``fess-themes``\ 의 |Fess| 15.10용 브랜치 ``15.10.x``\ 에서 가져오는 지정입니다.
 
 ``.env``\ 의 ``FESS_VERSION=15.10.0``\ 과 ``FESS_PLUGINS=fess-webapp-multimodal:15.10.0``\ 은 그대로 둡니다.
-플러그인 버전은 Fess 버전과 맞춰야 합니다.
+플러그인 버전은 |Fess| 버전과 맞춰야 합니다.
 
 설정하고 기동하기
 -----------------
@@ -224,15 +224,15 @@ README에 따르면 동봉된 샘플에서는 43건(이미지 37건, HTML 5건, 
 
 반면 검색어와 함께 ``filetype:jpg`` 같은 필드 지정이나 라벨 필터를 사용해도 벡터 검색은 실행되며, 그 조건으로 좁혀집니다.
 
-기존 Fess에 도입하기
-====================
+기존 |Fess|\ 에 도입하기
+========================
 
-``docker-multimodalsearch``\ 를 사용하지 않고 기존 Fess 15.10에 도입하는 경우 다음 절차로 진행합니다.
+``docker-multimodalsearch``\ 를 사용하지 않고 기존 |Fess| 15.10에 도입하는 경우 다음 절차로 진행합니다.
 
 1. 플러그인 설치하기
 --------------------
 
-``fess-webapp-multimodal``\ 의 15.10.x를 다음 중 한 가지 방법으로 설치하고 Fess를 재시작합니다.
+``fess-webapp-multimodal``\ 의 15.10.x를 다음 중 한 가지 방법으로 설치하고 |Fess|\ 를 재시작합니다.
 
 - 관리 화면의 [시스템] > [플러그인] > [설치]
 - ``bin/fess-setup install plugin fess-webapp-multimodal:15.10.0``
@@ -266,7 +266,7 @@ README에 따르면 동봉된 샘플에서는 43건(이미지 37건, HTML 5건, 
     content_chunker.search.enabled=true
 
 - ``content_chunker.embedding.dimension``\ 은 CLIP 모델이 출력하는 차원 수에 맞춥니다(ViT-B/32 계열은 512)
-- ``content_chunker.search.enabled``\ 는 기동 시에만 읽히므로 설정 후 Fess를 재시작합니다
+- ``content_chunker.search.enabled``\ 는 기동 시에만 읽히므로 설정 후 |Fess|\ 를 재시작합니다
 - 기동 옵션으로 전달하는 경우 ``-Dfess.system.<키 이름>``\ 을 사용합니다. ``fess_config.properties``\ 나 ``-Dfess.config.<키 이름>``\ 에 작성해도 무시되며, 경고도 출력되지 않습니다
 - ``system.properties``\ 의 값은 ``-Dfess.system.*``\ 보다 우선합니다. 양쪽에 작성하면 파일의 값이 사용됩니다
 - docker-fess의 Compose 파일에서는 ``fess01``\ 에 볼륨이 없어 ``docker compose down``\ 으로 ``system.properties``\ 가 사라집니다. Docker에서는 환경 변수 ``FESS_JAVA_OPTS``\ 에 ``-Dfess.system.<키 이름>=<값>``\ 을 나열하는 방법이 확실합니다(``docker-multimodalsearch``\ 의 ``compose.yaml``\ 도 이 방법입니다)
@@ -278,7 +278,7 @@ README에 따르면 동봉된 샘플에서는 43건(이미지 37건, HTML 5건, 
 ---------------------
 
 벡터 필드 ``content_chunk_vector``\ 의 매핑은 인덱스가 만들어질 때 설정된 차원 수로 만들어집니다.
-위 설정을 하기 전에 한 번이라도 Fess를 기동했다면 [시스템 정보] > [유지보수]의 "재인덱싱"을 "에일리어스 갱신"을 활성화한 상태로 실행합니다.
+위 설정을 하기 전에 한 번이라도 |Fess|\ 를 기동했다면 [시스템 정보] > [유지보수]의 "재인덱싱"을 "에일리어스 갱신"을 활성화한 상태로 실행합니다.
 자세한 내용은 `유지보수 <https://fess.codelibs.org/ko/stable/admin/maintenance-guide.html>`__\ 를 참조하십시오.
 
 5. 썸네일 활성화하기
@@ -312,8 +312,8 @@ GIF/JPEG/PNG 이미지를 포함한 사이트나 폴더를 크롤링합니다.
 
 플러그인은 본체의 시맨틱 검색 검색 처리(``semanticChunkSearcher``)를 CLIP용으로 바꿉니다.
 또한 ``content_chunker.embedding.name``\ 에는 하나의 값만 설정할 수 있습니다.
-그래서 :doc:`guide-18`\ 의 텍스트 시맨틱 검색과 멀티모달 검색은 하나의 Fess에서 동시에 사용할 수 없습니다.
-둘 다 필요하다면 Fess를 따로 구축합니다.
+그래서 :doc:`guide-18`\ 의 텍스트 시맨틱 검색과 멀티모달 검색은 하나의 |Fess|\ 에서 동시에 사용할 수 없습니다.
+둘 다 필요하다면 |Fess|\ 를 따로 구축합니다.
 
 또한 ``rank.fusion.searchers``\ 로 사용할 검색 처리를 좁혀 두었다면 ``multi_modal``\ 을 포함하지 않으면 벡터 검색이 제외됩니다.
 보통은 이 설정을 비워 둡니다.
@@ -345,13 +345,13 @@ CPU와 GPU
 - 시험해 보려면 ``docker-multimodalsearch``\ 의 ``v15.10.0``\ 을 사용합니다
 - 설정은 ``content_chunker.*``\ 를 ``system.properties``\ (또는 ``-Dfess.system.*``)에 작성합니다
 - 벡터 검색이 사용되었는지는 검색 API의 ``searcher``\ 에 있는 ``multi_modal``\ 로 확인합니다
-- 영어 이외의 검색어(한국어 등)에는 다국어 모델이 필요하며, 텍스트 시맨틱 검색과는 같은 Fess에서 함께 사용할 수 없습니다
+- 영어 이외의 검색어(한국어 등)에는 다국어 모델이 필요하며, 텍스트 시맨틱 검색과는 같은 |Fess|\ 에서 함께 사용할 수 없습니다
 
 다음에 읽을 글
 ==============
 
 - :doc:`guide-18` — 텍스트 문서를 벡터로 검색하기(멀티모달과는 별도의 구성)
-- :doc:`guide-02` — Docker로 Fess를 실행하는 기본
+- :doc:`guide-02` — Docker로 |Fess|\ 를 실행하는 기본
 - :doc:`guide-11` — 검색 API로 업무 시스템과 연동하기
 
 참고 자료

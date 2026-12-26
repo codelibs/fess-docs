@@ -1,16 +1,16 @@
 .. meta::
    :robots: noindex, follow
 
-=============================================
-Part 4: Natural Language Processing with Fess
-=============================================
+===============================================
+Part 4: Natural Language Processing with |Fess|
+===============================================
 
 .. warning::
 
-   **This article is outdated.** It was written for Fess 13.4 or earlier, which used Elasticsearch. Current releases use OpenSearch, and screens, settings and steps have changed. For current information, see :doc:`../guide-09`.
+   **This article is outdated.** It was written for |Fess| 13.4 or earlier, which used Elasticsearch. Current releases use OpenSearch, and screens, settings and steps have changed. For current information, see :doc:`../guide-09`.
 
-Last time, we used Fess as a web scraping server to gather information from the site.
-This time, we will introduce natural language processing using Python with the information collected by Fess.
+Last time, we used |Fess| as a web scraping server to gather information from the site.
+This time, we will introduce natural language processing using Python with the information collected by |Fess|.
 A Python environment is required, so please prepare a Python 3 environment in advance.
 
 Natural Language Processing
@@ -20,7 +20,7 @@ Natural language processing (NLP) is a set of technologies for processing langua
 It includes various fields such as parsing and machine translation.
 This time, we will focus on word segmentation, including morphological analysis, and document classification.
 
-Fess uses Elasticsearch as a search engine, and Elasticsearch includes a word splitter through the Analyzer provided by Apache Lucene.
+|Fess| uses Elasticsearch as a search engine, and Elasticsearch includes a word splitter through the Analyzer provided by Apache Lucene.
 The Analyzer can be customized in various settings.
 By using this function, it is possible to realize morphological analysis and word segmentation for Japanese and other languages.
 If you can use the Analyzer, you can leverage it for text analysis and machine learning.
@@ -66,7 +66,7 @@ Let's create a text classification model using the IT Search + commentary/exampl
 If you pass the body of the article (article_body) to this model, it will consider the content and predict the category information (article_category).
 The flow of creating a model is as follows:
 
-1. Get data stored in Fess.
+1. Get data stored in |Fess|.
 2. Split the text of the acquired data into words.
 3. Vectorize the string data.
 4. Create a text classification model.
@@ -94,9 +94,9 @@ First, import the Python modules used this time.
    from sklearn.preprocessing import LabelEncoder
    from sklearn.ensemble import RandomForestClassifier
 
-First, use the Python Elasticsearch module to get the data stored in Fess.
+First, use the Python Elasticsearch module to get the data stored in |Fess|.
 Since this time the data is stored in article_category and article_body, only that data is extracted to generate a dictionary array.
-If you want to use Fess data for another purpose, you can customize it by referring to this code.
+If you want to use |Fess| data for another purpose, you can customize it by referring to this code.
 
 .. code-block:: python
 
@@ -178,10 +178,10 @@ By executing the above code, you can predict the category of the document passed
 Summary
 =======
 
-This time, we introduced document classification as natural language processing using data collected by Fess.
-Although not included in this document, if you use `gensim <https://radimrehurek.com/gensim/>`__, you can also generate Word2Vec, Doc2Vec, etc., from the data collected by Fess.
+This time, we introduced document classification as natural language processing using data collected by |Fess|.
+Although not included in this document, if you use `gensim <https://radimrehurek.com/gensim/>`__, you can also generate Word2Vec, Doc2Vec, etc., from the data collected by |Fess|.
 There are many packages in Python.
-By combining them, you can use Fess for natural language processing and machine learning.
+By combining them, you can use |Fess| for natural language processing and machine learning.
 
 Next time, we will take a closer look at Analyzer, an important feature of the search system.
 

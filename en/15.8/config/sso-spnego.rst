@@ -60,7 +60,7 @@ To verify the registration:
     setspn -L <AD access user>
 
 .. note::
-   After registering the SPN, if you ran the command on the Fess server, log out of Windows and log back in.
+   After registering the SPN, if you ran the command on the |Fess| server, log out of Windows and log back in.
 
 Basic Configuration
 ===================
@@ -317,7 +317,7 @@ Internet Explorer / Microsoft Edge
 1. Open Internet Options
 2. Select the "Security" tab
 3. Click "Sites" for the "Local intranet" zone
-4. Click "Advanced" and add the Fess URL
+4. Click "Advanced" and add the |Fess| URL
 5. Click "Custom level" for the "Local intranet" zone
 6. Under "User Authentication" -> "Logon", select "Automatic logon only in Intranet zone"
 7. In the "Advanced" tab, check "Enable Integrated Windows Authentication"
@@ -333,7 +333,7 @@ Mozilla Firefox
 
 1. Enter ``about:config`` in the address bar
 2. Search for ``network.negotiate-auth.trusted-uris``
-3. Set the Fess server URL or domain (e.g., ``https://fess-server.example.local``)
+3. Set the |Fess| server URL or domain (e.g., ``https://fess-server.example.local``)
 
 Configuration Examples
 ======================
@@ -425,7 +425,7 @@ Common Issues and Solutions
 Authentication Dialog Appears
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- Verify that the Fess server is added to the Local Intranet zone in browser settings
+- Verify that the |Fess| server is added to the Local Intranet zone in browser settings
 - Check that "Enable Integrated Windows Authentication" is enabled
 - Verify that the SPN is correctly registered (``setspn -L <username>``)
 

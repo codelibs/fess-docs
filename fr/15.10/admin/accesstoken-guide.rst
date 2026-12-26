@@ -59,8 +59,8 @@ Spécifiez le nom du paramètre de requête pour spécifier la permission comme 
 
    Veuillez noter les points suivants :
 
-   * Utilisez cette fonctionnalité uniquement lorsque Fess est intégré dans une autre application ou service qui contrôle entièrement les requêtes entrantes.
-   * Ne configurez pas de nom de paramètre lorsque Fess est exposé à des réseaux non fiables.
+   * Utilisez cette fonctionnalité uniquement lorsque |Fess| est intégré dans une autre application ou service qui contrôle entièrement les requêtes entrantes.
+   * Ne configurez pas de nom de paramètre lorsque |Fess| est exposé à des réseaux non fiables.
    * Assurez-vous que les paramètres d'URL ne peuvent pas être manipulés par des utilisateurs externes lors de l'utilisation de jetons d'accès.
 
 Expire

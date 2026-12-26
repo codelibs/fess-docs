@@ -21,8 +21,8 @@ This feature allows you to implement searches based on user affiliations, such a
 
 - |Fess| Authentication Information
 
-I can acquire roll information by the portal and agent type Single Sign-On system by saving the certification information with a cookie for a domain and the pass which Fess operates at the time of the certification.
-In addition, I can acquire roll information by the reverse proxy type Single Sign-On system by adding the certification information to a request parameter and a request header at the time of access to Fess.
+I can acquire roll information by the portal and agent type Single Sign-On system by saving the certification information with a cookie for a domain and the pass which |Fess| operates at the time of the certification.
+In addition, I can acquire roll information by the reverse proxy type Single Sign-On system by adding the certification information to a request parameter and a request header at the time of access to |Fess|.
 
 Role-Based Search Configuration
 ===============================

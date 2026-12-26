@@ -1,17 +1,17 @@
-===============================================
-Casos de uso y escenarios de aplicación de Fess
-===============================================
+=================================================
+Casos de uso y escenarios de aplicación de |Fess|
+=================================================
 
 Introducción
 ============
 
-Esta página presenta las situaciones en las que se suele utilizar Fess, organizadas por sector, por escala y por objetivo técnico.
-Para cada escenario se indican el problema que se quiere resolver, las funciones y los plugins de Fess que se utilizan y los artículos que explican los pasos.
+Esta página presenta las situaciones en las que se suele utilizar |Fess|, organizadas por sector, por escala y por objetivo técnico.
+Para cada escenario se indican el problema que se quiere resolver, las funciones y los plugins de |Fess| que se utilizan y los artículos que explican los pasos.
 Los pasos de configuración en sí están en cada artículo, así que parta del escenario más parecido a su situación para elegir qué artículos leer.
 
-Los nombres de funciones y plugins de esta página corresponden a Fess 15.10.
+Los nombres de funciones y plugins de esta página corresponden a |Fess| 15.10.
 En la versión 15.10, la importación desde bases de datos y servicios SaaS, el SSO y el rastreo de S3 y GCS se ofrecen mediante plugins.
-Utilice para los plugins la misma versión 15.10.x que Fess y reinicie Fess después de instalarlos.
+Utilice para los plugins la misma versión 15.10.x que |Fess| y reinicie |Fess| después de instalarlos.
 Para saber cómo instalarlos, consulte `Plugins <https://fess.codelibs.org/es/stable/admin/plugin-guide.html>`__.
 
 .. note::
@@ -55,7 +55,7 @@ Buscar funciones según el objetivo
    * - Permitir buscar con el inicio de sesión de la empresa
      - ``fess-sso-entraid``, ``fess-sso-oidc``, ``fess-sso-saml``, ``fess-sso-spnego``
      - :doc:`guide-15`
-   * - Compartir un solo Fess entre varias organizaciones
+   * - Compartir un solo |Fess| entre varias organizaciones
      - Hosts virtuales, roles, etiquetas
      - :doc:`guide-13`
    * - Analizar los términos sin resultados y el uso de la búsqueda para mejorarla
@@ -65,7 +65,7 @@ Buscar funciones según el objetivo
      - Búsqueda semántica, modo de búsqueda IA, ``fess-webapp-mcp``
      - :doc:`guide-18`, :doc:`guide-19`, :doc:`guide-20`
    * - Prepararse para el aumento de documentos y usuarios
-     - Separación y clúster de OpenSearch, varios servidores Fess
+     - Separación y clúster de OpenSearch, varios servidores |Fess|
      - :doc:`guide-14`
    * - Funcionar de forma estable en producción
      - ``/api/v2/health``, copias de seguridad, registros
@@ -85,7 +85,7 @@ Industria manufacturera: encontrar documentos técnicos dispersos
 - Cree etiquetas con nombres visibles como "Diseño" y "Calidad", clasifique los documentos según las rutas que abarcan y permita filtrar por ellas en la página de búsqueda
 - Los registros en papel escaneados se pueden buscar por su texto si se activa el OCR. El OCR está desactivado de forma predeterminada y requiere ``tesseract`` en el host donde se ejecuta el rastreador (`Configuración de OCR <https://fess.codelibs.org/es/stable/config/crawler-ocr.html>`__)
 
-Los archivos en formatos de los que Fess no puede extraer el texto solo se encuentran por su nombre o su ruta.
+Los archivos en formatos de los que |Fess| no puede extraer el texto solo se encuentran por su nombre o su ruta.
 Compruebe los formatos admitidos en `Archivos compatibles <../supported-files.html>`__.
 
 **Artículos que leer**: construya la configuración con :doc:`guide-04`, compruebe los requisitos previos de las ACL en :doc:`file-server-search` y configure la visibilidad por departamento con :doc:`guide-05`.
@@ -142,7 +142,7 @@ Para los requisitos de servidor recomendados para producción (4 o más núcleos
 Empezar con un servidor
 -----------------------
 
-Para una implantación a nivel de departamento o una prueba, ejecute Fess y OpenSearch en un solo servidor.
+Para una implantación a nivel de departamento o una prueba, ejecute |Fess| y OpenSearch en un solo servidor.
 Con Docker Compose, se inicia con dos archivos: ``compose.yaml`` y ``compose-opensearch3.yaml``.
 Los pasos están en :doc:`guide-02`.
 
@@ -154,15 +154,15 @@ Incluso con un solo servidor, decida desde el principio los dos puntos siguiente
 Cuando se suman más departamentos
 ---------------------------------
 
-Cuando la búsqueda o el rastreo se vuelvan lentos, averigüe primero si la causa está en el propio Fess, en el rastreador o en OpenSearch.
+Cuando la búsqueda o el rastreo se vuelvan lentos, averigüe primero si la causa está en el propio |Fess|, en el rastreador o en OpenSearch.
 En la mayoría de los casos, se amplía en el orden siguiente.
 
-1. Con un solo servidor, ajustar el heap de Fess, del rastreador y de OpenSearch, así como el paralelismo del rastreo
+1. Con un solo servidor, ajustar el heap de |Fess|, del rastreador y de OpenSearch, así como el paralelismo del rastreo
 2. Separar OpenSearch en otro servidor
 3. Convertir OpenSearch en un clúster de tres nodos
-4. Ejecutar varios servidores Fess y repartir las peticiones con un balanceador de carga
+4. Ejecutar varios servidores |Fess| y repartir las peticiones con un balanceador de carga
 
-Con varios servidores Fess, mantenga iguales en todos ellos la configuración de [General], ``app.cipher.key`` en ``fess_config.properties`` y los plugins instalados.
+Con varios servidores |Fess|, mantenga iguales en todos ellos la configuración de [General], ``app.cipher.key`` en ``fess_config.properties`` y los plugins instalados.
 De forma predeterminada, las sesiones de inicio de sesión se guardan en la memoria de cada servidor, por lo que, al repartir pantallas que se usan con sesión iniciada, active las sesiones persistentes (sticky sessions) en el balanceador de carga.
 También puede definir en todos los servidores la variable de entorno ``FESS_SESSION_STORE=opensearch`` para compartir las sesiones en OpenSearch (experimental; `Compartir sesiones HTTP entre nodos <https://fess.codelibs.org/es/stable/config/session-store.html>`__).
 
@@ -173,12 +173,12 @@ Uso en toda la empresa
 
 A escala de toda la empresa, considere lo siguiente además de la configuración anterior.
 
-- Asigne el rastreo a un único servidor Fess (``scheduler.target.name`` y el "Objetivo" del trabajo). Así la carga del rastreo no recae en los servidores que atienden las búsquedas
+- Asigne el rastreo a un único servidor |Fess| (``scheduler.target.name`` y el "Objetivo" del trabajo). Así la carga del rastreo no recae en los servidores que atienden las búsquedas
 - Utilice ``/api/v2/health`` para el balanceador de carga y la monitorización. Devuelve 503 cuando el clúster de OpenSearch está en ``RED`` o no se puede conectar con él
-- Para separar la página de búsqueda o los destinos de búsqueda por organización, utilice hosts virtuales o instancias de Fess separadas (:doc:`guide-13`)
+- Para separar la página de búsqueda o los destinos de búsqueda por organización, utilice hosts virtuales o instancias de |Fess| separadas (:doc:`guide-13`)
 - Revise periódicamente en el registro de búsqueda los términos sin resultados y los términos cuyos resultados no reciben clics (:doc:`guide-08`)
 
-Para ejecutar Fess en Kubernetes, puede usar el `chart de Helm <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__ que publica CodeLibs.
+Para ejecutar |Fess| en Kubernetes, puede usar el `chart de Helm <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__ que publica CodeLibs.
 Consulte los detalles en las preguntas frecuentes de `Instalación con Docker (detalles) <https://fess.codelibs.org/es/stable/install/install-docker.html>`__.
 
 Para implantaciones en entornos de gran escala, considere también el `soporte comercial <../support-services.html>`__.
@@ -217,7 +217,7 @@ Si importa espacios que solo puede leer un grupo limitado de personas, lea prime
 Búsqueda unificada en servidores de archivos
 --------------------------------------------
 
-Los protocolos que admite el rastreo de archivos de Fess 15.10 son los siguientes.
+Los protocolos que admite el rastreo de archivos de |Fess| 15.10 son los siguientes.
 
 .. list-table::
    :header-rows: 1
@@ -230,7 +230,7 @@ Los protocolos que admite el rastreo de archivos de Fess 15.10 son los siguiente
    * - ``smb1://``
      - Servidores antiguos que solo admiten SMB1
    * - ``file:``
-     - Directorios visibles desde el servidor de Fess. Los recursos compartidos NFS se montan primero en el sistema operativo y luego se indican en este formato
+     - Directorios visibles desde el servidor de |Fess|. Los recursos compartidos NFS se montan primero en el sistema operativo y luego se indican en este formato
    * - ``ftp://``
      - Servidores FTP
    * - ``s3://`` / ``gcs://``
@@ -245,9 +245,9 @@ Búsqueda dentro de un sitio web
 
 Hay tres formas de añadir búsqueda a un sitio público, y se pueden combinar.
 
-- Colocar un formulario de búsqueda que lleve a la página de búsqueda de Fess. No hace falta ninguna configuración adicional en Fess
-- Mostrar los resultados de búsqueda dentro de una página existente con Fess Site Search (FSS). FSS llama a ``/api/v1``, por lo que en 15.10 requiere el plugin ``fess-webapp-v1-api``. Fess no sirve el JavaScript de FSS, así que genérelo con FSS JS Generator y colóquelo en su propio sitio
-- Adaptar la página de búsqueda de Fess al aspecto del sitio existente mediante un tema
+- Colocar un formulario de búsqueda que lleve a la página de búsqueda de |Fess|. No hace falta ninguna configuración adicional en |Fess|
+- Mostrar los resultados de búsqueda dentro de una página existente con Fess Site Search (FSS). FSS llama a ``/api/v1``, por lo que en 15.10 requiere el plugin ``fess-webapp-v1-api``. |Fess| no sirve el JavaScript de FSS, así que genérelo con FSS JS Generator y colóquelo en su propio sitio
+- Adaptar la página de búsqueda de |Fess| al aspecto del sitio existente mediante un tema
 
 Los pasos están en :doc:`guide-03`.
 Para crear su propia página de búsqueda, utilice ``/api/v2/search`` (:doc:`guide-11`).
@@ -267,7 +267,7 @@ Combinar con IA generativa
 
 - Encontrar documentos de significado parecido aunque las palabras clave no coincidan: búsqueda semántica (:doc:`guide-18`)
 - Hacer que una IA responda basándose en los documentos internos: modo de búsqueda IA. Funciona también sin búsqueda vectorial (:doc:`guide-19`)
-- Permitir que agentes de IA como Claude Code busquen en Fess: ``fess-webapp-mcp`` (:doc:`guide-20`)
+- Permitir que agentes de IA como Claude Code busquen en |Fess|: ``fess-webapp-mcp`` (:doc:`guide-20`)
 
 Con cualquiera de los métodos, los documentos buscados se filtran con los mismos permisos que una búsqueda normal (en el modo de búsqueda IA, los del usuario que ha iniciado sesión; en MCP, los del token de acceso, o los permisos de invitado si MCP se usa sin autenticación).
 Estos permisos también determinan qué documentos llegan a la IA, así que complete primero el diseño de permisos de :doc:`guide-05`.
@@ -275,7 +275,7 @@ Estos permisos también determinan qué documentos llegan a la IA, así que comp
 Cómo llevar a cabo la implantación
 ==================================
 
-1. Iniciar Fess con :doc:`guide-02`, rastrear una parte de los destinos y probar la búsqueda
+1. Iniciar |Fess| con :doc:`guide-02`, rastrear una parte de los destinos y probar la búsqueda
 2. En la tabla anterior, elegir los artículos que se ajustan a su problema y realizar la configuración
 3. Decidir los permisos (:doc:`guide-05`) y la operación (:doc:`guide-10`) antes de abrirlo a los usuarios
 

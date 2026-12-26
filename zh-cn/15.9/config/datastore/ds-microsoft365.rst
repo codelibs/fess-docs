@@ -26,7 +26,7 @@ Microsoft 365连接器提供从Microsoft 365服务（OneDrive、OneNote、Teams�
 1. 需要安装插件
 2. 需要Azure AD应用程序注册
 3. 需要Microsoft Graph API权限设置和管理员同意
-4. Java 21以上、Fess 15.2.0以上
+4. Java 21以上、|Fess| 15.2.0以上
 
 插件安装
 --------

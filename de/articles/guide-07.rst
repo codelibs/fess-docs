@@ -6,15 +6,15 @@ Einführung
 ==========
 
 Wenn Abteilungen Google Drive, SharePoint Online und Box parallel nutzen, verbringt man immer mehr Zeit damit, sich zu erinnern, wo ein Dokument abgelegt wurde.
-Mit den Datenspeicher-Plugins von Fess lassen sich die Dateien aller drei Dienste über eine einzige Suchseite finden.
+Mit den Datenspeicher-Plugins von |Fess| lassen sich die Dateien aller drei Dienste über eine einzige Suchseite finden.
 
 In Cloud-Speichern liegen jedoch Dateien mit unterschiedlichen Zugriffsrechten nebeneinander.
 Bei einer Fehlkonfiguration erscheinen vertrauliche Dateien wie Verträge sogar in den Suchergebnissen von Benutzern, die nicht angemeldet sind.
-Dieser Artikel zeigt für jeden Dienst eine Minimalkonfiguration, die sich unverändert übernehmen lässt und funktioniert, sowie den Weg, die ursprünglichen Berechtigungen in Fess zu übernehmen.
+Dieser Artikel zeigt für jeden Dienst eine Minimalkonfiguration, die sich unverändert übernehmen lässt und funktioniert, sowie den Weg, die ursprünglichen Berechtigungen in |Fess| zu übernehmen.
 
 Schritte, die für alle Datenspeicher gleich sind – Plugins installieren, Handler-Namen, Parameter, Skripte schreiben und Jobs anlegen –, sind in :doc:`datastore-basics` zusammengefasst.
 Lesen Sie zuerst diesen Artikel, bevor Sie fortfahren.
-Die Einstellungen in diesem Artikel beziehen sich auf Fess 15.10 und die Version 15.10.0 der jeweiligen Plugins.
+Die Einstellungen in diesem Artikel beziehen sich auf |Fess| 15.10 und die Version 15.10.0 der jeweiligen Plugins.
 
 Was wir aufbauen
 ================
@@ -40,14 +40,14 @@ Was wir aufbauen
      - ``BoxDataStore``
      - Eine benutzerdefinierte Box-App mit JWT-Authentifizierung
 
-Wenn Fess unter Docker läuft, können Sie Plugin-Namen und Versionen, durch Leerzeichen getrennt, in der Umgebungsvariablen ``FESS_PLUGINS`` aufführen, um sie beim Start gemeinsam zu installieren.
+Wenn |Fess| unter Docker läuft, können Sie Plugin-Namen und Versionen, durch Leerzeichen getrennt, in der Umgebungsvariablen ``FESS_PLUGINS`` aufführen, um sie beim Start gemeinsam zu installieren.
 
 .. code-block:: yaml
 
     environment:
       - FESS_PLUGINS=fess-ds-gsuite:15.10.0 fess-ds-microsoft365:15.10.0 fess-ds-box:15.10.0
 
-Wenn Sie die Plugins über die Administrationsoberfläche oder mit ``fess-setup`` installieren, müssen Sie Fess nach der Installation neu starten (``FESS_PLUGINS`` installiert die Plugins vor dem Start von Fess, daher ist dort kein Neustart nötig).
+Wenn Sie die Plugins über die Administrationsoberfläche oder mit ``fess-setup`` installieren, müssen Sie |Fess| nach der Installation neu starten (``FESS_PLUGINS`` installiert die Plugins vor dem Start von |Fess|, daher ist dort kein Neustart nötig).
 
 Vorab entscheiden: Wer darf die Suchergebnisse sehen?
 =====================================================
@@ -85,8 +85,8 @@ Beide Punkte sind nötig, weil die Plugins das Feld „Berechtigungen“ untersc
 - SharePoint: Benutzer sind Objekt-ID und UPN, Gruppen sind ID und Anzeigename. Ein Freigabelink für „Personen in Ihrer Organisation“ wird zur Gruppe ``EVERYONE_IN_TENANT``.
 - Box: Benutzer sind Box-Benutzer-ID und Login (E-Mail-Adresse), Gruppen sind die Box-Gruppen-ID. Neben den Kollaborationen der Datei selbst werden auch die Kollaborationen und Eigentümer der übergeordneten Ordner einbezogen.
 
-Bei der Suche werden diese Werte mit dem Benutzernamen und den Gruppennamen des bei Fess angemeldeten Benutzers abgeglichen.
-Damit zum Beispiel Benutzerberechtigungen von Google Drive greifen, muss der Fess-Benutzername mit der E-Mail-Adresse übereinstimmen.
+Bei der Suche werden diese Werte mit dem Benutzernamen und den Gruppennamen des bei |Fess| angemeldeten Benutzers abgeglichen.
+Damit zum Beispiel Benutzerberechtigungen von Google Drive greifen, muss der |Fess|-Benutzername mit der E-Mail-Adresse übereinstimmen.
 Zum Konzept der Rollen siehe :doc:`guide-05`, zur Anmeldung per SSO :doc:`guide-15`.
 
 Für Labels, mit denen sich Suchergebnisse nach Dienst eingrenzen lassen, hat die Datenspeicher-Konfiguration kein eigenes Feld.
@@ -282,9 +282,9 @@ Die Ordner-ID ist die Zahl am Ende der URL, wenn Sie den Ordner in der Box-Webob
 Löschen Sie unbedingt ``{role}guest`` aus dem Feld „Berechtigungen“.
 Bei Box wird der Feldwert mit ``file.roles`` zusammengeführt; bleibt er stehen, können auch nicht angemeldete Benutzer die Verträge finden.
 
-Box-Gruppen werden als Gruppen-ID zu Rollen und stimmen daher nicht ohne Weiteres mit den Gruppennamen in Fess überein.
-In diesem Beispiel macht ``default_permissions={group}legal`` alle Dateien für die Fess-Gruppe ``legal`` sichtbar.
-Benutzer, für die eine Datei in Box einzeln freigegeben ist, können sie zusätzlich finden, sofern ihr Login (E-Mail-Adresse) mit dem Fess-Benutzernamen übereinstimmt.
+Box-Gruppen werden als Gruppen-ID zu Rollen und stimmen daher nicht ohne Weiteres mit den Gruppennamen in |Fess| überein.
+In diesem Beispiel macht ``default_permissions={group}legal`` alle Dateien für die |Fess|-Gruppe ``legal`` sichtbar.
+Benutzer, für die eine Datei in Box einzeln freigegeben ist, können sie zusätzlich finden, sofern ihr Login (E-Mail-Adresse) mit dem |Fess|-Benutzernamen übereinstimmt.
 Um Dateien mit einem unternehmensweiten Freigabelink eine Rolle hinzuzufügen, verwenden Sie ``company_shared_link_role``.
 
 Die Dateien aller Benutzer lesen

@@ -1,13 +1,13 @@
 .. meta::
    :robots: noindex, follow
 
-===================================================
-Fess Enterprise-Suchumgebung erstellen ~ Einführung
-===================================================
+=====================================================
+|Fess| Enterprise-Suchumgebung erstellen ~ Einführung
+=====================================================
 
 .. warning::
 
-   **Dieser Artikel ist veraltet.** Er wurde für Fess 15.3 geschrieben. Aktuelle Anleitungen finden Sie unter :doc:`../quick-start` und :doc:`guide-02`.
+   **Dieser Artikel ist veraltet.** Er wurde für |Fess| 15.3 geschrieben. Aktuelle Anleitungen finden Sie unter :doc:`../quick-start` und :doc:`guide-02`.
 
 Einleitung
 ========
@@ -16,13 +16,13 @@ Die Anzahl der zu verwaltenden Dokumente wächst täglich, und es wird erwartet,
 Je mehr Dokumente verwaltet werden müssen, desto schwieriger wird es, bestimmte Informationen darin zu finden.
 Eine Lösung für dieses Problem ist die Einführung eines Volltextsuchservers, mit dem große Informationsmengen durchsucht werden können.
 
-Fess ist ein Java-basierter Open-Source-Volltextsuchserver, der einfach einzurichten ist.
-Fess nutzt OpenSearch als Suchmaschine.
+|Fess| ist ein Java-basierter Open-Source-Volltextsuchserver, der einfach einzurichten ist.
+|Fess| nutzt OpenSearch als Suchmaschine.
 OpenSearch ist eine Lucene-basierte, skalierbare und flexible Hochleistungssuchmaschine.
 Andererseits müssen Sie beim Aufbau eines Volltextsuchsystems mit OpenSearch verschiedene Funktionen wie den Crawler-Teil selbst implementieren.
-Fess verwendet Fess Crawler als Crawler-Teil und kann verschiedene Arten von Dokumenten im Web und in Dateisystemen sammeln, um sie als Suchziele zu verwenden.
+|Fess| verwendet Fess Crawler als Crawler-Teil und kann verschiedene Arten von Dokumenten im Web und in Dateisystemen sammeln, um sie als Suchziele zu verwenden.
 
-In diesem Artikel stellen wir den Aufbau eines Suchservers mit Fess vor.
+In diesem Artikel stellen wir den Aufbau eines Suchservers mit |Fess| vor.
 
 Zielgruppe
 ========
@@ -44,27 +44,27 @@ Der Inhalt dieses Artikels wurde in folgender Umgebung getestet:
 
 -  OpenJDK 21
 
-Was ist Fess
-=========
+Was ist |Fess|
+==============
 
-Fess ist ein Open-Source-Volltextsuchsystem für Web und Dateisysteme.
+|Fess| ist ein Open-Source-Volltextsuchsystem für Web und Dateisysteme.
 Es wird vom CodeLibs-Projekt auf GitHub unter Apache-Lizenz von der `Fess-Website <https://fess.codelibs.org/de/>`__ bereitgestellt.
 
-Funktionen von Fess
------------
+Funktionen von |Fess|
+---------------------
 
 Java-basiertes Suchsystem
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Fess wurde unter Verwendung verschiedener Open-Source-Produkte aufgebaut.
+|Fess| wurde unter Verwendung verschiedener Open-Source-Produkte aufgebaut.
 
 Das Distributionspaket wird als ausführbare Anwendung bereitgestellt.
-Fess bietet Suchoberflächen und Administrationsoberflächen.
-Fess verwendet LastaFlute als Web-Framework.
+|Fess| bietet Suchoberflächen und Administrationsoberflächen.
+|Fess| verwendet LastaFlute als Web-Framework.
 Wenn Sie die Oberflächen anpassen müssen, können Sie dies daher einfach durch Ändern der JSP tun.
 Konfigurationsdaten und Crawl-Daten werden in OpenSearch gespeichert, und der Zugriff auf diese Daten erfolgt über den O/R-Mapper DBFlute.
 
-Da Fess als Java-basiertes System aufgebaut ist, kann es auf allen Plattformen ausgeführt werden, auf denen Java läuft.
+Da |Fess| als Java-basiertes System aufgebaut ist, kann es auf allen Plattformen ausgeführt werden, auf denen Java läuft.
 Es verfügt über eine Benutzeroberfläche, mit der verschiedene Einstellungen einfach über einen Webbrowser vorgenommen werden können.
 
 OpenSearch als Suchmaschine
@@ -75,9 +75,9 @@ Zu den Funktionen gehören Echtzeitsuche, Hervorhebung von Suchergebnissen und A
 Die Anzahl der Dokumente, die durchsucht werden können, kann je nach OpenSearch-Serverkonfiguration mehrere hundert Millionen betragen, wodurch die Suchmaschine auf große Websites skaliert werden kann.
 Es gibt viele Implementierungen auch in Japan und ist eine der bemerkenswerten Suchmaschinen.
 
-Fess verwendet OpenSearch als Suchmaschine.
-Die Docker-Version von Fess enthält OpenSearch, kann aber auch auf einem separaten Server bereitgestellt werden.
-Darüber hinaus können sowohl Fess als auch OpenSearch in redundanten Konfigurationen eingerichtet werden, was eine hochgradig erweiterbare Architektur ermöglicht.
+|Fess| verwendet OpenSearch als Suchmaschine.
+Die Docker-Version von |Fess| enthält OpenSearch, kann aber auch auf einem separaten Server bereitgestellt werden.
+Darüber hinaus können sowohl |Fess| als auch OpenSearch in redundanten Konfigurationen eingerichtet werden, was eine hochgradig erweiterbare Architektur ermöglicht.
 
 Fess Crawler als Crawl-Engine
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -87,41 +87,41 @@ Fess Crawler kann Dokumente im Web und in Dateisystemen durchsuchen und sammeln.
 Die Dokumentensammlung kann auch mehrere Dokumente gleichzeitig mit mehreren Threads effizient verarbeiten.
 Unterstützte Dokumente umfassen nicht nur HTML, sondern auch MS Office-Dateien wie Word und Excel, Archivdateien wie Zip sowie Bild- und Audiodateien (bei Bild- und Audiodateien werden Metainformationen abgerufen).
 
-Fess verwendet Fess Crawler, um Dokumente im Web und in Dateisystemen zu durchsuchen und Textinformationen zu sammeln.
+|Fess| verwendet Fess Crawler, um Dokumente im Web und in Dateisystemen zu durchsuchen und Textinformationen zu sammeln.
 Unterstützte Dateiformate sind alle, die Fess Crawler verarbeiten kann.
-Parameter zur Ausführung von Crawls mit Fess Crawler können über die Fess-Administrationsoberfläche konfiguriert werden.
+Parameter zur Ausführung von Crawls mit Fess Crawler können über die |Fess|-Administrationsoberfläche konfiguriert werden.
 
 Installation und Start
 ==================
 
-Hier erklären wir die Schritte zum Starten von Fess und Durchführen einer Suche.
+Hier erklären wir die Schritte zum Starten von |Fess| und Durchführen einer Suche.
 Die Erklärung basiert auf Ubuntu 22.04, aber Installation und Start sind unter macOS und Windows nahezu identisch.
 
 Download und Installation
 --------------------------
 
-Fess-Download
-~~~~~~~~~~~~~~~~~~~
+|Fess|-Download
+~~~~~~~~~~~~~~~~~~~~~
 
 Laden Sie das neueste Paket von https://github.com/codelibs/fess/releases herunter.
 Zum Zeitpunkt des Verfassens dieses Artikels (November 2025) ist die neueste Version 15.3.0.
 Nach Abschluss des Downloads entpacken Sie es in ein beliebiges Verzeichnis.
 
-Fess-Download
+|Fess|-Download
 |image1|
 
 OpenSearch-Download
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Laden Sie von der `OpenSearch-Download-Seite <https://opensearch.org/downloads.html>`__ herunter.
-Auf der Fess-Download-Seite finden Sie die entsprechende OpenSearch-Version für jede Version. Überprüfen Sie daher die Version, bevor Sie sie herunterladen.
-Die Version, die Fess 15.3.0 entspricht, ist 3.3.0, laden Sie daher diese Version herunter.
+Auf der |Fess|-Download-Seite finden Sie die entsprechende OpenSearch-Version für jede Version. Überprüfen Sie daher die Version, bevor Sie sie herunterladen.
+Die Version, die |Fess| 15.3.0 entspricht, ist 3.3.0, laden Sie daher diese Version herunter.
 Nach Abschluss des Downloads entpacken Sie es in ein beliebiges Verzeichnis.
 
 Konfiguration
 ----
 
-Bevor Sie starten, konfigurieren Sie Fess für die Verbindung zum OpenSearch-Cluster.
+Bevor Sie starten, konfigurieren Sie |Fess| für die Verbindung zum OpenSearch-Cluster.
 Informationen zur Konfiguration von ZIP-Paketen finden Sie auf der Installationsseite unter `Installationsmethode <https://fess.codelibs.org/de/15.3/install/install.html>`__.
 Wenn Sie RPM/DEB-Pakete verwenden, lesen Sie ebenfalls die gleiche Installationsseite.
 
@@ -129,14 +129,14 @@ Start
 ----
 
 Der Start ist einfach. Führen Sie die folgenden Befehle in den entpackten Verzeichnissen opensearch-<version> und fess-<version> aus.
-Starten Sie in der Reihenfolge OpenSearch → Fess.
+Starten Sie in der Reihenfolge OpenSearch → |Fess|.
 
 OpenSearch starten
 ::
 
     $ ./bin/opensearch
 
-Fess starten
+|Fess| starten
 ::
 
     $ ./bin/fess
@@ -149,15 +149,15 @@ Such-Startseite
 Stopp
 ----
 
-Um den Fess-Server zu stoppen, beenden Sie den Fess-Prozess (kill).
-Stoppen Sie in der Reihenfolge Fess → OpenSearch.
+Um den |Fess|-Server zu stoppen, beenden Sie den |Fess|-Prozess (kill).
+Stoppen Sie in der Reihenfolge |Fess| → OpenSearch.
 
 Verzeichnisstruktur
 ----------------
 
 Die Verzeichnisstruktur ist wie folgt:
 
-Fess-Verzeichnisstruktur
+|Fess|-Verzeichnisstruktur
 ::
 
     fess-15.3.0
@@ -193,8 +193,8 @@ Fess-Verzeichnisstruktur
     └── temp
 
 
-Fess basiert auf TomcatBoot, das von LastaFlute bereitgestellt wird.
-Die Anwendungsdateien von Fess befinden sich im app-Verzeichnis.
+|Fess| basiert auf TomcatBoot, das von LastaFlute bereitgestellt wird.
+Die Anwendungsdateien von |Fess| befinden sich im app-Verzeichnis.
 Die JSP-Dateien für die Suchoberfläche können auch über die Administrationsoberfläche bearbeitet werden und sind unter app/WEB-INF/view gespeichert.
 Die Dateien js, css und images direkt unter dem app-Verzeichnis werden für die Suchoberfläche verwendet.
 
@@ -344,7 +344,7 @@ Wenn Sie die von der JSP-Datei verwendete CSS-Datei ändern möchten, bearbeiten
 Zusammenfassung
 ======
 
-Wir haben Fess, ein Volltextsuchsystem, von der Installation bis zur Suche und einfachen Anpassungsmethoden erklärt.
+Wir haben |Fess|, ein Volltextsuchsystem, von der Installation bis zur Suche und einfachen Anpassungsmethoden erklärt.
 Wir hoffen, dass wir zeigen konnten, dass Sie ohne spezielle Umgebungseinrichtung ein Suchsystem einfach aufbauen können, wenn Sie eine Java-Laufzeitumgebung haben.
 Es kann auch in bestehende Systeme integriert werden, wenn Sie Website-Suchfunktionen hinzufügen möchten. Probieren Sie es also bitte aus.
 

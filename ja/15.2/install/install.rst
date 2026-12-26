@@ -54,8 +54,8 @@ configsync.config_path には $OPENSEARCH_HOME/data/config の絶対パスを指
     configsync.config_path: [$OPENSEARCH_HOMEの絶対パス]/data/config/
     plugins.security.disabled: true
 
-Fessのインストール
----------------
+|Fess|\ のインストール
+----------------------
 
 |Fess| の zip ファイルを $FESS_HOME に展開します。
 |Fess| をOpenSearchクラスターへ接続するために、以下の起動オプションで指定します。
@@ -102,8 +102,8 @@ configsync.config_path には $OPENSEARCH_HOME\data\config の絶対パスを指
     configsync.config_path: [$OPENSEARCH_HOMEの絶対パス]/data/config/
     plugins.security.disabled: true
 
-Fessのインストール
----------------
+|Fess|\ のインストール
+----------------------
 
 |Fess| の zip ファイルを $FESS_HOME に展開します。
 |Fess| をOpenSearchクラスターへ接続するために、以下の起動オプションで指定します。
@@ -149,8 +149,8 @@ OpenSearch プラグインを plugins ディレクトリにインストールし
     configsync.config_path: /var/lib/opensearch/data/config/
     plugins.security.disabled: true
 
-Fessのインストール
----------------
+|Fess|\ のインストール
+----------------------
 
 次に、|Fess| の RPM/DEB パッケージをインストールします。
 

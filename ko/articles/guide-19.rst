@@ -6,21 +6,21 @@ AI 검색 모드(RAG)로 사내 문서에 답하게 하기
 ========
 
 검색 결과를 하나씩 열어 비교해 읽는 대신, "경비 정산 마감일은 언제인가요?"라고 질문하고 사내 문서에 근거한 답을 받고 싶다는 요구는 흔합니다.
-Fess의 AI 검색 모드(RAG 채팅)는 질문과 관련된 문서를 Fess 스스로 검색하고, 그 내용을 LLM(대규모 언어 모델)에 넘겨 답변을 만들게 한 뒤, 근거로 삼은 문서의 링크를 붙여 돌려줍니다.
+|Fess|\ 의 AI 검색 모드(RAG 채팅)는 질문과 관련된 문서를 |Fess| 스스로 검색하고, 그 내용을 LLM(대규모 언어 모델)에 넘겨 답변을 만들게 한 뒤, 근거로 삼은 문서의 링크를 붙여 돌려줍니다.
 
 AI 검색 모드는 Experimental 기능으로, 앞으로 호환되지 않는 변경이나 삭제가 이루어질 수 있습니다(`Experimental(실험적) 기능 <https://fess.codelibs.org/ko/stable/config/experimental-features.html>`__).
 
-이 글에서는 Fess 15.10에서 AI 검색 모드를 동작시키고, 사용할 수 있는 사람과 참조하는 문서를 좁히고, 화면과 API로 동작을 확인하는 데까지를 다룹니다.
+이 글에서는 |Fess| 15.10에서 AI 검색 모드를 동작시키고, 사용할 수 있는 사람과 참조하는 문서를 좁히고, 화면과 API로 동작을 확인하는 데까지를 다룹니다.
 이 글의 절차를 마치면 다음을 할 수 있게 됩니다.
 
 - 4종류의 LLM 제공자 중 하나를 골라, 대응하는 플러그인과 설정을 넣는다
-- Docker로 실행하는 Fess에, docker-fess가 제공하는 오버레이용 Compose 파일로 LLM을 연결한다
+- Docker로 실행하는 |Fess|\ 에, docker-fess가 제공하는 오버레이용 Compose 파일로 LLM을 연결한다
 - 채팅을 사용할 수 있는 사용자와, 답변의 근거로 삼을 문서의 범위를 좁힌다
 - 검색 화면, ``/api/v2/chat``\ , 검색 로그에서 동작하는지 확인한다
 
-전제로서 Fess가 실행 중이고 문서가 크롤링되어 있어야 합니다.
+전제로서 |Fess|\ 가 실행 중이고 문서가 크롤링되어 있어야 합니다.
 아직이라면 :doc:`guide-02`\ 의 절차로 준비하십시오.
-의미가 가까운 문서를 찾는 시맨틱 검색은 :doc:`guide-18`\ , AI 에이전트가 Fess를 검색하게 하는 MCP는 :doc:`guide-20`\ 에서 다룹니다.
+의미가 가까운 문서를 찾는 시맨틱 검색은 :doc:`guide-18`\ , AI 에이전트가 |Fess|\ 를 검색하게 하는 MCP는 :doc:`guide-20`\ 에서 다룹니다.
 
 AI 검색 모드의 구조
 ===================
@@ -48,14 +48,14 @@ AI 검색 모드는 전용 벡터 인덱스를 사용하지 않습니다.
 LLM에는 사용자의 질문과, 검색으로 찾은 문서의 본문이나 그 발췌가 전송됩니다.
 제공자를 고를 때는 이 전송처를 확인하십시오.
 
-대화는 ``session_id``\ 로 식별되며 Fess의 메모리에 보관됩니다.
+대화는 ``session_id``\ 로 식별되며 |Fess|\ 의 메모리에 보관됩니다.
 기본적으로 30분 동안 조작이 없으면 사라지고(\ ``rag.chat.session.timeout.minutes``\ ), 한 대화에 남기는 메시지는 30건까지입니다(\ ``rag.chat.history.max.messages``\ ).
-대화는 Fess를 재시작해도 사라집니다.
+대화는 |Fess|\ 를 재시작해도 사라집니다.
 
 LLM 제공자 고르기
 =================
 
-Fess 15.10에서는 LLM과의 연결이 제공자별 ``fess-llm-*`` 플러그인으로 제공됩니다.
+|Fess| 15.10에서는 LLM과의 연결이 제공자별 ``fess-llm-*`` 플러그인으로 제공됩니다.
 어떤 제공자를 사용할지는 ``rag.llm.name``\ 으로 지정합니다.
 
 .. list-table::
@@ -119,7 +119,7 @@ AI 검색 모드를 동작시키려면 다음 세 가지가 모두 갖추어져 
      - ``-Dfess.system.rag.llm.name=openai``\ , API 키는 환경 변수 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 등
 
 ``rag.llm.name``\ 의 기본값은 ``ollama``\ 입니다.
-OpenAI 플러그인만 넣고 ``rag.llm.name``\ 을 바꾸지 않으면, Fess는 존재하지 않는 Ollama용 클라이언트를 계속 찾으며 AI 검색 모드를 사용할 수 없습니다.
+OpenAI 플러그인만 넣고 ``rag.llm.name``\ 을 바꾸지 않으면, |Fess|\ 는 존재하지 않는 Ollama용 클라이언트를 계속 찾으며 AI 검색 모드를 사용할 수 없습니다.
 이때 로그에 ``[LLM] LlmClient not found. componentName=ollamaLlmClient``\ 라는 경고가 출력됩니다.
 
 ``-Dfess.system.rag.llm.name``\ 은 ``system.properties``\ 에 값이 없을 때만 사용되는 초깃값입니다.
@@ -155,7 +155,7 @@ API 키와 모델 이름은 셸의 ``OPENAI_API_KEY``\ 와 ``OPENAI_MODEL``\ (�
           - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
           - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
 
-``FESS_PLUGINS``\ 의 플러그인은 컨테이너 시작 시 Fess보다 먼저 설치되므로, 따로 재시작할 필요가 없습니다.
+``FESS_PLUGINS``\ 의 플러그인은 컨테이너 시작 시 |Fess|\ 보다 먼저 설치되므로, 따로 재시작할 필요가 없습니다.
 이미 ``fess01``\ 이 실행 중이라면 이 명령으로 ``fess01``\ 이 다시 만들어지며, [일반]에서 변경했던 설정은 컨테이너와 함께 사라집니다.
 이후의 ``ps``\ ·\ ``logs``\ ·\ ``down`` 등의 명령에도 같은 세 파일을 지정하십시오.
 
@@ -171,7 +171,7 @@ Gemini의 경우에는 ``compose-gemini.yaml``\ 을 받고 ``GEMINI_API_KEY``\ �
 환경 변수 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY``\ 로 전달한 API 키는 [시스템 정보] > [설정 정보]에서 마스킹되어 표시됩니다.
 ``-Dfess.config.rag.llm.openai.api.key``\ 처럼 JVM 옵션으로 전달하면 키가 프로세스 목록에 표시되므로, 기동 시 ``fess.log``\ 에 경고가 출력됩니다.
 사내 프록시를 거쳐 외부로 나가야 하는 경우에는 ``-Dfess.config.http.proxy.host=...``\ 와 ``-Dfess.config.http.proxy.port=...``\ 를 추가합니다.
-LLM 플러그인은 Fess 공통의 프록시 설정을 사용합니다.
+LLM 플러그인은 |Fess| 공통의 프록시 설정을 사용합니다.
 
 Docker에서 실행하기(Ollama)
 ===========================
@@ -202,7 +202,7 @@ URL을 ``ollama01``\ 로 향하게 하는 것은, 기본값인 ``http://localhos
 GPU가 없는 환경에서 시험하려면, 받은 파일에서 ``ollama01``\ 의 ``deploy:`` 이하를 삭제합니다.
 CPU로 동작하므로 답변에 시간이 걸립니다.
 
-Fess는 설정된 모델이 Ollama의 모델 목록(\ ``/api/tags``\ )에 있을 때만 Ollama를 사용 가능하다고 판단하며, 이 확인을 기본적으로 60초마다 수행합니다.
+|Fess|\ 는 설정된 모델이 Ollama의 모델 목록(\ ``/api/tags``\ )에 있을 때만 Ollama를 사용 가능하다고 판단하며, 이 확인을 기본적으로 60초마다 수행합니다.
 따라서 모델을 받은 뒤 1분 정도 지나면 AI 검색 모드를 사용할 수 있게 됩니다.
 파일 첫머리의 주석에는 다른 파일 이름과 ``gpt-oss:20b``\ 를 받는 절차가 적혀 있지만, 위의 절차를 따르십시오.
 다른 모델을 사용하려면 그 모델을 ``ollama pull``\ 한 다음, ``FESS_JAVA_OPTS``\ 에 ``-Dfess.config.rag.llm.ollama.model=<모델 이름>``\ 을 추가합니다.
@@ -224,7 +224,7 @@ Docker 이외(ZIP·RPM·DEB)에서 설정하기
        rag.llm.openai.api.key=sk-...
        rag.llm.openai.model=gpt-5.4-mini
 
-3. Fess를 재시작합니다. 플러그인도 ``fess_config.properties``\ 의 변경도 재시작 시 읽어 들입니다
+3. |Fess|\ 를 재시작합니다. 플러그인도 ``fess_config.properties``\ 의 변경도 재시작 시 읽어 들입니다
 4. [시스템] > [일반]을 열고, "AI 검색" 영역의 "LLM 제공자"에서 ``openai``\ 를 골라 [갱신]을 클릭합니다
 
 "AI 검색" 영역은 ``rag.chat.enabled=true``\ 이고, LLM 플러그인이 하나 이상 로드되어 있을 때만 표시됩니다.
@@ -331,7 +331,7 @@ AI 검색 모드의 검색에는 평소의 검색과 같은 역할에 의한 필
    * - [AI 검색]이 표시되지 않는다
      - 다음 순서로 확인합니다. (1) ``rag.chat.enabled=true``\ 가 전달되었는가. (2) 플러그인이 설치되었는가(로그의 ``Installing``\ ). (3) ``rag.llm.name``\ 이 설치한 플러그인과 맞는가(\ ``LlmClient not found`` 경고). (4) API 키가 비어 있지 않은가, Ollama에서는 모델을 받았는가. (5) "채팅 권한"에서 자신이 빠져 있지 않은가
    * - [일반]에 "AI 검색" 영역이 없다
-     - ``rag.chat.enabled``\ 가 ``false``\ 인 채이거나, LLM 플러그인이 로드되지 않았습니다. 설정과 플러그인 설치 후에 Fess를 재시작했는지 확인합니다
+     - ``rag.chat.enabled``\ 가 ``false``\ 인 채이거나, LLM 플러그인이 로드되지 않았습니다. 설정과 플러그인 설치 후에 |Fess|\ 를 재시작했는지 확인합니다
    * - ``down``\ 과 ``up -d`` 후에 "LLM 제공자"가 원래대로 돌아갔다
      - [일반]의 값은 ``fess01`` 컨테이너 안의 ``system.properties``\ 에 저장되므로, 컨테이너를 다시 만들면 사라집니다. ``FESS_JAVA_OPTS``\ 의 ``-Dfess.system.rag.llm.name``\ 으로 지정해 둡니다
    * - API가 ``403``\ 을 돌려준다
@@ -350,7 +350,7 @@ AI 검색 모드는 일반 검색에서 상위에 온 문서(기본값 5건, ``r
 ==============
 
 - 키워드가 일치하지 않아도 의미가 가까운 문서를 검색에 더하고 싶다: :doc:`guide-18`
-- Claude 같은 AI 에이전트가 Fess를 검색하게 하고 싶다: :doc:`guide-20`
+- Claude 같은 AI 에이전트가 |Fess|\ 를 검색하게 하고 싶다: :doc:`guide-20`
 - 부서나 역할에 따라 검색할 수 있는 문서를 나누고 싶다: :doc:`guide-05`
 - 검색 로그를 보고 검색의 질을 개선하고 싶다: :doc:`guide-08`
 - SSO로 로그인하게 하여 사용자별로 보여 주는 문서를 나누고 싶다: :doc:`guide-15`

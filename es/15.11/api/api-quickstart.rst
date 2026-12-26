@@ -266,7 +266,7 @@ Tabla de compatibilidad de versiones de la API
    :header-rows: 1
    :widths: 20 20 60
 
-   * - Versión de Fess
+   * - Versión de |Fess|
      - Versión de API
      - Notas
    * - 15.7 y posteriores

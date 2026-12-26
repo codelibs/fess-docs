@@ -18,8 +18,8 @@ Supported Versions
 
 This upgrade procedure supports upgrades between the following versions:
 
-- Fess 14.x → Fess 15.8
-- Fess 15.x → Fess 15.8
+- |Fess| 14.x → |Fess| 15.8
+- |Fess| 15.x → |Fess| 15.8
 
 .. important::
 
@@ -220,7 +220,7 @@ prefix, for ``-v`` in ``docker run``::
 Step 2: Stop Current Version
 =============================
 
-Stop Fess and OpenSearch.
+Stop |Fess| and OpenSearch.
 
 The TAR.GZ/ZIP version does not include a stop script. If you started ``bin/fess`` with the
 ``-p`` option, stop it using the PID file::
@@ -771,7 +771,7 @@ Frequently Asked Questions
 Q: Can I upgrade without downtime?
 -----------------------------------
 
-A: Upgrading Fess requires service shutdown. To minimize downtime, consider the following:
+A: Upgrading |Fess| requires service shutdown. To minimize downtime, consider the following:
 
 - Verify procedures in a test environment first
 - Create backups in advance

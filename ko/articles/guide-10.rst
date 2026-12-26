@@ -1,20 +1,20 @@
-==================================
-Fess 운영: 모니터링·백업·장애 대응
-==================================
+====================================
+|Fess| 운영: 모니터링·백업·장애 대응
+====================================
 
 들어가며
 ========
 
-Fess를 사내에 공개한 뒤 운영 담당자가 곤란해지는 것은 다음과 같은 상황입니다.
+|Fess|\ 를 사내에 공개한 뒤 운영 담당자가 곤란해지는 것은 다음과 같은 상황입니다.
 검색이 안 된다는 사실을 사용자의 문의를 받고서야 처음 알게 되거나, 야간 크롤링이 실패하고 있었는데 며칠 동안 눈치채지 못하거나, 서버를 다시 구축했더니 설정이 돌아오지 않는 경우입니다.
 
-이 글에서는 Fess 15.10에 갖춰진 기능을 사용해 이러한 상황에 대비하는 절차를 설명합니다.
+이 글에서는 |Fess| 15.10에 갖춰진 기능을 사용해 이러한 상황에 대비하는 절차를 설명합니다.
 
-- ``/api/v2/health``\ 와 ``/api/admin/stats``\ 로 Fess와 OpenSearch의 상태를 외부 모니터링 도구에서 확인한다
+- ``/api/v2/health``\ 와 ``/api/admin/stats``\ 로 |Fess|\ 와 OpenSearch의 상태를 외부 모니터링 도구에서 확인한다
 - 크롤링 종료, OpenSearch 상태 변화, 오류 로그를 메일·Slack·Google Chat으로 통지한다
 - 어느 로그 파일에 무엇이 기록되고, 어디에 있는지 파악한다
 - 설정 백업을 cron으로 받아 다른 서버에 복원한다
-- 장애가 발생했을 때 Fess의 어느 화면과 어느 로그를 봐야 하는지 파악한다
+- 장애가 발생했을 때 |Fess|\ 의 어느 화면과 어느 로그를 봐야 하는지 파악한다
 
 설정을 코드로 관리하는 방법은 :doc:`guide-16`\ 에서, 문서 수나 사용자 증가에 맞춘 확장(힙 조정 포함)은 :doc:`guide-14`\ 에서 다룹니다.
 예시 명령은 :doc:`guide-02`\ 의 Docker 구성(``fess01``\ 과 ``search01``)을 전제로 합니다.
@@ -26,7 +26,7 @@ ZIP 버전·RPM/DEB 버전에서의 차이는 그때그때 덧붙입니다.
 가용성 모니터링: /api/v2/health
 -------------------------------
 
-Fess는 인증 없이 호출할 수 있는 헬스 체크 API를 갖추고 있습니다.
+|Fess|\ 는 인증 없이 호출할 수 있는 헬스 체크 API를 갖추고 있습니다.
 
 ::
 
@@ -42,11 +42,11 @@ HTTP 상태 코드의 의미는 다음과 같습니다.
    * - 상태 코드
      - 상태
    * - 200
-     - Fess가 응답하고 있으며, OpenSearch 클러스터가 ``GREEN`` 또는 ``YELLOW``
+     - |Fess|\ 가 응답하고 있으며, OpenSearch 클러스터가 ``GREEN`` 또는 ``YELLOW``
    * - 503
-     - OpenSearch 클러스터가 ``RED``\ 이거나, Fess에서 OpenSearch에 연결할 수 없음(``error.details.engine.status``\ 는 ``UNAVAILABLE``)
+     - OpenSearch 클러스터가 ``RED``\ 이거나, |Fess|\ 에서 OpenSearch에 연결할 수 없음(``error.details.engine.status``\ 는 ``UNAVAILABLE``)
    * - 응답 없음·타임아웃
-     - Fess 프로세스가 멈춰 있거나, OpenSearch가 응답하지 않아 대기하고 있음
+     - |Fess| 프로세스가 멈춰 있거나, OpenSearch가 응답하지 않아 대기하고 있음
 
 모니터링 도구에서는 이 상태 코드로 판정합니다.
 ``curl``\ 을 사용할 경우 ``-f``\ 를 붙이면 503일 때 종료 코드가 0이 아닌 값이 됩니다.
@@ -93,8 +93,8 @@ Docker의 ``fess01``\ 은 이 API를 두 가지 방식으로 사용합니다.
 
 값을 읽을 때는 다음 두 가지에 주의하십시오.
 
-- ``jvm``\ 은 Fess 본체(웹 애플리케이션)의 JVM 값입니다. 크롤링은 별도의 JVM 프로세스에서 동작하므로 크롤러의 메모리 부족은 여기에 나타나지 않습니다. ``fess-crawler.log``\ 에서 확인합니다(후술)
-- ``fs``\ 는 Fess가 동작하는 호스트(Docker에서는 컨테이너)의 파일 시스템입니다. OpenSearch 데이터 영역의 여유 공간은 OpenSearch에 직접 조회합니다
+- ``jvm``\ 은 |Fess| 본체(웹 애플리케이션)의 JVM 값입니다. 크롤링은 별도의 JVM 프로세스에서 동작하므로 크롤러의 메모리 부족은 여기에 나타나지 않습니다. ``fess-crawler.log``\ 에서 확인합니다(후술)
+- ``fs``\ 는 |Fess|\ 가 동작하는 호스트(Docker에서는 컨테이너)의 파일 시스템입니다. OpenSearch 데이터 영역의 여유 공간은 OpenSearch에 직접 조회합니다
 
 ::
 
@@ -105,7 +105,7 @@ Docker의 ``fess01``\ 은 이 API를 두 가지 방식으로 사용합니다.
 알림 받기
 ---------
 
-Fess의 알림 대상은 [시스템] > [일반]의 "알림" 영역에 있는 세 항목으로 설정합니다.
+|Fess|\ 의 알림 대상은 [시스템] > [일반]의 "알림" 영역에 있는 세 항목으로 설정합니다.
 
 - "알림 메일": 수신자 메일 주소(여러 개는 쉼표로 구분)
 - "Slack Webhook URLs": Slack의 Incoming Webhook URL
@@ -127,7 +127,7 @@ Fess의 알림 대상은 [시스템] > [일반]의 "알림" 영역에 있는 세
      - 스케줄러 작업 "Search Engine Monitor"가 매분 OpenSearch에 조회하며, ``RED``\ 가 되었을 때와 ``RED``\ 에서 회복되었을 때 전송됩니다
      - 없음
    * - 로그 알림(제목 ``[FESS] ERROR Log Alert``)
-     - Fess와 크롤러 등이 출력한 ERROR(또는 지정한 레벨 이상)의 로그를 작업 "Log Notification"이 5분마다 모아서 보냅니다
+     - |Fess|\ 와 크롤러 등이 출력한 ERROR(또는 지정한 레벨 이상)의 로그를 작업 "Log Notification"이 5분마다 모아서 보냅니다
      - [일반]의 "Log Notification"을 활성화하고 "Log Notification Level"을 선택
 
 OpenSearch에 연결할 수 없게 되면 "Search Engine Monitor" 작업 자체가 실패하며, 상태 변화 알림은 전송되지 않습니다.
@@ -137,7 +137,7 @@ OpenSearch에 연결할 수 없게 되면 "Search Engine Monitor" 작업 자체�
 실패한 스케줄 작업은 ``WARN``\ (``Failed to execute job: ...``)으로 기록되므로, 작업 실패도 알고 싶다면 "Log Notification Level"을 ``WARN``\ 으로 설정합니다.
 이 경우 다른 ``WARN``\ 도 모두 통지됩니다.
 
-메일로 받으려면 SMTP 서버를 두 파일에 설정하고 Fess를 재시작합니다.
+메일로 받으려면 SMTP 서버를 두 파일에 설정하고 |Fess|\ 를 재시작합니다.
 
 ::
 
@@ -168,7 +168,7 @@ Docker에서 빠르게 알림을 받고 싶다면, 파일을 편집할 필요가
 로그 파일의 종류
 ----------------
 
-Fess는 처리별로 다른 파일에 로그를 출력합니다.
+|Fess|\ 는 처리별로 다른 파일에 로그를 출력합니다.
 조사하려는 내용에 따라 열어 볼 파일을 고릅니다.
 
 .. list-table::
@@ -178,7 +178,7 @@ Fess는 처리별로 다른 파일에 로그를 출력합니다.
    * - 파일
      - 내용
    * - ``fess.log``
-     - Fess 본체(검색 화면·관리 화면·API·스케줄러)의 로그. 시작 실패, OpenSearch 연결 오류, 백업 가져오기 실패 등
+     - |Fess| 본체(검색 화면·관리 화면·API·스케줄러)의 로그. 시작 실패, OpenSearch 연결 오류, 백업 가져오기 실패 등
    * - ``fess-crawler.log``
      - 크롤러 프로세스의 로그. URL별 가져오기 오류, 인증 실패, 크롤러 메모리 부족 등
    * - ``audit.log``
@@ -194,7 +194,7 @@ Fess는 처리별로 다른 파일에 로그를 출력합니다.
 
 위치는 설치 방법에 따라 다릅니다.
 
-- ZIP 버전: Fess를 압축 해제한 디렉터리의 ``logs/``
+- ZIP 버전: |Fess|\ 를 압축 해제한 디렉터리의 ``logs/``
 - RPM/DEB 버전: ``/var/log/fess/``
 - Docker: 컨테이너 안의 ``/var/log/fess/``. ``fess.log``\ ·\ ``fess-crawler.log``\ ·\ ``audit.log`` 등은 표준 출력으로도 나오므로 ``docker compose -f compose.yaml -f compose-opensearch3.yaml logs -f fess01``\ 로 읽을 수 있습니다. 컨테이너를 다시 만들면 사라집니다
 
@@ -211,7 +211,7 @@ Fess는 처리별로 다른 파일에 로그를 출력합니다.
 
 기본적으로 ``fess.log``\ 에는 WARN 이상, ``fess-crawler.log``\ 에는 INFO 이상이 출력됩니다.
 ``fess.log``\ 를 더 자세하게 하려면 [시스템] > [일반]의 "로그 레벨"을 ``INFO``\ 나 ``DEBUG``\ 로 올립니다.
-이 변경은 Fess를 재시작하면 원래대로 돌아갑니다.
+이 변경은 |Fess|\ 를 재시작하면 원래대로 돌아갑니다.
 크롤러의 로그 레벨은 작업 스크립트에서 정해집니다.
 "Default Crawler"의 스크립트에는 ``logLevel("info")``\ 가 포함되어 있으므로, [시스템] > [스케줄러]에서 이를 ``logLevel("debug")``\ 로 바꾸면 다음 크롤링부터 자세한 로그가 출력됩니다.
 조사가 끝나면 원래대로 되돌리십시오.
@@ -228,7 +228,7 @@ API 키나 ``app.cipher.key`` 등의 값은 ``XXXXXXXX``\ 로 치환되지만, �
 무엇이 어디에 있는가
 --------------------
 
-Fess의 데이터는 세 곳에 나뉘어 있습니다.
+|Fess|\ 의 데이터는 세 곳에 나뉘어 있습니다.
 [시스템 정보] > [백업]으로 받을 수 있는 것은 이 중 첫 번째뿐입니다.
 
 .. list-table::
@@ -245,7 +245,7 @@ Fess의 데이터는 세 곳에 나뉘어 있습니다.
      - OpenSearch의 ``fess.*`` 인덱스와 ``configsync`` 인덱스
      - OpenSearch 스냅샷(사전만이라면 파일 복사도 가능)
    * - ``fess_config.properties``\ (``app.cipher.key`` 포함), 시작 설정, 설치한 플러그인
-     - Fess 서버의 파일
+     - |Fess| 서버의 파일
      - 파일 복사 또는 구성 관리
 
 크롤링한 문서는 설정만 복원하면 다시 크롤링하여 재생성할 수 있습니다.
@@ -322,7 +322,7 @@ cron으로 매일 받기
 
 - URL 끝의 ``/``\ 는 생략할 수 없습니다. 파일 이름에 점이 포함되어 있어, ``/``\ 가 없으면 정적 파일에 대한 요청으로 취급되어 404가 됩니다
 - ``curl``\ 에 ``-f``\ 를 붙이지 않으면 404나 오류 응답도 파일에 저장되어 스크립트가 성공한 것처럼 보입니다. ``-f``\ 와 ``set -e``\ 로 실패하면 멈추도록 하고 있습니다
-- ZIP 버전·RPM/DEB 버전에서는 ``docker cp`` 줄 대신 OpenSearch 쪽 사전 디렉터리(Fess의 ``FESS_DICTIONARY_PATH``\ 가 가리키는 위치)를 복사합니다
+- ZIP 버전·RPM/DEB 버전에서는 ``docker cp`` 줄 대신 OpenSearch 쪽 사전 디렉터리(|Fess|\ 의 ``FESS_DICTIONARY_PATH``\ 가 가리키는 위치)를 복사합니다
 
 스크립트를 ``/usr/local/bin/fess-backup.sh``\ 에 저장하고 실행 권한을 부여한 뒤, root의 crontab에 등록합니다(매일 2시 30분에 실행하는 예입니다).
 
@@ -337,14 +337,14 @@ cron으로 매일 받기
 app.cipher.key 기록해 두기
 --------------------------
 
-Fess 15.10은 웹 인증·파일 인증의 비밀번호와, 크롤링 설정·데이터 저장소 설정의 파라미터에 저장한 비밀번호나 시크릿을 ``fess_config.properties``\ 의 ``app.cipher.key``\ 로 암호화하여 저장합니다.
+|Fess| 15.10은 웹 인증·파일 인증의 비밀번호와, 크롤링 설정·데이터 저장소 설정의 파라미터에 저장한 비밀번호나 시크릿을 ``fess_config.properties``\ 의 ``app.cipher.key``\ 로 암호화하여 저장합니다.
 ``*.bulk``\ 에도 암호화된 채로 들어갑니다.
 다른 서버에 복원할 때는 같은 ``app.cipher.key``\ 를 설정해 두어야 합니다.
 키가 다르면 복호화할 수 없어 ``fess-crawler.log``\ 에 ``CipherFailureException``\ 이 기록되며, 해당 인증 정보를 사용하는 크롤링은 실패합니다.
 
 ``fess_config.properties``\ 는 ZIP 버전에서는 ``app/WEB-INF/classes/``, RPM/DEB 버전에서는 ``/etc/fess/``\ 에 있습니다.
 값을 변경한 경우에는 이 파일도 ``*.bulk``\ 와 마찬가지로 기밀로 취급하고, 별도의 장소에 보관하십시오.
-Docker에서 값을 변경하려면 ``compose.yaml``\ 의 ``fess01``\ 의 ``environment``\ 에 ``FESS_CONFIG_APP_CIPHER_KEY=<값>``\ 을 지정합니다. 값은 16·24·32바이트로 합니다(빈 값이나 그 밖의 길이로는 Fess가 기동하지 않습니다).
+Docker에서 값을 변경하려면 ``compose.yaml``\ 의 ``fess01``\ 의 ``environment``\ 에 ``FESS_CONFIG_APP_CIPHER_KEY=<값>``\ 을 지정합니다. 값은 16·24·32바이트로 합니다(빈 값이나 그 밖의 길이로는 |Fess|\ 가 기동하지 않습니다).
 이렇게 하면 컨테이너를 다시 만들어도 같은 키가 사용됩니다.
 
 .. warning::
@@ -363,7 +363,7 @@ Docker에서 값을 변경하려면 ``compose.yaml``\ 의 ``fess01``\ 의 ``envi
 스냅샷을 사용하려면 OpenSearch 쪽에 리포지토리 경로(``path.repo``)를 설정해 두어야 합니다.
 docker-fess의 ``compose-opensearch3.yaml``\ 에는 설정되어 있지 않으므로, 사용할 경우 추가합니다.
 리포지토리 등록, 스냅샷 생성, 복원 절차는 `인덱스 관리 <https://fess.codelibs.org/ko/stable/config/admin-index-backup.html>`__\ 에 있습니다.
-복원은 Fess를 중지한 상태에서 수행하며, ``configsync``\ 를 먼저 복원해야 합니다.
+복원은 |Fess|\ 를 중지한 상태에서 수행하며, ``configsync``\ 를 먼저 복원해야 합니다.
 
 복원하기
 ========
@@ -383,8 +383,8 @@ docker-fess의 ``compose-opensearch3.yaml``\ 에는 설정되어 있지 않으�
 다른 서버로 설정을 복원하는 절차
 --------------------------------
 
-1. 이전 대상에 같은 버전의 Fess를 설치하고, ``fess_config.properties``\ 의 ``app.cipher.key``\ 를 이전 원본과 같은 값으로 설정합니다
-2. 이전 원본에서 사용하던 플러그인(데이터 저장소, SSO 등)을 설치하고 Fess를 재시작합니다
+1. 이전 대상에 같은 버전의 |Fess|\ 를 설치하고, ``fess_config.properties``\ 의 ``app.cipher.key``\ 를 이전 원본과 같은 값으로 설정합니다
+2. 이전 원본에서 사용하던 플러그인(데이터 저장소, SSO 등)을 설치하고 |Fess|\ 를 재시작합니다
 3. 관리 화면에 로그인하여 [시스템 정보] > [백업]을 엽니다
 4. "벌크 파일"에서 ``fess_basic_config.bulk``\ 를 선택하고 [업로드]를 클릭합니다. "대량 프로세스를 시작했습니다."가 표시됩니다
 5. 같은 방법으로 ``fess_user.bulk``\ 와 ``system.properties``\ 를 업로드합니다. 사용자 태그를 사용하는 경우에는 ``fess_config.bulk``\ 도 업로드합니다(이전 원본의 크롤링 정보와 작업 로그도 함께 가져옵니다)
@@ -410,13 +410,13 @@ docker-fess의 ``compose-opensearch3.yaml``\ 에는 설정되어 있지 않으�
 장애에 대응하기
 ===============
 
-자주 발생하는 증상과 Fess에서 확인할 곳을 정리합니다.
+자주 발생하는 증상과 |Fess|\ 에서 확인할 곳을 정리합니다.
 
 검색 화면이 열리지 않거나 /api/v2/health가 503을 반환한다
 ---------------------------------------------------------
 
 1. OpenSearch의 상태를 확인합니다. ``curl -s "http://localhost:9200/_cluster/health?pretty"``\ 의 ``status``\ 가 ``red``\ 이면 OpenSearch 쪽의 문제입니다. Docker에서는 ``docker compose -f compose.yaml -f compose-opensearch3.yaml logs search01``\ 을 확인합니다
-2. OpenSearch는 정상인데 Fess가 응답하지 않는 경우에는 ``fess.log``\ 에서 시작 시의 오류를 확인합니다
+2. OpenSearch는 정상인데 |Fess|\ 가 응답하지 않는 경우에는 ``fess.log``\ 에서 시작 시의 오류를 확인합니다
 3. 스냅샷에서 복원한 직후에 ``red``\ 가 되는 경우에는 ``configsync``\ 를 복원하지 않았을 가능성이 있습니다(앞서 설명)
 
 크롤링이 실패하거나 등록 건수가 줄었다
@@ -428,7 +428,7 @@ docker-fess의 ``compose-opensearch3.yaml``\ 에는 설정되어 있지 않으�
 4. 자세한 내용은 ``fess-crawler.log``\ 에 있습니다. 장애 URL 상세의 "스레드 이름"으로 검색하면 그 시점의 전후 로그를 따라갈 수 있습니다
 
 ``fess-crawler.log``\ 에 ``OutOfMemoryError``\ 가 있으면 크롤러 프로세스의 힙이 부족한 것입니다.
-크롤러의 힙은 ``fess_config.properties``\ 의 ``jvm.crawler.options``\ (기본값 ``-Xmx512m``)로 정해지며, Fess 본체의 힙과는 별개입니다.
+크롤러의 힙은 ``fess_config.properties``\ 의 ``jvm.crawler.options``\ (기본값 ``-Xmx512m``)로 정해지며, |Fess| 본체의 힙과는 별개입니다.
 조정 방법은 :doc:`guide-14`\ 에서 설명합니다.
 
 알림이 오지 않는다
@@ -450,7 +450,7 @@ Docker에서는 ``down``\ 과 ``up``\ 으로 컨테이너를 다시 만들어 [�
 ==============
 
 - 설정을 스크립트나 ``fessctl``\ 로 관리하고 싶다: :doc:`guide-16`
-- 힙을 조정하거나 OpenSearch·Fess를 여러 대로 늘리고 싶다: :doc:`guide-14`
+- 힙을 조정하거나 OpenSearch·|Fess|\ 를 여러 대로 늘리고 싶다: :doc:`guide-14`
 - SSO나 감사 로그 등으로 접근 보호를 강화하고 싶다: :doc:`guide-15`
 - 검색 로그로 검색 품질을 개선하고 싶다: :doc:`guide-08`
 

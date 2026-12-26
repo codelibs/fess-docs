@@ -464,7 +464,7 @@ ist es, was ein Server erwartet, der die kombinierte Form ablehnt.
 Kerberos (SPNEGO)
 -----------------
 
-**Unterstützter Rahmen:** eine einzelne Crawler-JVM, eine ``krb5.conf`` pro Fess-Instanz, eine
+**Unterstützter Rahmen:** eine einzelne Crawler-JVM, eine ``krb5.conf`` pro |Fess|-Instanz, eine
 Keytab-Datei oder ein Passwort, keine Delegation, kein Channel Binding, und gegenseitig
 ausschließend zu NTLM und OAuth. Alles außerhalb dieses Rahmens wird nicht unterstützt.
 
@@ -512,12 +512,12 @@ ausschließend zu NTLM und OAuth. Alles außerhalb dieses Rahmens wird nicht unt
   danach nie erneuert.** Ein Crawl, der länger läuft als die Gültigkeitsdauer des Tickets,
   beginnt mittendrin, bei der Authentifizierung zu scheitern.
 - ``auth.kerberos.password`` **wird, genau wie** ``auth.ntlm.password``, **im Klartext gespeichert
-  und angezeigt.** Fess besitzt keinen Maskierungsmechanismus für Parameter von
+  und angezeigt.** |Fess| besitzt keinen Maskierungsmechanismus für Parameter von
   Datenspeicher-Handlern; der Bearbeitungsbildschirm der Datenspeicher-Konfiguration stellt sie
   als einfaches Textfeld im Klartext dar. Bevorzugen Sie ``auth.kerberos.keytab`` und vergeben
   Sie für die Keytab-Datei restriktive Zugriffsrechte.
 - ``auth.kerberos.debug=true`` bewirkt, dass ``Krb5LoginModule`` in die Standardausgabe des
-  Crawler-Prozesses schreibt, nicht in das Fess-Log.
+  Crawler-Prozesses schreibt, nicht in das |Fess|-Log.
 
 OAuth (ACS)
 -----------
@@ -565,7 +565,7 @@ der Datenspeicher-Konfiguration sowie, falls konfiguriert, ``default_permissions
 SharePoint abgeleitete Berechtigungen erreichen es überhaupt nicht.
 
 Wenn Rollen abgerufen werden, werden SharePoints eigene Benutzer, Sicherheitsgruppen und
-SharePoint-Gruppen expandiert und auf Fess-Suchrollen abgebildet:
+SharePoint-Gruppen expandiert und auf |Fess|-Suchrollen abgebildet:
 
 - Ein **On-Premises-AD**-Konto oder eine solche Gruppe (Anmeldename enthält einen Backslash und
   beginnt nicht mit einem Azure-Claim-Präfix) wird über die Standard-Rollenhelfer für
@@ -650,7 +650,7 @@ Paralleles Crawling und Last
 werden. Beim Standardwert läuft der Crawl exakt wie bisher: Jedes Ziel wird auf dem
 Crawling-Thread gecrawlt, und **es wird überhaupt kein Thread-Pool erstellt**.
 
-Der Wert wird auf **das Doppelte der Prozessoranzahl** der Maschine gedeckelt, auf der Fess
+Der Wert wird auf **das Doppelte der Prozessoranzahl** der Maschine gedeckelt, auf der |Fess|
 läuft, damit eine Datenspeicher-Konfiguration nicht mehr Parallelität anfordern kann, als der
 Host leisten kann. Ein Wert unter ``1`` – oder ein leerer bzw. nicht parsbarer Wert – fällt auf
 ``1`` zurück, anstatt berücksichtigt zu werden oder den Job scheitern zu lassen. Wurde ein Wert
@@ -855,7 +855,7 @@ Einschränkungen
   keine Umgehungsmöglichkeit.
 - **Passwörter in Parametern der Datenspeicher-Konfiguration werden im Klartext gespeichert und
   angezeigt.** Das gilt gleichermaßen für ``auth.ntlm.password`` und ``auth.kerberos.password``:
-  Fess besitzt keinen Maskierungsmechanismus für Parameter von Datenspeicher-Handlern, und der
+  |Fess| besitzt keinen Maskierungsmechanismus für Parameter von Datenspeicher-Handlern, und der
   Bearbeitungsbildschirm der Datenspeicher-Konfiguration stellt sie als einfaches Textfeld im
   Klartext dar. Bevorzugen Sie, wo Kerberos verfügbar ist, ``auth.kerberos.keytab`` gegenüber
   ``auth.kerberos.password``, und vergeben Sie für die Keytab-Datei restriktive Zugriffsrechte.

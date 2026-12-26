@@ -61,4 +61,4 @@ PDF 的缩略图使用 ImageMagick 生成。
 
     thumbnail.crawler.enabled=false
 
-3. 重启 Fess 服务。
+3. 重启 |Fess| 服务。

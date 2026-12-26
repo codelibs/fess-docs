@@ -54,7 +54,7 @@ Jede Overlay-Datei fügt ``fess01`` ein ``fess-llm-*``-Plugin hinzu und legt die
 Für Amazon Bedrock und Anthropic Claude gibt es keine Overlay-Datei. Siehe :doc:`llm-bedrock` bzw. :doc:`llm-claude`.
 
 Jede Overlay-Datei setzt außerdem ``-Dfess.config.rag.chat.enabled=true`` in ``FESS_JAVA_OPTS``.
-Bei OpenAI und Gemini wird der API-Schlüssel als Umgebungsvariable ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` bzw. ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` übergeben (Fess 15.10 oder höher); so erscheint der Schlüssel nicht in der Prozessliste.
+Bei OpenAI und Gemini wird der API-Schlüssel als Umgebungsvariable ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` bzw. ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` übergeben (|Fess| 15.10 oder höher); so erscheint der Schlüssel nicht in der Prozessliste.
 Bei Ollama setzt die Datei ``-Dfess.config.rag.llm.ollama.api.url=http://ollama01:11434``, weil ``localhost`` innerhalb des Containers ``fess01`` der Container selbst ist.
 
 Woher das Plugin stammt

@@ -43,8 +43,8 @@ OpenSearch 시작
 
        $ sudo chown -R <user> /path/to/opensearch-3.10.1
 
-Fess 시작
-~~~~~~~~~~
+|Fess| 시작
+~~~~~~~~~~~~
 
 ::
 
@@ -79,10 +79,10 @@ OpenSearch 시작
     C:\> cd C:\opensearch-3.10.1
     C:\opensearch-3.10.1> bin\opensearch.bat
 
-Fess 시작
-~~~~~~~~~~
+|Fess| 시작
+~~~~~~~~~~~~
 
-1. Fess 설치 디렉터리를 엽니다
+1. |Fess| 설치 디렉터리를 엽니다
 2. ``bin`` 폴더 내의 ``fess.bat`` 을 더블클릭합니다
 
 또는 명령 프롬프트에서::
@@ -99,7 +99,7 @@ OpenSearch 시작::
 
     $ sudo service opensearch start
 
-Fess 시작::
+|Fess| 시작::
 
     $ sudo service fess start
 
@@ -114,7 +114,7 @@ OpenSearch 시작::
 
     $ sudo systemctl start opensearch.service
 
-Fess 시작::
+|Fess| 시작::
 
     $ sudo systemctl start fess.service
 
@@ -160,7 +160,7 @@ Docker Compose를 사용하여 시작::
 
     http://localhost:8080/
 
-정상적으로 시작된 경우 Fess의 검색 화면이 표시됩니다.
+정상적으로 시작된 경우 |Fess|\ 의 검색 화면이 표시됩니다.
 
 명령줄에서 확인::
 
@@ -209,7 +209,7 @@ Docker 버전::
 
 **URL**: http://localhost:8080/
 
-Fess의 검색 화면이 표시됩니다. 초기 상태에서는 크롤 설정이 수행되지 않았기 때문에 검색 결과가 표시되지 않습니다.
+|Fess|\ 의 검색 화면이 표시됩니다. 초기 상태에서는 크롤 설정이 수행되지 않았기 때문에 검색 결과가 표시되지 않습니다.
 
 검색 화면은 |Fess| 에 번들된 테마 ``bootstrap`` 입니다. 외관을 변경하려면
 관리 화면의 "시스템" > "테마"에서 또는 ``bin/fess-setup install theme <name>`` 으로
@@ -399,8 +399,8 @@ ZIP 버전은 ``bin/fess.in.sh``, RPM 버전은 ``/etc/sysconfig/fess``, DEB 버
 ZIP 버전의 경우
 ----------------------
 
-Fess 중지
-~~~~~~~~~~
+|Fess| 중지
+~~~~~~~~~~~~
 
 프로세스를 kill합니다::
 
@@ -419,7 +419,7 @@ Windows 에서는 ``fess.bat`` 와 ``opensearch.bat`` 를 실행 중인 콘솔�
 RPM/DEB 버전의 경우 (chkconfig)
 -------------------------------
 
-Fess 중지::
+|Fess| 중지::
 
     $ sudo service fess stop
 
@@ -430,7 +430,7 @@ OpenSearch 중지::
 RPM/DEB 버전의 경우 (systemd)
 -----------------------------
 
-Fess 중지::
+|Fess| 중지::
 
     $ sudo systemctl stop fess.service
 

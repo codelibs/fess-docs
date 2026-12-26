@@ -1,6 +1,6 @@
-==================================================
-Probar Fess en Windows con Docker Desktop
-==================================================
+====================================================
+Probar |Fess| en Windows con Docker Desktop
+====================================================
 
 Acerca de esta página
 =====================
@@ -25,8 +25,8 @@ Siga estos pasos en orden:
 
 1. Instalar Docker Desktop
 2. Configurar el sistema operativo (ajustar vm.max_map_count)
-3. Descargar los archivos de inicio de Fess
-4. Iniciar Fess y verificar el funcionamiento
+3. Descargar los archivos de inicio de |Fess|
+4. Iniciar |Fess| y verificar el funcionamiento
 
 Instalación de Docker Desktop
 =============================
@@ -80,8 +80,8 @@ Con el backend WSL 2 de Docker Desktop, abra el símbolo del sistema y establezc
 Si OpenSearch deja de iniciarse después de reiniciar Windows o Docker Desktop, compruebe de nuevo este valor.
 Para Linux y otros entornos, consulte `Configure important host settings <https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/#configure-important-host-settings>`__ en la documentación de OpenSearch.
 
-Configuración de Fess
-=====================
+Configuración de |Fess|
+=======================
 
 Creación de archivos de inicio
 ------------------------------
@@ -100,10 +100,10 @@ También puede obtenerlos con el comando curl de la siguiente manera:
     curl -o compose.yaml https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose.yaml
     curl -o compose-opensearch3.yaml https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose-opensearch3.yaml
 
-Inicio de Fess
---------------
+Inicio de |Fess|
+----------------
 
-Inicie Fess con el comando docker compose.
+Inicie |Fess| con el comando docker compose.
 
 Abra el símbolo del sistema, navegue a la carpeta donde se encuentra el archivo compose.yaml y ejecute el siguiente comando:
 
@@ -148,10 +148,10 @@ Para rastrear un primer sitio web y buscar en él, continúe con :doc:`Configura
 Otros
 =====
 
-Detención de Fess
------------------
+Detención de |Fess|
+-------------------
 
-Para detener Fess, ejecute el siguiente comando en la carpeta donde inició Fess:
+Para detener |Fess|, ejecute el siguiente comando en la carpeta donde inició |Fess|:
 
 .. code-block:: bash
 
@@ -185,7 +185,7 @@ Para volver a cambiar la contraseña después del primer inicio de sesión:
 Próximos Pasos
 ==============
 
-Una vez configurado Fess, consulte la siguiente documentación para continuar:
+Una vez configurado |Fess|, consulte la siguiente documentación para continuar:
 
 - :doc:`quick-start` — Rastree su primer sitio y pruebe después con sus propios datos
 - :doc:`15.10/install/run` — Inicio, detención y configuración detallada

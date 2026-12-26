@@ -22,15 +22,15 @@ Default Ports
 
    * - Service
      - Port Number
-   * - Fess Web Application
+   * - |Fess| Web Application
      - 8080
    * - OpenSearch (HTTP)
      - 9201
    * - OpenSearch (Transport)
      - 9301
 
-Changing Fess Web Application Port
------------------------------------
+Changing |Fess| Web Application Port
+-------------------------------------
 
 Configuration on Linux
 ~~~~~~~~~~~~~~~~~~~~~~

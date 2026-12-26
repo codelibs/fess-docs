@@ -104,7 +104,7 @@ Activation du plugin de sécurité OpenSearch
 
        SEARCH_ENGINE_HTTP_URL=https://opensearch:9200
 
-   Le package ZIP Windows ne lit pas cette variable. Supprimez ``REM`` de la ligne suivante de ``bin\fess.in.bat`` (si Fess est enregistré en tant que service Windows, enregistrez-le à nouveau) ::
+   Le package ZIP Windows ne lit pas cette variable. Supprimez ``REM`` de la ligne suivante de ``bin\fess.in.bat`` (si |Fess| est enregistré en tant que service Windows, enregistrez-le à nouveau) ::
 
        set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.search_engine.http_address=https://opensearch:9200
 
@@ -149,7 +149,7 @@ Lorsque TLS est terminé au niveau du proxy inverse, ajoutez également ce qui s
 
     session.cookie.secure=true
 
-**Méthode 2 : Configuration HTTPS directement dans Fess**
+**Méthode 2 : Configuration HTTPS directement dans** |Fess|
 
 Ajoutez ce qui suit à ``tomcat_config.properties`` ::
 
@@ -323,7 +323,7 @@ Meilleures pratiques de sécurité
 Principe du moindre privilège
 ------------------------------
 
-- Ne pas exécuter Fess et OpenSearch en tant qu'utilisateur root
+- Ne pas exécuter |Fess| et OpenSearch en tant qu'utilisateur root
 - Exécuter avec un compte utilisateur dédié
 - Accorder les permissions minimales nécessaires sur le système de fichiers
 

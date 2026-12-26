@@ -61,7 +61,7 @@ ZIP version (Windows)::
     C:\fess-15.11.0> bin\service.bat stop
     C:\fess-15.11.0> bin\service.bat remove
 
-Remove the Windows service before you delete the directory. If Fess is not registered as a service, press ``Ctrl+C`` in the consoles running ``fess.bat`` and OpenSearch.
+Remove the Windows service before you delete the directory. If |Fess| is not registered as a service, press ``Ctrl+C`` in the consoles running ``fess.bat`` and OpenSearch.
 
 RPM/DEB version::
 
@@ -75,8 +75,8 @@ Docker version::
 Uninstalling the ZIP Version
 ===================================
 
-Step 1: Remove Fess
--------------------
+Step 1: Remove |Fess|
+---------------------
 
 .. warning::
 
@@ -114,8 +114,8 @@ Delete the log files::
 Uninstalling the RPM Version
 ============================
 
-Step 1: Uninstall Fess
-----------------------
+Step 1: Uninstall |Fess|
+------------------------
 
 Uninstall the RPM package::
 
@@ -206,8 +206,8 @@ If they remain, or to remove the user and group for OpenSearch, run the followin
 Uninstalling the DEB Version
 ============================
 
-Step 1: Uninstall Fess
-----------------------
+Step 1: Uninstall |Fess|
+------------------------
 
 Uninstall the DEB package::
 
@@ -394,14 +394,14 @@ If nothing is displayed, the packages have been removed.
 Partial Uninstallation
 ======================
 
-Remove Only Fess, Keeping OpenSearch
-------------------------------------
+Remove Only |Fess|, Keeping OpenSearch
+--------------------------------------
 
-If OpenSearch is also used by other applications, you can remove only Fess.
+If OpenSearch is also used by other applications, you can remove only |Fess|.
 
-1. Stop Fess
-2. Remove the Fess package or directory (keep ``opensearch/`` if OpenSearch was installed there)
-3. Remove the Fess data directory (such as ``/var/lib/fess``)
+1. Stop |Fess|
+2. Remove the |Fess| package or directory (keep ``opensearch/`` if OpenSearch was installed there)
+3. Remove the |Fess| data directory (such as ``/var/lib/fess``)
 4. Delete the |Fess| indexes created in OpenSearch
 
    The names of |Fess| indexes begin with ``fess`` (such as ``fess.*``, ``fess_config.*``, ``fess_user.*``, ``fess_log.*``, ``fess_crawler.*`` and ``fess_suggest*``). You can delete them all at once with the following command.
@@ -414,18 +414,18 @@ If OpenSearch is also used by other applications, you can remove only Fess.
 
 5. Do not remove OpenSearch
 
-Remove Only OpenSearch, Keeping Fess
-------------------------------------
+Remove Only OpenSearch, Keeping |Fess|
+--------------------------------------
 
 .. warning::
 
-   Removing OpenSearch will cause Fess to stop functioning.
+   Removing OpenSearch will cause |Fess| to stop functioning.
    Change the configuration to connect to a different OpenSearch cluster.
 
 1. Stop OpenSearch
 2. Remove the OpenSearch package or directory
 3. Remove the OpenSearch data directory (such as ``/var/lib/opensearch``)
-4. Update the Fess configuration to specify a different OpenSearch cluster
+4. Update the |Fess| configuration to specify a different OpenSearch cluster
 
 Troubleshooting
 ===============
@@ -493,4 +493,4 @@ Once uninstallation is complete:
 
 - To install a new version, refer to :doc:`install`
 - To migrate data, refer to :doc:`upgrade`
-- To consider an alternative search solution, refer to the official Fess website
+- To consider an alternative search solution, refer to the official |Fess| website

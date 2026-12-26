@@ -445,7 +445,7 @@ Q: Puis-je poser des questions en japonais ?
 -------------------------------
 
 R: Oui, le japonais et l'anglais sont acceptés.
-Fess est un projet d'origine japonaise, donc le support en japonais est également complet.
+|Fess| est un projet d'origine japonaise, donc le support en japonais est également complet.
 
 Guides par type de contribution
 ================

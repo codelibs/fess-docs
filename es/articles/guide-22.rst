@@ -5,7 +5,7 @@ Registros de búsqueda en OpenSearch Dashboards
 Introducción
 ============
 
-En Fess 15.10, [Información del sistema] > [Registro de búsqueda] de la pantalla de administración muestra la tasa de cero resultados, la tasa de clics, la distribución de posiciones de clic, los tiempos de respuesta, el número de búsquedas por día de la semana y por hora, y el número de búsquedas por rol y por grupo.
+En |Fess| 15.10, [Información del sistema] > [Registro de búsqueda] de la pantalla de administración muestra la tasa de cero resultados, la tasa de clics, la distribución de posiciones de clic, los tiempos de respuesta, el número de búsquedas por día de la semana y por hora, y el número de búsquedas por rol y por grupo.
 Cada tabla se puede descargar en formato CSV.
 El proceso de encontrar términos de búsqueda problemáticos y corregirlos con sinónimos o coincidencias de clave se explica en :doc:`guide-08`.
 
@@ -17,17 +17,17 @@ Sin embargo, esta pantalla no permite agregaciones como las siguientes:
 - Un panel con gráficos según los criterios que usted elija
 
 Los registros de búsqueda y de clics se guardan en índices de OpenSearch, por lo que puede agregarlos directamente desde OpenSearch Dashboards.
-En este artículo se inicia OpenSearch Dashboards con los archivos Compose de docker-fess, se importa el panel incluido en Fess, se revisan los campos de los registros y, por último, se crean las cuatro agregaciones mencionadas.
+En este artículo se inicia OpenSearch Dashboards con los archivos Compose de docker-fess, se importa el panel incluido en |Fess|, se revisan los campos de los registros y, por último, se crean las cuatro agregaciones mencionadas.
 
 Antes de empezar: restricción del acceso
 ========================================
 
 En docker-fess, OpenSearch Dashboards funciona sin el plugin de seguridad, igual que OpenSearch.
 Cualquier persona que llegue al puerto 5601 puede leer, sin iniciar sesión, todos los campos de los registros de búsqueda (ID de usuario, direcciones IP, etc.).
-Además, desde Dev Tools puede modificar o eliminar cualquier índice, incluidos los índices de Fess con los usuarios y la configuración.
+Además, desde Dev Tools puede modificar o eliminar cualquier índice, incluidos los índices de |Fess| con los usuarios y la configuración.
 
 Por eso, haga que el puerto 5601 (y el 9200) solo sea accesible desde los equipos de los administradores.
-Si quiere mostrar las estadísticas de los registros de búsqueda a personas que no son administradores, no publique OpenSearch Dashboards; en su lugar, cree en Fess un rol llamado ``admin-searchlog-view`` en [Usuario] > [Rol] y asígnelo a esas personas.
+Si quiere mostrar las estadísticas de los registros de búsqueda a personas que no son administradores, no publique OpenSearch Dashboards; en su lugar, cree en |Fess| un rol llamado ``admin-searchlog-view`` en [Usuario] > [Rol] y asígnelo a esas personas.
 Con este rol se puede consultar [Información del sistema] > [Registro de búsqueda], pero no eliminar registros.
 
 Inicio de OpenSearch Dashboards
@@ -60,7 +60,7 @@ Los objetos guardados, como los paneles, se almacenan en el índice ``.kibana`` 
 Importación del panel incluido
 ==============================
 
-Fess incluye una definición de panel para los registros de búsqueda, ``fess_log.ndjson``.
+|Fess| incluye una definición de panel para los registros de búsqueda, ``fess_log.ndjson``.
 Con Docker, cópiela desde el contenedor.
 En la versión ZIP se encuentra en ``extension/kibana/fess_log.ndjson`` del directorio descomprimido.
 
@@ -109,11 +109,11 @@ Si más adelante aparecen campos nuevos (por ejemplo, cuando se registra la prim
 Tratamiento de la hora
 ----------------------
 
-Fess guarda las fechas y horas en UTC.
+|Fess| guarda las fechas y horas en UTC.
 De forma predeterminada, OpenSearch Dashboards las muestra en la zona horaria del navegador y también divide los días según ella.
 Para verlas en otra zona horaria, cambie ``dateFormat:tz`` en [Dashboards Management] > [Advanced settings] a su zona horaria, por ejemplo ``Asia/Tokyo``.
 
-La pantalla [Registro de búsqueda] de Fess divide los días según la zona horaria del servidor.
+La pantalla [Registro de búsqueda] de |Fess| divide los días según la zona horaria del servidor.
 Los contenedores de docker-fess usan UTC de forma predeterminada, así que, al comparar las cifras diarias de ambos, pueden diferir por la distinta frontera entre días.
 
 Campos de los registros
@@ -161,7 +161,7 @@ Los campos más utilizados en las agregaciones son los siguientes.
      - El valor de la cookie que identifica al usuario, la dirección IP, el navegador, la página de referencia y el host virtual
 
 El registro de clics (``fess_log.click_log``) se guarda cuando se abre un enlace de los resultados de búsqueda a través de ``/go/``.
-Sin embargo, no se guarda en las solicitudes en las que el navegador no tiene una sesión de Fess (no envía una cookie de sesión válida).
+Sin embargo, no se guarda en las solicitudes en las que el navegador no tiene una sesión de |Fess| (no envía una cookie de sesión válida).
 
 .. list-table::
    :header-rows: 1
@@ -338,7 +338,7 @@ Solución de problemas
    * - Los recuentos son mayores que en la pantalla [Registro de búsqueda]
      - Si ``fess_log*`` también cuenta los registros de clics o de chat. Si el filtro por tipo de acceso y la zona horaria de la frontera entre días coinciden
    * - Hay pocos clics
-     - Los enlaces no pasan por ``/go/``, "Registro de búsqueda" está desactivado en [General] o el navegador abre ``/go/`` sin una sesión de Fess. Compruebe también los requisitos previos de :doc:`guide-08`
+     - Los enlaces no pasan por ``/go/``, "Registro de búsqueda" está desactivado en [General] o el navegador abre ``/go/`` sin una sesión de |Fess|. Compruebe también los requisitos previos de :doc:`guide-08`
 
 Artículos relacionados
 ======================

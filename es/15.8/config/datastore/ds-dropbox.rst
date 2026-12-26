@@ -494,7 +494,7 @@ Permisos y Control de Acceso
 Reflejar Permisos de Uso Compartido de Dropbox
 ------------------------------------------------
 
-Puede reflejar la configuración de uso compartido de Dropbox en los permisos de Fess:
+Puede reflejar la configuración de uso compartido de Dropbox en los permisos de |Fess|:
 
 Parámetros:
 

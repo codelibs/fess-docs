@@ -37,7 +37,7 @@ The number of registered words.
 Suggest Candidates from Documents
 =================================
 
-The Suggest Indexer job makes suggest candidates from the words of the indexed documents. Fess 15.10 adds two steps:
+The Suggest Indexer job makes suggest candidates from the words of the indexed documents. |Fess| 15.10 adds two steps:
 
 - Compound words: a run of adjacent nouns (``新型コロナ``, ``健康診断``) is added as one candidate, found from the parts of speech that the Japanese analyzer returns. Only a run of 2 to ``fess.suggest.compound.max.tokens`` tokens with at most ``fess.suggest.compound.max.length`` characters is used, and no part of a longer run is made. The words of the run are still candidates of their own. A document in a language whose analyzer returns no part of speech gets no compound word.
 - Fragment exclusion: a word made only of the small tsu and the long vowel mark (``ッ``, ``ー``), a word without a letter or a digit (a symbol, an emoji), and an inflected form of an adjective that is not a word (``なかっ``, ``大き``) are not made candidates. In a document whose language is ``ja`` or not set, a single ASCII letter or digit and a single hiragana or katakana are not either. The candidates from the search logs are excluded by the first two rules only, so short search words such as ``ai`` and ``月`` are kept.

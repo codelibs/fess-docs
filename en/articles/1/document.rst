@@ -1,44 +1,44 @@
 .. meta::
    :robots: noindex, follow
 
-=================================
-Part 1: Getting Started with Fess
-=================================
+===================================
+Part 1: Getting Started with |Fess|
+===================================
 
 .. warning::
 
-   **This article is outdated.** It was written for Fess 13.4 or earlier, which used Elasticsearch. Current releases use OpenSearch, and screens, settings and steps have changed. For current information, see :doc:`../../quick-start`.
+   **This article is outdated.** It was written for |Fess| 13.4 or earlier, which used Elasticsearch. Current releases use OpenSearch, and screens, settings and steps have changed. For current information, see :doc:`../../quick-start`.
 
 After Google ended its Google Site Search in March 2018, many people began looking for a search service to incorporate into their websites.
 At the same time, the number of files owned by companies and individuals is increasing year by year.
 A long time ago, there was Namazu (http://www.namazu.org/), but now there are various low-level libraries such as Apache Lucene to use.
-Fess is a search service based on Apache Lucene.
+|Fess| is a search service based on Apache Lucene.
 
-In this series, we will introduce how to use the full-text search server Fess to implement web search and corporate search.
+In this series, we will introduce how to use the full-text search server |Fess| to implement web search and corporate search.
 This document provides a practical explanation of how to perform actual search tasks, not just theoretical discussions on search.
 
-Fess is easy to deploy, and it is worth your time!
+|Fess| is easy to deploy, and it is worth your time!
 
-What is Fess?
-=============
+What is |Fess|?
+===============
 
-Fess is an open-source full-text search server that can handle a wide range of searches, from web searches to corporate searches.
+|Fess| is an open-source full-text search server that can handle a wide range of searches, from web searches to corporate searches.
 It has a wealth of features, but its biggest advantage is that it can be easily installed without requiring expertise in full-text search, allowing you to build a search system simply by using a browser.
-If you start Fess, the following search screen is available immediately.
+If you start |Fess|, the following search screen is available immediately.
 
 |image0|
 
 The search system needs to be able to respond to search results quickly.
-Elasticsearch is used as the search engine, which can be considered the heart of Fess.
-By making the most of Elasticsearch's functions, Fess achieves high response speeds and can meet complex search requirements, such as searching for file servers that exceed several terabytes and prioritizing specific files.
+Elasticsearch is used as the search engine, which can be considered the heart of |Fess|.
+By making the most of Elasticsearch's functions, |Fess| achieves high response speeds and can meet complex search requirements, such as searching for file servers that exceed several terabytes and prioritizing specific files.
 
 Installation
 ============
 
 Let's build a search server immediately.
-Fess requires a Java execution environment, so please install Java 11 in advance.
+|Fess| requires a Java execution environment, so please install Java 11 in advance.
 
-You can download the Fess distribution from https://fess.codelibs.org/.
+You can download the |Fess| distribution from https://fess.codelibs.org/.
 As of this writing (Feb 2021), the latest version is 13.11.
 
 Please follow the detailed steps for installation here: https://fess.codelibs.org/13.10/install/install.html.
@@ -58,7 +58,7 @@ Web Crawl Settings
 
 Select "Crawl" > "Web" from the menu on the left to display the list of web crawl settings.
 Web crawl settings are for crawling documents (web pages) on the web and making them searchable.
-Fess can be set to search for shared folders and databases in addition to the web.
+|Fess| can be set to search for shared folders and databases in addition to the web.
 
 Press the "New" button on the upper right to display the crawl setting screen.
 The explanation of the main setting items is as follows:
@@ -92,7 +92,7 @@ This setting crawls the page group under ``https://fess.codelibs.org/`` with two
    * - Name
      - Value
    * - Name
-     - Fess
+     - |Fess|
    * - URL
      - ``https://fess.codelibs.org/``
    * - URLs to crawl
@@ -108,7 +108,7 @@ Start Crawler
 =============
 
 Start crawling after creating the crawl settings.
-Fess manages the crawler as a job, so you can start crawling by starting the job.
+|Fess| manages the crawler as a job, so you can start crawling by starting the job.
 
 Select "System" > "Scheduler" from the menu on the left to display the job list.
 Select the "Default Crawler" job to display the job details, and press the "Start Now" button to start crawling.
@@ -116,7 +116,7 @@ A running job is displayed as "Running" in the job list.
 The crawl completes in a few minutes, depending on network conditions.
 
 The "Default Crawler" is set by default to start at midnight every day.
-So, if you start Fess, crawling will start automatically at the specified time.
+So, if you start |Fess|, crawling will start automatically at the specified time.
 As in this case, you can start at a time other than the scheduled time with the "Start Now" button.
 
 Search
@@ -127,14 +127,14 @@ The following search result list is displayed.
 
 |image2|
 
-Since Fess's search result screen uses responsive web design, it provides the best search screen for each device.
+Since |Fess|'s search result screen uses responsive web design, it provides the best search screen for each device.
 
 |image3|
 
 Summary
 =======
 
-This time, we demonstrated how you can build a search server with simple settings using Fess.
+This time, we demonstrated how you can build a search server with simple settings using |Fess|.
 You can build and use a search server with just these straightforward steps.
 
 In the next article, we will explain how to embed search results in existing web pages.

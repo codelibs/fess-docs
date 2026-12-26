@@ -5,11 +5,11 @@ Filtrer les résultats par rôles et par groupes
 Introduction
 ============
 
-Une fois que les documents internes peuvent tous être recherchés depuis un seul Fess, la question suivante est : « qui doit voir quoi ? ».
+Une fois que les documents internes peuvent tous être recherchés depuis un seul |Fess|, la question suivante est : « qui doit voir quoi ? ».
 Il ne faut pas que les documents d'évaluation des ressources humaines apparaissent dans les résultats de recherche de tous les employés, et à l'inverse, il ne faut pas non plus que les règlements destinés à toute l'entreprise ne soient visibles que par quelques personnes.
 
-Dans Fess, les valeurs saisies dans le champ « Autorisations » d'une configuration d'exploration sont enregistrées avec chaque document, puis comparées, à chaque recherche, aux droits de l'utilisateur connecté.
-Dans cet article, nous configurons dans Fess 15.10 une visibilité par service, puis nous vérifions quels documents chaque utilisateur peut voir.
+Dans |Fess|, les valeurs saisies dans le champ « Autorisations » d'une configuration d'exploration sont enregistrées avec chaque document, puis comparées, à chaque recherche, aux droits de l'utilisateur connecté.
+Dans cet article, nous configurons dans |Fess| 15.10 une visibilité par service, puis nous vérifions quels documents chaque utilisateur peut voir.
 
 En suivant les étapes de cet article, vous saurez :
 
@@ -47,7 +47,7 @@ Si l'une d'entre elles correspond aux droits de l'utilisateur, le document s'aff
 Droits d'un utilisateur
 -----------------------
 
-À chaque recherche, Fess détermine les droits de l'utilisateur comme suit.
+À chaque recherche, |Fess| détermine les droits de l'utilisateur comme suit.
 
 - Utilisateur connecté : ``{user}`` avec son propre nom d'utilisateur, ``{group}`` pour chacun de ses groupes et ``{role}`` pour chacun de ses rôles
 - Visiteur non connecté : ``{role}guest``
@@ -65,10 +65,10 @@ Rôles ou groupes ?
 
 Les rôles et les groupes sont comparés exactement de la même manière.
 La différence tient à l'origine des valeurs.
-Dans la gestion des utilisateurs de Fess, vous pouvez attribuer à chaque utilisateur à la fois des rôles et des groupes.
+Dans la gestion des utilisateurs de |Fess|, vous pouvez attribuer à chaque utilisateur à la fois des rôles et des groupes.
 Avec l'intégration LDAP (Active Directory), les groupes auxquels appartient l'utilisateur (``memberOf``) deviennent ``{group}nom_groupe`` (seules les entrées dont le DN comporte un composant ``ou`` valant exactement ``Role`` ou ``Roles``, sans distinction de casse, deviennent ``{role}``).
 
-Dans cet article, toutes les unités organisationnelles, comme les services ou l'ensemble des employés, sont représentées par des groupes, afin que les mêmes valeurs d'autorisation fonctionnent aussi bien pour les utilisateurs de Fess que pour Active Directory.
+Dans cet article, toutes les unités organisationnelles, comme les services ou l'ensemble des employés, sont représentées par des groupes, afin que les mêmes valeurs d'autorisation fonctionnent aussi bien pour les utilisateurs de |Fess| que pour Active Directory.
 
 Ce que nous allons construire
 =============================
@@ -142,8 +142,8 @@ Dans ce cas, ``admin`` voit aussi ces documents.
 Les noms de groupe sont comparés en tenant compte de la casse.
 ``{group}sales`` et ``{group}Sales`` sont traités comme des groupes différents : écrivez le nom du groupe et la valeur d'autorisation avec exactement la même orthographe.
 
-Configuration avec les utilisateurs de Fess
-===========================================
+Configuration avec les utilisateurs de |Fess|
+=============================================
 
 Créer les groupes et les utilisateurs
 -------------------------------------
@@ -195,7 +195,7 @@ Pour savoir comment vérifier que l'exploration est terminée, consultez :doc:`g
 Utiliser les groupes d'Active Directory
 =======================================
 
-Si vos utilisateurs sont gérés dans Active Directory, configurez l'intégration LDAP au lieu de créer des utilisateurs et des groupes dans Fess.
+Si vos utilisateurs sont gérés dans Active Directory, configurez l'intégration LDAP au lieu de créer des utilisateurs et des groupes dans |Fess|.
 Les groupes présents dans l'attribut ``memberOf`` de l'utilisateur connecté deviennent des droits ``{group}``.
 
 Configurer la connexion LDAP
@@ -350,7 +350,7 @@ S'il reste ``Rguest``, soit vous n'avez pas réexploré après avoir modifié le
 Ne rien montrer aux utilisateurs non connectés
 ==============================================
 
-Si vous placez Fess sur un réseau accessible à des personnes extérieures à l'entreprise, ou si vous n'autorisez tout simplement pas la recherche sans connexion, activez « Connexion requise » dans [Système] > [Général].
+Si vous placez |Fess| sur un réseau accessible à des personnes extérieures à l'entreprise, ou si vous n'autorisez tout simplement pas la recherche sans connexion, activez « Connexion requise » dans [Système] > [Général].
 Une fois cette option activée, les visiteurs non connectés ne peuvent plus effectuer de recherche.
 
 Ce paramètre est indépendant du filtrage par autorisations.
@@ -362,7 +362,7 @@ Pour aller plus loin
 
 - Filtrer la visibilité avec les ACL d'un serveur de fichiers : :doc:`file-server-search`
 - Permettre la connexion par SSO avec les comptes de l'entreprise : :doc:`guide-15`
-- Utiliser un seul Fess pour plusieurs organisations : :doc:`guide-13`
+- Utiliser un seul |Fess| pour plusieurs organisations : :doc:`guide-13`
 - Attribuer aussi des droits aux documents de Slack ou d'un stockage cloud : :doc:`datastore-basics`
 - Rechercher dans Git, Confluence, Jira et Slack d'une équipe de développement : :doc:`guide-06`
 

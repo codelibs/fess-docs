@@ -1,13 +1,13 @@
-=============================
-Fess Configuration Properties
-=============================
+===============================
+|Fess| Configuration Properties
+===============================
 
-Every configuration property Fess reads, with its description and its default value.
+Every configuration property |Fess| reads, with its description and its default value.
 The values themselves live in ``fess_config.properties``; see :doc:`crawler-advanced`
 for how to override them.
 
 The tables below are generated from ``fess_config.properties``. To correct a
-description, change the comment above the property in the Fess repository. To translate
+description, change the comment above the property in the |Fess| repository. To translate
 one, fill in ``properties.po`` beside this file.
 
 .. GENERATED-BEGIN: properties -- from fess_config.properties via tools/update_properties_doc.sh
@@ -255,7 +255,7 @@ one, fill in ``properties.po`` beside this file.
     - ジョブ用のシステムプロパティを絞り込むパターン。
     - (empty)
   * - job.stop.processes.on.shutdown
-    - Fess の停止時に、ジョブのプロセス（crawler、suggest、thumbnail など）を停止するかどうか。
+    - |Fess| の停止時に、ジョブのプロセス（crawler、suggest、thumbnail など）を停止するかどうか。
     - ``true``
   * - processors
     - 使用するプロセッサー数。
@@ -1500,7 +1500,7 @@ HTTP
     - Description
     - Default
   * - rank.fusion.mode
-    - 文書検索でキーワード検索とベクトル検索を組み合わせる方法。keyword: キーワード検索のみ。hybrid: 検索エンジンがサーチャーを1つのリクエストに融合するため、ファセットと総ヒット数は融合後の結果セットを表します。ハイブリッド検索に推奨します。fusion: [Experimental] hybridと同様ですが、検索パイプラインの代わりにOpenSearch 3.10以降のfusionブロックを使用します。ページングできるのは最大1023件です。検索結果を折り畳んでいる間、検索はhybridと同じ形式で送信されます。legacy: [非推奨] Fessがすべてのサーチャーを実行し、結果を自分で融合します。この値の変更には再起動が必要です。
+    - 文書検索でキーワード検索とベクトル検索を組み合わせる方法。keyword: キーワード検索のみ。hybrid: 検索エンジンがサーチャーを1つのリクエストに融合するため、ファセットと総ヒット数は融合後の結果セットを表します。ハイブリッド検索に推奨します。fusion: [Experimental] hybridと同様ですが、検索パイプラインの代わりにOpenSearch 3.10以降のfusionブロックを使用します。ページングできるのは最大1023件です。検索結果を折り畳んでいる間、検索はhybridと同じ形式で送信されます。legacy: [非推奨] |Fess|\ がすべてのサーチャーを実行し、結果を自分で融合します。この値の変更には再起動が必要です。
     - ``keyword``
   * - rank.fusion.window_size
     - ランクフュージョンのウィンドウサイズ。
@@ -1512,7 +1512,7 @@ HTTP
     - ランクフュージョンのスレッド数。
     - ``-1``
   * - rank.fusion.timeout
-    - メイン以外のサーチャーを待機する最大時間（ミリ秒）。Fessが結果を自分で融合する場合（rank.fusion.mode=legacy）はその結果を、検索エンジンが融合する場合はセマンティッククエリの埋め込みなどのクエリを待ちます。それまでに応答しなかったサーチャーはその検索から除外され、結果は部分的かつタイムアウトとしてマークされます。メインのサーチャーは常に待機されます。0以下の場合は制限なしで待機します。
+    - メイン以外のサーチャーを待機する最大時間（ミリ秒）。|Fess|\ が結果を自分で融合する場合（rank.fusion.mode=legacy）はその結果を、検索エンジンが融合する場合はセマンティッククエリの埋め込みなどのクエリを待ちます。それまでに応答しなかったサーチャーはその検索から除外され、結果は部分的かつタイムアウトとしてマークされます。メインのサーチャーは常に待機されます。0以下の場合は制限なしで待機します。
     - ``10000``
   * - rank.fusion.score_field
     - ランクフュージョンのスコアフィールド。
@@ -1521,7 +1521,7 @@ HTTP
     - 検索エンジンが融合したスコアを結合する方法: rrf、arithmetic_mean、geometric_mean、harmonic_meanのいずれか。
     - ``rrf``
   * - rank.fusion.normalization.technique
-    - 結合前にスコアを正規化する方法: min_max、l2、z_scoreのいずれか。rrfでは無視されます。z_scoreはarithmetic_meanとのみ組み合わせられます。それ以外の平均との組み合わせは拒否され、Fessが結果を自分で融合します。
+    - 結合前にスコアを正規化する方法: min_max、l2、z_scoreのいずれか。rrfでは無視されます。z_scoreはarithmetic_meanとのみ組み合わせられます。それ以外の平均との組み合わせは拒否され、|Fess|\ が結果を自分で融合します。
     - ``min_max``
   * - rank.fusion.combination.weights
     - 検索エンジン側の融合におけるサーチャーごとの重み。name:weightのペアで指定します（例: default:0.7,semantic_chunk:0.3）。重みの合計は1.0でなければならず、参加するすべてのサーチャーを指定する必要があります。空の場合は均等に重み付けします。
@@ -1953,7 +1953,7 @@ Web
     - サムネイルクローラーが有効かどうか。
     - ``true``
   * - thumbnail.fetch.other.host.enabled
-    - ドキュメントと異なるホストにあるサムネイル画像を取得するかどうか。trueの場合、クロール設定のリクエストヘッダー、認証、Cookieを付けずにhttpまたはhttpsで取得します。クロールしたページが指定する任意のhttp・httpsアドレス（サーバーからしか到達できないものを含む）へFessがリクエストできるようになります。
+    - ドキュメントと異なるホストにあるサムネイル画像を取得するかどうか。trueの場合、クロール設定のリクエストヘッダー、認証、Cookieを付けずにhttpまたはhttpsで取得します。クロールしたページが指定する任意のhttp・httpsアドレス（サーバーからしか到達できないものを含む）へ\ |Fess|\ がリクエストできるようになります。
     - ``false``
   * - thumbnail.system.monitor.interval
     - サムネイル処理におけるシステム監視の間隔。
@@ -2596,7 +2596,7 @@ Web
     - テーマのHTMLページのContent-Security-Policyにおけるframe-ancestorsディレクティブの値。これらをフレームに埋め込むことができるオリジンです。デフォルトの'none'は、どのページにも埋め込みを許可しません。WebKit（Safari）は、テーマのファイルプレビューとキャッシュ表示が使用するblob:フレームにもframe-ancestorsを適用するため、値が'none'の間はそれらが空白で表示されます。ディレクティブを削除するには値を空のままにします。どちらの場合もX-Frame-Options: DENYが送信され、すべてのブラウザーでページがフレームに入らないようにします（frame-ancestorsを尊重するブラウザーはそのヘッダーを無視します）。
     - ``'none'``
   * - theme.api.csrf.server.origins
-    - 任意: このFessインスタンスの正規の外部オリジン（カンマ/改行区切り）。例: https://fess.example.com。設定すると、これらはv2のCSRF Originチェックで、転送ヘッダーを信頼せずに同一オリジンとして扱われます。rate.limit.trusted.proxiesに記載されていないリバースプロキシの背後での利用を推奨します。空の場合、ターゲットオリジンは、信頼するプロキシのX-Forwarded-\*ヘッダーから、次にサーブレットリクエストから再構築されます。
+    - 任意: この\ |Fess|\ インスタンスの正規の外部オリジン（カンマ/改行区切り）。例: https://fess.example.com。設定すると、これらはv2のCSRF Originチェックで、転送ヘッダーを信頼せずに同一オリジンとして扱われます。rate.limit.trusted.proxiesに記載されていないリバースプロキシの背後での利用を推奨します。空の場合、ターゲットオリジンは、信頼するプロキシのX-Forwarded-\*ヘッダーから、次にサーブレットリクエストから再構築されます。
     - (empty)
   * - theme.api.login.rate.limit.per.ip.per.minute
     - クライアントIPごとに1分あたりに許可されるログイン試行回数。0以下の場合はこの制限を無効にします。

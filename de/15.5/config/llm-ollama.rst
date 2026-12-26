@@ -182,7 +182,7 @@ Beispielkonfiguration, wenn sowohl |Fess| als auch Ollama in Docker laufen.
 Remote Ollama-Server
 --------------------
 
-Wenn Ollama auf einem separaten Server als Fess läuft:
+Wenn Ollama auf einem separaten Server als |Fess| läuft:
 
 ::
 

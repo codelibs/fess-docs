@@ -441,7 +441,7 @@ Permissions et controle d'acces
 Reflet des permissions de partage Dropbox
 -----------------------------------------
 
-Les parametres de partage Dropbox peuvent etre refletes dans les permissions Fess :
+Les parametres de partage Dropbox peuvent etre refletes dans les permissions |Fess| :
 
 Parametres :
 

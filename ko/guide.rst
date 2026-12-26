@@ -2,11 +2,11 @@
 실천 가이드
 ===========
 
-Fess로 실현하는 지식 활용
-=========================
+|Fess|\ 로 실현하는 지식 활용
+=============================
 
-사내 정보를 Fess로 검색할 수 있게 하고, 계속 사용되는 검색 기반으로 키워 나가기 위한 실천 가이드입니다.
-각 글은 Fess 15.10을 대상으로, 설정 화면의 항목과 설정 키, 제대로 되었는지 확인하는 방법까지 구체적으로 설명합니다.
+사내 정보를 |Fess|\ 로 검색할 수 있게 하고, 계속 사용되는 검색 기반으로 키워 나가기 위한 실천 가이드입니다.
+각 글은 |Fess| 15.10을 대상으로, 설정 화면의 항목과 설정 키, 제대로 되었는지 확인하는 방법까지 구체적으로 설명합니다.
 
 목적별로 고르기
 ===============
@@ -22,8 +22,8 @@ Fess로 실현하는 지식 활용
 시작하기
 ========
 
-- :doc:`articles/guide-01` - Fess의 구성, 본체와 플러그인의 역할 분담, 목적별로 읽어 나가는 순서
-- :doc:`articles/guide-02` - Docker Compose로 Fess를 기동하고, 크롤링부터 검색까지 한 차례 시험해 본다
+- :doc:`articles/guide-01` - |Fess|\ 의 구성, 본체와 플러그인의 역할 분담, 목적별로 읽어 나가는 순서
+- :doc:`articles/guide-02` - Docker Compose로 |Fess|\ 를 기동하고, 크롤링부터 검색까지 한 차례 시험해 본다
 
 정보 수집하기
 =============
@@ -45,7 +45,7 @@ Fess로 실현하는 지식 활용
 
 - :doc:`articles/guide-05` - 역할과 그룹으로 검색 결과를 나누어 보여 주고, LDAP / Active Directory와 연동한다
 - :doc:`articles/guide-15` - SSO(OIDC / SAML / Entra ID / SPNEGO)를 도입하고, 외부로부터의 접근을 보호한다
-- :doc:`articles/guide-13` - 가상 호스트와 역할로 하나의 Fess를 여러 조직이 나누어 사용한다
+- :doc:`articles/guide-13` - 가상 호스트와 역할로 하나의 |Fess|\ 를 여러 조직이 나누어 사용한다
 
 검색 품질 높이기
 ================
@@ -59,7 +59,7 @@ Fess로 실현하는 지식 활용
 
 - :doc:`articles/guide-10` - 헬스 체크, 로그, 알림, 백업과 복원, 장애 URL 처리
 - :doc:`articles/guide-16` - fessctl과 관리 API로 설정을 코드로 관리하고, 환경을 재현한다
-- :doc:`articles/guide-14` - 메모리 설정, 외부 OpenSearch 클러스터, Fess 다중 서버 구성
+- :doc:`articles/guide-14` - 메모리 설정, 외부 OpenSearch 클러스터, |Fess| 다중 서버 구성
 - :doc:`articles/guide-17` - 데이터 저장소 플러그인이나 인제스터를 직접 만들어 기능을 추가한다
 
 AI로 검색 강화하기
@@ -67,7 +67,7 @@ AI로 검색 강화하기
 
 - :doc:`articles/guide-18` - 벡터 검색과 랭크 융합으로, 표현이 달라도 찾을 수 있는 검색을 만든다
 - :doc:`articles/guide-19` - LLM을 연결하고, 사내 문서를 근거로 답변하는 AI 검색 모드를 사용한다
-- :doc:`articles/guide-20` - MCP 서버 플러그인으로 AI 에이전트가 Fess를 검색하게 한다
+- :doc:`articles/guide-20` - MCP 서버 플러그인으로 AI 에이전트가 |Fess|\ 를 검색하게 한다
 - :doc:`articles/guide-21` - 이미지와 텍스트를 함께 검색할 수 있는 멀티모달 검색을 구축한다
 
 전사 확대 계획하기
@@ -79,12 +79,12 @@ AI로 검색 강화하기
 ===============
 
 - :doc:`articles/use-cases` - 업종별·규모별 활용 사례와 각각에 도움이 되는 글
-- :doc:`articles/comparison` - Fess와 다른 검색 솔루션(OpenSearch 단독, Solr, 상용 제품 등)의 비교
+- :doc:`articles/comparison` - |Fess|\ 와 다른 검색 솔루션(OpenSearch 단독, Solr, 상용 제품 등)의 비교
 - :doc:`articles/file-server-search` - 파일 서버 전문 검색을 도입하기 전에 확인해야 할 점
-- :doc:`articles/connectors` - Fess가 크롤링할 수 있는 모든 소스와, 소스의 권한이 함께 전달되는지 여부
+- :doc:`articles/connectors` - |Fess|\ 가 크롤링할 수 있는 모든 소스와, 소스의 권한이 함께 전달되는지 여부
 - :doc:`articles/self-hosted-offline-search` - 자체 서버에서 무엇이 실행되는지, 무엇에 네트워크 접속이 필요한지, 인터넷이 없는 네트워크를 위해 어떻게 준비하는지
-- :doc:`articles/migration-from-elastic-and-kendra` - Elastic Enterprise Search·Amazon Kendra의 구성 요소와 Fess 기능의 대응, 이전 작업의 순서
-- :doc:`articles/self-hosted-glean-alternative` - Glean의 셀프 호스팅 대안으로 사용할 수 있는 Fess의 기능과 Fess가 제공하지 않는 것
+- :doc:`articles/migration-from-elastic-and-kendra` - Elastic Enterprise Search·Amazon Kendra의 구성 요소와 |Fess| 기능의 대응, 이전 작업의 순서
+- :doc:`articles/self-hosted-glean-alternative` - Glean의 셀프 호스팅 대안으로 사용할 수 있는 |Fess|\ 의 기능과 |Fess|\ 가 제공하지 않는 것
 
 .. toctree::
    :hidden:

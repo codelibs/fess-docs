@@ -19,7 +19,7 @@ Instead of thinking of keywords, you can ask questions as you would in normal co
 
 Examples:
 
-- "How do I install Fess?"
+- "How do I install |Fess|?"
 - "How can I crawl files?"
 - "What should I do if search results don't appear?"
 
@@ -104,7 +104,7 @@ Specific questions yield more appropriate answers than vague ones.
    * - Vague Question
      - Specific Question
    * - How do I configure it?
-     - How do I change memory settings in Fess?
+     - How do I change memory settings in |Fess|?
    * - I'm getting an error
      - I'm getting an "index not found" error when searching
    * - About crawling
@@ -117,15 +117,15 @@ Including context and purpose helps get more appropriate answers.
 
 Good examples:
 
-- "I'm running Fess in a Docker environment. How do I change the log storage location?"
-- "I'm using Fess for the first time. What should I do first?"
+- "I'm running |Fess| in a Docker environment. How do I change the log storage location?"
+- "I'm using |Fess| for the first time. What should I do first?"
 
 Ask Step by Step
 ----------------
 
 Complex issues become easier to understand when asked step by step.
 
-1. "Can Fess crawl file shares?"
+1. "Can |Fess| crawl file shares?"
 2. "How do I connect using the SMB protocol?"
 3. "What should I do for shared folders that require authentication?"
 

@@ -251,7 +251,7 @@ https://api.slack.com/apps 에 접속:
 
 1. "Create New App" 클릭
 2. "From scratch" 선택
-3. 앱 이름 입력(예: Fess Crawler)
+3. 앱 이름 입력(예: |Fess| Crawler)
 4. 워크스페이스 선택
 5. "Create App" 클릭
 

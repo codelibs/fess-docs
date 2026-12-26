@@ -268,7 +268,7 @@ Notes importantes
 - Les sauvegardes contiennent des informations de mot de passe, conservez-les de maniere securisee
 - Specifier ``overwrite=true`` lors de l'importation ecrasera les configurations existantes
 - L'exportation/importation de configurations volumineuses peut prendre du temps
-- L'importation entre des versions differentes de Fess peut causer des problemes de compatibilite
+- L'importation entre des versions differentes de |Fess| peut causer des problemes de compatibilite
 
 Informations complementaires
 ============================

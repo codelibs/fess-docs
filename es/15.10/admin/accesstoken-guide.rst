@@ -59,8 +59,8 @@ Especifique el nombre del parámetro de solicitud al especificar permisos como c
 
    Tenga en cuenta lo siguiente:
 
-   * Use esta funcionalidad solo cuando Fess esté integrado dentro de otra aplicación o servicio que controle completamente las solicitudes entrantes.
-   * No configure un nombre de parámetro cuando Fess esté expuesto a redes no confiables.
+   * Use esta funcionalidad solo cuando |Fess| esté integrado dentro de otra aplicación o servicio que controle completamente las solicitudes entrantes.
+   * No configure un nombre de parámetro cuando |Fess| esté expuesto a redes no confiables.
    * Asegúrese de que los parámetros de URL no puedan ser manipulados por usuarios externos al usar tokens de acceso.
 
 Caduca

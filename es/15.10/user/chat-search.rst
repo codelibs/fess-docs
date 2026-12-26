@@ -27,7 +27,7 @@ En lugar de pensar en palabras clave, puede preguntar como en una conversación 
 
 Ejemplos:
 
-- "Explíqueme cómo instalar Fess"
+- "Explíqueme cómo instalar |Fess|"
 - "¿Cómo hago para rastrear archivos?"
 - "¿Qué hacer cuando no se muestran los resultados de búsqueda?"
 
@@ -147,7 +147,7 @@ Las preguntas específicas obtienen respuestas más adecuadas que las preguntas 
    * - Pregunta ambigua
      - Pregunta específica
    * - ¿Cómo se configura?
-     - ¿Cómo cambio la configuración de memoria de Fess?
+     - ¿Cómo cambio la configuración de memoria de |Fess|?
    * - Aparece un error
      - Al buscar aparece el error "no se encuentra el índice"
    * - Sobre el crawling
@@ -160,16 +160,16 @@ Incluir la situación o el propósito ayuda a obtener respuestas más adecuadas.
 
 Buenos ejemplos:
 
-- "Estoy ejecutando Fess en un entorno Docker. Quiero cambiar la ubicación donde se guardan
+- "Estoy ejecutando |Fess| en un entorno Docker. Quiero cambiar la ubicación donde se guardan
   los registros, ¿cómo puedo hacerlo?"
-- "Es la primera vez que uso Fess. ¿Qué debo hacer primero?"
+- "Es la primera vez que uso |Fess|. ¿Qué debo hacer primero?"
 
 Hacer preguntas paso a paso
 -------------------------------
 
 Los problemas complejos son más fáciles de entender si se preguntan paso a paso.
 
-1. "¿Puedo rastrear archivos compartidos con Fess?"
+1. "¿Puedo rastrear archivos compartidos con |Fess|?"
 2. "Explíqueme cómo conectarme mediante el protocolo SMB"
 3. "¿Qué debo hacer si la carpeta compartida requiere autenticación?"
 

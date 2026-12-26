@@ -5,7 +5,7 @@ WebApp-Plugin
 Übersicht
 =========
 
-Mit WebApp-Plugins konnen Sie das Web-Interface von Fess erweitern.
+Mit WebApp-Plugins konnen Sie das Web-Interface von |Fess| erweitern.
 Sie konnen neue Seiten hinzufugen, die Administrationsoberflache anpassen und mehr.
 
 Grundstruktur

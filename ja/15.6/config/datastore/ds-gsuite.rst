@@ -506,7 +506,7 @@ APIクォータエラー
 Google Driveの共有権限を反映
 ----------------------------
 
-Google Driveの共有設定をFessの権限に反映:
+Google Driveの共有設定を\ |Fess|\ の権限に反映:
 
 パラメーター:
 

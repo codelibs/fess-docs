@@ -248,7 +248,7 @@ API 버전 호환성
    :header-rows: 1
    :widths: 20 20 60
 
-   * - Fess 버전
+   * - |Fess| 버전
      - API 버전
      - 비고
    * - 15.x

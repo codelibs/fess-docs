@@ -16,7 +16,7 @@ Nous concentrons nos efforts sur les domaines suivants. Aucune date ni version n
 Versions publiées
 =============================================
 
-Fess est publié environ tous les deux mois.
+|Fess| est publié environ tous les deux mois.
 
 .. GENERATED-BEGIN: releases -- from versions.json via tools/update_roadmap.py
 

@@ -7,8 +7,8 @@ Placement of Search Form
 How to Place the Search Form
 ============================
 
-You can guide users to Fess search results by adding a search form to an existing website.
-Here, we will explain with an example of setting up Fess on https://search.n2sm.co.jp/ and placing a search form on various pages of an existing site.
+You can guide users to |Fess| search results by adding a search form to an existing website.
+Here, we will explain with an example of setting up |Fess| on https://search.n2sm.co.jp/ and placing a search form on various pages of an existing site.
 
 Search Form
 -----------
@@ -23,7 +23,7 @@ Place the following code in the location where you want to have a search form wi
     </form>
 
 Please adjust it as needed using CSS to match the design of your site by adding class names through the class attribute.
-Make sure to replace the URL of https://search.n2sm.co.jp/ with the URL of the Fess server you have set up for your use.
+Make sure to replace the URL of https://search.n2sm.co.jp/ with the URL of the |Fess| server you have set up for your use.
 
 Suggestion
 ----------

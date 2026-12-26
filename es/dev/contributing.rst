@@ -444,7 +444,7 @@ P: ¿Puedo hacer preguntas en japonés?
 -------------------------------
 
 R: Sí, puede hacerlo en japonés o inglés.
-Fess es un proyecto originado en Japón, por lo que también hay un buen soporte en japonés.
+|Fess| es un proyecto originado en Japón, por lo que también hay un buen soporte en japonés.
 
 Guía por Tipo de Contribución
 ================

@@ -538,8 +538,8 @@ Troubleshooting
 Common Issues and Solutions
 ---------------------------
 
-Cannot return to Fess after authentication
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Cannot return to |Fess| after authentication
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Verify that the ACS URL is correctly configured on the IdP side
 - Ensure the ``saml.sp.base.url`` value matches the IdP configuration

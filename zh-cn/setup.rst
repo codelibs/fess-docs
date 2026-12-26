@@ -1,6 +1,6 @@
-============================================
-在 Windows 上使用 Docker Desktop 试用 Fess
-============================================
+==============================================
+在 Windows 上使用 Docker Desktop 试用 |Fess|
+==============================================
 
 关于本页面
 ==========
@@ -25,8 +25,8 @@
 
 1. 安装 Docker Desktop
 2. 配置操作系统（调整 vm.max_map_count）
-3. 下载 Fess 启动文件
-4. 启动 Fess 并验证运行
+3. 下载 |Fess| 启动文件
+4. 启动 |Fess| 并验证运行
 
 安装 Docker Desktop
 ============================
@@ -80,8 +80,8 @@ OpenSearch 要求内核参数 ``vm.max_map_count`` 的值为 262144 或更高。
 如果在重启 Windows 或 Docker Desktop 之后 OpenSearch 无法启动，请再次检查该值。
 Linux 及其他环境请参阅 OpenSearch 文档中的 `Configure important host settings <https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/#configure-important-host-settings>`__\ 。
 
-设置 Fess
-==================
+设置 |Fess|
+====================
 
 创建启动文件
 ------------------
@@ -100,10 +100,10 @@ Linux 及其他环境请参阅 OpenSearch 文档中的 `Configure important host
     curl -o compose.yaml https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose.yaml
     curl -o compose-opensearch3.yaml https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose-opensearch3.yaml
 
-启动 Fess
-----------
+启动 |Fess|
+------------
 
-使用 docker compose 命令启动 Fess。
+使用 docker compose 命令启动 |Fess|。
 
 打开命令提示符，移动到 compose.yaml 文件所在的文件夹，执行以下命令：
 
@@ -148,10 +148,10 @@ Linux 及其他环境请参阅 OpenSearch 文档中的 `Configure important host
 其他
 ======
 
-停止 Fess
-----------
+停止 |Fess|
+------------
 
-要停止 Fess，在启动 Fess 的文件夹中执行以下命令：
+要停止 |Fess|，在启动 |Fess| 的文件夹中执行以下命令：
 
 .. code-block:: bash
 
@@ -185,10 +185,10 @@ Linux 及其他环境请参阅 OpenSearch 文档中的 `Configure important host
 下一步
 ======
 
-Fess 设置完成后，请参考以下文档进一步使用 Fess：
+|Fess| 设置完成后，请参考以下文档进一步使用 |Fess|：
 
 - :doc:`quick-start` — 爬取第一个网站，然后尝试您自己的数据
-- :doc:`15.10/install/run` — Fess 启动·停止·配置详情
+- :doc:`15.10/install/run` — |Fess| 启动·停止·配置详情
 - :doc:`15.10/admin/index` — 管理员指南（爬虫设置、用户管理等）
 - :doc:`15.10/user/index` — 用户指南（如何搜索）
 

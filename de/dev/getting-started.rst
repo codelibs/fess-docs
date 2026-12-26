@@ -34,7 +34,7 @@ Zielversion
 
 Diese Dokumentation richtet sich an folgende Versionen:
 
-- **Fess**: 15.3.0
+- |Fess|: 15.3.0
 - **Java**: 21
 - **OpenSearch**: 3.10.1
 - **Maven**: 3.x
@@ -68,7 +68,7 @@ das in der Webanwendungsschicht von |Fess| verwendet wird.
 **Lernressourcen:**
 
 - `Offizielle LastaFlute-Dokumentation <https://github.com/lastaflute/lastaflute>`__
-- Praktische Verwendung durch Lesen des Fess-Codes
+- Praktische Verwendung durch Lesen des |Fess|-Codes
 
 DBFlute
 ~~~~~~~
@@ -97,7 +97,7 @@ die als Suchmaschine für |Fess| verwendet wird.
 
 **Erforderliche Plugins:**
 
-- opensearch-analysis-fess: Fess-spezifisches morphologisches Analyse-Plugin
+- opensearch-analysis-fess: |Fess|-spezifisches morphologisches Analyse-Plugin
 - opensearch-analysis-extension: Zusätzliche Sprachanalysefunktionen
 - opensearch-minhash: Erkennung ähnlicher Dokumente
 - opensearch-configsync: Synchronisation der Konfiguration

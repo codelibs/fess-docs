@@ -258,8 +258,8 @@ Package crawler (fess main)
 
 **Classes principales :**
 
-- ``FessStandardTransformer.java`` : Transformeur standard Fess
-- ``FessXpathTransformer.java`` : Transformeur XPath Fess
+- ``FessStandardTransformer.java`` : Transformeur standard |Fess|
+- ``FessXpathTransformer.java`` : Transformeur XPath |Fess|
 
 Package opensearch
 -------------------

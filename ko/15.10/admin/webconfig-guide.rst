@@ -174,7 +174,7 @@ https://fess.codelibs.org/ 아래 페이지를 크롤링하는 웹 크롤링 설
    * - 설정 항목
      - 설정 값
    * - 이름
-     - Fess
+     - |Fess|
    * - URL
      - https://fess.codelibs.org/
    * - 크롤링 대상 URL
@@ -185,7 +185,7 @@ https://fess.codelibs.org/ 아래 페이지를 크롤링하는 웹 크롤링 설
 웹 인증 사이트의 웹 크롤링
 ------------------------
 
-Fess는 BASIC 인증, DIGEST 인증, NTLM 인증에 대한 크롤링을 지원합니다.
+|Fess|\ 는 BASIC 인증, DIGEST 인증, NTLM 인증에 대한 크롤링을 지원합니다.
 웹 인증에 대한 자세한 내용은 웹 인증 페이지를 참조하십시오.
 
 Redmine

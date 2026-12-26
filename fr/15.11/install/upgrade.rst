@@ -18,8 +18,8 @@ Versions compatibles
 
 Cette procédure de mise à niveau est compatible avec les mises à niveau entre les versions suivantes :
 
-- Fess 14.x → Fess 15.11
-- Fess 15.x → Fess 15.11
+- |Fess| 14.x → |Fess| 15.11
+- |Fess| 15.x → |Fess| 15.11
 
 .. important::
 
@@ -267,7 +267,7 @@ indiquez le nom réel du volume, préfixe inclus :
 Étape 2 : Arrêt de la version actuelle
 =========================================
 
-Arrêtez Fess et OpenSearch.
+Arrêtez |Fess| et OpenSearch.
 
 La version ZIP ne fournit pas de script d'arrêt pour Linux / macOS. Si vous aviez démarré ``bin/fess`` avec
 l'option ``-p``, arrêtez-le à l'aide du fichier PID :
@@ -280,7 +280,7 @@ l'option ``-p``, arrêtez-le à l'aide du fichier PID :
 Si vous l'aviez démarré sans ``-p``, identifiez le PID du processus et exécutez ``kill``
 manuellement (``-d`` seul ne crée pas de fichier PID).
 
-Avec le paquet ZIP sous Windows, appuyez sur ``Ctrl+C`` dans la console qui exécute ``fess.bat``. Si Fess est enregistré en tant que service Windows, exécutez ``bin\service.bat stop``. Arrêtez également OpenSearch.
+Avec le paquet ZIP sous Windows, appuyez sur ``Ctrl+C`` dans la console qui exécute ``fess.bat``. Si |Fess| est enregistré en tant que service Windows, exécutez ``bin\service.bat stop``. Arrêtez également OpenSearch.
 
 Version RPM/DEB (systemd) :
 
@@ -692,7 +692,7 @@ Version ZIP (Windows) :
     C:\> cd C:\fess-15.11.0
     C:\fess-15.11.0> bin\fess.bat
 
-Pour exécuter Fess en tant que service Windows, définissez les variables d'environnement telles que ``FESS_START_TYPE``, puis exécutez plutôt ``bin\service.bat install`` et ``bin\service.bat start`` dans le nouveau répertoire.
+Pour exécuter |Fess| en tant que service Windows, définissez les variables d'environnement telles que ``FESS_START_TYPE``, puis exécutez plutôt ``bin\service.bat install`` et ``bin\service.bat start`` dans le nouveau répertoire.
 
 Version RPM/DEB :
 
@@ -800,8 +800,8 @@ Les changements de cette section concernent toute mise à niveau vers la 15.11. 
 
 .. _upgrade-1511-plugins:
 
-Mettre à niveau les plugins en même temps que Fess
---------------------------------------------------
+Mettre à niveau les plugins en même temps que |Fess|
+----------------------------------------------------
 
 Les distributions ZIP, RPM et DEB de |Fess| ne contiennent aucun JAR de plugin : leur mise à niveau ne remplace donc pas les JAR de ``app/WEB-INF/plugin``. Avec le JAR 15.10 de ``fess-webapp-v1-api`` (``/api/v1``), de ``fess-webapp-classic-api`` (``/json``) ou de ``fess-webapp-mcp`` (l'outil ``search`` de ``/mcp``), |Fess| 15.11 démarre, mais leurs recherches échouent avec ``AbstractMethodError``. ``/api/v1`` et ``/json`` répondent ``500``, et l'erreur est écrite dans ``logs/server_0.log``.
 
@@ -2608,7 +2608,7 @@ Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et 
    Avec la version ZIP, démarrez-le avec ``bin/opensearch -d`` dans le répertoire d'OpenSearch (``bin\opensearch.bat`` sous Windows).
 
 2. Un snapshot ne peut pas être restauré par-dessus un index existant ; supprimez donc d'abord tous
-   les index Fess, y compris ceux créés après la mise à niveau (par exemple par une
+   les index |Fess|, y compris ceux créés après la mise à niveau (par exemple par une
    réindexation), ainsi que l'index ``configsync`` que crée le plugin OpenSearch. Si vous ne
    supprimez que les index présents dans le snapshot, un index créé par la réindexation subsiste,
    ``fess.search`` pointe sur deux index et la 15.8.0 ne démarre pas :
@@ -2628,7 +2628,7 @@ Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et 
            -H 'Content-Type: application/json' \
            -d '{"indices":"fess*,.fess*,configsync,.configsync*","include_global_state":false}'
 
-   Un snapshot pris comme à l'étape 1 contient tous les index du cluster, y compris des index système de plugins d'OpenSearch comme ``.plugins-ml-config`` ou ``.opensearch-sap-log-types-config``. Un tel index est ouvert sur le cluster en cours d'exécution ; une restauration sans le paramètre ``indices`` est donc refusée avec ``cannot restore index [<index>] because an open index with same name already exists``. Avec ce paramètre, seuls les index de Fess et l'index ``configsync`` sont restaurés.
+   Un snapshot pris comme à l'étape 1 contient tous les index du cluster, y compris des index système de plugins d'OpenSearch comme ``.plugins-ml-config`` ou ``.opensearch-sap-log-types-config``. Un tel index est ouvert sur le cluster en cours d'exécution ; une restauration sans le paramètre ``indices`` est donc refusée avec ``cannot restore index [<index>] because an open index with same name already exists``. Avec ce paramètre, seuls les index de |Fess| et l'index ``configsync`` sont restaurés.
 
 .. note::
 
@@ -2734,7 +2734,7 @@ Questions fréquemment posées
 Q : Peut-on effectuer une mise à niveau sans temps d'arrêt ?
 --------------------------------------------------------------
 
-R : La mise à niveau de Fess nécessite l'arrêt du service. Pour minimiser le temps d'arrêt, envisagez ce qui suit :
+R : La mise à niveau de |Fess| nécessite l'arrêt du service. Pour minimiser le temps d'arrêt, envisagez ce qui suit :
 
 - Vérifier les procédures dans un environnement de test au préalable
 - Effectuer la sauvegarde à l'avance

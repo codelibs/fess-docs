@@ -1,13 +1,13 @@
-=============================
-Fess Configuration Properties
-=============================
+===============================
+|Fess| Configuration Properties
+===============================
 
-Every configuration property Fess reads, with its description and its default value.
+Every configuration property |Fess| reads, with its description and its default value.
 The values themselves live in ``fess_config.properties``; see :doc:`crawler-advanced`
 for how to override them.
 
 The tables below are generated from ``fess_config.properties``. To correct a
-description, change the comment above the property in the Fess repository. To translate
+description, change the comment above the property in the |Fess| repository. To translate
 one, fill in ``properties.po`` beside this file.
 
 .. GENERATED-BEGIN: properties -- from fess_config.properties via tools/update_properties_doc.sh
@@ -1417,19 +1417,19 @@ one, fill in ``properties.po`` beside this file.
     - Rank Fusion 的线程数。
     - ``-1``
   * - rank.fusion.timeout
-    - 当 Fess 自行融合各搜索器的结果（rank.fusion.engine.enabled=false）时，等待主搜索器以外的搜索器的最长时间（毫秒）。到那时仍未应答的搜索器将被排除在该次搜索之外，并且结果会被标记为部分结果和已超时。始终会等待主搜索器。0 或更小的值表示无限期等待。
+    - 当 |Fess| 自行融合各搜索器的结果（rank.fusion.engine.enabled=false）时，等待主搜索器以外的搜索器的最长时间（毫秒）。到那时仍未应答的搜索器将被排除在该次搜索之外，并且结果会被标记为部分结果和已超时。始终会等待主搜索器。0 或更小的值表示无限期等待。
     - ``10000``
   * - rank.fusion.score_field
     - Rank Fusion 的分数字段。
     - ``rf_score``
   * - rank.fusion.engine.enabled
-    - 是否由搜索引擎执行 Rank Fusion。为 true 时，能够参与的搜索器会把各自的查询合并到同一个请求中，因此分面和总命中数描述的是融合后的结果集。为 false 时，由 Fess 自行融合各搜索器的结果。
+    - 是否由搜索引擎执行 Rank Fusion。为 true 时，能够参与的搜索器会把各自的查询合并到同一个请求中，因此分面和总命中数描述的是融合后的结果集。为 false 时，由 |Fess| 自行融合各搜索器的结果。
     - ``false``
   * - rank.fusion.combination.technique
     - 搜索引擎组合融合分数的方式：rrf、arithmetic_mean、geometric_mean 或 harmonic_mean。
     - ``rrf``
   * - rank.fusion.normalization.technique
-    - 分数在组合之前的归一化方式：min_max、l2 或 z_score。rrf 会忽略该设置。z_score 只能与 arithmetic_mean 组合；任何其他平均方式都会被拒绝，并由 Fess 自行融合结果。
+    - 分数在组合之前的归一化方式：min_max、l2 或 z_score。rrf 会忽略该设置。z_score 只能与 arithmetic_mean 组合；任何其他平均方式都会被拒绝，并由 |Fess| 自行融合结果。
     - ``min_max``
   * - rank.fusion.combination.weights
     - 引擎端融合中每个搜索器的权重，格式为 name:weight 对，例如 default:0.7,semantic_chunk:0.3。权重之和必须为 1.0，并且必须列出每个参与的搜索器。为空时各搜索器权重相等。
@@ -2456,7 +2456,7 @@ Web
     - 静态主题的 HTML 页面的 Content-Security-Policy 中 frame-ancestors 指令的值：允许将这些页面嵌入框架的来源。默认值 'none' 表示任何页面都不能嵌入它们。WebKit（Safari）会将 frame-ancestors 应用于主题的文件预览和缓存视图所使用的 blob: 框架，因此当该值为 'none' 时，它会将这些框架显示为空白。将该值留空可去掉该指令；无论哪种情况都会发送 X-Frame-Options: DENY，并使这些页面在所有浏览器中都无法出现在框架内（遵循 frame-ancestors 的浏览器会忽略该头）。
     - ``'none'``
   * - theme.api.csrf.server.origins
-    - 可选：此 Fess 实例的规范外部来源（逗号/换行分隔），例如 https://fess.example.com。设置后，这些来源在 v2 CSRF Origin 检查中被视为同源，且不会信任转发头。建议用于未列在 rate.limit.trusted.proxies 中的反向代理之后。为空时，目标来源将先根据受信任代理的 X-Forwarded-\* 头重建，然后再根据 Servlet 请求重建。
+    - 可选：此 |Fess| 实例的规范外部来源（逗号/换行分隔），例如 https://fess.example.com。设置后，这些来源在 v2 CSRF Origin 检查中被视为同源，且不会信任转发头。建议用于未列在 rate.limit.trusted.proxies 中的反向代理之后。为空时，目标来源将先根据受信任代理的 X-Forwarded-\* 头重建，然后再根据 Servlet 请求重建。
     - (empty)
   * - theme.api.login.rate.limit.per.ip.per.minute
     - 每个客户端 IP 每分钟允许的登录尝试次数；0 或更小的值表示禁用该限制。

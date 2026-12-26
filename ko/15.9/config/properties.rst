@@ -1,13 +1,13 @@
-=============================
-Fess Configuration Properties
-=============================
+===============================
+|Fess| Configuration Properties
+===============================
 
-Every configuration property Fess reads, with its description and its default value.
+Every configuration property |Fess| reads, with its description and its default value.
 The values themselves live in ``fess_config.properties``; see :doc:`crawler-advanced`
 for how to override them.
 
 The tables below are generated from ``fess_config.properties``. To correct a
-description, change the comment above the property in the Fess repository. To translate
+description, change the comment above the property in the |Fess| repository. To translate
 one, fill in ``properties.po`` beside this file.
 
 .. GENERATED-BEGIN: properties -- from fess_config.properties via tools/update_properties_doc.sh
@@ -1417,19 +1417,19 @@ one, fill in ``properties.po`` beside this file.
     - Rank Fusion의 스레드 수.
     - ``-1``
   * - rank.fusion.timeout
-    - Fess가 검색기의 결과를 직접 융합할 때(rank.fusion.engine.enabled=false) 메인 검색기 이외의 검색기를 기다리는 최대 시간(밀리초)입니다. 그때까지 응답하지 않은 검색기는 해당 검색에서 제외되며, 결과에는 부분 결과이며 타임아웃되었다는 표시가 붙습니다. 메인 검색기는 항상 기다립니다. 0 이하이면 제한 없이 기다립니다.
+    - |Fess|\ 가 검색기의 결과를 직접 융합할 때(rank.fusion.engine.enabled=false) 메인 검색기 이외의 검색기를 기다리는 최대 시간(밀리초)입니다. 그때까지 응답하지 않은 검색기는 해당 검색에서 제외되며, 결과에는 부분 결과이며 타임아웃되었다는 표시가 붙습니다. 메인 검색기는 항상 기다립니다. 0 이하이면 제한 없이 기다립니다.
     - ``10000``
   * - rank.fusion.score_field
     - Rank Fusion의 스코어 필드.
     - ``rf_score``
   * - rank.fusion.engine.enabled
-    - 검색 엔진이 Rank Fusion을 수행할지 여부입니다. true이면 참여할 수 있는 검색기가 자신의 쿼리를 하나의 요청에 제공하므로 패싯과 총 히트 건수는 융합된 결과 집합을 나타냅니다. false이면 Fess가 검색기의 결과를 직접 융합합니다.
+    - 검색 엔진이 Rank Fusion을 수행할지 여부입니다. true이면 참여할 수 있는 검색기가 자신의 쿼리를 하나의 요청에 제공하므로 패싯과 총 히트 건수는 융합된 결과 집합을 나타냅니다. false이면 |Fess|\ 가 검색기의 결과를 직접 융합합니다.
     - ``false``
   * - rank.fusion.combination.technique
     - 검색 엔진이 융합된 스코어를 결합하는 방식: rrf, arithmetic_mean, geometric_mean 또는 harmonic_mean.
     - ``rrf``
   * - rank.fusion.normalization.technique
-    - 결합하기 전에 스코어를 정규화하는 방식: min_max, l2 또는 z_score. rrf 에서는 무시됩니다. z_score 는 arithmetic_mean 과만 조합할 수 있으며, 그 외의 mean은 거부되고 Fess가 결과를 직접 융합합니다.
+    - 결합하기 전에 스코어를 정규화하는 방식: min_max, l2 또는 z_score. rrf 에서는 무시됩니다. z_score 는 arithmetic_mean 과만 조합할 수 있으며, 그 외의 mean은 거부되고 |Fess|\ 가 결과를 직접 융합합니다.
     - ``min_max``
   * - rank.fusion.combination.weights
     - 엔진 측 융합에서 검색기별 가중치를 name:weight 쌍으로 지정합니다(예: default:0.7,semantic_chunk:0.3). 가중치의 합은 1.0이어야 하며 참여하는 모든 검색기를 지정해야 합니다. 비워 두면 모든 검색기에 동일한 가중치가 적용됩니다.
@@ -2456,7 +2456,7 @@ one, fill in ``properties.po`` beside this file.
     - 정적 테마의 HTML 페이지에 붙는 Content-Security-Policy의 frame-ancestors 디렉티브 값으로, 해당 페이지를 프레임에 포함할 수 있는 오리진입니다. 기본값 'none'은 어떤 페이지도 이를 포함할 수 없게 합니다. WebKit(Safari)은 테마의 파일 미리보기와 캐시 보기가 사용하는 blob: 프레임에도 frame-ancestors를 적용하므로, 값이 'none'인 동안은 이들이 빈 화면으로 표시됩니다. 디렉티브를 제거하려면 값을 비워 두십시오. X-Frame-Options: DENY는 어느 쪽이든 전송되며 모든 브라우저에서 해당 페이지가 프레임에 들어가지 않게 합니다(frame-ancestors를 따르는 브라우저는 그 헤더를 무시합니다).
     - ``'none'``
   * - theme.api.csrf.server.origins
-    - 선택 사항: 이 Fess 인스턴스의 표준 외부 오리진(쉼표/줄바꿈 구분)입니다. 예: https://fess.example.com. 설정하면 전달된 헤더를 신뢰하지 않고 v2 CSRF Origin 검사에서 이들을 동일 오리진으로 취급합니다. rate.limit.trusted.proxies 에 등록되지 않은 리버스 프록시 뒤에서 사용하기를 권장합니다. 비어 있으면 신뢰하는 프록시의 X-Forwarded-\* 헤더에서, 그다음으로 서블릿 요청에서 대상 오리진을 재구성합니다.
+    - 선택 사항: 이 |Fess| 인스턴스의 표준 외부 오리진(쉼표/줄바꿈 구분)입니다. 예: https://fess.example.com. 설정하면 전달된 헤더를 신뢰하지 않고 v2 CSRF Origin 검사에서 이들을 동일 오리진으로 취급합니다. rate.limit.trusted.proxies 에 등록되지 않은 리버스 프록시 뒤에서 사용하기를 권장합니다. 비어 있으면 신뢰하는 프록시의 X-Forwarded-\* 헤더에서, 그다음으로 서블릿 요청에서 대상 오리진을 재구성합니다.
     - (empty)
   * - theme.api.login.rate.limit.per.ip.per.minute
     - 클라이언트 IP당 1분에 허용되는 로그인 시도 횟수이며, 0 이하이면 이 제한(게이트)이 비활성화됩니다.

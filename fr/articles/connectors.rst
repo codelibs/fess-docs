@@ -1,17 +1,17 @@
-=================================================
-Ce que Fess peut explorer : liste des connecteurs
-=================================================
+===================================================
+Ce que |Fess| peut explorer : liste des connecteurs
+===================================================
 
 Introduction
 ============
 
-Cette page répertorie les sources que Fess, un serveur de recherche d'entreprise open source sous licence Apache License 2.0, peut rendre consultables.
+Cette page répertorie les sources que |Fess|, un serveur de recherche d'entreprise open source sous licence Apache License 2.0, peut rendre consultables.
 Pour chaque source, elle indique ce qui est importé et si les autorisations de la source sont reprises.
-Le contenu correspond à Fess 15.10, et les plugins cités ici sont publiés en version 15.10.0.
+Le contenu correspond à |Fess| 15.10, et les plugins cités ici sont publiés en version 15.10.0.
 
-Fess collecte les contenus de deux manières.
+|Fess| collecte les contenus de deux manières.
 
-- **Exploration** : Fess suit les liens des sites web et parcourt les répertoires des serveurs de fichiers et du stockage objet
+- **Exploration** : |Fess| suit les liens des sites web et parcourt les répertoires des serveurs de fichiers et du stockage objet
 - **Plugins de magasin de données** (``fess-ds-*``) : un plugin lit des enregistrements ou des fichiers d'un service via son API, une base de données ou un fichier
 
 Vérifiez les autorisations avant d'explorer
@@ -25,7 +25,7 @@ Pour limiter qui voit quoi, faites l'une des choses suivantes avant la première
 - Supprimez ``{role}guest`` de **Autorisations**, puis saisissez les groupes ou les rôles qui doivent voir les documents, ou laissez les autorisations de la source les fournir
 - Activez **Connexion requise** dans **Système** → **Général**, afin que personne ne puisse effectuer de recherche sans se connecter. Les utilisateurs connectés n'ont pas le rôle ``guest`` sauf s'il leur est attribué ; ils ne voient donc que les documents dont ils possèdent les autres rôles. Un document dont le seul rôle est ``guest`` leur est alors masqué
 
-Importer les autorisations d'une source ne représente que la moitié du travail : les utilisateurs qui effectuent des recherches doivent avoir les mêmes noms d'utilisateur ou de groupe dans Fess, via LDAP, Active Directory ou l'authentification unique.
+Importer les autorisations d'une source ne représente que la moitié du travail : les utilisateurs qui effectuent des recherches doivent avoir les mêmes noms d'utilisateur ou de groupe dans |Fess|, via LDAP, Active Directory ou l'authentification unique.
 Les autorisations sont écrites dans l'index au moment où un document est exploré ; une modification dans la source ne prend donc effet dans la recherche qu'après une nouvelle exploration du document.
 Le rôle ``guest`` est également attribué à l'utilisateur intégré ``admin`` ; effectuez donc vos tests avec d'autres utilisateurs.
 
@@ -48,7 +48,7 @@ Ces sources sont explorées depuis **Robot d'exploration** → **Web** ou **Robo
      - Les fichiers situés sous des chemins ``smb://`` et ``smb1://``
      - Oui, par défaut : la liste de contrôle d'accès (ACL) de chaque fichier. Les autorisations de partage ne sont pas lues
    * - `Répertoires locaux et montés <https://fess.codelibs.org/fr/stable/admin/fileconfig-guide.html>`__
-     - Les fichiers situés sous des chemins ``file:`` sur le serveur Fess
+     - Les fichiers situés sous des chemins ``file:`` sur le serveur |Fess|
      - Oui, par défaut : l'ACL sous Windows. Sous Linux, uniquement le propriétaire et le groupe du fichier, même lorsque le groupe n'a pas le droit de lecture ; les ACL POSIX, y compris celles d'un NAS monté, ne sont pas lues
    * - `Serveurs FTP <https://fess.codelibs.org/fr/stable/admin/fileconfig-guide.html>`__
      - Les fichiers situés sous des chemins ``ftp://``
@@ -67,7 +67,7 @@ Les pages qui construisent leur contenu avec JavaScript nécessitent le `plugin 
 Plugins de magasin de données
 =============================
 
-Avec les paquets ZIP, RPM ou DEB, les plugins de magasin de données s'ajoutent depuis **Système** → **Plugin** (redémarrez Fess ensuite).
+Avec les paquets ZIP, RPM ou DEB, les plugins de magasin de données s'ajoutent depuis **Système** → **Plugin** (redémarrez |Fess| ensuite).
 Avec Docker, indiquez-les dans ``FESS_PLUGINS``, par exemple ``fess-ds-slack:15.10.0``, car les plugins installés depuis la console d'administration sont perdus lorsque le conteneur est recréé.
 Créez ensuite une configuration dans **Robot d'exploration** → **Magasin de données**.
 
@@ -151,4 +151,4 @@ Pour aller plus loin
 
 - Fonctionnement des paramètres de magasin de données, des scripts, des étiquettes et de la planification : :doc:`datastore-basics`
 - Restreindre les résultats par utilisateur et par groupe : :doc:`guide-05`
-- Exécuter Fess là où il n'y a pas d'accès à Internet : :doc:`self-hosted-offline-search`
+- Exécuter |Fess| là où il n'y a pas d'accès à Internet : :doc:`self-hosted-offline-search`

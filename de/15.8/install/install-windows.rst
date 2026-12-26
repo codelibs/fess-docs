@@ -139,11 +139,11 @@ Konfiguration von OpenSearch
    Der Heap-Speicher von OpenSearch wird in ``config\jvm.options`` über ``-Xms`` und ``-Xmx`` konfiguriert.
    Es wird empfohlen, beide Werte gleich zu setzen und dabei weniger als die Hälfte des verfügbaren physischen Speichers sowie weniger als 32 GB zu verwenden.
 
-Schritt 2: Installation von Fess
-=================================
+Schritt 2: Installation von |Fess|
+===================================
 
-Download von Fess
------------------
+Download von |Fess|
+-------------------
 
 1. Laden Sie das ZIP-Paket für Windows von der `Download-Site <https://fess.codelibs.org/de/downloads.html>`__ herunter.
 
@@ -157,8 +157,8 @@ Download von Fess
 
       Es wird empfohlen, ein Verzeichnis ohne japanische Zeichen oder Leerzeichen im Pfad zu wählen.
 
-Konfiguration von Fess
------------------------
+Konfiguration von |Fess|
+-------------------------
 
 Öffnen Sie ``bin\fess.in.bat`` mit einem Texteditor.
 Am Ende dieser Datei sind Einstellungen für die Verbindung zu einem externen OpenSearch-Cluster bereits als auskommentierte Vorlage vorhanden.
@@ -243,7 +243,7 @@ Registrierung des |Fess|-Dienstes
 
 .. note::
 
-   - Da ``service.bat`` intern ``bin\fess.in.bat`` lädt, werden die im Abschnitt „Konfiguration von Fess" vorgenommenen Verbindungseinstellungen für den externen OpenSearch-Cluster auch für den Dienst übernommen.
+   - Da ``service.bat`` intern ``bin\fess.in.bat`` lädt, werden die im Abschnitt „Konfiguration von |Fess|" vorgenommenen Verbindungseinstellungen für den externen OpenSearch-Cluster auch für den Dienst übernommen.
    - Der Standardstarttyp ist „Manuell". Um den Dienst beim Systemstart automatisch zu starten, setzen Sie die Umgebungsvariable ``FESS_START_TYPE`` vor der Registrierung auf ``auto``, oder ändern Sie den Starttyp nach der Registrierung im Dienstverwaltungs-Tool (``services.msc``) auf „Automatisch".
    - Mit ``service.bat`` kann nur der |Fess|-Dienst registriert werden. Informationen zur Registrierung von OpenSearch als Dienst finden Sie in der OpenSearch-Dokumentation.
 
@@ -259,7 +259,7 @@ Firewall-Konfiguration
    - Regeltyp: Port
    - Protokoll und Ports: TCP, 8080
    - Aktion: Verbindung zulassen
-   - Name: Fess Web Interface
+   - Name: |Fess| Web Interface
 
 Oder führen Sie in PowerShell aus::
 

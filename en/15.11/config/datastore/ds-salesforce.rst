@@ -303,7 +303,7 @@ In Salesforce Setup:
 2. Click "New Connected App"
 3. Enter basic information:
 
-   - Connected App Name: Fess Crawler
+   - Connected App Name: |Fess| Crawler
    - API Name: Fess_Crawler
    - Contact Email: your-email@example.com
 

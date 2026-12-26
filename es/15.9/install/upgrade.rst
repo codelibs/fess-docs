@@ -18,8 +18,8 @@ Versiones Compatibles
 
 Estos procedimientos de actualización son compatibles con actualizaciones entre las siguientes versiones:
 
-- Fess 14.x → Fess 15.9
-- Fess 15.x → Fess 15.9
+- |Fess| 14.x → |Fess| 15.9
+- |Fess| 15.x → |Fess| 15.9
 
 .. important::
 
@@ -226,7 +226,7 @@ especifique el nombre real del volumen, incluido el prefijo::
 Paso 2: Detención de la Versión Actual
 ========================================
 
-Detenga Fess y OpenSearch.
+Detenga |Fess| y OpenSearch.
 
 La versión ZIP no incluye un script para detener el servicio. Si inició ``bin/fess`` con
 la opción ``-p``, deténgalo usando el archivo PID::
@@ -1563,7 +1563,7 @@ Restaure desde instantánea. OpenSearch debe estar en ejecución y |Fess| deteni
        $ sudo systemctl start opensearch.service
 
 2. Una instantánea no se puede restaurar sobre un índice que existe, así que elimine antes todos los
-   índices de Fess, incluidos los creados después de la actualización (por ejemplo, con la
+   índices de |Fess|, incluidos los creados después de la actualización (por ejemplo, con la
    reindexación) y el índice ``configsync`` que crea el plugin de OpenSearch. Si elimina solo los
    índices que están en la instantánea, un índice creado por la reindexación se queda, ``fess.search``
    apunta a dos índices y 15.8.0 no se inicia::
@@ -1644,7 +1644,7 @@ Preguntas Frecuentes
 P: ¿Se puede actualizar sin tiempo de inactividad?
 ---------------------------------------------------
 
-R: La actualización de Fess requiere la detención del servicio. Para minimizar el tiempo de inactividad, considere:
+R: La actualización de |Fess| requiere la detención del servicio. Para minimizar el tiempo de inactividad, considere:
 
 - Verificar los procedimientos con anticipación en un entorno de prueba
 - Hacer el respaldo con anticipación

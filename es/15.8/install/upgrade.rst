@@ -18,8 +18,8 @@ Versiones Compatibles
 
 Estos procedimientos de actualización son compatibles con actualizaciones entre las siguientes versiones:
 
-- Fess 14.x → Fess 15.8
-- Fess 15.x → Fess 15.8
+- |Fess| 14.x → |Fess| 15.8
+- |Fess| 15.x → |Fess| 15.8
 
 .. important::
 
@@ -222,7 +222,7 @@ especifique el nombre real del volumen, incluido el prefijo::
 Paso 2: Detención de la Versión Actual
 ========================================
 
-Detenga Fess y OpenSearch.
+Detenga |Fess| y OpenSearch.
 
 La versión TAR.GZ/ZIP no incluye un script para detener el servicio. Si inició ``bin/fess`` con
 la opción ``-p``, deténgalo usando el archivo PID::
@@ -801,7 +801,7 @@ Preguntas Frecuentes
 P: ¿Se puede actualizar sin tiempo de inactividad?
 ---------------------------------------------------
 
-R: La actualización de Fess requiere la detención del servicio. Para minimizar el tiempo de inactividad, considere:
+R: La actualización de |Fess| requiere la detención del servicio. Para minimizar el tiempo de inactividad, considere:
 
 - Verificar los procedimientos con anticipación en un entorno de prueba
 - Hacer el respaldo con anticipación

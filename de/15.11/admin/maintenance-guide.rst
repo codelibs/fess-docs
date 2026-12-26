@@ -19,7 +19,7 @@ Bedienung
 Neuindizierung
 --------------
 
-Sie können einen neuen Index aus dem vorhandenen Fess-Index neu erstellen.
+Sie können einen neuen Index aus dem vorhandenen |Fess|-Index neu erstellen.
 Führen Sie dies aus, wenn Sie das Index-Mapping ändern möchten.
 
 .. note::
@@ -89,11 +89,11 @@ Wird eine Neuerstellung unterbrochen, etwa weil der Prozess zwangsweise beendet 
 
    Führen Sie die Neuerstellung erst wieder aus, nachdem Sie die Wiederherstellung abgeschlossen haben. Sonst dient der unvollständige Index als Quelle, und die fehlenden Dokumente kommen auch dann nicht zurück, wenn die Neuerstellung erfolgreich ist. Haben Sie sie bereits erneut ausgeführt und gibt es mehrere Sicherungen eines Index, verwenden Sie die Sicherung und die Protokollmeldung des ersten fehlgeschlagenen Laufs.
 
-   Sperren Sie den externen Zugriff, bis die Dokumente zurückkopiert sind, wenn die Meldung ``Failed to recreate index`` lautet (oder die Neuerstellung unterbrochen wurde) und ``fess_user.user`` in der Liste fehlt oder nach der Sicherung erstellt wurde, oder wenn Sie ``fess_user.user`` in Schritt 3 neu anlegen. Er kann beim Start von Fess oder auch ohne Neustart durch einen von Fess ausgeführten Job mit den Standarddaten angelegt werden, sodass sich der Benutzer ``admin`` mit dem Initialpasswort anmelden kann.
+   Sperren Sie den externen Zugriff, bis die Dokumente zurückkopiert sind, wenn die Meldung ``Failed to recreate index`` lautet (oder die Neuerstellung unterbrochen wurde) und ``fess_user.user`` in der Liste fehlt oder nach der Sicherung erstellt wurde, oder wenn Sie ``fess_user.user`` in Schritt 3 neu anlegen. Er kann beim Start von |Fess| oder auch ohne Neustart durch einen von |Fess| ausgeführten Job mit den Standarddaten angelegt werden, sodass sich der Benutzer ``admin`` mit dem Initialpasswort anmelden kann.
 
 Wenn die Benutzerdaten nicht wiederhergestellt werden konnten, ist eine Anmeldung an der Administrationsoberfläche unter Umständen nicht möglich. Die folgenden Schritte greifen daher direkt auf OpenSearch zu. Ersetzen Sie ``http://localhost:9200`` durch Ihren Endpunkt und geben Sie bei Bedarf Optionen zur Authentifizierung an, etwa ``-u`` von curl. Verwenden Sie die Index- und Sicherungsnamen aus dem Protokoll.
 
-Die Kopiervorgänge der Neuerstellung laufen in OpenSearch und können weiterlaufen, nachdem Fess gestoppt wurde. Warten Sie vor Schritt 1, bis kein Kopiervorgang mehr läuft, also bis ``nodes`` in der Antwort auf die folgende Anfrage leer ist. Früher verglichene Dokumentanzahlen können irreführen, und ein Index, der gelöscht wird, während noch hineinkopiert wird, kann mit automatisch erzeugten Mappings neu entstehen.
+Die Kopiervorgänge der Neuerstellung laufen in OpenSearch und können weiterlaufen, nachdem |Fess| gestoppt wurde. Warten Sie vor Schritt 1, bis kein Kopiervorgang mehr läuft, also bis ``nodes`` in der Antwort auf die folgende Anfrage leer ist. Früher verglichene Dokumentanzahlen können irreführen, und ein Index, der gelöscht wird, während noch hineinkopiert wird, kann mit automatisch erzeugten Mappings neu entstehen.
 
 .. code-block:: bash
 
@@ -113,17 +113,17 @@ Die Kopiervorgänge der Neuerstellung laufen in OpenSearch und können weiterlau
 
    Trifft keiner der Fälle zu oder sind Sie nicht sicher, fahren Sie mit Schritt 3 fort.
 
-3. Fehlt der Index in der Liste, starten Sie Fess neu. Beim Start wird der Index mit den richtigen Mappings und den Standarddaten angelegt. Ist der Index vorhanden, prüfen Sie seine Mappings.
+3. Fehlt der Index in der Liste, starten Sie |Fess| neu. Beim Start wird der Index mit den richtigen Mappings und den Standarddaten angelegt. Ist der Index vorhanden, prüfen Sie seine Mappings.
 
    .. code-block:: bash
 
        curl "http://localhost:9200/fess_user.user/_mapping?pretty"
 
-   Sind die Mappings leer oder ist ein Feld, das in der Sicherung ``keyword`` ist, als ``text`` angelegt, stoppen Sie Fess, löschen Sie diesen Index und starten Sie Fess erneut. Beim Löschen geht verloren, was seit der Neuerstellung in den Index geschrieben wurde; kopieren Sie ihn daher vorher in einen Index mit anderem Namen, falls Sie das benötigen. Sind die Mappings richtig, behalten Sie den Index, auch wenn Dokumente fehlen: Schritt 4 fügt sie hinzu.
+   Sind die Mappings leer oder ist ein Feld, das in der Sicherung ``keyword`` ist, als ``text`` angelegt, stoppen Sie |Fess|, löschen Sie diesen Index und starten Sie |Fess| erneut. Beim Löschen geht verloren, was seit der Neuerstellung in den Index geschrieben wurde; kopieren Sie ihn daher vorher in einen Index mit anderem Namen, falls Sie das benötigen. Sind die Mappings richtig, behalten Sie den Index, auch wenn Dokumente fehlen: Schritt 4 fügt sie hinzu.
 
-   Führen Sie Schritt 4 nicht aus, solange der Index nicht vorhanden ist. Die Mappings würden automatisch erzeugt, und Fess würde nicht korrekt funktionieren.
+   Führen Sie Schritt 4 nicht aus, solange der Index nicht vorhanden ist. Die Mappings würden automatisch erzeugt, und |Fess| würde nicht korrekt funktionieren.
 
-4. Kopieren Sie die Dokumente aus der Sicherung zurück und prüfen Sie, dass ``failures`` in der Antwort leer ist. Verwenden Sie die erste Anfrage unten für einen Index, der nur die Standarddaten enthält, etwa weil Fess ihn beim Start neu angelegt hat: Er ist nicht wiederhergestellt. Verwenden Sie die zweite Anfrage für einen Index, der Ihre eigenen Daten, aber weniger Dokumente als die Sicherung enthält, oder wenn Sie nicht sicher sind: Dann können Dokumente fehlen.
+4. Kopieren Sie die Dokumente aus der Sicherung zurück und prüfen Sie, dass ``failures`` in der Antwort leer ist. Verwenden Sie die erste Anfrage unten für einen Index, der nur die Standarddaten enthält, etwa weil |Fess| ihn beim Start neu angelegt hat: Er ist nicht wiederhergestellt. Verwenden Sie die zweite Anfrage für einen Index, der Ihre eigenen Daten, aber weniger Dokumente als die Sicherung enthält, oder wenn Sie nicht sicher sind: Dann können Dokumente fehlen.
 
    Die erste Anfrage überschreibt Dokumente mit derselben ID mit denen der Sicherung, und nach der Neuerstellung gelöschte Dokumente sind wieder vorhanden. Standarddaten, die nicht in der Sicherung enthalten sind, etwa ein von Ihnen gelöschter Benutzer ``admin``, bleiben nach dem Kopieren erhalten. Passen Sie dies bei Bedarf an. Wurde der Index seit dem Erstellen der Sicherung geändert, sichern Sie ihn zuerst, etwa durch Kopieren in einen Index mit anderem Namen, oder verwenden Sie die zweite Anfrage.
 
@@ -133,7 +133,7 @@ Die Kopiervorgänge der Neuerstellung laufen in OpenSearch und können weiterlau
          -H "Content-Type: application/json" \
          -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
 
-   Die zweite Anfrage fügt nur die fehlenden Dokumente hinzu. Bereits vorhandene Dokumente bleiben unverändert, auch die Standarddaten, die Fess beim Start lädt: der Benutzer ``admin``, die Rollen ``admin`` und ``guest`` und die Standard-Jobs des Schedulers. Ihre Änderungen daran stehen dann nur in der Sicherung; vergleichen Sie sie, bevor Sie die Sicherung löschen. Gelöschte Dokumente sind auch hierbei wieder vorhanden.
+   Die zweite Anfrage fügt nur die fehlenden Dokumente hinzu. Bereits vorhandene Dokumente bleiben unverändert, auch die Standarddaten, die |Fess| beim Start lädt: der Benutzer ``admin``, die Rollen ``admin`` und ``guest`` und die Standard-Jobs des Schedulers. Ihre Änderungen daran stehen dann nur in der Sicherung; vergleichen Sie sie, bevor Sie die Sicherung löschen. Gelöschte Dokumente sind auch hierbei wieder vorhanden.
 
    .. code-block:: bash
 
@@ -147,7 +147,7 @@ Die Kopiervorgänge der Neuerstellung laufen in OpenSearch und können weiterlau
 
        curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
 
-   Wurde die Neuerstellung unterbrochen, führen Sie sie erneut aus, nachdem Sie alle aufgelisteten Sicherungen abgearbeitet haben, und wählen Sie dabei dieselben Zielindizes (wird zum Beispiel nur ``fess_config`` neu erstellt, bleibt ein ``fess_user``-Index gesperrt). Ein Benutzerindex kann weiterhin Schreibzugriffe ablehnen, sodass das Speichern von Benutzern, Rollen oder Gruppen fehlschlägt. Die erneute Neuerstellung behebt dies. Bis zu ``coordinator.heartbeat.ttl`` (standardmäßig 3 Minuten) nach dem Stopp von Fess kann die Anfrage abgelehnt werden, weil die Neuerstellung noch als laufend gilt; versuchen Sie es dann später erneut.
+   Wurde die Neuerstellung unterbrochen, führen Sie sie erneut aus, nachdem Sie alle aufgelisteten Sicherungen abgearbeitet haben, und wählen Sie dabei dieselben Zielindizes (wird zum Beispiel nur ``fess_config`` neu erstellt, bleibt ein ``fess_user``-Index gesperrt). Ein Benutzerindex kann weiterhin Schreibzugriffe ablehnen, sodass das Speichern von Benutzern, Rollen oder Gruppen fehlschlägt. Die erneute Neuerstellung behebt dies. Bis zu ``coordinator.heartbeat.ttl`` (standardmäßig 3 Minuten) nach dem Stopp von |Fess| kann die Anfrage abgelehnt werden, weil die Neuerstellung noch als laufend gilt; versuchen Sie es dann später erneut.
 
 Dokumentenindex neu laden
 -------------------------

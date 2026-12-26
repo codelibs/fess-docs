@@ -90,7 +90,7 @@ Campos de Respuesta
    * - Campo
      - Descripcion
    * - ``fessVersion``
-     - Version de Fess
+     - Version de |Fess|
    * - ``opensearchVersion``
      - Version de OpenSearch
    * - ``javaVersion``

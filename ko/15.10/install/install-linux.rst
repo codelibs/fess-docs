@@ -30,7 +30,7 @@ Linux 환경에서는 다음 설치 방법 중에서 선택할 수 있습니다:
      - 권장 환경
      - 특징
    * - ZIP
-     - 패키지 관리자를 사용하지 않고 원하는 디렉터리에서 Fess를 실행하는 환경
+     - 패키지 관리자를 사용하지 않고 원하는 디렉터리에서 |Fess|\ 를 실행하는 환경
      - 임의의 디렉터리에 압축 해제 가능(systemd 유닛은 포함되지 않음)
    * - RPM
      - RHEL, CentOS, Fedora 계열
@@ -92,7 +92,7 @@ ZIP 버전 설치
        $ cd /path/to/fess-15.10.0
        $ bin/fess-setup install opensearch
 
-   이 방법으로 설치한 OpenSearch 는 ``bin/fess.in.sh`` 가 찾아서 ``FESS_DICTIONARY_PATH`` 를 자동으로 설정하므로, OpenSearch 를 같은 호스트에서 실행하는 한 단계 2 의 「Fess 설정」은 변경할 필요가 없습니다. 명령은 추가한 설정과, ``bin/fess.in.sh`` 가 이 설치를 찾을 수 있는지를 표시합니다. OpenSearch 가 ``localhost`` 이외의 주소에서 수신 대기하기 전에 절차 3의 경고를 확인하십시오.
+   이 방법으로 설치한 OpenSearch 는 ``bin/fess.in.sh`` 가 찾아서 ``FESS_DICTIONARY_PATH`` 를 자동으로 설정하므로, OpenSearch 를 같은 호스트에서 실행하는 한 단계 2 의 「|Fess| 설정」은 변경할 필요가 없습니다. 명령은 추가한 설정과, ``bin/fess.in.sh`` 가 이 설치를 찾을 수 있는지를 표시합니다. OpenSearch 가 ``localhost`` 이외의 주소에서 수신 대기하기 전에 절차 3의 경고를 확인하십시오.
 
    절차를 하나씩 확인하려는 경우나 기존 OpenSearch 를 사용하는 경우에는 아래를 따르십시오.
    기존 OpenSearch 에 플러그인만 설치하려면
@@ -106,7 +106,7 @@ ZIP 버전 설치
        $ brew install opensearch
        $ bin/fess-setup install opensearch-plugins --opensearch-home $(brew --prefix opensearch)
 
-   그런 다음 절차 3과 같이 OpenSearch 를 설정하고, 단계 2 의 「Fess 설정」에 따라 ``FESS_DICTIONARY_PATH`` 를 설정하십시오.
+   그런 다음 절차 3과 같이 OpenSearch 를 설정하고, 단계 2 의 「|Fess| 설정」에 따라 ``FESS_DICTIONARY_PATH`` 를 설정하십시오.
 
 1. OpenSearch 다운로드
 
@@ -188,10 +188,10 @@ ZIP 버전 설치
       OpenSearch의 힙 크기는 ``config/jvm.options`` 의 ``-Xms`` / ``-Xmx`` 로 설정합니다.
       사용 가능한 물리 메모리의 절반 이하이면서 32GB 미만을 기준으로, ``-Xms`` 와 ``-Xmx`` 에 동일한 값을 지정할 것을 권장합니다.
 
-단계 2: Fess 설치
------------------
+단계 2: |Fess| 설치
+-------------------
 
-1. Fess 다운로드 및 압축 해제
+1. |Fess| 다운로드 및 압축 해제
 
    `다운로드 사이트 <https://fess.codelibs.org/ko/downloads.html>`__ 에서 ZIP 버전을 다운로드합니다.
 
@@ -205,7 +205,7 @@ ZIP 버전 설치
 
       경로에 공백 문자가 포함되지 않은 디렉터리를 선택하십시오(macOS에서도 마찬가지입니다). 경로에 공백 문자가 포함되어 있으면 ``bin/fess`` 가 시작되지 않고 ``Could not find or load main class`` 가 출력됩니다.
 
-2. Fess 설정
+2. |Fess| 설정
 
    OpenSearch 연결 정보는 ``bin/fess.in.sh`` 에 있습니다. ``bin/fess-setup install opensearch`` 로 |Fess| 디렉터리의 ``opensearch/`` 에 설치하고 같은 호스트에서 실행하는 OpenSearch 라면 이 파일을 변경할 필요가 없습니다. ``SEARCH_ENGINE_HTTP_URL`` 의 기본값은 ``http://localhost:9200`` 이며, ``FESS_DICTIONARY_PATH`` 에는 ``dictionary/`` 가 설정됩니다. OpenSearch 는 이 상대 경로를 자신의 설정 디렉터리를 기준으로 해석하므로, 이는 해당 OpenSearch 의 ``config/dictionary`` 디렉터리를 가리킵니다. |Fess| 는 생성하는 각 인덱스의 Analyzer 설정에 이 값을 기록하므로, 상대 경로이면 OpenSearch 디렉터리가 이동하더라도(예: 인접한 디렉터리로 업그레이드) 인덱스를 계속 사용할 수 있습니다. 아래에 설명하는 대로 절대 경로를 설정할 수도 있습니다.
 
@@ -330,10 +330,10 @@ RPM 버전은 Red Hat Enterprise Linux, CentOS, Fedora 등 RPM 기반 Linux 배�
       운영 환경에서는 ``plugins.security.disabled: true`` 를 사용하지 마십시오.
       :doc:`security` 를 참조하여 적절한 보안 설정을 수행하십시오.
 
-단계 2: Fess 설치
------------------
+단계 2: |Fess| 설치
+-------------------
 
-1. Fess RPM 설치
+1. |Fess| RPM 설치
 
    `다운로드 사이트 <https://fess.codelibs.org/ko/downloads.html>`__ 에서 RPM 패키지를 다운로드하여 설치합니다.
 
@@ -342,7 +342,7 @@ RPM 버전은 Red Hat Enterprise Linux, CentOS, Fedora 등 RPM 기반 Linux 배�
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.10.0/fess-15.10.0.rpm
        $ sudo rpm -ivh fess-15.10.0.rpm
 
-2. Fess 설정
+2. |Fess| 설정
 
    RPM 버전에서는 환경 변수 설정 파일 ``/etc/sysconfig/fess`` 를 편집합니다.
    이 파일은 패키지 업그레이드 시에도 유지됩니다(``/usr/share/fess/bin/fess.in.sh`` 는 업그레이드 시 덮어써지므로 직접 편집하지 마십시오).
@@ -452,10 +452,10 @@ DEB 버전은 Debian, Ubuntu 등 DEB 기반 Linux 배포판에서 사용합니�
       운영 환경에서는 ``plugins.security.disabled: true`` 를 사용하지 마십시오.
       :doc:`security` 를 참조하여 적절한 보안 설정을 수행하십시오.
 
-단계 2: Fess 설치
------------------
+단계 2: |Fess| 설치
+-------------------
 
-1. Fess DEB 설치
+1. |Fess| DEB 설치
 
    `다운로드 사이트 <https://fess.codelibs.org/ko/downloads.html>`__ 에서 DEB 패키지를 다운로드하여 설치합니다.
 
@@ -464,7 +464,7 @@ DEB 버전은 Debian, Ubuntu 등 DEB 기반 Linux 배포판에서 사용합니�
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.10.0/fess-15.10.0.deb
        $ sudo dpkg -i fess-15.10.0.deb
 
-2. Fess 설정
+2. |Fess| 설정
 
    DEB 버전에서는 환경 변수 설정 파일 ``/etc/default/fess`` 를 편집합니다.
    이 파일은 패키지 업그레이드 시에도 유지됩니다(``/usr/share/fess/bin/fess.in.sh`` 는 업그레이드 시 덮어써지므로 직접 편집하지 마십시오).
@@ -560,11 +560,11 @@ A: |Fess| 는 특정 버전의 OpenSearch에 의존합니다.
 플러그인 호환성을 보장하기 위해 권장 버전(3.10.1)을 사용할 것을 강력히 권장합니다.
 다른 버전을 사용하는 경우 플러그인 버전도 적절히 조정해야 합니다.
 
-Q: 여러 Fess 인스턴스에서 동일한 OpenSearch를 공유할 수 있습니까?
------------------------------------------------------------------
+Q: 여러 |Fess| 인스턴스에서 동일한 OpenSearch를 공유할 수 있습니까?
+-------------------------------------------------------------------
 
-A: 가능하지만 권장하지 않습니다. 각 Fess 인스턴스에는 전용 OpenSearch 클러스터를 준비할 것을 권장합니다.
-여러 Fess 인스턴스에서 OpenSearch를 공유하는 경우 인덱스 이름 충돌에 주의하십시오.
+A: 가능하지만 권장하지 않습니다. 각 |Fess| 인스턴스에는 전용 OpenSearch 클러스터를 준비할 것을 권장합니다.
+여러 |Fess| 인스턴스에서 OpenSearch를 공유하는 경우 인덱스 이름 충돌에 주의하십시오.
 
 Q: OpenSearch를 클러스터 구성으로 만드는 방법은?
 ------------------------------------------------

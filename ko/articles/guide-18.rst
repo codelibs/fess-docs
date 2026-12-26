@@ -6,14 +6,14 @@
 ========
 
 사용자가 "월급 받는 통장을 바꾸고 싶다"로 검색해도 사내 규정의 표현이 "급여 계좌 변경 절차"라면 키워드 검색으로는 찾을 수 없습니다.
-Fess 15.10에는 본문을 의미 벡터로 변환하여 검색하는 "시맨틱 검색"이 본체에 내장되어 있어 플러그인 없이 사용할 수 있습니다(임베딩 모델의 연결 대상에 따라서는 플러그인을 추가합니다).
+|Fess| 15.10에는 본문을 의미 벡터로 변환하여 검색하는 "시맨틱 검색"이 본체에 내장되어 있어 플러그인 없이 사용할 수 있습니다(임베딩 모델의 연결 대상에 따라서는 플러그인을 추가합니다).
 시맨틱 검색은 Experimental 기능으로, 앞으로 호환되지 않는 변경이나 삭제가 이루어질 수 있습니다(`Experimental(실험적) 기능 <https://fess.codelibs.org/ko/stable/config/experimental-features.html>`__).
 
 이 글의 절차를 따라 하면 다음을 할 수 있게 됩니다.
 
 - 시맨틱 검색이 도움이 되는 경우와 키워드 검색으로 충분한 경우를 구별한다
 - Docker로 시맨틱 검색이 설정된 환경을 바로 실행한다
-- 기존 Fess에서 ``content_chunker.*``\ 를 설정하고 인덱서 작업으로 벡터를 만든다
+- 기존 |Fess|\ 에서 ``content_chunker.*``\ 를 설정하고 인덱서 작업으로 벡터를 만든다
 - 검색 결과가 벡터 검색으로 찾은 것인지 ``searcher`` 필드로 확인한다
 
 AI 검색 모드(RAG) 설정은 :doc:`guide-19`\ 에서 다룹니다.
@@ -21,7 +21,7 @@ AI 검색 모드(RAG) 설정은 :doc:`guide-19`\ 에서 다룹니다.
 시맨틱 검색이 도움이 되는 경우
 ==============================
 
-Fess의 시맨틱 검색은 키워드 검색(BM25)을 대체하는 것이 아닙니다.
+|Fess|\ 의 시맨틱 검색은 키워드 검색(BM25)을 대체하는 것이 아닙니다.
 키워드 검색과 벡터 검색을 모두 실행하고, 결과를 Rank Fusion(RRF)으로 하나의 순위로 합치는 "하이브리드 검색"으로 동작합니다.
 
 .. list-table::
@@ -40,8 +40,8 @@ Fess의 시맨틱 검색은 키워드 검색(BM25)을 대체하는 것이 아닙
 바꿔 말하는 조합이 한정되어 있다면 동의어 사전을 먼저 시도하는 편이 간편합니다.
 검색 로그의 제로 히트 검색어로부터 동의어를 등록하는 절차는 :doc:`guide-08`\ 을 참조하십시오.
 
-Fess 내부의 처리 흐름
-=====================
+|Fess| 내부의 처리 흐름
+=======================
 
 #. 크롤러가 평소처럼 문서를 인덱스에 등록합니다. 이 시점에는 벡터가 없습니다.
 #. 스케줄러 작업 ``Content Chunk Vector Indexer``\ 가 처리되지 않은 문서를 찾아 본문을 청크(조각)로 나누고, 청크마다 임베딩 벡터를 만들어 ``content_chunk_vector`` 필드에 저장합니다. 결과는 ``content_chunk_status`` 필드에 기록됩니다.
@@ -55,9 +55,9 @@ Fess 내부의 처리 흐름
 
 **k-NN 플러그인이 포함된 OpenSearch**
 
-Fess 15.10이 만드는 검색 인덱스에는 시맨틱 검색 사용 여부와 관계없이 ``knn_vector`` 타입의 필드가 포함됩니다.
+|Fess| 15.10이 만드는 검색 인덱스에는 시맨틱 검색 사용 여부와 관계없이 ``knn_vector`` 타입의 필드가 포함됩니다.
 Docker의 ``ghcr.io/codelibs/fess-opensearch`` 이미지와 표준 배포판 OpenSearch에는 k-NN 플러그인이 포함되어 있습니다.
-k-NN 플러그인을 포함하지 않는 minimal 배포판에서는 인덱스를 만들 수 없어 Fess가 기동하지 않습니다.
+k-NN 플러그인을 포함하지 않는 minimal 배포판에서는 인덱스를 만들 수 없어 |Fess|\ 가 기동하지 않습니다.
 
 **임베딩 프로바이더**
 
@@ -86,13 +86,13 @@ k-NN 플러그인을 포함하지 않는 minimal 배포판에서는 인덱스를
      - 플러그인 ``fess-llm-bedrock``
      - Amazon Bedrock의 임베딩 모델을 사용합니다
 
-플러그인은 Fess와 같은 마이너 버전(15.10.x)을 설치하고, 설치 후 Fess를 재시작합니다.
+플러그인은 |Fess|\ 와 같은 마이너 버전(15.10.x)을 설치하고, 설치 후 |Fess|\ 를 재시작합니다.
 OpenAI·Gemini·Bedrock은 종량 과금이므로 첫 작업 실행 시 기존 전체 문서분의 이용 요금이 한꺼번에 발생합니다.
 
 가장 빠른 방법: docker-semanticsearch로 시험해 보기
 ===================================================
 
-docker-semanticsearch 저장소는 시맨틱 검색이 설정된 Fess 15.10을 Docker Compose로 기동합니다.
+docker-semanticsearch 저장소는 시맨틱 검색이 설정된 |Fess| 15.10을 Docker Compose로 기동합니다.
 OpenSearch의 ML Commons에 다국어 임베딩 모델(``paraphrase-multilingual-MiniLM-L12-v2``, 384차원)을 자동으로 배포하고, 인덱서 작업의 활성화까지 마칩니다.
 
 ::
@@ -104,12 +104,12 @@ OpenSearch의 ML Commons에 다국어 임베딩 모델(``paraphrase-multilingual
     $ docker compose logs -f init-semantic init-fess-chunk
 
 ``setup.sh``\ 는 검색 화면의 테마 ``semanticlens``\ 를 ``fess-themes`` 저장소에서 가져옵니다.
-``FESS_THEMES_REF``\ 의 기본값은 ``15.10.x``\ 이며, 테마는 ``fess-themes``\ 의 Fess 15.10용 브랜치 ``15.10.x``\ 에서 가져옵니다.
+``FESS_THEMES_REF``\ 의 기본값은 ``15.10.x``\ 이며, 테마는 ``fess-themes``\ 의 |Fess| 15.10용 브랜치 ``15.10.x``\ 에서 가져옵니다.
 
 처음에는 모델(약 490MB) 다운로드에 몇 분이 걸립니다.
 ``docker compose ps -a``\ 에서 ``fess01``\ 이 healthy가 되고 ``init-semantic``\ 과 ``init-fess-chunk``\ 가 ``Exited (0)``\ 이 되면 준비가 끝난 것입니다.
 
-그다음에는 일반 Fess와 마찬가지로 관리 화면(``http://localhost:8080/admin``)에서 크롤링 설정을 만들고 크롤링을 실행합니다.
+그다음에는 일반 |Fess|\ 와 마찬가지로 관리 화면(``http://localhost:8080/admin``)에서 크롤링 설정을 만들고 크롤링을 실행합니다.
 이 구성에서는 인덱서 작업이 1시간마다 실행됩니다.
 바로 벡터를 만들고 싶다면 [시스템] > [스케줄러]에서 ``Content Chunk Vector Indexer``\ 를 열고 [지금 시작]을 클릭합니다.
 
@@ -122,8 +122,8 @@ OpenSearch의 ML Commons에 다국어 임베딩 모델(``paraphrase-multilingual
 
 값을 변경하는 방법은 저장소 README의 Configuration을 참조하십시오.
 
-기존 Fess에서 시맨틱 검색 활성화하기
-====================================
+기존 |Fess|\ 에서 시맨틱 검색 활성화하기
+========================================
 
 여기서는 Ollama의 ``embeddinggemma``\ (768차원, 다국어 지원)를 사용하는 예로 절차를 보여 줍니다.
 내장 ``opensearch`` 프로바이더를 사용하는 경우에는 절차 1·2 대신 ML Commons에 모델을 배포하고 ``content_chunker.embedding.name=opensearch``\ 와 ``content_chunker.embedding.opensearch.model.id``\ 를 설정합니다.
@@ -132,7 +132,7 @@ OpenSearch의 ML Commons에 다국어 임베딩 모델(``paraphrase-multilingual
 절차 1: 플러그인 설치하기
 -------------------------
 
-[시스템] > [플러그인] > [설치]에서 ``fess-llm-ollama``\ 의 15.10.x를 선택하여 설치하고 Fess를 재시작합니다.
+[시스템] > [플러그인] > [설치]에서 ``fess-llm-ollama``\ 의 15.10.x를 선택하여 설치하고 |Fess|\ 를 재시작합니다.
 Docker의 경우에는 ``compose.yaml``\ 의 ``fess01``\ 에 ``FESS_PLUGINS=fess-llm-ollama:15.10.0``\ 을 지정합니다.
 
 절차 2: 임베딩 모델 준비하기
@@ -176,21 +176,21 @@ Docker 컨테이너 안의 ``/opt/fess/system.properties``\ 도 읽어 들이지
     content_chunker.embedding.ollama.model=embeddinggemma
     content_chunker.search.enabled=true
 
-``api.url``\ 은 Fess에서 본 Ollama의 주소입니다.
-Fess가 Docker에서 동작하는 경우 ``localhost``\ 는 컨테이너 자신을 가리키므로, 컨테이너에서 도달할 수 있는 주소로 바꾸십시오.
+``api.url``\ 은 |Fess|\ 에서 본 Ollama의 주소입니다.
+|Fess|\ 가 Docker에서 동작하는 경우 ``localhost``\ 는 컨테이너 자신을 가리키므로, 컨테이너에서 도달할 수 있는 주소로 바꾸십시오.
 
 ``content_chunker.embedding.dimension``\ 은 반드시 모델의 출력 차원 수와 일치시킵니다.
 이 값은 인덱스를 만드는 시점에 매핑에 기록되며 나중에 변경할 수 없습니다.
 
-절차 4: Fess 재시작하기
------------------------
+절차 4: |Fess| 재시작하기
+-------------------------
 
 ``content_chunker.search.enabled``\ 를 ``true``\ 로 바꾼 변경은 재시작할 때까지 반영되지 않습니다(다른 ``content_chunker.*``\ 는 실행 중에 다시 읽어 들입니다).
 
 절차 5: 기존 인덱스 다시 만들기
 -------------------------------
 
-한 번이라도 Fess를 기동한 적이 있는 환경에서는 새 차원 수의 매핑이 인덱스에 반영되어 있지 않습니다.
+한 번이라도 |Fess|\ 를 기동한 적이 있는 환경에서는 새 차원 수의 매핑이 인덱스에 반영되어 있지 않습니다.
 [시스템 정보] > [유지보수]의 "재인덱싱"에서 "에일리어스 갱신"을 활성화하고 [시작]을 클릭합니다.
 첫 기동 전에 절차 3을 마친 신규 환경에서는 필요하지 않습니다.
 
@@ -316,7 +316,7 @@ JVM 옵션과 [시스템] > [일반]의 "시스템 속성" 항목을 모두 확�
 
 **2페이지 이후 후반에서 결과의 경향이 바뀐다**
 
-Fess 쪽에서 융합하는 기본 구성에서는 융합한 순서로 정렬되는 것은 앞의 100건(``rank.fusion.window_size``\ (기본값 200)의 절반)까지이며, 101건째 이후는 키워드 검색의 순서가 됩니다.
+|Fess| 쪽에서 융합하는 기본 구성에서는 융합한 순서로 정렬되는 것은 앞의 100건(``rank.fusion.window_size``\ (기본값 200)의 절반)까지이며, 101건째 이후는 키워드 검색의 순서가 됩니다.
 히트 건수도 벡터 검색만 찾은 문서만큼 늘어납니다.
 융합의 구조와 조정 항목(``rank.fusion.rank_constant``, OpenSearch 쪽에서의 융합)은 `하이브리드 검색과 Rank Fusion <https://fess.codelibs.org/ko/stable/config/rank-fusion.html>`__\ 을 참조하십시오.
 
@@ -327,7 +327,7 @@ AI 검색 모드(RAG)는 시맨틱 검색을 활성화하지 않아도 사용할
 ``content_chunker.enabled=true``\ 로 벡터가 만들어진 문서에 대해서는 답변에 사용할 본문을 질문에 가까운 청크로만 좁히므로, 긴 문서라도 관련 부분을 LLM에 전달할 수 있습니다.
 AI 검색 모드 설정은 :doc:`guide-19`\ 를 참조하십시오.
 
-이미지와 텍스트를 함께 검색하는 멀티모달 검색(``fess-webapp-multimodal``)은 같은 Fess에서 이 글의 텍스트 시맨틱 검색과 동시에 사용할 수 없습니다.
+이미지와 텍스트를 함께 검색하는 멀티모달 검색(``fess-webapp-multimodal``)은 같은 |Fess|\ 에서 이 글의 텍스트 시맨틱 검색과 동시에 사용할 수 없습니다.
 자세한 내용은 :doc:`guide-21`\ 을 참조하십시오.
 
 다음에 읽을 글

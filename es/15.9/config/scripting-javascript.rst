@@ -292,7 +292,7 @@ Pasar ``executor`` al método ``execute()`` del trabajo habilita el control de d
 .. note::
    Un script de trabajo programado se evalúa como un único script completo.
    El motor de scripting primero intenta compilarlo como expresión y solo lo reinterpreta como un bloque de sentencias si eso falla, por lo que se pueden usar sentencias de varias líneas, declaraciones ``let`` / ``const``, estructuras de control y una sentencia ``return`` de nivel superior (consulte "Cómo se evalúan los scripts" más arriba).
-   Los ejemplos de "Uso de clases Java", "Acceso a componentes de Fess", "Manejo de errores" y "Depuración y salida de logs" que aparecen a continuación también asumen este contexto de script completo.
+   Los ejemplos de "Uso de clases Java", "Acceso a componentes de |Fess|", "Manejo de errores" y "Depuración y salida de logs" que aparecen a continuación también asumen este contexto de script completo.
 
 Ejecución de trabajo de crawl
 -----------------------------
@@ -334,7 +334,7 @@ Uso de clases Java
 ==================
 
 Dentro de los scripts JavaScript, gracias a la interoperabilidad con Java de Sai
-(Nashorn), puede usar directamente la biblioteca estándar de Java y las clases de Fess.
+(Nashorn), puede usar directamente la biblioteca estándar de Java y las clases de |Fess|.
 JavaScript no tiene sentencia ``import``, por lo que las clases siempre se escriben con
 su nombre completamente calificado (FQCN).
 
@@ -376,10 +376,10 @@ Comunicación HTTP
    El acceso a recursos externos afecta el rendimiento,
    manténgalo al mínimo necesario.
 
-Acceso a componentes de Fess
-============================
+Acceso a componentes de |Fess|
+==============================
 
-Puede acceder a los componentes de Fess usando ``container``.
+Puede acceder a los componentes de |Fess| usando ``container``.
 
 System Helper
 -------------

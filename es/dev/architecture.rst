@@ -253,7 +253,7 @@ Implementa funcionalidad de recopilación de datos.
 Paquete crawler (fess main)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Integración del crawler en la aplicación principal de Fess.
+Integración del crawler en la aplicación principal de |Fess|.
 
 **Clases principales:**
 

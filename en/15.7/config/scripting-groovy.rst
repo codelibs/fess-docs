@@ -205,7 +205,7 @@ Passing ``executor`` to the job's ``execute()`` method enables job stop control.
 .. note::
    A scheduled job script is evaluated as a single, complete Groovy script.
    Therefore, unlike data store scripts, you can use ``import`` statements, multi-line ``def`` declarations, and multi-line control structures.
-   The "Using Java Classes", "Accessing Fess Components", "Error Handling", and "Debugging and Log Output" examples below also assume this complete-script context.
+   The "Using Java Classes", "Accessing |Fess| Components", "Error Handling", and "Debugging and Log Output" examples below also assume this complete-script context.
 
 Execute Crawl Job
 -----------------
@@ -248,7 +248,7 @@ Execute Multiple Jobs Sequentially
 Using Java Classes
 ==================
 
-Within Groovy scripts, you can use Java standard libraries and Fess classes.
+Within Groovy scripts, you can use Java standard libraries and |Fess| classes.
 
 Date and Time
 -------------
@@ -285,10 +285,10 @@ HTTP Communication
    Access to external resources affects performance,
    so keep it to a minimum.
 
-Accessing Fess Components
-=========================
+Accessing |Fess| Components
+===========================
 
-You can access Fess components using ``container``.
+You can access |Fess| components using ``container``.
 
 System Helper
 -------------

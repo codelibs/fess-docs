@@ -26,7 +26,7 @@ conversation.
 
 For example:
 
-- "Tell me how to install Fess"
+- "Tell me how to install |Fess|"
 - "How do I crawl files?"
 - "What should I do if no search results appear?"
 
@@ -142,7 +142,7 @@ Specific questions get more appropriate answers than vague ones.
    * - Vague Question
      - Specific Question
    * - How do I configure this?
-     - How do I change the memory settings in Fess?
+     - How do I change the memory settings in |Fess|?
    * - I'm getting an error
      - I get an "index not found" error when searching
    * - About crawling
@@ -155,16 +155,16 @@ Including your situation and purpose leads to more appropriate answers.
 
 Good examples:
 
-- "I'm running Fess in a Docker environment. I want to change where the logs are stored —
+- "I'm running |Fess| in a Docker environment. I want to change where the logs are stored —
   how do I do that?"
-- "This is my first time using Fess. What should I do first?"
+- "This is my first time using |Fess|. What should I do first?"
 
 Ask Questions Step by Step
 ------------------------------
 
 Complex issues are easier to understand when you ask about them step by step.
 
-1. "Can Fess crawl file shares?"
+1. "Can |Fess| crawl file shares?"
 2. "How do I connect using the SMB protocol?"
 3. "What should I do for shared folders that require authentication?"
 

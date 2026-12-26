@@ -118,9 +118,9 @@ Zu sichernde Dateien
    * - ``/etc/fess/system.properties``
      - Systemkonfiguration (bei RPM/DEB-Paketen)
    * - ``app/WEB-INF/classes/fess_config.properties``
-     - Detaillierte Fess-Konfiguration
+     - Detaillierte |Fess|-Konfiguration
    * - ``/etc/fess/fess_config.properties``
-     - Detaillierte Fess-Konfiguration (RPM/DEB-Pakete)
+     - Detaillierte |Fess|-Konfiguration (RPM/DEB-Pakete)
    * - ``app/WEB-INF/classes/log4j2.xml``
      - Protokollkonfiguration
    * - ``/etc/fess/log4j2.xml``

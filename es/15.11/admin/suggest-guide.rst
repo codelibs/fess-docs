@@ -38,7 +38,7 @@ Número de palabras registradas
 Candidatos de sugerencia a partir de documentos
 ===============================================
 
-El trabajo "Suggest Indexer" crea candidatos de sugerencia a partir de las palabras de los documentos indexados. Fess 15.10 añade dos pasos:
+El trabajo "Suggest Indexer" crea candidatos de sugerencia a partir de las palabras de los documentos indexados. |Fess| 15.10 añade dos pasos:
 
 - Palabras compuestas: una secuencia de sustantivos adyacentes (``新型コロナ``, ``健康診断``) se añade como un único candidato; se detecta a partir de las categorías gramaticales que devuelve el analizador japonés. Solo se usa una secuencia de 2 a ``fess.suggest.compound.max.tokens`` tokens con un máximo de ``fess.suggest.compound.max.length`` caracteres, y no se crea ninguna parte de una secuencia más larga. Las palabras de la secuencia siguen siendo candidatos por sí mismas. Un documento en un idioma cuyo analizador no devuelve categorías gramaticales no obtiene palabras compuestas.
 - Exclusión de fragmentos: no se convierten en candidatos una palabra formada solo por la tsu pequeña y la marca de vocal larga (``ッ``, ``ー``), una palabra sin letras ni dígitos (un símbolo, un emoji) ni una forma flexionada de un adjetivo que no es una palabra (``なかっ``, ``大き``). En un documento cuyo idioma es ``ja`` o no está definido, tampoco una sola letra o un solo dígito ASCII ni un solo carácter hiragana o katakana. Los candidatos de los registros de búsqueda se excluyen solo con las dos primeras reglas, de modo que se conservan términos de búsqueda cortos como ``ai`` y ``月``.

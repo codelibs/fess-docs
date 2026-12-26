@@ -124,8 +124,8 @@ Click Delete button to delete the configuration.
 Example
 =======
 
-Crawling Fess Site
-------------------
+Crawling |Fess| Site
+--------------------
 
 If you want to create Web crawling configuration to crawl pages under https://fess.codelibs.org/, parameters are:
 
@@ -136,7 +136,7 @@ If you want to create Web crawling configuration to crawl pages under https://fe
    * - Name
      - Value
    * - Name
-     - Fess
+     - |Fess|
    * - URLs
      - https://fess.codelibs.org/
    * - Included URLs For Crawling
@@ -147,7 +147,7 @@ For other parameters, use a default value.
 Crawling Protected Site
 -----------------------
 
-Fess supports BASIC/DIGEST/NTLM/FORM authentication.
+|Fess| supports BASIC/DIGEST/NTLM/FORM authentication.
 For the authentication information, you can configure it on Web Authentication page.
 
 Redmine

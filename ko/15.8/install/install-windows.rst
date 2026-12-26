@@ -139,11 +139,11 @@ OpenSearch 설정
    OpenSearch의 힙 크기는 ``config\jvm.options`` 의 ``-Xms`` / ``-Xmx`` 로 설정합니다.
    사용 가능한 물리 메모리의 절반 이하이며 32GB 미만을 기준으로, ``-Xms`` 와 ``-Xmx`` 에는 동일한 값을 지정할 것을 권장합니다.
 
-단계 2: Fess 설치
-=============================
+단계 2: |Fess| 설치
+===============================
 
-Fess 다운로드
------------------
+|Fess| 다운로드
+-------------------
 
 1. `다운로드 사이트 <https://fess.codelibs.org/ko/downloads.html>`__ 에서 Windows용 ZIP 패키지를 다운로드합니다.
 
@@ -157,8 +157,8 @@ Fess 다운로드
 
       경로에 한국어나 공백 문자가 포함되지 않은 디렉터리를 선택할 것을 권장합니다.
 
-Fess 설정
-----------
+|Fess| 설정
+------------
 
 ``bin\fess.in.bat`` 을 텍스트 편집기로 엽니다.
 이 파일의 끝부분 근처에는 외부 OpenSearch 클러스터에 연결하기 위한 설정이 미리 주석 처리된 상태로 준비되어 있습니다.
@@ -243,7 +243,7 @@ Windows 서비스로 등록(옵션)
 
 .. note::
 
-   - ``service.bat`` 는 내부에서 ``bin\fess.in.bat`` 를 읽어 들이므로 "Fess 설정"에서 수행한 외부 OpenSearch 연결 설정이 서비스에도 반영됩니다.
+   - ``service.bat`` 는 내부에서 ``bin\fess.in.bat`` 를 읽어 들이므로 "|Fess| 설정"에서 수행한 외부 OpenSearch 연결 설정이 서비스에도 반영됩니다.
    - 기본 시작 유형은 "수동"입니다. 시스템 시작 시 자동으로 시작하려면 서비스 등록 전에 환경 변수 ``FESS_START_TYPE`` 을 ``auto`` 로 설정하거나, 등록 후 "서비스" 관리 도구(``services.msc``)에서 시작 유형을 "자동"으로 변경하십시오.
    - ``service.bat`` 로 등록할 수 있는 것은 |Fess| 서비스뿐입니다. OpenSearch를 서비스로 등록하는 경우에는 OpenSearch가 제공하는 절차를 참조하십시오.
 
@@ -259,7 +259,7 @@ Windows Defender 방화벽에서 필요한 포트를 개방합니다.
    - 규칙 유형: 포트
    - 프로토콜 및 포트: TCP, 8080
    - 작업: 연결 허용
-   - 이름: Fess Web Interface
+   - 이름: |Fess| Web Interface
 
 또는 PowerShell에서 실행::
 

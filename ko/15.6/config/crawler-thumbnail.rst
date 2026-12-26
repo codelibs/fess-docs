@@ -61,4 +61,4 @@ convert 명령이 설치되어 있으면 썸네일 이미지가 생성됩니다.
 
     thumbnail.crawler.enabled=false
 
-3. Fess 서비스를 재시작합니다.
+3. |Fess| 서비스를 재시작합니다.

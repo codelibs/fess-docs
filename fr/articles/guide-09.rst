@@ -7,9 +7,9 @@ Introduction
 
 Lorsque des comptes rendus de réunion en japonais, des spécifications techniques en anglais et des rapports de marché en chinois cohabitent sur le même serveur de fichiers ou le même site intranet, on entend vite des remarques comme « les documents en anglais sont trouvés, mais les formes conjuguées du japonais ne correspondent pas », « je voudrais chercher uniquement dans les documents en chinois » ou « je voudrais trouver des documents rédigés en anglais à l'aide de mots japonais ».
 
-Fess peut rechercher des documents dans n'importe quelle langue sans configuration particulière.
+|Fess| peut rechercher des documents dans n'importe quelle langue sans configuration particulière.
 Cependant, si vous ajoutez des entrées de dictionnaire sans savoir où s'applique l'analyse de chaque langue, les résultats ne changeront pas.
-Cet article explique, à partir des valeurs réelles des fichiers de configuration, comment Fess 15.10 indexe et recherche des documents multilingues.
+Cet article explique, à partir des valeurs réelles des fichiers de configuration, comment |Fess| 15.10 indexe et recherche des documents multilingues.
 Vous pourrez ensuite :
 
 - Vérifier la langue détectée pour chaque document et limiter la recherche à une langue avec ``lang:``
@@ -22,8 +22,8 @@ La démarche d'amélioration à partir des journaux de recherche est traitée da
 Fonctionnement de l'indexation : champs communs et champs par langue
 ====================================================================
 
-Dans l'index de Fess, le corps du texte et le titre sont stockés sous deux formes.
-Ils sont définis dans ``fess_indices/fess.json`` (analyseurs) et ``fess_indices/fess/doc.json`` (mappage), tous deux fournis avec Fess.
+Dans l'index de |Fess|, le corps du texte et le titre sont stockés sous deux formes.
+Ils sont définis dans ``fess_indices/fess.json`` (analyseurs) et ``fess_indices/fess/doc.json`` (mappage), tous deux fournis avec |Fess|.
 
 .. list-table::
    :header-rows: 1
@@ -153,7 +153,7 @@ Si la détection ne correspond pas à vos attentes, vérifiez les points suivant
 - Les documents japonais courts contenant beaucoup de kanji et peu de kana peuvent être détectés comme ``zh-cn`` ou une langue similaire
 
 Il existe aussi des paramètres qui traitent tout le HTML, ou tous les fichiers, comme une seule langue.
-Si vous donnez une valeur à ``crawler.document.html.default.lang`` et ``crawler.document.file.default.lang``, ni ``<html lang>`` ni la détection automatique ne sont utilisés, et la langue est fixée à cette valeur pour tous les crawls de Fess.
+Si vous donnez une valeur à ``crawler.document.html.default.lang`` et ``crawler.document.file.default.lang``, ni ``<html lang>`` ni la détection automatique ne sont utilisés, et la langue est fixée à cette valeur pour tous les crawls de |Fess|.
 Dans un environnement où les documents mélangent plusieurs langues, laissez-les vides.
 
 Définir les langues de recherche : ``query.default.languages``
@@ -172,7 +172,7 @@ Chaque document ne possède qu'un seul champ pour sa propre langue ; les documen
 En contrepartie, faire remonter une langue donnée avec « Langue préférée » n'a plus d'effet.
 Si vos documents sont majoritairement en japonais, vous pouvez aussi n'indiquer qu'une seule langue, par exemple ``query.default.languages=ja``.
 
-Écrivez le paramètre dans ``fess_config.properties`` et redémarrez Fess.
+Écrivez le paramètre dans ``fess_config.properties`` et redémarrez |Fess|.
 Le fichier se trouve dans ``app/WEB-INF/classes/fess_config.properties`` pour la version ZIP, et dans ``/etc/fess/fess_config.properties`` pour les versions RPM/DEB.
 Avec Docker, ajoutez-le comme option JVM dans ``environment`` de ``fess01`` dans ``compose.yaml``, puis recréez le conteneur.
 

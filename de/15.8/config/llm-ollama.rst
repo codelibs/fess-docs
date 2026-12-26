@@ -515,7 +515,7 @@ Hinweise:
 Remote-Ollama-Server
 --------------------
 
-Wenn Ollama auf einem separaten Server als Fess läuft:
+Wenn Ollama auf einem separaten Server als |Fess| läuft:
 
 ::
 

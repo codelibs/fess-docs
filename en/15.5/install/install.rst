@@ -132,9 +132,9 @@ The basic flow is the same for all installation methods.
    - Install required plugins
    - Edit configuration files
 
-4. **Set Up Fess**
+4. **Set Up** |Fess|
 
-   - Install Fess
+   - Install |Fess|
    - Edit configuration files (connection information to OpenSearch, etc.)
 
 5. **Start and Verify**
@@ -149,8 +149,8 @@ Required Components
 
 The following components are required to run |Fess|.
 
-Fess Main System
-----------------
+|Fess| Main System
+------------------
 
 The main full-text search system. Provides functionality such as web interface, crawler, and indexer.
 
@@ -216,7 +216,7 @@ A: Yes, you can. For details, refer to :doc:`upgrade`.
 Q: Can I configure with multiple servers?
 ------------------------------------------
 
-A: Yes, you can. Fess and OpenSearch can run on separate servers.
+A: Yes, you can. |Fess| and OpenSearch can run on separate servers.
 Additionally, by configuring OpenSearch as a cluster, high availability and improved performance can be achieved.
 
 Download
@@ -224,7 +224,7 @@ Download
 
 |Fess| and related components can be downloaded from:
 
-- **Fess**: `Download Site <https://fess.codelibs.org/downloads.html>`__
+- |Fess|: `Download Site <https://fess.codelibs.org/downloads.html>`__
 - **OpenSearch**: `Download OpenSearch <https://opensearch.org/downloads.html>`__
 - **Java (Adoptium)**: `Adoptium <https://adoptium.net/>`__
 - **Docker**: `Get Docker <https://docs.docker.com/get-docker/>`__
@@ -234,7 +234,7 @@ Version Information
 
 This document covers the following versions:
 
-- **Fess**: 15.5.0
+- |Fess|: 15.5.0
 - **OpenSearch**: 3.5.0
 - **Java**: 21 or later
 - **Docker**: 20.10 or later

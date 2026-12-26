@@ -1,17 +1,17 @@
-===================================
-What Fess Can Crawl: Connector List
-===================================
+=====================================
+What |Fess| Can Crawl: Connector List
+=====================================
 
 Introduction
 ============
 
-This page lists the sources that Fess, an open source enterprise search server under the Apache License 2.0, can make searchable.
+This page lists the sources that |Fess|, an open source enterprise search server under the Apache License 2.0, can make searchable.
 For each source, it shows what is imported and whether the permissions of the source come with it.
-The content is based on Fess 15.10, and the plugins listed here are published as version 15.10.0.
+The content is based on |Fess| 15.10, and the plugins listed here are published as version 15.10.0.
 
-Fess collects content in two ways.
+|Fess| collects content in two ways.
 
-- **Crawling**: Fess follows links on web sites, and walks directories on file servers and object storage
+- **Crawling**: |Fess| follows links on web sites, and walks directories on file servers and object storage
 - **Data store plugins** (``fess-ds-*``): A plugin reads records or files from a service through its API, a database, or a file
 
 Check Permissions Before You Crawl
@@ -25,7 +25,7 @@ To limit who sees what, do one of the following before the first crawl.
 - Delete ``{role}guest`` from **Permissions**, and enter the groups or roles that should see the documents, or let the permissions of the source provide them
 - Turn on **Login Required** in **System** → **General**, so that nobody can search without logging in. Logged-in users do not have the ``guest`` role unless it is assigned to them, so they see only the documents whose other roles they have. A document whose only role is ``guest`` is then hidden from them
 
-Importing the permissions of a source is only half of the work: the users who search must have the same user or group names in Fess, through LDAP, Active Directory, or single sign-on.
+Importing the permissions of a source is only half of the work: the users who search must have the same user or group names in |Fess|, through LDAP, Active Directory, or single sign-on.
 Permissions are written to the index when a document is crawled, so a change at the source does not take effect in search until the document is crawled again.
 The ``guest`` role is also given to the built-in ``admin`` user, so test with other users.
 
@@ -48,7 +48,7 @@ These sources are crawled from **Crawler** → **Web** or **Crawler** → **File
      - Files under ``smb://`` and ``smb1://`` paths
      - Yes, by default: the access control list (ACL) of each file. Share permissions are not read
    * - `Local and mounted directories <https://fess.codelibs.org/stable/admin/fileconfig-guide.html>`__
-     - Files under ``file:`` paths on the Fess server
+     - Files under ``file:`` paths on the |Fess| server
      - Yes, by default: the ACL on Windows. On Linux, only the file's owner and group, even when the group has no read permission; POSIX ACLs, including those of a mounted NAS, are not read
    * - `FTP servers <https://fess.codelibs.org/stable/admin/fileconfig-guide.html>`__
      - Files under ``ftp://`` paths
@@ -67,7 +67,7 @@ Pages that build their content with JavaScript need the `Playwright crawler plug
 Data Store Plugins
 ==================
 
-With the ZIP, RPM, or DEB packages, data store plugins are added from **System** → **Plugin** (restart Fess afterwards).
+With the ZIP, RPM, or DEB packages, data store plugins are added from **System** → **Plugin** (restart |Fess| afterwards).
 With Docker, list them in ``FESS_PLUGINS``, for example ``fess-ds-slack:15.10.0``, because plugins installed from the admin console are lost when the container is re-created.
 Then create a configuration in **Crawler** → **Data Store**.
 
@@ -151,4 +151,4 @@ Next Steps
 
 - How data store settings, scripts, labels, and schedules work: :doc:`datastore-basics`
 - Restricting results by user and group: :doc:`guide-05`
-- Running Fess where there is no internet access: :doc:`self-hosted-offline-search`
+- Running |Fess| where there is no internet access: :doc:`self-hosted-offline-search`

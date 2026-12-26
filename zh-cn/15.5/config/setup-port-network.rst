@@ -22,15 +22,15 @@
 
    * - 服务
      - 端口号
-   * - Fess Web 应用程序
+   * - |Fess| Web 应用程序
      - 8080
    * - OpenSearch (HTTP)
      - 9201
    * - OpenSearch (Transport)
      - 9301
 
-Fess Web 应用程序端口变更
---------------------------------------
+|Fess| Web 应用程序端口变更
+----------------------------------------
 
 Linux 环境配置
 ~~~~~~~~~~~~~~~~~
@@ -173,7 +173,7 @@ Windows 环境配置
 对于 RPM 包,在 ``/etc/sysconfig/fess`` 中配置。对于 DEB 包,在 ``/etc/default/fess`` 中配置。
 
 .. note::
-   ``fess_config.properties`` 中的 ``http.proxy.*`` 设置用于 Fess 内部的 HTTP 通信。
+   ``fess_config.properties`` 中的 ``http.proxy.*`` 设置用于 |Fess| 内部的 HTTP 通信。
    如果外部 Java 库(如 SSO 认证)需要使用代理,还需要配置上述环境变量。
 
 HTTP 通信配置

@@ -4,7 +4,7 @@
 
 .. tip::
 
-   最新の安定版は **Fess 15.10.0** です ( `リリースノート <https://github.com/codelibs/fess/releases/tag/fess-15.10.0>`_ / `Java 21 <https://adoptium.net/temurin/releases?version=21>`_ / `OpenSearch 3.10.1 <https://github.com/opensearch-project/OpenSearch/releases/tag/3.10.1>`_ )。サポート期限は :doc:`eol` を参照してください。
+   最新の安定版は |Fess| **15.10.0** です ( `リリースノート <https://github.com/codelibs/fess/releases/tag/fess-15.10.0>`_ / `Java 21 <https://adoptium.net/temurin/releases?version=21>`_ / `OpenSearch 3.10.1 <https://github.com/opensearch-project/OpenSearch/releases/tag/3.10.1>`_ )。サポート期限は :doc:`eol` を参照してください。
 
 Docker
 ======
@@ -289,7 +289,7 @@ Dockerイメージは以下を参照してください。
      -
      - `Elasticsearch 2.1.2 <https://www.elastic.co/jp/downloads/past-releases/elasticsearch-2-1-2>`_
 
-Fess 9.xまでのリリース物はOSDNよりダウンロードができます。
+|Fess| 9.xまでのリリース物はOSDNよりダウンロードができます。
 
 * `Fess 〜9.x <https://osdn.jp/projects/fess/releases/p9987>`_
 

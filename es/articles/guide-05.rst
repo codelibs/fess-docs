@@ -5,11 +5,11 @@ Controlar los resultados con roles y grupos
 Introducción
 ============
 
-Una vez que todos los documentos internos se pueden buscar desde un único Fess, la siguiente pregunta es "quién puede ver qué".
+Una vez que todos los documentos internos se pueden buscar desde un único |Fess|, la siguiente pregunta es "quién puede ver qué".
 No conviene que los documentos de evaluación de Recursos Humanos aparezcan en los resultados de búsqueda de todos los empleados y, al contrario, tampoco que las normas para toda la empresa solo las vean unas pocas personas.
 
-En Fess, los valores que se escriben en el campo "Permisos" de una configuración de rastreo se registran en cada documento y, en cada búsqueda, se comparan con los derechos del usuario que ha iniciado sesión.
-En este artículo configuramos en Fess 15.10 una visibilidad por departamento y llegamos hasta comprobar qué documentos ve cada usuario.
+En |Fess|, los valores que se escriben en el campo "Permisos" de una configuración de rastreo se registran en cada documento y, en cada búsqueda, se comparan con los derechos del usuario que ha iniciado sesión.
+En este artículo configuramos en |Fess| 15.10 una visibilidad por departamento y llegamos hasta comprobar qué documentos ve cada usuario.
 
 Al seguir los pasos de este artículo, podrá:
 
@@ -47,7 +47,7 @@ Si cualquiera de ellos coincide con los derechos del usuario, el documento se mu
 Derechos de un usuario
 ----------------------
 
-En cada búsqueda, Fess determina los derechos del usuario de la siguiente manera.
+En cada búsqueda, |Fess| determina los derechos del usuario de la siguiente manera.
 
 - Usuario que ha iniciado sesión: ``{user}`` con su propio nombre de usuario, ``{group}`` por cada grupo al que pertenece y ``{role}`` por cada rol que tiene
 - Visitante que no ha iniciado sesión: ``{role}guest``
@@ -65,10 +65,10 @@ Si busca en un navegador que sigue con la sesión iniciada en la consola de admi
 
 Los roles y los grupos se comparan exactamente de la misma manera.
 La diferencia está en el origen de los valores.
-En la gestión de usuarios de Fess, puede asignar a cada usuario tanto roles como grupos.
+En la gestión de usuarios de |Fess|, puede asignar a cada usuario tanto roles como grupos.
 Con la integración LDAP (Active Directory), los grupos a los que pertenece el usuario (``memberOf``) se convierten en ``{group}nombre_grupo`` (solo las entradas cuyo DN tiene un componente ``ou`` que es exactamente ``Role`` o ``Roles``, sin distinguir mayúsculas y minúsculas, se convierten en ``{role}``).
 
-En este artículo, todas las unidades organizativas, como los departamentos o el conjunto de los empleados, se representan como grupos, para que los mismos valores de permiso sirvan tanto para los usuarios de Fess como para Active Directory.
+En este artículo, todas las unidades organizativas, como los departamentos o el conjunto de los empleados, se representan como grupos, para que los mismos valores de permiso sirvan tanto para los usuarios de |Fess| como para Active Directory.
 
 Lo que vamos a construir
 ========================
@@ -142,8 +142,8 @@ En ese caso, ``admin`` también verá los documentos de toda la empresa.
 Los nombres de grupo se comparan distinguiendo entre mayúsculas y minúsculas.
 ``{group}sales`` y ``{group}Sales`` se tratan como grupos distintos, así que escriba el nombre del grupo y el valor del permiso exactamente igual.
 
-Configuración con usuarios de Fess
-==================================
+Configuración con usuarios de |Fess|
+====================================
 
 Crear los grupos y los usuarios
 -------------------------------
@@ -195,7 +195,7 @@ Para saber cómo comprobar que el rastreo ha terminado, consulte :doc:`guide-02`
 Usar los grupos de Active Directory
 ===================================
 
-Si sus usuarios se gestionan en Active Directory, configure la integración LDAP en lugar de crear usuarios y grupos en Fess.
+Si sus usuarios se gestionan en Active Directory, configure la integración LDAP en lugar de crear usuarios y grupos en |Fess|.
 Los grupos del atributo ``memberOf`` del usuario que ha iniciado sesión se convierten en derechos ``{group}``.
 
 Configurar la conexión LDAP
@@ -350,7 +350,7 @@ Si sigue apareciendo ``Rguest``, o bien no ha vuelto a rastrear después de camb
 No mostrar nada a quien no ha iniciado sesión
 =============================================
 
-Si coloca Fess en una red a la que pueden acceder personas ajenas a la empresa, o si directamente no permite buscar sin iniciar sesión, active "Requiere inicio de sesión" en [Sistema] > [General].
+Si coloca |Fess| en una red a la que pueden acceder personas ajenas a la empresa, o si directamente no permite buscar sin iniciar sesión, active "Requiere inicio de sesión" en [Sistema] > [General].
 Una vez activado, los visitantes que no han iniciado sesión ya no pueden buscar.
 
 Este ajuste es independiente del control mediante permisos.
@@ -362,7 +362,7 @@ Artículos recomendados
 
 - Controlar la visibilidad con las ACL de un servidor de archivos: :doc:`file-server-search`
 - Permitir el inicio de sesión por SSO con las cuentas de la empresa: :doc:`guide-15`
-- Usar un solo Fess para varias organizaciones: :doc:`guide-13`
+- Usar un solo |Fess| para varias organizaciones: :doc:`guide-13`
 - Asignar derechos también a documentos de Slack o del almacenamiento en la nube: :doc:`datastore-basics`
 - Buscar en Git, Confluence, Jira y Slack de un equipo de desarrollo: :doc:`guide-06`
 

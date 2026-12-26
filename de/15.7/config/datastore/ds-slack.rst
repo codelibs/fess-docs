@@ -182,7 +182,7 @@ Besuchen Sie https://api.slack.com/apps:
 
 1. Klicken Sie auf "Create New App"
 2. Wählen Sie "From scratch"
-3. Geben Sie den App-Namen ein (z.B.: Fess Crawler)
+3. Geben Sie den App-Namen ein (z.B.: |Fess| Crawler)
 4. Wählen Sie den Workspace
 5. Klicken Sie auf "Create App"
 

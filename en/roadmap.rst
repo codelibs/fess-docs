@@ -16,7 +16,7 @@ We are focusing on the following areas. No date or version is promised for them,
 Releases
 =============================================
 
-Fess is released roughly every two months.
+|Fess| is released roughly every two months.
 
 .. GENERATED-BEGIN: releases -- from versions.json via tools/update_roadmap.py
 

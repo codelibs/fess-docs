@@ -16,7 +16,7 @@ Wir konzentrieren uns auf die folgenden Bereiche. Termine oder Versionen werden 
 Releases
 =============================================
 
-Fess erscheint ungefähr alle zwei Monate.
+|Fess| erscheint ungefähr alle zwei Monate.
 
 .. GENERATED-BEGIN: releases -- from versions.json via tools/update_roadmap.py
 

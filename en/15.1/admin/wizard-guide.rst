@@ -27,7 +27,7 @@ Configurations
 Name
 ::::
 
-Specify the name of the settings (e.g., Fess Site).
+Specify the name of the settings (e.g., |Fess| Site).
 
 Crawling Path
 :::::::::::::
@@ -47,7 +47,7 @@ Set the depth of links to be followed when crawling a document.
 Crawler
 -------
 
-To start the Fess crawler, click the "Start Crawling" button. To skip crawling for now, click the "Skip" button.
+To start the |Fess| crawler, click the "Start Crawling" button. To skip crawling for now, click the "Skip" button.
 
 |image2|
 

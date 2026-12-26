@@ -208,7 +208,7 @@ App-Registrierung im Azure Portal
       * - Einstellung
         - Wert
       * - Name
-        - Beliebiger Name (z.B. Fess SSO)
+        - Beliebiger Name (z.B. |Fess| SSO)
       * - Unterstützte Kontotypen
         - „Nur Konten in diesem Organisationsverzeichnis“
       * - Plattform
@@ -279,7 +279,7 @@ Konfigurieren der API-Berechtigungen
 Zu erhaltende Informationen
 ---------------------------
 
-Die folgenden Informationen werden für die Fess-Konfiguration verwendet:
+Die folgenden Informationen werden für die |Fess|-Konfiguration verwendet:
 
 - **Anwendungs-(Client-)ID**: Auf der Übersichtsseite als „Anwendungs-(Client-)ID“ aufgeführt
 - **Mandanten-ID**: Auf der Übersichtsseite als „Verzeichnis-(Mandanten-)ID“ oder im Format ``xxx.onmicrosoft.com`` aufgeführt

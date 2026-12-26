@@ -6,15 +6,15 @@ Introduction
 ============
 
 When different departments use Google Drive, SharePoint Online and Box, people spend more and more time trying to remember where a document was saved.
-With Fess data store plugins, files from all three services can be found from a single search page.
+With |Fess| data store plugins, files from all three services can be found from a single search page.
 
 Cloud storage, however, mixes files with different access rights.
 A misconfiguration can expose confidential files such as contracts in the search results of users who are not even logged in.
-This article explains, for each service, a minimal configuration that works as written, and how to carry the original permissions over into Fess.
+This article explains, for each service, a minimal configuration that works as written, and how to carry the original permissions over into |Fess|.
 
 Steps common to all data stores, such as installing plugins, handler names, parameters, writing scripts and creating jobs, are covered in :doc:`datastore-basics`.
 Read that article first before continuing.
-The settings in this article are based on Fess 15.10 and version 15.10.0 of each plugin.
+The settings in this article are based on |Fess| 15.10 and version 15.10.0 of each plugin.
 
 What We Will Build
 ==================
@@ -40,14 +40,14 @@ What We Will Build
      - ``BoxDataStore``
      - A Box custom app with JWT authentication
 
-If you run Fess on Docker, list the plugin names and versions, separated by spaces, in the ``FESS_PLUGINS`` environment variable to install them all at startup.
+If you run |Fess| on Docker, list the plugin names and versions, separated by spaces, in the ``FESS_PLUGINS`` environment variable to install them all at startup.
 
 .. code-block:: yaml
 
     environment:
       - FESS_PLUGINS=fess-ds-gsuite:15.10.0 fess-ds-microsoft365:15.10.0 fess-ds-box:15.10.0
 
-If you install them from the admin console or with ``fess-setup``, restart Fess after the installation (``FESS_PLUGINS`` installs plugins before Fess starts, so no restart is needed).
+If you install them from the admin console or with ``fess-setup``, restart |Fess| after the installation (``FESS_PLUGINS`` installs plugins before |Fess| starts, so no restart is needed).
 
 Decide First: Who May See the Search Results
 ============================================
@@ -85,8 +85,8 @@ Both are needed because the plugins treat the "Permissions" field differently.
 - SharePoint: users are their object ID and UPN, and groups are their ID and display name. A sharing link for "people in your organization" becomes the group ``EVERYONE_IN_TENANT``.
 - Box: users are their Box user ID and login (email address), and groups are their Box group ID. In addition to the file's own collaborations, the collaborations and owners of its parent folders are included.
 
-At search time, these are matched against the user name and group names of the user logged in to Fess.
-For example, for Google Drive user permissions to take effect, the Fess user name must match the email address.
+At search time, these are matched against the user name and group names of the user logged in to |Fess|.
+For example, for Google Drive user permissions to take effect, the |Fess| user name must match the email address.
 See :doc:`guide-05` for how roles work and :doc:`guide-15` for login via SSO.
 
 A data store configuration has no dedicated field for labels that let users narrow search results by service.
@@ -282,9 +282,9 @@ The folder ID is the number at the end of the URL when you open the folder in th
 Be sure to delete ``{role}guest`` from the "Permissions" field.
 In Box, the field value is merged into ``file.roles``, so if you leave it, the contracts can be found by users who are not logged in.
 
-Box groups become roles as group IDs, so as they are they do not match the group names in Fess.
-In this example, ``default_permissions={group}legal`` makes every file visible to the Fess ``legal`` group.
-Users with whom a file is shared individually in Box can also find it, provided their login (email address) matches their Fess user name.
+Box groups become roles as group IDs, so as they are they do not match the group names in |Fess|.
+In this example, ``default_permissions={group}legal`` makes every file visible to the |Fess| ``legal`` group.
+Users with whom a file is shared individually in Box can also find it, provided their login (email address) matches their |Fess| user name.
 To add a role to files that have a company-wide shared link, use ``company_shared_link_role``.
 
 Reading Every User's Files

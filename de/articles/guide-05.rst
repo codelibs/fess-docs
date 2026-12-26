@@ -5,11 +5,11 @@ Suchergebnisse nach Rollen und Gruppen steuern
 Einführung
 ==========
 
-Sobald sich die Dokumente des Unternehmens mit einem einzigen Fess durchsuchen lassen, stellt sich als Nächstes die Frage, wer was sehen darf.
+Sobald sich die Dokumente des Unternehmens mit einem einzigen |Fess| durchsuchen lassen, stellt sich als Nächstes die Frage, wer was sehen darf.
 Die Beurteilungsunterlagen der Personalabteilung sollen nicht in den Suchergebnissen aller Mitarbeitenden auftauchen, und umgekehrt sollen unternehmensweite Richtlinien nicht nur für einige wenige sichtbar sein.
 
-In Fess werden die Werte, die Sie im Feld „Berechtigungen“ einer Crawl-Konfiguration eintragen, bei jedem Dokument gespeichert und bei jeder Suche mit den Rechten des angemeldeten Benutzers abgeglichen.
-In diesem Artikel richten wir in Fess 15.10 eine abteilungsbezogene Sichtbarkeit ein und prüfen am Ende, welche Dokumente jeder Benutzer sieht.
+In |Fess| werden die Werte, die Sie im Feld „Berechtigungen“ einer Crawl-Konfiguration eintragen, bei jedem Dokument gespeichert und bei jeder Suche mit den Rechten des angemeldeten Benutzers abgeglichen.
+In diesem Artikel richten wir in |Fess| 15.10 eine abteilungsbezogene Sichtbarkeit ein und prüfen am Ende, welche Dokumente jeder Benutzer sieht.
 
 Wenn Sie die Schritte in diesem Artikel ausführen, können Sie Folgendes:
 
@@ -47,7 +47,7 @@ Stimmt mindestens einer davon mit den Rechten des Benutzers überein, wird das D
 Rechte eines Benutzers
 ----------------------
 
-Bei jeder Suche bestimmt Fess die Rechte des Benutzers wie folgt.
+Bei jeder Suche bestimmt |Fess| die Rechte des Benutzers wie folgt.
 
 - Angemeldeter Benutzer: ``{user}`` mit dem eigenen Benutzernamen, ``{group}`` für jede Gruppe, der er angehört, und ``{role}`` für jede Rolle, die er hat
 - Nicht angemeldeter Besucher: ``{role}guest``
@@ -65,10 +65,10 @@ Rollen oder Gruppen?
 
 Rollen und Gruppen werden auf genau dieselbe Weise abgeglichen.
 Der Unterschied liegt darin, woher die Werte stammen.
-In der Benutzerverwaltung von Fess können Sie jedem Benutzer sowohl Rollen als auch Gruppen zuweisen.
+In der Benutzerverwaltung von |Fess| können Sie jedem Benutzer sowohl Rollen als auch Gruppen zuweisen.
 Bei der LDAP-Anbindung (Active Directory) werden die Gruppen, denen ein Benutzer angehört (``memberOf``), zu ``{group}Gruppenname`` (nur Einträge, deren DN eine ``ou``-Komponente enthält, die ohne Beachtung der Groß- und Kleinschreibung genau ``Role`` oder ``Roles`` lautet, werden zu ``{role}``).
 
-In diesem Artikel werden alle Organisationseinheiten wie Abteilungen und die gesamte Belegschaft als Gruppen abgebildet, damit dieselben Berechtigungswerte sowohl für Fess-Benutzer als auch für Active Directory funktionieren.
+In diesem Artikel werden alle Organisationseinheiten wie Abteilungen und die gesamte Belegschaft als Gruppen abgebildet, damit dieselben Berechtigungswerte sowohl für |Fess|-Benutzer als auch für Active Directory funktionieren.
 
 Was wir aufbauen
 ================
@@ -142,8 +142,8 @@ In diesem Fall sieht auch ``admin`` die unternehmensweiten Dokumente.
 Gruppennamen werden unter Beachtung der Groß- und Kleinschreibung abgeglichen.
 ``{group}sales`` und ``{group}Sales`` gelten als unterschiedliche Gruppen; schreiben Sie den Gruppennamen und den Berechtigungswert daher in exakt derselben Schreibweise.
 
-Einrichtung mit Fess-Benutzern
-==============================
+Einrichtung mit |Fess|-Benutzern
+================================
 
 Gruppen und Benutzer anlegen
 ----------------------------
@@ -195,7 +195,7 @@ Wie Sie prüfen, ob der Crawl abgeschlossen ist, lesen Sie in :doc:`guide-02`.
 Gruppen aus Active Directory verwenden
 ======================================
 
-Werden Ihre Benutzer in Active Directory verwaltet, richten Sie die LDAP-Anbindung ein, statt Benutzer und Gruppen in Fess anzulegen.
+Werden Ihre Benutzer in Active Directory verwaltet, richten Sie die LDAP-Anbindung ein, statt Benutzer und Gruppen in |Fess| anzulegen.
 Die Gruppen im Attribut ``memberOf`` des angemeldeten Benutzers werden zu ``{group}``-Rechten.
 
 LDAP-Verbindung konfigurieren
@@ -350,7 +350,7 @@ Ist noch ``Rguest`` vorhanden, wurde nach der Änderung der Berechtigungen nicht
 Nicht angemeldeten Benutzern nichts anzeigen
 ============================================
 
-Wenn Sie Fess in einem Netzwerk betreiben, das auch Personen außerhalb des Unternehmens erreichen können, oder wenn Sie die Suche ohne Anmeldung grundsätzlich nicht zulassen, aktivieren Sie unter [System] > [Allgemein] die Option „Anmeldung erforderlich“.
+Wenn Sie |Fess| in einem Netzwerk betreiben, das auch Personen außerhalb des Unternehmens erreichen können, oder wenn Sie die Suche ohne Anmeldung grundsätzlich nicht zulassen, aktivieren Sie unter [System] > [Allgemein] die Option „Anmeldung erforderlich“.
 Ist sie aktiviert, können nicht angemeldete Besucher nicht mehr suchen.
 
 Diese Einstellung ist unabhängig von der Steuerung über Berechtigungen.
@@ -362,7 +362,7 @@ Weiterführende Artikel
 
 - Sichtbarkeit über die ACLs eines Dateiservers steuern: :doc:`file-server-search`
 - Benutzer per SSO mit ihrem Firmenkonto anmelden lassen: :doc:`guide-15`
-- Ein Fess für mehrere Organisationen nutzen: :doc:`guide-13`
+- Ein |Fess| für mehrere Organisationen nutzen: :doc:`guide-13`
 - Auch Dokumenten aus Slack oder Cloud-Speichern Rechte zuweisen: :doc:`datastore-basics`
 - Git, Confluence, Jira und Slack eines Entwicklungsteams durchsuchen: :doc:`guide-06`
 

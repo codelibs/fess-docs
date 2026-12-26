@@ -550,7 +550,7 @@ Hinweise:
 Remote-Ollama-Server
 --------------------
 
-Wenn Ollama auf einem anderen Server als Fess läuft:
+Wenn Ollama auf einem anderen Server als |Fess| läuft:
 
 ::
 

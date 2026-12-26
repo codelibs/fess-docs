@@ -6,21 +6,21 @@
 ====
 
 与其逐个打开搜索结果对比阅读，很多人更希望直接问一句“报销的截止日是哪天？”，然后得到基于内部文档的回答。
-Fess 的 AI 搜索模式（RAG 聊天）会由 Fess 自己搜索与问题相关的文档，把其内容交给 LLM（大语言模型）生成回答，并附上作为依据的文档链接一并返回。
+|Fess| 的 AI 搜索模式（RAG 聊天）会由 |Fess| 自己搜索与问题相关的文档，把其内容交给 LLM（大语言模型）生成回答，并附上作为依据的文档链接一并返回。
 
 AI 搜索模式是实验性功能，今后可能进行不兼容的变更或被删除（参见 `实验性（Experimental）功能 <https://fess.codelibs.org/zh-cn/stable/config/experimental-features.html>`__）。
 
-本文介绍在 Fess 15.10 中运行 AI 搜索模式、限定可以使用的人和参考的文档，并通过界面和 API 确认其运行情况。
+本文介绍在 |Fess| 15.10 中运行 AI 搜索模式、限定可以使用的人和参考的文档，并通过界面和 API 确认其运行情况。
 完成本文的步骤后，您将能够：
 
 - 从 4 种 LLM 提供商中选择一个，安装对应的插件并完成设置
-- 使用 docker-fess 提供的叠加用 Compose 文件，为 Docker 上的 Fess 连接 LLM
+- 使用 docker-fess 提供的叠加用 Compose 文件，为 Docker 上的 |Fess| 连接 LLM
 - 限定可以使用聊天的用户，以及作为回答依据的文档范围
 - 通过搜索界面、\ ``/api/v2/chat``\ 和搜索日志确认其正常运行
 
-前提是 Fess 已经启动，并且已经爬取了文档。
+前提是 |Fess| 已经启动，并且已经爬取了文档。
 如果尚未完成，请按照 :doc:`guide-02` 的步骤进行准备。
-查找意思相近文档的语义搜索在 :doc:`guide-18` 中介绍，让 AI 代理搜索 Fess 的 MCP 在 :doc:`guide-20` 中介绍。
+查找意思相近文档的语义搜索在 :doc:`guide-18` 中介绍，让 AI 代理搜索 |Fess| 的 MCP 在 :doc:`guide-20` 中介绍。
 
 AI 搜索模式的工作原理
 =====================
@@ -48,14 +48,14 @@ AI 搜索模式不使用专用的向量索引。
 发送给 LLM 的是用户的问题，以及搜索找到的文档正文或其摘录。
 选择提供商时，请确认这些数据的发送目的地。
 
-会话通过 ``session_id`` 识别，保存在 Fess 的内存中。
+会话通过 ``session_id`` 识别，保存在 |Fess| 的内存中。
 默认情况下，30 分钟没有操作就会被清除（\ ``rag.chat.session.timeout.minutes``\ ），一个会话最多保留 30 条消息（\ ``rag.chat.history.max.messages``\ ）。
-重启 Fess 也会清除会话。
+重启 |Fess| 也会清除会话。
 
 选择 LLM 提供商
 ===============
 
-在 Fess 15.10 中，与 LLM 的连接由各提供商对应的 ``fess-llm-*`` 插件提供。
+在 |Fess| 15.10 中，与 LLM 的连接由各提供商对应的 ``fess-llm-*`` 插件提供。
 使用哪个提供商由 ``rag.llm.name`` 指定。
 
 .. list-table::
@@ -119,7 +119,7 @@ Bedrock 需要 AWS 凭证和区域设置。
      - ``-Dfess.system.rag.llm.name=openai``\ ；API 密钥使用 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 等环境变量
 
 ``rag.llm.name`` 的默认值是 ``ollama``\ 。
-如果只安装了 OpenAI 插件而不修改 ``rag.llm.name``\ ，Fess 会一直寻找并不存在的 Ollama 客户端，AI 搜索模式将无法使用。
+如果只安装了 OpenAI 插件而不修改 ``rag.llm.name``\ ，|Fess| 会一直寻找并不存在的 Ollama 客户端，AI 搜索模式将无法使用。
 此时日志中会出现 ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` 警告。
 
 ``-Dfess.system.rag.llm.name`` 是仅在 ``system.properties`` 中没有值时才使用的初始值。
@@ -155,7 +155,7 @@ API 密钥和模型名取自 shell 的 ``OPENAI_API_KEY`` 和 ``OPENAI_MODEL``\ 
           - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
           - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
 
-``FESS_PLUGINS`` 中的插件会在容器启动时先于 Fess 安装，因此无需另行重启。
+``FESS_PLUGINS`` 中的插件会在容器启动时先于 |Fess| 安装，因此无需另行重启。
 如果 ``fess01`` 已在运行，此命令会重新创建 ``fess01``\ ，在 [通用] 中更改过的设置会随容器一起丢失。
 之后的 ``ps``\ 、\ ``logs``\ 、\ ``down`` 等命令也请指定同样的三个文件。
 
@@ -171,7 +171,7 @@ API 密钥和模型名取自 shell 的 ``OPENAI_API_KEY`` 和 ``OPENAI_MODEL``\ 
 通过环境变量 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 传递的 API 密钥，在 [系统信息] > [配置信息] 中以掩码形式显示。
 如果像 ``-Dfess.config.rag.llm.openai.api.key`` 这样作为 JVM 选项传递，密钥会显示在进程列表中，因此启动时会向 ``fess.log`` 输出警告。
 如果需要通过公司内部代理访问外部，请添加 ``-Dfess.config.http.proxy.host=...`` 和 ``-Dfess.config.http.proxy.port=...``\ 。
-LLM 插件使用 Fess 通用的代理设置。
+LLM 插件使用 |Fess| 通用的代理设置。
 
 在 Docker 中运行（Ollama）
 ==========================
@@ -202,7 +202,7 @@ LLM 插件使用 Fess 通用的代理设置。
 在没有 GPU 的环境中试用时，请从下载的文件中删除 ``ollama01`` 的 ``deploy:`` 及其以下部分。
 此时在 CPU 上运行，回答需要较长时间。
 
-只有当设置的模型出现在 Ollama 的模型列表（\ ``/api/tags``\ ）中时，Fess 才判定 Ollama 可用，默认每 60 秒进行一次该检查。
+只有当设置的模型出现在 Ollama 的模型列表（\ ``/api/tags``\ ）中时，|Fess| 才判定 Ollama 可用，默认每 60 秒进行一次该检查。
 因此，拉取模型后大约 1 分钟，AI 搜索模式即可使用。
 文件开头的注释中写有另一个文件名和拉取 ``gpt-oss:20b`` 的步骤，但请按照上述步骤操作。
 要使用其他模型，请先 ``ollama pull`` 该模型，再在 ``FESS_JAVA_OPTS`` 中添加 ``-Dfess.config.rag.llm.ollama.model=<模型名>``\ 。
@@ -224,7 +224,7 @@ LLM 插件使用 Fess 通用的代理设置。
        rag.llm.openai.api.key=sk-...
        rag.llm.openai.model=gpt-5.4-mini
 
-3. 重启 Fess。插件和 ``fess_config.properties`` 的更改都会在重启时加载
+3. 重启 |Fess|。插件和 ``fess_config.properties`` 的更改都会在重启时加载
 4. 打开 [系统] > [通用]，在「AI搜索」栏的「LLM提供商」中选择 ``openai``\ ，然后点击 [更新]
 
 「AI搜索」栏只有在 ``rag.chat.enabled=true`` 且至少加载了一个 LLM 插件时才会显示。
@@ -331,7 +331,7 @@ AI 搜索模式的搜索与普通搜索一样，会按角色进行过滤。
    * - 不显示 [AI搜索]
      - 按以下顺序确认。(1) 是否传递了 ``rag.chat.enabled=true``\ 。(2) 是否安装了插件（日志中的 ``Installing``\ ）。(3) ``rag.llm.name`` 是否与安装的插件一致（\ ``LlmClient not found`` 警告）。(4) API 密钥是否为空，使用 Ollama 时是否已拉取模型。(5) 自己是否不在「聊天权限」范围内
    * - [通用] 中没有「AI搜索」栏
-     - ``rag.chat.enabled`` 仍为 ``false``\ ，或者没有加载 LLM 插件。请确认在完成设置和安装插件后是否重启了 Fess
+     - ``rag.chat.enabled`` 仍为 ``false``\ ，或者没有加载 LLM 插件。请确认在完成设置和安装插件后是否重启了 |Fess|
    * - 执行 ``down`` 和 ``up -d`` 后「LLM提供商」恢复了原值
      - [通用] 中的值保存在 ``fess01`` 容器内的 ``system.properties`` 中，因此重新创建容器后会丢失。请通过 ``FESS_JAVA_OPTS`` 中的 ``-Dfess.system.rag.llm.name`` 指定
    * - API 返回 ``403``
@@ -350,7 +350,7 @@ AI 搜索模式以普通搜索中排名靠前的文档（默认 5 件，\ ``rag.
 ========
 
 - 即使关键词不一致，也想把意思相近的文档加入搜索结果：\ :doc:`guide-18`
-- 想让 Claude 等 AI 代理搜索 Fess：\ :doc:`guide-20`
+- 想让 Claude 等 AI 代理搜索 |Fess|：\ :doc:`guide-20`
 - 想按部门或角色区分可搜索的文档：\ :doc:`guide-05`
 - 想通过查看搜索日志来改进搜索质量：\ :doc:`guide-08`
 - 想让用户通过 SSO 登录，并按用户区分可见内容：\ :doc:`guide-15`

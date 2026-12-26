@@ -5,7 +5,7 @@ Archivos Objetivo de Búsqueda
 Formatos de Archivo Compatibles
 ============================
 
-Esta es una lista de formatos de archivo que Fess ha verificado para rastreo y búsqueda.
+Esta es una lista de formatos de archivo que |Fess| ha verificado para rastreo y búsqueda.
 
 - Texto (txt)
 
@@ -31,7 +31,7 @@ Esta es una lista de formatos de archivo que Fess ha verificado para rastreo y b
 
 - Archivos ai (compatible con PDF)
 
-Fess extrae cadenas de varios tipos de archivos desconocidos. Los archivos no enumerados anteriormente también se pueden rastrear y buscar. Si tiene archivos que desea verificar, envíe un pull request al `repositorio de datos de prueba para sistemas de búsqueda <https://github.com/codelibs/fess-testdata>`__.
+|Fess| extrae cadenas de varios tipos de archivos desconocidos. Los archivos no enumerados anteriormente también se pueden rastrear y buscar. Si tiene archivos que desea verificar, envíe un pull request al `repositorio de datos de prueba para sistemas de búsqueda <https://github.com/codelibs/fess-testdata>`__.
 
 Otros
 ======

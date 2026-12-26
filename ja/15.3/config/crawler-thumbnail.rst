@@ -61,4 +61,4 @@ convert コマンドがインストールされている場合、サムネイル
 
     thumbnail.crawler.enabled=false
 
-3. Fessのサービスを再起動。
+3. |Fess|\ のサービスを再起動。

@@ -66,7 +66,7 @@ Erstellen Sie bei neuen Funktionen oder Fehlerbehebungen ein Issue.
    - **Titel**: Klare und verständliche Beschreibung
    - **Beschreibung**: Detaillierter Hintergrund, erwartetes Verhalten, aktuelles Verhalten
    - **Reproduktionsschritte**: Bei Bugs
-   - **Umgebungsinformationen**: OS, Java-Version, Fess-Version usw.
+   - **Umgebungsinformationen**: OS, Java-Version, |Fess|-Version usw.
 
 4. Klicken Sie auf ``Submit new issue``
 

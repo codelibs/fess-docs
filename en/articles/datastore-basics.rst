@@ -7,24 +7,24 @@ Introduction
 
 The contents of Google Drive, Slack or a database cannot be made searchable with web crawling or file crawling.
 A CSV file crawled as a file also becomes a single document, so its rows cannot be searched individually.
-Fess handles these sources as "data stores" and imports them record by record through plugins (data store connectors).
+|Fess| handles these sources as "data stores" and imports them record by record through plugins (data store connectors).
 
 The data store settings screen has different fields from the web and file system settings screens.
 You have to write yourself which values become the URL, the title and so on, and with the default values the documents are registered so that they can be searched without logging in.
 Even when processing fails, the job may be shown as "OK".
 
-This article explains the mechanisms common to all connectors, based on Fess 15.10.
+This article explains the mechanisms common to all connectors, based on |Fess| 15.10.
 Using a small example with a CSV file, we go through the whole process: installing the plugin, configuring, running, and checking the results.
 For connector-specific authentication and parameters, see the articles and references listed at the end.
 
 How It Differs from Web and File Crawling
 =========================================
 
-In web crawling and file crawling, Fess follows links and folders and automatically extracts the title and body from the documents it fetches.
+In web crawling and file crawling, |Fess| follows links and folders and automatically extracts the title and body from the documents it fetches.
 In data store crawling, a connector reads records from an API or a file.
 Which value of a record goes into which field of the index is written in the "Script" of the configuration.
 
-Fess itself does not include any data store handlers.
+|Fess| itself does not include any data store handlers.
 The "Handler Name" drop-down in [Crawler] > [Data Store] lists only the handlers provided by the installed ``fess-ds-*`` plugins.
 
 Data store configurations also differ in the following ways (explained in later sections).
@@ -36,7 +36,7 @@ Installing the Plugin
 =====================
 
 Here we use the CSV connector ``fess-ds-csv`` as an example.
-Match the plugin version to the minor version of the Fess you are using (15.10.x for Fess 15.10).
+Match the plugin version to the minor version of the |Fess| you are using (15.10.x for |Fess| 15.10).
 
 To install it from the admin console, go to [System] > [Plugin] and click [Install].
 On the [Remote] tab, select ``fess-ds-csv`` from the drop-down and click [Install].
@@ -65,7 +65,7 @@ With Docker, ``FESS_PLUGINS`` is the more reliable way.
 Changing an environment variable and running ``up -d`` recreates the container.
 For the settings that are lost at that point, see :doc:`guide-02`.
 
-If you installed the plugin from the admin console or with ``fess-setup``, restart Fess (``FESS_PLUGINS`` installs plugins before Fess starts, so no restart is needed).
+If you installed the plugin from the admin console or with ``fess-setup``, restart |Fess| (``FESS_PLUGINS`` installs plugins before |Fess| starts, so no restart is needed).
 After the restart, the plugin is installed if ``CsvDataStore`` appears in "Handler Name" under [Crawler] > [Data Store] > [Create New].
 
 The Three Main Fields of the Settings Screen
@@ -132,8 +132,8 @@ Save the following content as ``faq.csv`` in UTF-8.
 
 A CSV file saved by Excel is often not in UTF-8 but in a legacy encoding; for example, Japanese Excel saves it in MS932.
 In that case, specify the encoding in the parameters shown below, such as ``file_encoding=MS932``.
-Place the file at a path that the Fess crawler can read.
-The crawler runs on the same server as Fess, so in a ZIP or RPM / DEB environment, place it in a directory that the user running Fess can read.
+Place the file at a path that the |Fess| crawler can read.
+The crawler runs on the same server as |Fess|, so in a ZIP or RPM / DEB environment, place it in a directory that the user running |Fess| can read.
 If you are just trying it out with Docker, copying the file into the container is the easiest way (it disappears when the container is recreated).
 
 .. code-block:: bash
@@ -313,7 +313,7 @@ Checking the Results
 ====================
 
 In data store crawling, a job status of "OK" does not necessarily mean success.
-Even when an exception occurs in the connector, Fess records it per configuration or per record and continues processing.
+Even when an exception occurs in the connector, |Fess| records it per configuration or per record and continues processing.
 As a result, the job log status becomes "OK", and "Crawler Status" in [System Info] > [Crawling Info] does not change either.
 Check the following in order.
 

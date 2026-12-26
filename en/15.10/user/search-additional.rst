@@ -20,7 +20,7 @@ You can specify ``ex_q`` more than once. As shown in the example below, passing 
 Retention During Pagination
 ---------------------------
 
-Fess automatically appends the value of ``ex_q`` to pagination links (such as next page and previous page) and facet filtering links. As a result, the ``ex_q`` condition is retained even when the screen is refreshed through these operations.
+|Fess| automatically appends the value of ``ex_q`` to pagination links (such as next page and previous page) and facet filtering links. As a result, the ``ex_q`` condition is retained even when the screen is refreshed through these operations.
 
 On the other hand, if you enter a keyword in the standard search keyword input field (the search box) and search again, ``ex_q`` is not carried over. If you want the condition to be retained through the search box as well, add a hidden ``ex_q`` field to your own search form and submit ``ex_q`` with every search.
 

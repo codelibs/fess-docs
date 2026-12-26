@@ -91,7 +91,7 @@ Nginx 설정 예::
         }
     }
 
-**방법 2: Fess 자체에서 HTTPS 설정**
+**방법 2:** |Fess| **자체에서 HTTPS 설정**
 
 ``tomcat_config.properties`` 에 다음을 추가::
 
@@ -210,7 +210,7 @@ Nginx에서 액세스 제한 예::
 최소 권한 원칙
 ------------
 
-- Fess 및 OpenSearch를 root 사용자로 실행하지 않음
+- |Fess| 및 OpenSearch를 root 사용자로 실행하지 않음
 - 전용 사용자 계정으로 실행
 - 필요 최소한의 파일 시스템 권한 부여
 

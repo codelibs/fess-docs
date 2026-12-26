@@ -66,7 +66,7 @@ Para nuevas funciones o correcciones de errores, cree un issue.
    - **Título**: Descripción breve y clara
    - **Descripción**: Antecedentes detallados, comportamiento esperado, comportamiento actual
    - **Pasos de reproducción**: En caso de errores
-   - **Información del entorno**: OS, versión de Java, versión de Fess, etc.
+   - **Información del entorno**: OS, versión de Java, versión de |Fess|, etc.
 
 4. Haga clic en ``Submit new issue``
 

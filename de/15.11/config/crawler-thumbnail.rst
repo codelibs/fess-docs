@@ -402,7 +402,7 @@ Um den Thumbnail-Job zu deaktivieren, konfigurieren Sie Folgendes:
 
     thumbnail.crawler.enabled=false
 
-3. Starten Sie den Fess-Dienst neu.
+3. Starten Sie den |Fess|-Dienst neu.
 
 Fehlerbehebung
 ==============
@@ -438,7 +438,7 @@ Thumbnails werden nicht generiert
 Fehler bei GIF/TIFF-Dateien
 ----------------------------
 
-Bei Verwendung von ImageMagick 6 geben Sie den MIME-Typ an, um Format-Hinweise zu aktivieren. Dies geschieht automatisch, wenn Fess korrekt konfiguriert ist.
+Bei Verwendung von ImageMagick 6 geben Sie den MIME-Typ an, um Format-Hinweise zu aktivieren. Dies geschieht automatisch, wenn |Fess| korrekt konfiguriert ist.
 
 Fehlerbeispiel::
 

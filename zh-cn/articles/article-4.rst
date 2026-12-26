@@ -1,18 +1,18 @@
 .. meta::
    :robots: noindex, follow
 
-============================================================
-使用 Fess 构建基于 OpenSearch 的搜索服务器 ~ FSS 篇
-============================================================
+==============================================================
+使用 |Fess| 构建基于 OpenSearch 的搜索服务器 ~ FSS 篇
+==============================================================
 
 .. warning::
 
-   **本文内容已过时。** 本文针对 Fess 的早期版本编写。FSS 会调用 ``/api/v1``\ ，而自 Fess 15.7 起，``/api/v1`` 仅由 ``fess-webapp-v1-api`` 插件提供。最新的操作步骤请参阅 :doc:`guide-03`\ 。
+   **本文内容已过时。** 本文针对 |Fess| 的早期版本编写。FSS 会调用 ``/api/v1``\ ，而自 |Fess| 15.7 起，``/api/v1`` 仅由 ``fess-webapp-v1-api`` 插件提供。最新的操作步骤请参阅 :doc:`guide-03`\ 。
 
 前言
 ========
 
-本文介绍如何利用已构建的 Fess 服务器，将搜索服务嵌入到网站中。
+本文介绍如何利用已构建的 |Fess| 服务器，将搜索服务嵌入到网站中。
 通过使用 Fess Site Search(FSS) 提供的标签和 JavaScript 文件，可以在现有网站中显示搜索框和搜索结果。
 
 
@@ -27,14 +27,14 @@
 什么是 Fess Site Search(FSS)
 ================================
 
-FSS 是将搜索服务器 Fess 引入现有网站的功能。该功能由 CodeLibs 项目在 FSS 站点 上提供。与 Google Site Search(GSS) 等站内搜索类似，只需在希望使用搜索服务的页面中嵌入 JavaScript 标签即可使用，因此从 GSS 迁移也非常简单。
+FSS 是将搜索服务器 |Fess| 引入现有网站的功能。该功能由 CodeLibs 项目在 FSS 站点 上提供。与 Google Site Search(GSS) 等站内搜索类似，只需在希望使用搜索服务的页面中嵌入 JavaScript 标签即可使用，因此从 GSS 迁移也非常简单。
 
 FSS JS 是什么
 =============
 
-FSS JS 是用于显示 Fess 搜索结果的 JavaScript 文件。通过将此 JavaScript 文件部署到网站上，即可显示搜索结果。
+FSS JS 是用于显示 |Fess| 搜索结果的 JavaScript 文件。通过将此 JavaScript 文件部署到网站上，即可显示搜索结果。
 FSS JS 可以通过"https://fss-generator.codelibs.org/"上的 FSS JS Generator 生成并获取。
-FSS JS 支持 Fess 11.3 及以上版本，因此在构建 Fess 时请安装 Fess 11.3 及以上版本。关于 Fess 的构建方法，请参阅\ :doc:`入门篇 <article-1>`\ 。
+FSS JS 支持 |Fess| 11.3 及以上版本，因此在构建 |Fess| 时请安装 |Fess| 11.3 及以上版本。关于 |Fess| 的构建方法，请参阅\ :doc:`入门篇 <article-1>`\ 。
 
 
 FSS JS Generator 可以指定搜索表单的配色和字体。
@@ -51,7 +51,7 @@ FSS JS Generator 可以指定搜索表单的配色和字体。
 
 本次以在静态 HTML 构建的"`www.n2sm.net`"中引入站内搜索为例进行说明。
 
-搜索结果设定为在该站点内的 search.html 中显示，Fess 服务器则另外构建在"nss833024.n2search.net"上。
+搜索结果设定为在该站点内的 search.html 中显示，|Fess| 服务器则另外构建在"nss833024.n2search.net"上。
 
 下载的 FSS JS 的 JavaScript 文件以 /js/fess-ss.min.js 的路径部署在站点上。
 
@@ -68,7 +68,7 @@ FSS JS Generator 可以指定搜索表单的配色和字体。
      - https://www.n2sm.net/search.html
    * - FSS JS
      - https://www.n2sm.net/js/fess-ss.min.js
-   * - Fess 服务器
+   * - |Fess| 服务器
      - https://nss833024.n2search.net/
 
 JavaScript 标签的嵌入方法为：在 search.html 中希望显示搜索结果的位置放置以下标签。
@@ -111,7 +111,7 @@ JavaScript 标签的嵌入方法为：在 search.html 中希望显示搜索结�
 总结
 ======
 
-本文介绍了仅通过放置 JavaScript 标签，即可将 Fess 的搜索结果嵌入网站的方法。
+本文介绍了仅通过放置 JavaScript 标签，即可将 |Fess| 的搜索结果嵌入网站的方法。
 通过 FSS，从 GSS 的迁移也只需替换现有的 JavaScript 标签即可实现。
 FSS JS 还提供了其他显示方式以及将搜索日志与 Google Analytics 联动的方法等。关于其他设置方法，请参阅 `FSS的[手册] <https://fss-generator.codelibs.org/docs/manual>`__ 。
 

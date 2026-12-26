@@ -1,6 +1,6 @@
-========================================
-Windows の Docker Desktop で Fess を試す
-========================================
+==========================================
+Windows の Docker Desktop で |Fess| を試す
+==========================================
 
 このページについて
 ==================
@@ -25,8 +25,8 @@ Windows の Docker Desktop で Fess を試す
 
 1. Docker Desktop のインストール
 2. OS 設定（vm.max_map_count の調整）
-3. Fess の起動ファイルをダウンロード
-4. Fess を起動して動作確認
+3. |Fess| の起動ファイルをダウンロード
+4. |Fess| を起動して動作確認
 
 Docker Desktopのインストール
 ============================
@@ -82,8 +82,8 @@ Docker Desktop の WSL 2 バックエンドを使う場合は、コマンドプ�
 Windows や Docker Desktop を再起動した後に OpenSearch が起動しなくなった場合は、この値をもう一度確認してください。
 Linux やその他の環境については、OpenSearch のドキュメントの `Configure important host settings <https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/#configure-important-host-settings>`__ を参照してください。
 
-Fessのセットアップ
-==================
+|Fess|\ のセットアップ
+======================
 
 起動ファイルの作成
 ------------------
@@ -102,10 +102,10 @@ curlコマンドで以下のように取得することもできます。
     curl -o compose.yaml https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose.yaml
     curl -o compose-opensearch3.yaml https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose-opensearch3.yaml
 
-Fessの起動
-----------
+|Fess|\ の起動
+--------------
 
-Fessをdocker composeコマンドで起動します。
+|Fess|\ をdocker composeコマンドで起動します。
 
 コマンドプロンプトを開き、compose.yamlファイルがあるフォルダーに移動して、以下のコマンドを実行します。
 
@@ -150,10 +150,10 @@ Fessをdocker composeコマンドで起動します。
 その他
 ======
 
-Fessの停止
-----------
+|Fess|\ の停止
+--------------
 
-Fessの停止は、Fessを起動したフォルダーで、以下のコマンドを実行します。
+|Fess|\ の停止は、|Fess|\ を起動したフォルダーで、以下のコマンドを実行します。
 
 .. code-block:: bash
 
@@ -187,10 +187,10 @@ Fessの停止は、Fessを起動したフォルダーで、以下のコマンド
 次のステップ
 ============
 
-Fessのセットアップが完了したら、以下のドキュメントを参照してFessを活用してください。
+|Fess|\ のセットアップが完了したら、以下のドキュメントを参照して\ |Fess|\ を活用してください。
 
 - :doc:`quick-start` — 最初のサイトをクロールし、続けて自分のデータで試す
-- :doc:`15.10/install/run` — Fessの起動・停止・設定の詳細
+- :doc:`15.10/install/run` — |Fess|\ の起動・停止・設定の詳細
 - :doc:`15.10/admin/index` — 管理者向けガイド（クロール設定、ユーザー管理など）
 - :doc:`15.10/user/index` — ユーザーガイド（検索の使い方）
 

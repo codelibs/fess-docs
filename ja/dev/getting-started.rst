@@ -34,7 +34,7 @@
 
 このドキュメントは、以下のバージョンを対象としています：
 
-- **Fess**: 15.6
+- |Fess|: 15.6
 - **Java**: 21
 - **OpenSearch**: 3.10.1
 - **Maven**: 3.x
@@ -68,7 +68,7 @@ LastaFlute
 **学習リソース:**
 
 - `LastaFlute 公式ドキュメント <https://github.com/lastaflute/lastaflute>`__
-- Fess のコードを読むことで実践的な使い方を学べます
+- |Fess| のコードを読むことで実践的な使い方を学べます
 
 DBFlute
 ~~~~~~~
@@ -97,7 +97,7 @@ OpenSearch
 
 **必須プラグイン:**
 
-- opensearch-analysis-fess: Fess 専用の形態素解析プラグイン
+- opensearch-analysis-fess: |Fess| 専用の形態素解析プラグイン
 - opensearch-analysis-extension: 追加の言語解析機能
 - opensearch-minhash: 類似ドキュメント検出
 - opensearch-configsync: 設定の同期

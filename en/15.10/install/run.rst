@@ -48,8 +48,8 @@ To start in the background::
 
        $ sudo chown -R <user> /path/to/opensearch-3.10.1
 
-Start Fess
-~~~~~~~~~~
+Start |Fess|
+~~~~~~~~~~~~
 
 ::
 
@@ -85,10 +85,10 @@ Or from Command Prompt::
     C:\> cd C:\opensearch-3.10.1
     C:\opensearch-3.10.1> bin\opensearch.bat
 
-Start Fess
-~~~~~~~~~~
+Start |Fess|
+~~~~~~~~~~~~
 
-1. Open the Fess installation directory
+1. Open the |Fess| installation directory
 2. Double-click ``fess.bat`` in the ``bin`` folder
 
 Or from Command Prompt::
@@ -105,7 +105,7 @@ Start OpenSearch::
 
     $ sudo service opensearch start
 
-Start Fess::
+Start |Fess|::
 
     $ sudo service fess start
 
@@ -120,7 +120,7 @@ Start OpenSearch::
 
     $ sudo systemctl start opensearch.service
 
-Start Fess::
+Start |Fess|::
 
     $ sudo systemctl start fess.service
 
@@ -167,7 +167,7 @@ Access the following URL using a browser or curl command::
 
     http://localhost:8080/
 
-If started successfully, the Fess search screen will be displayed.
+If started successfully, the |Fess| search screen will be displayed.
 
 Check from command line::
 
@@ -217,7 +217,7 @@ Search Screen
 
 **URL**: http://localhost:8080/
 
-The Fess search screen will be displayed. In the initial state, no search results will be displayed because no crawl configuration has been performed.
+The |Fess| search screen will be displayed. In the initial state, no search results will be displayed because no crawl configuration has been performed.
 
 The search screen is ``bootstrap``, the theme bundled with |Fess|. To change how it looks,
 install another theme from "System" > "Theme" in the admin screen or with
@@ -422,8 +422,8 @@ Shutdown Methods
 ZIP Version
 ------------------
 
-Stop Fess
-~~~~~~~~~
+Stop |Fess|
+~~~~~~~~~~~
 
 Kill the process::
 
@@ -442,7 +442,7 @@ On Windows, press ``Ctrl+C`` in the consoles running ``fess.bat`` and ``opensear
 RPM/DEB Version (chkconfig)
 ---------------------------
 
-Stop Fess::
+Stop |Fess|::
 
     $ sudo service fess stop
 
@@ -453,7 +453,7 @@ Stop OpenSearch::
 RPM/DEB Version (systemd)
 -------------------------
 
-Stop Fess::
+Stop |Fess|::
 
     $ sudo systemctl stop fess.service
 

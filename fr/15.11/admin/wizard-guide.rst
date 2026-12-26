@@ -27,7 +27,7 @@ Paramètres de configuration
 Nom
 ::::
 
-Spécifie le nom de la configuration (par exemple : Site Fess).
+Spécifie le nom de la configuration (par exemple : Site |Fess|).
 
 Chemin d'exploration
 ::::::::::::::::::::

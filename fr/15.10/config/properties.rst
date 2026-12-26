@@ -1,13 +1,13 @@
-=============================
-Fess Configuration Properties
-=============================
+===============================
+|Fess| Configuration Properties
+===============================
 
-Every configuration property Fess reads, with its description and its default value.
+Every configuration property |Fess| reads, with its description and its default value.
 The values themselves live in ``fess_config.properties``; see :doc:`crawler-advanced`
 for how to override them.
 
 The tables below are generated from ``fess_config.properties``. To correct a
-description, change the comment above the property in the Fess repository. To translate
+description, change the comment above the property in the |Fess| repository. To translate
 one, fill in ``properties.po`` beside this file.
 
 .. GENERATED-BEGIN: properties -- from fess_config.properties via tools/update_properties_doc.sh
@@ -255,7 +255,7 @@ Cœur
     - Motif de filtrage des propriétés système pour les jobs.
     - (empty)
   * - job.stop.processes.on.shutdown
-    - Indique si Fess arrête les processus de ses jobs (crawler, suggest, thumbnail, etc.) lorsqu'il est arrêté.
+    - Indique si |Fess| arrête les processus de ses jobs (crawler, suggest, thumbnail, etc.) lorsqu'il est arrêté.
     - ``true``
   * - processors
     - Nombre de processeurs à utiliser.
@@ -1441,19 +1441,19 @@ Index
     - Nombre de threads pour le rank fusion.
     - ``-1``
   * - rank.fusion.timeout
-    - Durée maximale (millisecondes) d'attente des searchers autres que le searcher principal : de leurs résultats lorsque Fess les fusionne lui-même (rank.fusion.engine.enabled=false), et de leurs requêtes, comme l'embedding de la requête sémantique, lorsque le moteur de recherche les fusionne. Un searcher qui n'a pas répondu d'ici là est exclu de cette recherche, et les résultats sont marqués comme partiels et expirés. Le searcher principal est toujours attendu. 0 ou moins attend sans limite.
+    - Durée maximale (millisecondes) d'attente des searchers autres que le searcher principal : de leurs résultats lorsque |Fess| les fusionne lui-même (rank.fusion.engine.enabled=false), et de leurs requêtes, comme l'embedding de la requête sémantique, lorsque le moteur de recherche les fusionne. Un searcher qui n'a pas répondu d'ici là est exclu de cette recherche, et les résultats sont marqués comme partiels et expirés. Le searcher principal est toujours attendu. 0 ou moins attend sans limite.
     - ``10000``
   * - rank.fusion.score_field
     - Champ de score pour le rank fusion.
     - ``rf_score``
   * - rank.fusion.engine.enabled
-    - [Experimental] Indique si le moteur de recherche effectue le rank fusion. Si true, les searchers pouvant y participer apportent leurs requêtes à une seule requête, de sorte que les facettes et le nombre total de hits décrivent l'ensemble de résultats fusionné. Si false, Fess fusionne lui-même les résultats des searchers.
+    - [Experimental] Indique si le moteur de recherche effectue le rank fusion. Si true, les searchers pouvant y participer apportent leurs requêtes à une seule requête, de sorte que les facettes et le nombre total de hits décrivent l'ensemble de résultats fusionné. Si false, |Fess| fusionne lui-même les résultats des searchers.
     - ``false``
   * - rank.fusion.combination.technique
     - Manière dont le moteur de recherche combine les scores fusionnés : rrf, arithmetic_mean, geometric_mean ou harmonic_mean.
     - ``rrf``
   * - rank.fusion.normalization.technique
-    - Manière dont les scores sont normalisés avant d'être combinés : min_max, l2 ou z_score. Ignorée par rrf. z_score ne peut être combiné qu'avec arithmetic_mean ; toute autre moyenne est refusée et Fess fusionne lui-même les résultats.
+    - Manière dont les scores sont normalisés avant d'être combinés : min_max, l2 ou z_score. Ignorée par rrf. z_score ne peut être combiné qu'avec arithmetic_mean ; toute autre moyenne est refusée et |Fess| fusionne lui-même les résultats.
     - ``min_max``
   * - rank.fusion.combination.weights
     - Poids par searcher pour la fusion côté moteur, sous forme de paires name:weight, par exemple default:0.7,semantic_chunk:0.3. La somme des poids doit valoir 1.0 et chaque searcher participant doit être nommé. Si la valeur est vide, ils ont tous le même poids.
@@ -2489,7 +2489,7 @@ Web
     - Valeur de la directive frame-ancestors dans le Content-Security-Policy des pages HTML du thème : les origines qui peuvent les intégrer dans un frame. La valeur par défaut 'none' empêche toute page de les intégrer. WebKit (Safari) applique frame-ancestors aux frames blob: qu'utilisent l'aperçu de fichier et l'affichage du cache d'un thème, et les affiche donc vides tant que la valeur est 'none'. Laissez la valeur vide pour supprimer la directive ; X-Frame-Options: DENY est envoyé dans tous les cas et garde alors les pages hors des frames dans tous les navigateurs (un navigateur qui respecte frame-ancestors ignore cet en-tête).
     - ``'none'``
   * - theme.api.csrf.server.origins
-    - Facultatif : origine(s) externe(s) canonique(s) de cette instance Fess (séparées par des virgules ou des sauts de ligne), par exemple https://fess.example.com. Lorsqu'elles sont définies, elles sont traitées comme de même origine pour la vérification CSRF Origin de l'API v2 SANS faire confiance aux en-têtes transmis (forwarded). Recommandé derrière des reverse proxies qui ne figurent pas dans rate.limit.trusted.proxies. Lorsque la valeur est vide, l'origine cible est reconstruite à partir des en-têtes X-Forwarded-\* du proxy de confiance, puis à partir de la requête servlet.
+    - Facultatif : origine(s) externe(s) canonique(s) de cette instance |Fess| (séparées par des virgules ou des sauts de ligne), par exemple https://fess.example.com. Lorsqu'elles sont définies, elles sont traitées comme de même origine pour la vérification CSRF Origin de l'API v2 SANS faire confiance aux en-têtes transmis (forwarded). Recommandé derrière des reverse proxies qui ne figurent pas dans rate.limit.trusted.proxies. Lorsque la valeur est vide, l'origine cible est reconstruite à partir des en-têtes X-Forwarded-\* du proxy de confiance, puis à partir de la requête servlet.
     - (empty)
   * - theme.api.login.rate.limit.per.ip.per.minute
     - Tentatives de connexion autorisées par IP cliente et par minute ; 0 ou moins désactive ce contrôle.

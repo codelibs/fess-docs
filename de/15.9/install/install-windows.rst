@@ -74,7 +74,7 @@ Schritt 1: Installation von OpenSearch
        > bin\fess-setup install opensearch
 
    ``bin\fess.in.bat`` findet ein so installiertes OpenSearch und übergibt dessen Verzeichnis
-   ``config\dictionary`` an |Fess|, sodass „Konfiguration von Fess" in Schritt 2 keine Änderung
+   ``config\dictionary`` an |Fess|, sodass „Konfiguration von |Fess|" in Schritt 2 keine Änderung
    erfordert, solange OpenSearch auf demselben Host läuft. Der Befehl gibt die hinzugefügten
    Einstellungen aus und ob ``bin\fess.in.bat`` die Installation findet. Lesen Sie die Warnung unter
    „Konfiguration von OpenSearch", bevor OpenSearch auf einer anderen Adresse als ``localhost``
@@ -168,11 +168,11 @@ Konfiguration von OpenSearch
    Der Heap-Speicher von OpenSearch wird in ``config\jvm.options`` über ``-Xms`` und ``-Xmx`` konfiguriert.
    Es wird empfohlen, beide Werte gleich zu setzen und dabei weniger als die Hälfte des verfügbaren physischen Speichers sowie weniger als 32 GB zu verwenden.
 
-Schritt 2: Installation von Fess
-=================================
+Schritt 2: Installation von |Fess|
+===================================
 
-Download von Fess
------------------
+Download von |Fess|
+-------------------
 
 1. Laden Sie das ZIP-Paket für Windows von der `Download-Site <https://fess.codelibs.org/de/downloads.html>`__ herunter.
 
@@ -186,8 +186,8 @@ Download von Fess
 
       Es wird empfohlen, ein Verzeichnis ohne japanische Zeichen oder Leerzeichen im Pfad zu wählen.
 
-Konfiguration von Fess
------------------------
+Konfiguration von |Fess|
+-------------------------
 
 Bei einem OpenSearch, das ``bin\fess-setup install opensearch`` nach ``opensearch\`` im
 |Fess|-Verzeichnis installiert hat und das auf demselben Host läuft, ist hier nichts zu
@@ -278,7 +278,7 @@ Registrierung des |Fess|-Dienstes
 
 .. note::
 
-   - Da ``service.bat`` intern ``bin\fess.in.bat`` lädt, werden die im Abschnitt „Konfiguration von Fess" vorgenommenen Verbindungseinstellungen für den externen OpenSearch-Cluster auch für den Dienst übernommen.
+   - Da ``service.bat`` intern ``bin\fess.in.bat`` lädt, werden die im Abschnitt „Konfiguration von |Fess|" vorgenommenen Verbindungseinstellungen für den externen OpenSearch-Cluster auch für den Dienst übernommen.
    - Der Standardstarttyp ist „Manuell". Um den Dienst beim Systemstart automatisch zu starten, setzen Sie die Umgebungsvariable ``FESS_START_TYPE`` vor der Registrierung auf ``auto``, oder ändern Sie den Starttyp nach der Registrierung im Dienstverwaltungs-Tool (``services.msc``) auf „Automatisch".
    - Mit ``service.bat`` kann nur der |Fess|-Dienst registriert werden. Informationen zur Registrierung von OpenSearch als Dienst finden Sie in der OpenSearch-Dokumentation.
 
@@ -294,7 +294,7 @@ Firewall-Konfiguration
    - Regeltyp: Port
    - Protokoll und Ports: TCP, 8080
    - Aktion: Verbindung zulassen
-   - Name: Fess Web Interface
+   - Name: |Fess| Web Interface
 
 Oder führen Sie in PowerShell aus::
 

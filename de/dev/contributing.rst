@@ -445,7 +445,7 @@ F: Darf ich auf Japanisch fragen?
 -------------------------------
 
 A: Ja, sowohl Japanisch als auch Englisch sind in Ordnung.
-Fess ist ein Projekt aus Japan, daher gibt es auch gute japanische Unterstützung.
+|Fess| ist ein Projekt aus Japan, daher gibt es auch gute japanische Unterstützung.
 
 Leitfaden nach Art des Beitrags
 ================

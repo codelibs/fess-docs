@@ -1,28 +1,28 @@
-========================================
-Scaling Fess as Documents and Users Grow
-========================================
+==========================================
+Scaling |Fess| as Documents and Users Grow
+==========================================
 
 Introduction
 ============
 
-As the number of documents and users grows, problems start to appear: "the crawl no longer finishes by morning", "searches have become slow", "Fess stopped with an OutOfMemoryError".
+As the number of documents and users grows, problems start to appear: "the crawl no longer finishes by morning", "searches have become slow", "|Fess| stopped with an OutOfMemoryError".
 Adding servers straight away does not necessarily solve them.
-Fess runs as several JVM processes, and it is often just one of them that runs short.
+|Fess| runs as several JVM processes, and it is often just one of them that runs short.
 
-This article targets Fess 15.10 and explains how to scale in the following order.
+This article targets |Fess| 15.10 and explains how to scale in the following order.
 
 1. Find out which process is short of what
 2. Tune memory and crawl parallelism on a single server
 3. Move OpenSearch to a separate server
 4. Turn OpenSearch into a three-node cluster
-5. Run multiple Fess servers
+5. Run multiple |Fess| servers
 
 Setting up monitoring (health checks, logs, notifications) and backups is covered in :doc:`guide-10`.
 
-The Processes That Make Up Fess
-===============================
+The Processes That Make Up |Fess|
+=================================
 
-Even when Fess runs on a single server, its memory settings are split as follows.
+Even when |Fess| runs on a single server, its memory settings are split as follows.
 
 .. list-table::
    :header-rows: 1
@@ -32,7 +32,7 @@ Even when Fess runs on a single server, its memory settings are split as follows
      - Role
      - Default heap
      - Where to set it
-   * - Fess server
+   * - |Fess| server
      - Search page, admin console, API, scheduler
      - ZIP package: minimum 256m, maximum 2g (maximum 1g on Windows); RPM/DEB packages and the Docker image: 512m
      - Environment variable ``FESS_HEAP_SIZE``
@@ -71,12 +71,12 @@ Check the following places, depending on the symptom.
      - In [System Info] > [Job Log], look at how the start and end times of crawl jobs change over time. If ``fess-crawler.log`` keeps showing ``Cpu Load XX% is greater than 50%``, the crawl is being held back by the load control described later.
    * - The crawler stops
      - Look for ``OutOfMemoryError`` in ``fess-crawler.log``.
-   * - The Fess server stops or the admin console is slow
+   * - The |Fess| server stops or the admin console is slow
      - Look for ``OutOfMemoryError`` in ``fess.log`` and check ``response.stats.jvm.memory.heap.percent`` in ``/api/admin/stats``.
    * - OpenSearch is slow
      - Check ``response.stats.engine.status`` in ``/api/admin/stats`` and the heap usage in OpenSearch's ``_cat/nodes``. A ``circuit_breaker_exception`` is a sign of insufficient heap.
 
-``/api/admin/stats`` returns the state of the JVM and OS of the Fess server that received the request, and of the OpenSearch cluster.
+``/api/admin/stats`` returns the state of the JVM and OS of the |Fess| server that received the request, and of the OpenSearch cluster.
 It does not include the crawler's JVM or the heap of each OpenSearch node.
 Calling it requires an access token with the ``admin-api`` permission.
 See `Admin API Overview <https://fess.codelibs.org/stable/api/admin/api-admin-overview.html>`__ for how to create one, and `Stats API <https://fess.codelibs.org/stable/api/admin/api-admin-stats.html>`__ for the response fields.
@@ -97,8 +97,8 @@ You can check the number of documents and the size of the index with the followi
 Tuning a Single Server
 ======================
 
-Changing the Fess Server Heap
------------------------------
+Changing the |Fess| Server Heap
+-------------------------------
 
 With Docker, add ``FESS_HEAP_SIZE`` to ``environment`` of ``fess01`` in ``compose.yaml``.
 
@@ -116,8 +116,8 @@ Settings changed in [System] > [General] are stored in ``system.properties`` ins
 The same applies whenever another step in this article changes ``compose.yaml``.
 Take a backup first, following the steps in :doc:`guide-10`.
 
-For the RPM package, edit ``FESS_HEAP_SIZE=512m`` in ``/etc/sysconfig/fess``; for the DEB package, in ``/etc/default/fess``. Then restart Fess.
-For the ZIP package, set ``FESS_HEAP_SIZE`` in the environment that starts Fess (``export`` on Linux / macOS, ``set`` on Windows). For a Windows service, set it and then register the service again with ``service.bat remove`` and ``service.bat install``.
+For the RPM package, edit ``FESS_HEAP_SIZE=512m`` in ``/etc/sysconfig/fess``; for the DEB package, in ``/etc/default/fess``. Then restart |Fess|.
+For the ZIP package, set ``FESS_HEAP_SIZE`` in the environment that starts |Fess| (``export`` on Linux / macOS, ``set`` on Windows). For a Windows service, set it and then register the service again with ``service.bat remove`` and ``service.bat install``.
 
 Confirm that the change took effect by looking at the arguments of the running processes.
 With Docker, run the following.
@@ -129,8 +129,8 @@ With Docker, run the following.
     org.codelibs.fess.FessBoot
 
 The line after ``-Xmx`` shows the type of the process.
-``FessBoot`` is the Fess server, and ``exec.Crawler`` is the crawler.
-For the RPM/DEB and ZIP packages on Linux, run the command inside ``sh -c`` and everything after it directly on the Fess server.
+``FessBoot`` is the |Fess| server, and ``exec.Crawler`` is the crawler.
+For the RPM/DEB and ZIP packages on Linux, run the command inside ``sh -c`` and everything after it directly on the |Fess| server.
 
 Changing the Crawler Heap
 -------------------------
@@ -150,7 +150,7 @@ With Docker, copy ``fess_config.properties`` from the image to your machine, edi
 Because this value spans several lines, it is not suited to being set with ``-Dfess.config.`` in ``FESS_JAVA_OPTS``.
 For the steps, see "How to Apply Configuration Files" in `Docker Installation (Detailed Guide) <https://fess.codelibs.org/stable/install/install-docker.html>`__.
 
-After restarting Fess, confirm in "App Properties" of [System Info] > [Config Info] that ``jvm.crawler.options`` contains ``-Xmx1g``.
+After restarting |Fess|, confirm in "App Properties" of [System Info] > [Config Info] that ``jvm.crawler.options`` contains ``-Xmx1g``.
 The change takes effect from the next crawler that starts.
 If you run the command from the previous section while a crawl is running, ``-Xmx1g`` appears on the line before ``org.codelibs.fess.exec.Crawler``.
 
@@ -182,7 +182,7 @@ At a scale that needs more than that, add nodes.
 Guidelines that relate index size to heap size are in `Memory Configuration <https://fess.codelibs.org/stable/config/setup-memory.html>`__.
 Start from those guidelines, and adjust while watching the heap usage in ``_cat/nodes`` mentioned earlier and the search response times.
 
-When Fess and OpenSearch run on the same server, make sure that the total heap of the Fess server, the crawler and OpenSearch fits in physical memory.
+When |Fess| and OpenSearch run on the same server, make sure that the total heap of the |Fess| server, the crawler and OpenSearch fits in physical memory.
 
 Changing Crawl Parallelism
 --------------------------
@@ -210,7 +210,7 @@ Increasing the number of threads makes fetching for that crawl configuration fas
 When crawling external sites or servers used for daily business, do not make the interval too short.
 
 Something easily overlooked on a single server is ``adaptive.load.control`` in ``fess_config.properties`` (default ``50``).
-While the CPU usage of the server running Fess is at or above this value, the crawl and indexing threads wait.
+While the CPU usage of the server running |Fess| is at or above this value, the crawl and indexing threads wait.
 If OpenSearch on the same server is using CPU to write to the index or to run searches, the crawl can almost stop progressing.
 In that case, ``fess-crawler.log`` shows ``Cpu Load XX% is greater than 50%``.
 You can raise the value, but if the CPU is chronically short, the fundamental fix is to move OpenSearch to a separate server, as described in the next section.
@@ -224,9 +224,9 @@ Moving OpenSearch to a separate server means that crawling and searching no long
 What OpenSearch Needs
 ---------------------
 
-The OpenSearch that Fess uses needs the following two things.
+The OpenSearch that |Fess| uses needs the following two things.
 
-- The four plugins for Fess (``opensearch-analysis-fess``, ``opensearch-analysis-extension``, ``opensearch-minhash``, ``opensearch-configsync``). Their versions must match OpenSearch (Fess 15.10 uses OpenSearch 3.10.1)
+- The four plugins for |Fess| (``opensearch-analysis-fess``, ``opensearch-analysis-extension``, ``opensearch-minhash``, ``opensearch-configsync``). Their versions must match OpenSearch (|Fess| 15.10 uses OpenSearch 3.10.1)
 - ``configsync.config_path`` in ``opensearch.yml``. Specify, as an absolute path, a directory for dictionary files under the OpenSearch configuration directory
 
 The installation commands are in `Linux Installation (Detailed Procedure) <https://fess.codelibs.org/stable/install/install-linux.html>`__.
@@ -237,17 +237,17 @@ When OpenSearch is placed on a separate server, port 9200 is exposed to the netw
 Do not use it in production with the security plugin disabled.
 For the settings, see :doc:`guide-15` and `Security Configuration <https://fess.codelibs.org/stable/install/security.html>`__.
 
-What to Configure in Fess
--------------------------
+What to Configure in |Fess|
+---------------------------
 
-In Fess, specify the connection target and the dictionary location with two environment variables.
+In |Fess|, specify the connection target and the dictionary location with two environment variables.
 
 - ``SEARCH_ENGINE_HTTP_URL`` : the URL of OpenSearch
 - ``FESS_DICTIONARY_PATH`` : the same path as ``configsync.config_path`` on the OpenSearch side
 
 ``FESS_DICTIONARY_PATH`` is a path on the OpenSearch server.
-Fess writes dictionary files through the ``configsync`` plugin, so the Fess server does not need to mount that directory.
-If it is not set, Fess cannot create its indexes and does not start.
+|Fess| writes dictionary files through the ``configsync`` plugin, so the |Fess| server does not need to mount that directory.
+If it is not set, |Fess| cannot create its indexes and does not start.
 
 Set them in ``/etc/sysconfig/fess`` for the RPM package, ``/etc/default/fess`` for the DEB package, and ``bin/fess.in.sh`` for the ZIP package. The ZIP package on Windows uses ``bin\fess.in.bat``, where the URL is set with the ``-Dfess.search_engine.http_address`` line, not the ``SEARCH_ENGINE_HTTP_URL`` environment variable.
 With Docker, do not use ``compose-opensearch3.yaml``; specify them in ``environment`` of ``fess01`` in ``compose.yaml``.
@@ -264,7 +264,7 @@ Delete the three lines from ``depends_on`` through ``condition: service_healthy`
 
 In this case, run all subsequent ``docker compose`` commands with ``-f compose.yaml`` only.
 
-With the ZIP package, before starting Fess you can use ``bin/fess-setup check`` to confirm the connection, the four plugins and the response from ``configsync``.
+With the ZIP package, before starting |Fess| you can use ``bin/fess-setup check`` to confirm the connection, the four plugins and the response from ``configsync``.
 
 ::
 
@@ -300,18 +300,18 @@ Add network settings such as ``network.host`` and security settings to suit your
     cluster.initial_cluster_manager_nodes: [ "search01", "search02", "search03" ]
     configsync.config_path: /etc/opensearch/dictionary/
 
-Install the four plugins for Fess on all three nodes, at the same version.
+Install the four plugins for |Fess| on all three nodes, at the same version.
 Also use the same path for ``configsync.config_path`` on all three nodes.
-This is because Fess writes a single value of ``FESS_DICTIONARY_PATH`` into the index settings, and every node reads the dictionaries at that path.
+This is because |Fess| writes a single value of ``FESS_DICTIONARY_PATH`` into the index settings, and every node reads the dictionaries at that path.
 
 docker-fess's ``compose/snapshot/compose-cluster.yaml`` contains an example of building multiple nodes with Docker.
-That file is meant to be combined with a development version of the Fess image, so use it as a reference for how to write the OpenSearch environment variables.
+That file is meant to be combined with a development version of the |Fess| image, so use it as a reference for how to write the OpenSearch environment variables.
 
-Connecting from Fess
---------------------
+Connecting from |Fess|
+----------------------
 
 In ``SEARCH_ENGINE_HTTP_URL``, list the node URLs separated by commas.
-Even if some nodes are down, Fess connects to the remaining ones.
+Even if some nodes are down, |Fess| connects to the remaining ones.
 
 ::
 
@@ -320,13 +320,13 @@ Even if some nodes are down, Fess connects to the remaining ones.
 Shards and Replicas
 -------------------
 
-Fess creates the index for documents using ``index.number_of_shards`` in ``fess_config.properties`` (default ``5``, the number of primary shards) and ``index.auto_expand_replicas`` (default ``0-1``, which automatically adjusts the replicas between 0 and 1 according to the number of data nodes).
-Because of the default ``0-1``, once there are two or more data nodes, one replica is created for each shard without changing any Fess settings.
+|Fess| creates the index for documents using ``index.number_of_shards`` in ``fess_config.properties`` (default ``5``, the number of primary shards) and ``index.auto_expand_replicas`` (default ``0-1``, which automatically adjusts the replicas between 0 and 1 according to the number of data nodes).
+Because of the default ``0-1``, once there are two or more data nodes, one replica is created for each shard without changing any |Fess| settings.
 When the cluster status becomes ``green``, all replicas have been allocated.
 
 The number of shards is fixed when the index is created; changing ``index.number_of_shards`` later does not affect the existing index.
 To change it, use "Re-indexing" in [System Info] > [Maintenance].
-If you specify "Number of Shards" and "Auto-expand Replicas", enable "Replace Aliases" and start it, Fess creates a new index, copies the documents, and moves the ``fess.search`` and ``fess.update`` aliases to the new index.
+If you specify "Number of Shards" and "Auto-expand Replicas", enable "Replace Aliases" and start it, |Fess| creates a new index, copies the documents, and moves the ``fess.search`` and ``fess.update`` aliases to the new index.
 
 Keep the following in mind when re-indexing.
 
@@ -344,16 +344,16 @@ Checking the Cluster
     $ curl -s 'http://search01:9200/_cluster/health?pretty'
 
 If three nodes are listed and ``status`` is ``green``, the cluster is complete.
-You can confirm the same thing in Fess's ``/api/admin/stats`` with ``response.stats.engine.number_of_nodes`` and ``response.stats.engine.status``.
+You can confirm the same thing in |Fess|'s ``/api/admin/stats`` with ``response.stats.engine.number_of_nodes`` and ``response.stats.engine.status``.
 
-Running Multiple Fess Servers
-=============================
+Running Multiple |Fess| Servers
+===============================
 
-When search users increase and the Fess server runs short of CPU, or when you want Fess itself to be redundant, connect multiple Fess servers to the same OpenSearch.
-Note that docker-fess's ``compose/multi-instance/`` is a setup that runs independent search services side by side, each Fess using its own indexes; it differs from the setup described here (to separate by organization, see :doc:`guide-13`).
+When search users increase and the |Fess| server runs short of CPU, or when you want |Fess| itself to be redundant, connect multiple |Fess| servers to the same OpenSearch.
+Note that docker-fess's ``compose/multi-instance/`` is a setup that runs independent search services side by side, each |Fess| using its own indexes; it differs from the setup described here (to separate by organization, see :doc:`guide-13`).
 
-Crawl configurations, users, jobs and job logs are stored in OpenSearch, so they look the same from every Fess.
-On the other hand, the following exist separately on each Fess server, so they must be kept the same on all servers.
+Crawl configurations, users, jobs and job logs are stored in OpenSearch, so they look the same from every |Fess|.
+On the other hand, the following exist separately on each |Fess| server, so they must be kept the same on all servers.
 
 - The settings in [System] > [General] (``system.properties`` on each server). Changing them on the settings page changes only the value on that server
 - ``fess_config.properties`` and environment variables such as ``FESS_HEAP_SIZE``
@@ -364,7 +364,7 @@ Choosing the Server That Crawls
 -------------------------------
 
 The "Target" of every default job is ``all``.
-``all`` matches on every Fess, so as things stand, "Default Crawler" runs on all servers at the same time.
+``all`` matches on every |Fess|, so as things stand, "Default Crawler" runs on all servers at the same time.
 
 To leave crawling to a single server, do both of the following.
 
@@ -385,7 +385,7 @@ If the servers are behind a load balancer, prepare a route that reaches the craw
 Load Balancer Settings
 ----------------------
 
-By default, Fess login sessions are stored in the memory of each Fess.
+By default, |Fess| login sessions are stored in the memory of each |Fess|.
 When a load balancer distributes the search page or admin console used with login, either enable sticky sessions so that the same user keeps being sent to the same server, or set the environment variable ``FESS_SESSION_STORE=opensearch`` on all servers to share sessions in OpenSearch (the ``fess_config.session`` index).
 Sharing is an Experimental feature. For its limitations, such as the behavior on failures, see `Sharing HTTP Sessions Between Nodes <https://fess.codelibs.org/stable/config/session-store.html>`__; for the points to note when using SSO, see :doc:`guide-15`.
 
@@ -395,7 +395,7 @@ It returns 503 when the OpenSearch cluster is ``RED`` and when it cannot connect
 Exclusive Control of Maintenance Operations
 -------------------------------------------
 
-"Re-indexing", "Reload Document Index", "Delete Crawler Index" and "Rebuild Config Index" in [System Info] > [Maintenance] are locked so that multiple Fess servers do not run them at the same time.
+"Re-indexing", "Reload Document Index", "Delete Crawler Index" and "Rebuild Config Index" in [System Info] > [Maintenance] are locked so that multiple |Fess| servers do not run them at the same time.
 If one is already running on another server, "The operation is already running on <host name>." is displayed.
 This lock applies only to maintenance operations; it does not coordinate jobs or [General] settings between servers.
 
@@ -410,15 +410,15 @@ Decide based on measured values, as follows.
 - From the index's ``store.size``, determine the OpenSearch heap using the guideline table in `Memory Configuration <https://fess.codelibs.org/stable/config/setup-memory.html>`__
 - If the p95 in the search log worsens and the heap usage or CPU in ``_cat/nodes`` stays high, increase the OpenSearch heap or add nodes
 - If crawl times in the job log grow longer and ``Cpu Load`` log lines appear, move OpenSearch to a separate server
-- If OpenSearch has headroom but the Fess server's CPU is high, run multiple Fess servers
+- If OpenSearch has headroom but the |Fess| server's CPU is high, run multiple |Fess| servers
 
 Further Reading
 ===============
 
-- Run Fess in production with monitoring, logs and backups in place: :doc:`guide-10`
+- Run |Fess| in production with monitoring, logs and backups in place: :doc:`guide-10`
 - Protect access, including how far OpenSearch is exposed and how users log in: :doc:`guide-15`
 - Manage the work of keeping settings consistent across servers as code: :doc:`guide-16`
-- Use a single Fess separately for each organization: :doc:`guide-13`
+- Use a single |Fess| separately for each organization: :doc:`guide-13`
 - Organize what to check at each stage of a rollout: :doc:`guide-23`
 
 References

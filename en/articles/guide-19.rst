@@ -6,21 +6,21 @@ Introduction
 ============
 
 Instead of opening search results one by one and comparing them, people often want to ask a question such as "When is the deadline for expense reports?" and get an answer based on internal documents.
-The AI search mode of Fess (RAG chat) has Fess itself search for documents related to the question, passes their content to an LLM (large language model) to generate an answer, and returns that answer together with links to the documents it was based on.
+The AI search mode of |Fess| (RAG chat) has |Fess| itself search for documents related to the question, passes their content to an LLM (large language model) to generate an answer, and returns that answer together with links to the documents it was based on.
 
 AI search mode is an Experimental feature and may change incompatibly or be removed in the future (see `Experimental Features <https://fess.codelibs.org/stable/config/experimental-features.html>`__).
 
-This article covers running AI search mode on Fess 15.10, restricting who can use it and which documents it refers to, and checking that it works on the search page and through the API.
+This article covers running AI search mode on |Fess| 15.10, restricting who can use it and which documents it refers to, and checking that it works on the search page and through the API.
 After following the steps in this article, you will be able to:
 
 - Choose one of four LLM providers and install the matching plugin and settings
-- Connect an LLM to Fess on Docker using the overlay Compose files provided by docker-fess
+- Connect an LLM to |Fess| on Docker using the overlay Compose files provided by docker-fess
 - Restrict which users can use the chat and which documents answers are based on
 - Confirm that it works on the search page, through ``/api/v2/chat``, and in the search log
 
-As a prerequisite, Fess must be running and documents must already be crawled.
+As a prerequisite, |Fess| must be running and documents must already be crawled.
 If not, prepare them by following the steps in :doc:`guide-02`.
-Semantic search, which finds documents with similar meaning, is covered in :doc:`guide-18`, and MCP, which lets AI agents search Fess, is covered in :doc:`guide-20`.
+Semantic search, which finds documents with similar meaning, is covered in :doc:`guide-18`, and MCP, which lets AI agents search |Fess|, is covered in :doc:`guide-20`.
 
 How AI Search Mode Works
 ========================
@@ -48,14 +48,14 @@ Because a single question calls the LLM several times, responses take longer tha
 The user's question and the content or excerpts of the documents found by the search are sent to the LLM.
 When choosing a provider, check where this data is sent.
 
-Conversations are identified by ``session_id`` and kept in Fess's memory.
+Conversations are identified by ``session_id`` and kept in |Fess|'s memory.
 By default, a conversation is discarded after 30 minutes of inactivity (``rag.chat.session.timeout.minutes``), and up to 30 messages are kept per conversation (``rag.chat.history.max.messages``).
-Conversations are also lost when Fess restarts.
+Conversations are also lost when |Fess| restarts.
 
 Choosing an LLM Provider
 ========================
 
-In Fess 15.10, the connection to an LLM is provided by a ``fess-llm-*`` plugin for each provider.
+In |Fess| 15.10, the connection to an LLM is provided by a ``fess-llm-*`` plugin for each provider.
 The provider to use is specified with ``rag.llm.name``.
 
 .. list-table::
@@ -119,7 +119,7 @@ AI search mode works only when the following three are all in place.
      - ``-Dfess.system.rag.llm.name=openai``; the API key in an environment variable such as ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY``
 
 The default value of ``rag.llm.name`` is ``ollama``.
-If you install only the OpenAI plugin and leave ``rag.llm.name`` unchanged, Fess keeps looking for an Ollama client that does not exist, and AI search mode cannot be used.
+If you install only the OpenAI plugin and leave ``rag.llm.name`` unchanged, |Fess| keeps looking for an Ollama client that does not exist, and AI search mode cannot be used.
 In that case, the warning ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` appears in the log.
 
 ``-Dfess.system.rag.llm.name`` is an initial value used only when ``system.properties`` has no value.
@@ -155,7 +155,7 @@ The API key and model name are taken from the shell's ``OPENAI_API_KEY`` and ``O
           - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
           - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
 
-Plugins in ``FESS_PLUGINS`` are installed when the container starts, before Fess itself, so no separate restart is needed.
+Plugins in ``FESS_PLUGINS`` are installed when the container starts, before |Fess| itself, so no separate restart is needed.
 If ``fess01`` is already running, this command recreates ``fess01``, and any settings you changed under [General] are lost along with the container.
 Specify the same three files for subsequent commands such as ``ps``, ``logs`` and ``down`` as well.
 
@@ -171,7 +171,7 @@ This file sets the model from ``GEMINI_MODEL`` (``gemini-2.5-flash`` if unset), 
 An API key passed in the ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` environment variable is shown masked under [System Info] > [Config Info].
 If you pass it as a JVM option such as ``-Dfess.config.rag.llm.openai.api.key``, the key appears in the process list, so a warning is written to ``fess.log`` at startup.
 If you need to go out through an internal proxy, add ``-Dfess.config.http.proxy.host=...`` and ``-Dfess.config.http.proxy.port=...``.
-LLM plugins use Fess's common proxy settings.
+LLM plugins use |Fess|'s common proxy settings.
 
 Running on Docker (Ollama)
 ==========================
@@ -202,7 +202,7 @@ This file requires an environment with the NVIDIA Container Toolkit installed.
 To try it in an environment without a GPU, delete the ``deploy:`` section of ``ollama01`` from the downloaded file.
 It then runs on the CPU, so answers take time.
 
-Fess considers Ollama available only when the configured model is in Ollama's model list (``/api/tags``), and it performs this check every 60 seconds by default.
+|Fess| considers Ollama available only when the configured model is in Ollama's model list (``/api/tags``), and it performs this check every 60 seconds by default.
 For this reason, AI search mode becomes available about a minute after you pull the model.
 The comments at the top of the file mention a different file name and steps for pulling ``gpt-oss:20b``, but follow the steps above.
 To use a different model, ``ollama pull`` that model and add ``-Dfess.config.rag.llm.ollama.model=<model-name>`` to ``FESS_JAVA_OPTS``.
@@ -224,7 +224,7 @@ Configuring Without Docker (ZIP, RPM and DEB)
        rag.llm.openai.api.key=sk-...
        rag.llm.openai.model=gpt-5.4-mini
 
-3. Restart Fess. Both the plugin and the changes to ``fess_config.properties`` are loaded on restart
+3. Restart |Fess|. Both the plugin and the changes to ``fess_config.properties`` are loaded on restart
 4. Open [System] > [General], select ``openai`` for "LLM Provider" in the "AI Search" section, and click [Update]
 
 The "AI Search" section is shown only when ``rag.chat.enabled=true`` and at least one LLM plugin is loaded.
@@ -331,7 +331,7 @@ Common Pitfalls
    * - [AI Search] is not shown
      - Check in this order. (1) Is ``rag.chat.enabled=true`` being passed? (2) Is the plugin installed (``Installing`` in the log)? (3) Does ``rag.llm.name`` match the installed plugin (the ``LlmClient not found`` warning)? (4) Is the API key non-empty, and for Ollama, have you pulled the model? (5) Are you excluded by "Chat Permissions"?
    * - There is no "AI Search" section under [General]
-     - Either ``rag.chat.enabled`` is still ``false`` or no LLM plugin is loaded. Check that you restarted Fess after configuring the setting and installing the plugin
+     - Either ``rag.chat.enabled`` is still ``false`` or no LLM plugin is loaded. Check that you restarted |Fess| after configuring the setting and installing the plugin
    * - "LLM Provider" reverted after ``down`` and ``up -d``
      - The values under [General] are saved in ``system.properties`` inside the ``fess01`` container, so they are lost when the container is recreated. Specify it with ``-Dfess.system.rag.llm.name`` in ``FESS_JAVA_OPTS``
    * - The API returns ``403``
@@ -350,7 +350,7 @@ What to Read Next
 =================
 
 - Add documents with similar meaning to search results even when keywords do not match: :doc:`guide-18`
-- Let AI agents such as Claude search Fess: :doc:`guide-20`
+- Let AI agents such as Claude search |Fess|: :doc:`guide-20`
 - Separate searchable documents by department or role: :doc:`guide-05`
 - Improve search quality by looking at the search log: :doc:`guide-08`
 - Have users log in with SSO and show different documents to each user: :doc:`guide-15`

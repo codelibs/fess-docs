@@ -22,15 +22,15 @@ Puertos Predeterminados
 
    * - Servicio
      - Número de Puerto
-   * - Aplicación Web Fess
+   * - Aplicación Web |Fess|
      - 8080
    * - OpenSearch (HTTP)
      - 9200
    * - OpenSearch (Transport)
      - 9300
 
-Cambio de Puerto de la Aplicación Web Fess
--------------------------------------------
+Cambio de Puerto de la Aplicación Web |Fess|
+---------------------------------------------
 
 Configuración en Entorno Linux
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -152,7 +152,7 @@ Exclusión de Hosts Específicos del Proxy
 
 La configuración de proxy del rastreador no soporta nonProxyHosts.
 Para excluir hosts específicos del proxy, utilice la variable de entorno ``FESS_NON_PROXY_HOSTS``.
-Esta configuración se convierte en la propiedad del sistema Java ``http.nonProxyHosts`` y se aplica a toda la comunicación HTTP de Fess.
+Esta configuración se convierte en la propiedad del sistema Java ``http.nonProxyHosts`` y se aplica a toda la comunicación HTTP de |Fess|.
 
 ::
 
@@ -162,7 +162,7 @@ Configuración de Proxy Predeterminado del Rastreador
 -----------------------------------------------------
 
 Para establecer un proxy predeterminado cuando ``client.proxyHost`` no se especifica en las configuraciones individuales de rastreo, configure en ``fess_config.properties``.
-Esta configuración se aplica al proxy predeterminado del rastreador, así como a la comunicación HTTP de la integración con LLM y a las descargas de plugins. Sin embargo, no se aplica a la comunicación de algunas bibliotecas de Java, como la autenticación SSO. Para aplicar un proxy a toda la aplicación Fess (incluida la autenticación SSO), utilice las variables de entorno descritas más adelante (``FESS_PROXY_HOST``, etc.).
+Esta configuración se aplica al proxy predeterminado del rastreador, así como a la comunicación HTTP de la integración con LLM y a las descargas de plugins. Sin embargo, no se aplica a la comunicación de algunas bibliotecas de Java, como la autenticación SSO. Para aplicar un proxy a toda la aplicación |Fess| (incluida la autenticación SSO), utilice las variables de entorno descritas más adelante (``FESS_PROXY_HOST``, etc.).
 
 ::
 
@@ -175,7 +175,7 @@ Esta configuración se aplica al proxy predeterminado del rastreador, así como 
    Las contraseñas se almacenan sin cifrar. Configure los permisos de archivo apropiados.
 
 .. note::
-   Las configuraciones ``http.proxy.*`` no se aplican a la autenticación SSO, etc. Para usar un proxy en toda la aplicación Fess, incluida la autenticación SSO (comunicación HTTP a nivel de toda la JVM), defina las variables de entorno ``FESS_PROXY_HOST`` y ``FESS_PROXY_PORT``. Para más detalles, consulte «Configuración de Proxy mediante Variables de Entorno» más adelante.
+   Las configuraciones ``http.proxy.*`` no se aplican a la autenticación SSO, etc. Para usar un proxy en toda la aplicación |Fess|, incluida la autenticación SSO (comunicación HTTP a nivel de toda la JVM), defina las variables de entorno ``FESS_PROXY_HOST`` y ``FESS_PROXY_PORT``. Para más detalles, consulte «Configuración de Proxy mediante Variables de Entorno» más adelante.
 
 Configuración de Proxy mediante Variables de Entorno
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -200,7 +200,7 @@ Para indicar los hosts que se excluyen del proxy con la versión ZIP en Windows,
 Si ejecuta |Fess| como servicio de Windows, vuelva a registrarlo después del cambio con ``bin\service.bat remove`` y ``bin\service.bat install``.
 
 .. note::
-   Las configuraciones ``http.proxy.*`` en ``fess_config.properties`` se utilizan para el proxy predeterminado del rastreador, así como para la integración con LLM y las descargas de plugins. Para usar un proxy en toda la aplicación Fess, incluida la autenticación SSO (comunicación HTTP a nivel de toda la JVM), defina las variables de entorno anteriores.
+   Las configuraciones ``http.proxy.*`` en ``fess_config.properties`` se utilizan para el proxy predeterminado del rastreador, así como para la integración con LLM y las descargas de plugins. Para usar un proxy en toda la aplicación |Fess|, incluida la autenticación SSO (comunicación HTTP a nivel de toda la JVM), defina las variables de entorno anteriores.
 
 Configuración de Comunicación HTTP
 ===================================

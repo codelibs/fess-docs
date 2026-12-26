@@ -7,24 +7,24 @@ Introduction
 
 Le contenu de Google Drive, de Slack ou d'une base de données ne peut pas être rendu consultable par l'exploration Web ou l'exploration de fichiers.
 Un fichier CSV exploré comme fichier devient lui aussi un seul document, et ses lignes ne peuvent pas être recherchées individuellement.
-Fess traite ces sources comme des « magasins de données » et les importe enregistrement par enregistrement au moyen de plugins (connecteurs de magasin de données).
+|Fess| traite ces sources comme des « magasins de données » et les importe enregistrement par enregistrement au moyen de plugins (connecteurs de magasin de données).
 
 L'écran de configuration des magasins de données ne comporte pas les mêmes champs que les écrans de configuration Web et système de fichiers.
 Vous devez indiquer vous-même quelles valeurs deviennent l'URL, le titre, etc., et avec les valeurs par défaut, les documents sont enregistrés de façon à pouvoir être recherchés sans connexion.
 Même lorsque le traitement échoue, la tâche peut être affichée comme « OK ».
 
-Cet article explique, sur la base de Fess 15.10, les mécanismes communs à tous les connecteurs.
+Cet article explique, sur la base de |Fess| 15.10, les mécanismes communs à tous les connecteurs.
 À l'aide d'un petit exemple utilisant un fichier CSV, nous parcourons l'ensemble du processus : installation du plugin, configuration, exécution et vérification des résultats.
 Pour l'authentification et les paramètres propres à chaque connecteur, consultez les articles et références listés à la fin.
 
 Différences avec l'exploration Web et de fichiers
 =================================================
 
-Dans l'exploration Web et l'exploration de fichiers, Fess suit les liens et les dossiers, puis extrait automatiquement le titre et le corps des documents récupérés.
+Dans l'exploration Web et l'exploration de fichiers, |Fess| suit les liens et les dossiers, puis extrait automatiquement le titre et le corps des documents récupérés.
 Dans l'exploration de magasins de données, un connecteur lit des enregistrements depuis une API ou un fichier.
 La valeur de l'enregistrement qui va dans tel ou tel champ de l'index est définie dans le « Script » de la configuration.
 
-Fess lui-même ne contient aucun gestionnaire de magasin de données.
+|Fess| lui-même ne contient aucun gestionnaire de magasin de données.
 La liste déroulante « Nom du gestionnaire » de [Robot d'exploration] > [Magasin de données] n'affiche que les gestionnaires fournis par les plugins ``fess-ds-*`` installés.
 
 Les configurations de magasin de données diffèrent aussi sur les points suivants (expliqués dans les sections suivantes) :
@@ -36,7 +36,7 @@ Installer le plugin
 ===================
 
 Nous prenons ici comme exemple le connecteur CSV ``fess-ds-csv``.
-La version du plugin doit correspondre à la version mineure de Fess que vous utilisez (15.10.x pour Fess 15.10).
+La version du plugin doit correspondre à la version mineure de |Fess| que vous utilisez (15.10.x pour |Fess| 15.10).
 
 Pour l'installer depuis la console d'administration, cliquez sur [Installer] dans [Système] > [Plugin].
 Dans l'onglet [Distant], sélectionnez ``fess-ds-csv`` dans la liste déroulante et cliquez sur [Installer].
@@ -65,7 +65,7 @@ Avec Docker, ``FESS_PLUGINS`` est la méthode la plus fiable.
 Modifier une variable d'environnement puis exécuter ``up -d`` recrée le conteneur.
 Pour les paramètres perdus à ce moment-là, consultez :doc:`guide-02`.
 
-Si vous avez installé le plugin depuis la console d'administration ou avec ``fess-setup``, redémarrez Fess (``FESS_PLUGINS`` installe les plugins avant le démarrage de Fess, aucun redémarrage n'est donc nécessaire).
+Si vous avez installé le plugin depuis la console d'administration ou avec ``fess-setup``, redémarrez |Fess| (``FESS_PLUGINS`` installe les plugins avant le démarrage de |Fess|, aucun redémarrage n'est donc nécessaire).
 Après le redémarrage, le plugin est installé si ``CsvDataStore`` apparaît dans « Nom du gestionnaire » sous [Robot d'exploration] > [Magasin de données] > [Créer nouveau].
 
 Les trois champs principaux de l'écran de configuration
@@ -132,8 +132,8 @@ Enregistrez le contenu suivant en UTF-8 sous le nom ``faq.csv``.
 
 Un fichier CSV enregistré avec Excel n'est souvent pas en UTF-8, mais dans un ancien encodage Windows : par exemple windows-1252 avec un Excel en français, ou MS932 avec un Excel en japonais.
 Dans ce cas, indiquez l'encodage dans les paramètres présentés plus loin, par exemple ``file_encoding=windows-1252`` ou ``file_encoding=MS932``.
-Placez le fichier dans un chemin que le robot d'exploration de Fess peut lire.
-Le robot d'exploration s'exécute sur le même serveur que Fess ; dans un environnement ZIP ou RPM / DEB, placez donc le fichier dans un répertoire lisible par l'utilisateur qui exécute Fess.
+Placez le fichier dans un chemin que le robot d'exploration de |Fess| peut lire.
+Le robot d'exploration s'exécute sur le même serveur que |Fess| ; dans un environnement ZIP ou RPM / DEB, placez donc le fichier dans un répertoire lisible par l'utilisateur qui exécute |Fess|.
 Si vous voulez simplement essayer avec Docker, le plus simple est de copier le fichier dans le conteneur (il disparaît lorsque le conteneur est recréé).
 
 .. code-block:: bash
@@ -313,7 +313,7 @@ Vérifier les résultats
 ======================
 
 Dans l'exploration de magasins de données, un statut de tâche « OK » ne signifie pas forcément que tout a réussi.
-Même lorsqu'une exception se produit dans le connecteur, Fess l'enregistre par configuration ou par enregistrement et poursuit le traitement.
+Même lorsqu'une exception se produit dans le connecteur, |Fess| l'enregistre par configuration ou par enregistrement et poursuit le traitement.
 Le statut du journal des tâches est donc « OK », et le « Statut du robot d'exploration » de [Informations système] > [Informations sur l'exploration] ne change pas non plus.
 Vérifiez les points suivants dans l'ordre.
 

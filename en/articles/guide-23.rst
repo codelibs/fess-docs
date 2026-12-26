@@ -5,11 +5,11 @@ Company-Wide Rollout: A Stage-by-Stage Checklist
 Introduction
 ============
 
-When a Fess trial goes well and you decide to roll it out across the company, the hard part is less the features themselves than the order in which to set them up.
+When a |Fess| trial goes well and you decide to roll it out across the company, the hard part is less the features themselves than the order in which to set them up.
 Some settings are expensive to change if you leave them for a later stage.
 For example, changing the encryption key after credentials have been registered makes the stored values impossible to decrypt, and changing document permissions afterwards requires a re-crawl.
 
-This article lays out, stage by stage, the order in which to roll out Fess 15.10 company-wide.
+This article lays out, stage by stage, the order in which to roll out |Fess| 15.10 company-wide.
 For each stage, it lists what to configure, what to check, and the indicators that tell you whether you are ready to move on to the next stage.
 As indicators, we use the analytics reports in [System Info] > [Search Log] of the admin console.
 The procedures for individual features are not explained here; instead, we link to the articles that cover them.
@@ -19,13 +19,13 @@ Components and the Articles That Cover Them
 
 The components involved in a company-wide rollout, and the articles that cover each of them in detail, are as follows.
 
-- Fess itself: provides the search page, the admin console, the API and the scheduler. For an overview, see :doc:`guide-01`; for memory and scaling out, see :doc:`guide-14`
+- |Fess| itself: provides the search page, the admin console, the API and the scheduler. For an overview, see :doc:`guide-01`; for memory and scaling out, see :doc:`guide-14`
 - OpenSearch: stores not only the document index but also crawl configurations, users, job logs and search logs. For separating it out and clustering, see :doc:`guide-14`; for snapshots, see :doc:`guide-10`
-- Child processes such as the crawler: crawling, suggest generation, thumbnail generation and chunk processing run per job in a JVM separate from Fess itself. For their heap settings, see :doc:`guide-14`
-- Plugins: data stores (``fess-ds-*``), SSO (``fess-sso-*``), LLM and embeddings (``fess-llm-*``), MCP and multimodal search (``fess-webapp-*``), and so on. Install the same minor version as Fess (15.10.x), and restart Fess after installing or removing one. For how to write one, see :doc:`guide-17`
+- Child processes such as the crawler: crawling, suggest generation, thumbnail generation and chunk processing run per job in a JVM separate from |Fess| itself. For their heap settings, see :doc:`guide-14`
+- Plugins: data stores (``fess-ds-*``), SSO (``fess-sso-*``), LLM and embeddings (``fess-llm-*``), MCP and multimodal search (``fess-webapp-*``), and so on. Install the same minor version as |Fess| (15.10.x), and restart |Fess| after installing or removing one. For how to write one, see :doc:`guide-17`
 - LLM and embedding models (optional): external services, or servers such as Ollama, used by the AI search mode and semantic search. For configuration, see :doc:`guide-18` and :doc:`guide-19`
 
-Anything that is not stored in OpenSearch is managed separately on each Fess server.
+Anything that is not stored in OpenSearch is managed separately on each |Fess| server.
 That means three things: the settings in [System] > [General] (``system.properties``), ``fess_config.properties`` (including the encryption key ``app.cipher.key``), and the plugins you have installed.
 For how to keep copies of these, see :doc:`guide-10`; for managing them as code, see :doc:`guide-16`.
 
@@ -67,12 +67,12 @@ In particular, stages 2 and 3 include settings that require a re-crawl if change
 Stage 1: Trial
 ==============
 
-Set up a Fess instance for evaluation and have some departments use it.
+Set up a |Fess| instance for evaluation and have some departments use it.
 The goal of this stage is to collect, as search logs, what users are looking for.
 
 **What to configure**
 
-- Following :doc:`guide-02`, start Fess with the Compose files from the ``v15.10.0`` tag of docker-fess, and change the password at your first login
+- Following :doc:`guide-02`, start |Fess| with the Compose files from the ``v15.10.0`` tag of docker-fess, and change the password at your first login
 - Create a crawl configuration limited to a single site or a single folder
 - Make sure that "Search Log" and "User Log" are enabled in [System] > [General] (both are enabled by default). If "User Log" is disabled, the number of users is not counted
 
@@ -125,19 +125,19 @@ Stage 3: SSO and Login
 
 Have users log in through the company identity provider (IdP), and tailor search results by IdP group.
 
-SSO here means the four methods provided as plugins in Fess 15.10.
+SSO here means the four methods provided as plugins in |Fess| 15.10.
 Entra ID uses ``fess-sso-entraid``, OpenID Connect uses ``fess-sso-oidc`` ("SSO Type" is ``oic``), SAML uses ``fess-sso-saml``, and SPNEGO uses ``fess-sso-spnego``.
 The Docker images include all four, but the ``-slim`` images do not.
 With the ZIP, RPM and DEB packages, install them from [System] > [Plugin] or with ``bin/fess-setup``.
 
 LDAP is not SSO.
-The LDAP settings in [General] verify the ID and password entered on the Fess login page against Active Directory or a similar directory, and retrieve the user's groups (:doc:`guide-05`).
+The LDAP settings in [General] verify the ID and password entered on the |Fess| login page against Active Directory or a similar directory, and retrieve the user's groups (:doc:`guide-05`).
 SPNEGO uses these LDAP settings to retrieve groups.
 
 **What to configure**
 
-- Install the plugin, restart Fess, and set "SSO Type" and the IdP details in [General]. The return URL to register with the IdP is ``https://<Fess host>/sso/`` (:doc:`guide-15`)
-- When Fess sits behind a reverse proxy that terminates TLS, tell Fess the external scheme and port (:doc:`guide-15`)
+- Install the plugin, restart |Fess|, and set "SSO Type" and the IdP details in [General]. The return URL to register with the IdP is ``https://<Fess host>/sso/`` (:doc:`guide-15`)
+- When |Fess| sits behind a reverse proxy that terminates TLS, tell |Fess| the external scheme and port (:doc:`guide-15`)
 - If users who have not logged in must not be able to search, enable "Login Required" in [General]
 
 "Login Required" affects more than the search page.
@@ -148,12 +148,12 @@ SPNEGO uses these LDAP settings to retrieve groups.
 **What to check**
 
 - Opening ``/sso/`` lets you log in through the IdP, and the documents visible to each department change as designed in stage 2 (:doc:`guide-15`)
-- If you run Fess on multiple servers, sticky sessions are enabled on the load balancer. By default, login sessions are held in the memory of each Fess (the feature that stores and shares them in OpenSearch with ``FESS_SESSION_STORE=opensearch`` is Experimental)
+- If you run |Fess| on multiple servers, sticky sessions are enabled on the load balancer. By default, login sessions are held in the memory of each |Fess| (the feature that stores and shares them in OpenSearch with ``FESS_SESSION_STORE=opensearch`` is Experimental)
 
 **Ready to move on when**
 
 - Under "Searches by Role and Group" on the [Audience] tab of [Search Log], rows for the groups received from the IdP are listed in the form ``{group}<group name>``
-- If no group rows appear, either users are searching without logging in (counted in the ``{role}guest`` row), or the groups are not reaching Fess
+- If no group rows appear, either users are searching without logging in (counted in the ``{role}guest`` row), or the groups are not reaching |Fess|
 - The number of users on the [Overview] tab has not dropped significantly from the stage 2 baseline. Use the users column of "Searches by Role and Group" to check that no department has stopped using search because of the introduction of login
 
 Stage 4: Add More Sources
@@ -221,12 +221,12 @@ At the same time, make it possible to rebuild the same environment.
 
 **What to configure**
 
-- Identify what is running short from the symptoms (:doc:`guide-14`). An OutOfMemoryError in ``fess-crawler.log`` is a shortage in the crawler's JVM (``jvm.crawler.options``), and increasing the heap of Fess itself (``FESS_HEAP_SIZE``) does not fix it
-- Consider, in this order: moving OpenSearch to a separate server, making it a three-node cluster, and running multiple Fess servers (:doc:`guide-14`)
-- When running multiple Fess servers, leave crawling to one of them. Set both ``scheduler.target.name`` and "Target" in [System] > [Scheduler] (:doc:`guide-14`)
+- Identify what is running short from the symptoms (:doc:`guide-14`). An OutOfMemoryError in ``fess-crawler.log`` is a shortage in the crawler's JVM (``jvm.crawler.options``), and increasing the heap of |Fess| itself (``FESS_HEAP_SIZE``) does not fix it
+- Consider, in this order: moving OpenSearch to a separate server, making it a three-node cluster, and running multiple |Fess| servers (:doc:`guide-14`)
+- When running multiple |Fess| servers, leave crawling to one of them. Set both ``scheduler.target.name`` and "Target" in [System] > [Scheduler] (:doc:`guide-14`)
 - With multiple servers, keep ``app.cipher.key``, ``fess_config.properties``, the settings in [General] and the plugins identical on all servers
 - Pin the Docker image tag and the plugin versions, and make the settings applicable with fessctl and the admin API (:doc:`guide-16`)
-- To share one Fess among several organizations, combine virtual hosts with roles. Virtual hosts alone do not provide access control (:doc:`guide-13`)
+- To share one |Fess| among several organizations, combine virtual hosts with roles. Virtual hosts alone do not provide access control (:doc:`guide-13`)
 
 **What to check**
 
@@ -239,7 +239,7 @@ At the same time, make it possible to rebuild the same environment.
 - On the [Performance] tab of [Search Log], the median, p95 and p99 response times are lower than before scaling, or have not risen even as users increased
 - Search for the terms listed in "Slowest queries" to tell whether only certain terms are slow or everything is slow
 
-Note that login sessions are stored in the memory of each Fess by default, so operate with the sticky sessions mentioned earlier.
+Note that login sessions are stored in the memory of each |Fess| by default, so operate with the sticky sessions mentioned earlier.
 If you set the environment variable ``FESS_SESSION_STORE=opensearch`` on all servers, you can store sessions in OpenSearch and share them (Experimental; `Sharing HTTP Sessions Between Nodes <https://fess.codelibs.org/stable/config/session-store.html>`__).
 
 Stage 7: AI Features
@@ -260,11 +260,11 @@ Add the ones that fit your goals first.
 - Semantic search finds documents that are close in meaning even when the keywords do not match (:doc:`guide-18`). Choose the embedding provider with ``content_chunker.embedding.name``. The default ``opensearch`` uses a model in OpenSearch ML Commons, while ``ollama``, ``openai``, ``gemini`` and ``bedrock`` require the corresponding ``fess-llm-*`` plugin
 - To enable it on an existing environment, recreate the index and then generate vectors for all documents. With pay-per-use models such as OpenAI, the initial processing incurs charges for every document
 - Multimodal search uses the ``fess-webapp-multimodal`` plugin and a CLIP server to find images with text (:doc:`guide-21`)
-- These two cannot be used at the same time on a single Fess. If you need both, build separate Fess instances
+- These two cannot be used at the same time on a single |Fess|. If you need both, build separate |Fess| instances
 
 **MCP**
 
-- Lets AI agents search Fess (:doc:`guide-20`). Installing the ``fess-webapp-mcp`` plugin makes ``/mcp`` available
+- Lets AI agents search |Fess| (:doc:`guide-20`). Installing the ``fess-webapp-mcp`` plugin makes ``/mcp`` available
 - With the default ``mcp.auth.mode=none``, anyone who can reach ``/mcp`` can search as a guest. Before exposing it within the company, change the setting so that it authenticates with access tokens or similar
 
 **What to check**

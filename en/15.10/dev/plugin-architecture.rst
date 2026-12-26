@@ -211,8 +211,8 @@ Termination
 Dependencies
 =============
 
-Dependency on the Fess Core
------------------------------
+Dependency on the |Fess| Core
+-------------------------------
 
 Since classes in the |Fess| core are present on the server's classpath
 at runtime, declare the dependency with ``provided`` scope (do not

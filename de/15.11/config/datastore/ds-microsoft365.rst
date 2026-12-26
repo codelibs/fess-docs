@@ -32,7 +32,7 @@ Voraussetzungen
 1. Die Installation des Plugins ist erforderlich
 2. Eine Azure AD-Anwendungsregistrierung ist erforderlich
 3. Microsoft Graph API-Berechtigungen und Administratoreinwilligung sind erforderlich
-4. Java 21, Fess 15.2.0 oder höher
+4. Java 21, |Fess| 15.2.0 oder höher
 
 Plugin-Installation
 -------------------

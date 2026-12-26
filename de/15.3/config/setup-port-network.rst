@@ -22,15 +22,15 @@ Standard-Ports
 
    * - Dienst
      - Portnummer
-   * - Fess-Webanwendung
+   * - |Fess|-Webanwendung
      - 8080
    * - OpenSearch (HTTP)
      - 9201
    * - OpenSearch (Transport)
      - 9301
 
-Ändern des Ports der Fess-Webanwendung
---------------------------------------
+Ändern des Ports der |Fess|-Webanwendung
+----------------------------------------
 
 Konfiguration in Linux-Umgebungen
 ~~~~~~~~~~~~~~~~~

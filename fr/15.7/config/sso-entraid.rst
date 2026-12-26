@@ -125,7 +125,7 @@ Enregistrement de l'application dans le portail Azure
       * - Paramètre
         - Valeur
       * - Nom
-        - Tout nom (ex: Fess SSO)
+        - Tout nom (ex: |Fess| SSO)
       * - Types de comptes pris en charge
         - "Comptes de cet annuaire d'organisation uniquement"
       * - Plateforme
@@ -180,7 +180,7 @@ Configuration des autorisations d'API
 Informations à obtenir
 ----------------------
 
-Les informations suivantes sont utilisées pour la configuration de Fess :
+Les informations suivantes sont utilisées pour la configuration de |Fess| :
 
 - **ID d'application (Client)** : Sur la page Vue d'ensemble, sous "ID d'application (client)"
 - **ID du tenant** : Sur la page Vue d'ensemble, sous "ID de répertoire (tenant)" ou au format ``xxx.onmicrosoft.com``
@@ -269,8 +269,8 @@ Dépannage
 Problèmes courants et solutions
 -------------------------------
 
-Impossible de revenir à Fess après l'authentification
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Impossible de revenir à |Fess| après l'authentification
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Vérifiez que l'URI de redirection est correctement configurée dans l'inscription de l'application du portail Azure
 - Assurez-vous que la valeur de ``entraid.reply.url`` correspond exactement à la configuration du portail Azure

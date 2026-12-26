@@ -5,14 +5,14 @@ Intégrer la recherche à un site existant
 Introduction
 ============
 
-Lorsque vous souhaitez ajouter une recherche à un portail intranet ou à un site produit, il n'est pas réaliste de demander aux utilisateurs de retenir l'URL de Fess.
+Lorsque vous souhaitez ajouter une recherche à un portail intranet ou à un site produit, il n'est pas réaliste de demander aux utilisateurs de retenir l'URL de |Fess|.
 Ce que l'on attend, c'est une zone de recherche dans l'en-tête des pages qu'ils ouvrent tous les jours, et une page de résultats qui semble faire partie de ce site.
 
-Dans cet article, nous utilisons Fess 15.10 pour essayer tour à tour les trois méthodes suivantes, qui se mettent toutes en place uniquement côté navigateur.
+Dans cet article, nous utilisons |Fess| 15.10 pour essayer tour à tour les trois méthodes suivantes, qui se mettent toutes en place uniquement côté navigateur.
 
-- Placer un formulaire de recherche HTML sur une page existante et afficher les résultats sur la page de recherche de Fess
+- Placer un formulaire de recherche HTML sur une page existante et afficher les résultats sur la page de recherche de |Fess|
 - Utiliser Fess Site Search (FSS) pour afficher les résultats de recherche à l'intérieur d'une page du site existant
-- Modifier l'apparence de la page de recherche de Fess (le thème) pour l'adapter au site existant
+- Modifier l'apparence de la page de recherche de |Fess| (le thème) pour l'adapter au site existant
 
 Nous configurons également le « mappage de chemin », qui remplace la destination des liens des résultats de recherche par des URL accessibles aux utilisateurs.
 
@@ -21,10 +21,10 @@ La création d'écrans personnalisés en appelant l'API de recherche depuis le s
 Prérequis
 =========
 
-- En suivant les étapes de :doc:`guide-02`, Fess 15.10 fonctionne avec Docker Compose à l'adresse ``http://localhost:8080/``, et au moins un contenu a déjà été exploré
+- En suivant les étapes de :doc:`guide-02`, |Fess| 15.10 fonctionne avec Docker Compose à l'adresse ``http://localhost:8080/``, et au moins un contenu a déjà été exploré
 - Un fichier HTML local qui tient lieu de site existant
 
-Un site existant se trouve normalement sur une origine (la combinaison du schéma, de l'hôte et du port) différente de celle de Fess.
+Un site existant se trouve normalement sur une origine (la combinaison du schéma, de l'hôte et du port) différente de celle de |Fess|.
 Pour reproduire cette condition dans cet article, exécutez la commande suivante dans le répertoire qui contient le fichier HTML, puis ouvrez-le à l'adresse ``http://localhost:8000/``.
 
 ::
@@ -40,22 +40,22 @@ Choisir une méthode
 
    * - Méthode
      - Où les résultats de recherche s'affichent
-     - Ce qu'il faut côté Fess
+     - Ce qu'il faut côté |Fess|
    * - Formulaire de recherche
-     - Passage à la page de recherche de Fess (``/search``) et affichage sur celle-ci
+     - Passage à la page de recherche de |Fess| (``/search``) et affichage sur celle-ci
      - Rien
    * - Fess Site Search
      - À l'intérieur d'une page du site existant
      - Le plugin ``fess-webapp-v1-api``
    * - Changement de thème
-     - La page de recherche de Fess (avec une autre apparence)
+     - La page de recherche de |Fess| (avec une autre apparence)
      - Un ZIP de thème (ou les paramètres de [Général])
 
 Le formulaire de recherche et le changement de thème peuvent être combinés.
 Si la page sur laquelle arrivent les utilisateurs en quittant le site existant doit avoir la même apparence, configurez les deux.
 
-Envoyer la recherche d'un formulaire vers la page de recherche de Fess
-======================================================================
+Envoyer la recherche d'un formulaire vers la page de recherche de |Fess|
+========================================================================
 
 Placer le formulaire
 --------------------
@@ -69,9 +69,9 @@ Placer le formulaire
       <button type="submit">Rechercher</button>
     </form>
 
-Les termes de recherche sont envoyés à ``/search`` de Fess dans le paramètre ``q``, et les résultats s'affichent sur la page de recherche de Fess.
-``maxlength`` correspond à la longueur maximale des termes de recherche côté Fess, ``query.max.length`` (valeur par défaut ``1000``).
-En production, remplacez l'URL de ``action`` par l'URL de Fess à laquelle accèdent les utilisateurs.
+Les termes de recherche sont envoyés à ``/search`` de |Fess| dans le paramètre ``q``, et les résultats s'affichent sur la page de recherche de |Fess|.
+``maxlength`` correspond à la longueur maximale des termes de recherche côté |Fess|, ``query.max.length`` (valeur par défaut ``1000``).
+En production, remplacez l'URL de ``action`` par l'URL de |Fess| à laquelle accèdent les utilisateurs.
 
 Pour ne faire rechercher que les documents portant une étiquette donnée, envoyez aussi la valeur de l'étiquette dans ``fields.label``.
 
@@ -91,7 +91,7 @@ Vérifier
 --------
 
 1. Ouvrez le fichier HTML depuis ``http://localhost:8000/`` et recherchez un mot contenu dans un document exploré
-2. Si le navigateur passe à ``http://localhost:8080/search?q=...`` et que les résultats s'affichent sur la page de recherche de Fess, c'est terminé
+2. Si le navigateur passe à ``http://localhost:8080/search?q=...`` et que les résultats s'affichent sur la page de recherche de |Fess|, c'est terminé
 
 Si vous obtenez 0 résultat, recherchez le même mot dans la zone de recherche de ``http://localhost:8080/`` et comparez.
 Si vous obtenez là aussi 0 résultat, le problème ne vient pas du formulaire, mais de l'exploration ou des permissions.
@@ -100,7 +100,7 @@ Si vous obtenez là aussi 0 résultat, le problème ne vient pas du formulaire, 
 ------------------------
 
 La page `Placement du formulaire de recherche <https://fess.codelibs.org/fr/stable/config/search-form-integration.html>`__ contient un exemple qui ajoute des suggestions au formulaire.
-Cependant, ``/js/suggestor.js`` et ``/js/jquery-3.7.1.min.js``, que charge cet exemple, ne sont pas inclus dans Fess 15.10 ; l'exemple ne fonctionne donc pas tel quel en 15.10.
+Cependant, ``/js/suggestor.js`` et ``/js/jquery-3.7.1.min.js``, que charge cet exemple, ne sont pas inclus dans |Fess| 15.10 ; l'exemple ne fonctionne donc pas tel quel en 15.10.
 La partie formulaire (envoi de ``q`` à ``/search``) peut être utilisée telle quelle.
 
 Pour afficher des suggestions dans la zone de recherche du site existant, utilisez l'une des solutions suivantes.
@@ -108,7 +108,7 @@ Pour afficher des suggestions dans la zone de recherche du site existant, utilis
 - Activer les suggestions dans Fess Site Search, présenté dans la section suivante
 - Appeler ``/api/v2/suggest-words`` depuis votre propre script (pour l'utilisation de l'API, voir :doc:`guide-11`)
 
-Une fois sur la page de recherche de Fess, le thème fourni avec Fess affiche les suggestions.
+Une fois sur la page de recherche de |Fess|, le thème fourni avec |Fess| affiche les suggestions.
 
 Afficher les résultats dans la page avec Fess Site Search
 =========================================================
@@ -116,14 +116,14 @@ Afficher les résultats dans la page avec Fess Site Search
 Fess Site Search (FSS) est un JavaScript qui affiche un formulaire de recherche et des résultats de recherche sur une page du site existant.
 Les utilisateurs peuvent rechercher sans quitter le site existant.
 
-Le JavaScript de FSS n'est pas distribué par Fess.
+Le JavaScript de FSS n'est pas distribué par |Fess|.
 Téléchargez le fichier généré avec FSS JS Generator (https://fss-generator.codelibs.org/) et placez-le sur le serveur du site existant.
 
 Installer le plugin de l'API v1
 -------------------------------
 
-FSS appelle ``/api/v1`` de Fess.
-Fess 15.10 lui-même ne fournit que ``/api/v2`` ; ``/api/v1`` est fourni par le plugin ``fess-webapp-v1-api``.
+FSS appelle ``/api/v1`` de |Fess|.
+|Fess| 15.10 lui-même ne fournit que ``/api/v2`` ; ``/api/v1`` est fourni par le plugin ``fess-webapp-v1-api``.
 Ce plugin n'est pas inclus dans l'image Docker.
 
 Avec Docker Compose, ajoutez la ligne suivante dans ``environment`` de ``fess01`` dans ``compose.yaml``.
@@ -141,7 +141,7 @@ Comme le conteneur est recréé, les paramètres modifiés dans [Système] > [G�
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 
-Vous pouvez aussi l'installer depuis [Système] > [Plugin] > [Installer] dans l'interface d'administration (un redémarrage de Fess est nécessaire après l'installation).
+Vous pouvez aussi l'installer depuis [Système] > [Plugin] > [Installer] dans l'interface d'administration (un redémarrage de |Fess| est nécessaire après l'installation).
 Avec Docker, toutefois, le plugin est placé dans le conteneur ; il disparaît donc lorsque le conteneur est recréé par ``down``.
 Si vous l'indiquez dans ``FESS_PLUGINS``, il est réinstallé à chaque recréation.
 
@@ -155,7 +155,7 @@ Si un JSON contenant ``"record_count"`` est renvoyé, tout est prêt.
 Si une erreur 404 est renvoyée, le plugin n'est pas installé.
 Dans ce cas, un WARN commençant par ``No plugin serves the legacy API`` est écrit une seule fois dans ``fess.log``.
 Si le plugin est installé mais qu'aucun JSON n'est renvoyé, vérifiez que « Réponse JSON » n'est pas désactivé dans [Système] > [Général].
-Désactiver « Réponse JSON » empêche de répondre non seulement ``/api/v1``, mais aussi ``/api/v2``, ce qui rend inutilisable la page de recherche de Fess elle-même.
+Désactiver « Réponse JSON » empêche de répondre non seulement ``/api/v1``, mais aussi ``/api/v2``, ce qui rend inutilisable la page de recherche de |Fess| elle-même.
 
 Générer et placer le JavaScript
 -------------------------------
@@ -182,8 +182,8 @@ Sur la page qui affiche les résultats de recherche (par exemple ``result.html``
       ></fess-search-result>
     </div>
 
-``fess-url`` est l'URL de Fess utilisée pour la recherche, et ``suggest-url`` celle utilisée pour les suggestions.
-En production, indiquez une URL de Fess accessible depuis le navigateur des utilisateurs.
+``fess-url`` est l'URL de |Fess| utilisée pour la recherche, et ``suggest-url`` celle utilisée pour les suggestions.
+En production, indiquez une URL de |Fess| accessible depuis le navigateur des utilisateurs.
 
 Dans l'en-tête des autres pages, placez uniquement le formulaire de recherche.
 
@@ -211,16 +211,16 @@ Points d'attention
 ------------------
 
 Du point de vue du navigateur, appeler l'API sur ``localhost:8080`` depuis une page sur ``localhost:8000`` est une communication cross-origin.
-Par défaut, Fess est configuré avec ``api.cors.allow.origin=*`` et accepte les appels de n'importe quelle origine.
+Par défaut, |Fess| est configuré avec ``api.cors.allow.origin=*`` et accepte les appels de n'importe quelle origine.
 La façon de limiter les appelants au site existant est traitée dans :doc:`guide-11`.
 
-Les recherches que FSS envoie depuis une autre origine sont traitées comme celles d'un utilisateur non connecté (invité), même si l'utilisateur est connecté à Fess.
+Les recherches que FSS envoie depuis une autre origine sont traitées comme celles d'un utilisateur non connecté (invité), même si l'utilisateur est connecté à |Fess|.
 En effet, FSS appelle l'API sans cookies, et la valeur par défaut ``api.cors.allow.origin=*`` n'autorise pas non plus la communication cross-origin avec identifiants.
 Par conséquent, seuls les documents dont les permissions contiennent ``{role}guest`` apparaissent dans les résultats.
-Pour montrer des documents différents selon le service, demandez aux utilisateurs de se connecter sur la page de recherche de Fess (voir :doc:`guide-05`).
+Pour montrer des documents différents selon le service, demandez aux utilisateurs de se connecter sur la page de recherche de |Fess| (voir :doc:`guide-05`).
 
-Modifier l'apparence de la page de recherche de Fess
-====================================================
+Modifier l'apparence de la page de recherche de |Fess|
+======================================================
 
 En 15.10, la page de recherche est affichée par un « thème » qui regroupe HTML, CSS et JavaScript.
 L'écran [Conception de la page] et la modification des JSP des versions précédentes n'existent plus.
@@ -236,7 +236,7 @@ Si vous voulez seulement afficher une ligne d'information pour les utilisateurs 
 Utiliser un thème publié
 ------------------------
 
-Le projet Fess publie des thèmes comme ``docsearch``, destiné à la recherche de documents.
+Le projet |Fess| publie des thèmes comme ``docsearch``, destiné à la recherche de documents.
 
 1. Ouvrez [Système] > [Thème]
 2. Sous « Installer le thème », choisissez un thème dans « Nom » et cliquez sur [Sélectionner]
@@ -277,7 +277,7 @@ Ici, nous utilisons ``mytheme``.
 
 Ne modifiez pas ``index.html``.
 Le fichier ``index.html`` fourni fait référence aux fichiers du thème sous la forme ``{{themePath}}/assets/...``.
-Comme Fess remplace ``{{themePath}}`` par ``themes/mytheme`` au moment de servir la page, il suffit de changer le nom pour que les fichiers du thème dupliqué soient chargés.
+Comme |Fess| remplace ``{{themePath}}`` par ``themes/mytheme`` au moment de servir la page, il suffit de changer le nom pour que les fichiers du thème dupliqué soient chargés.
 
 Vérifier
 --------
@@ -289,10 +289,10 @@ Si elle est chargée depuis ``/themes/bootstrap/``, le paramètre du thème par 
 Points d'attention concernant les thèmes
 ----------------------------------------
 
-- La page de recherche reçoit un en-tête ``Content-Security-Policy`` qui limite à Fess lui-même la provenance des scripts, des styles, etc. (les images peuvent aussi être chargées depuis des URL externes). Les polices et scripts de CDN externes ne sont pas chargés ; incluez-les dans le ZIP du thème
+- La page de recherche reçoit un en-tête ``Content-Security-Policy`` qui limite à |Fess| lui-même la provenance des scripts, des styles, etc. (les images peuvent aussi être chargées depuis des URL externes). Les polices et scripts de CDN externes ne sont pas chargés ; incluez-les dans le ZIP du thème
 - La page de recherche ne s'affiche pas dans un ``iframe`` d'une autre page (car la valeur par défaut de ``theme.index.frame.ancestors`` est ``'none'``). Pour afficher des résultats de recherche à l'intérieur d'un portail, utilisez FSS
 - ``fess01`` sous Docker n'a pas de volume. Les thèmes téléversés sont placés dans le conteneur et le paramètre du thème par défaut est enregistré dans ``system.properties`` ; les deux disparaissent donc lorsque le conteneur est recréé par ``down``. Utilisez habituellement ``stop``/``start`` et, après une recréation, refaites le téléversement et le paramétrage
-- Le thème fourni est conçu pour l'API ``/api/v2`` de la même version de Fess. Après une mise à niveau de Fess, dupliquez à nouveau le nouveau thème fourni et réappliquez vos modifications
+- Le thème fourni est conçu pour l'API ``/api/v2`` de la même version de |Fess|. Après une mise à niveau de |Fess|, dupliquez à nouveau le nouveau thème fourni et réappliquez vos modifications
 
 Pour la structure des thèmes et les éléments de ``theme.yml``, consultez le `Guide de développement des thèmes <https://fess.codelibs.org/fr/stable/dev/theme-development.html>`__.
 

@@ -1,13 +1,13 @@
-=============================
-Fess Configuration Properties
-=============================
+===============================
+|Fess| Configuration Properties
+===============================
 
-Every configuration property Fess reads, with its description and its default value.
+Every configuration property |Fess| reads, with its description and its default value.
 The values themselves live in ``fess_config.properties``; see :doc:`crawler-advanced`
 for how to override them.
 
 The tables below are generated from ``fess_config.properties``. To correct a
-description, change the comment above the property in the Fess repository. To translate
+description, change the comment above the property in the |Fess| repository. To translate
 one, fill in ``properties.po`` beside this file.
 
 .. GENERATED-BEGIN: properties -- from fess_config.properties via tools/update_properties_doc.sh
@@ -255,7 +255,7 @@ Core
     - Pattern to filter system properties for jobs.
     - (empty)
   * - job.stop.processes.on.shutdown
-    - Whether Fess stops the processes of its jobs (crawler, suggest, thumbnail and so on) when it is shut down.
+    - Whether |Fess| stops the processes of its jobs (crawler, suggest, thumbnail and so on) when it is shut down.
     - ``true``
   * - processors
     - Number of processors to use.
@@ -1500,7 +1500,7 @@ Index
     - Description
     - Default
   * - rank.fusion.mode
-    - How a document search combines the keyword search with vector search. keyword: keyword search only. hybrid: the search engine fuses the searchers into one request, so facets and total hits describe the fused result set. Recommended for hybrid search. fusion: [Experimental] like hybrid, using the fusion block of OpenSearch 3.10 or later instead of a search pipeline. It pages through at most 1023 results. While search results are collapsed, searches are sent as in hybrid. legacy: [Deprecated] Fess runs every searcher and fuses their results itself. Changing this value needs a restart.
+    - How a document search combines the keyword search with vector search. keyword: keyword search only. hybrid: the search engine fuses the searchers into one request, so facets and total hits describe the fused result set. Recommended for hybrid search. fusion: [Experimental] like hybrid, using the fusion block of OpenSearch 3.10 or later instead of a search pipeline. It pages through at most 1023 results. While search results are collapsed, searches are sent as in hybrid. legacy: [Deprecated] |Fess| runs every searcher and fuses their results itself. Changing this value needs a restart.
     - ``keyword``
   * - rank.fusion.window_size
     - Window size for rank fusion.
@@ -1512,7 +1512,7 @@ Index
     - Number of threads for rank fusion.
     - ``-1``
   * - rank.fusion.timeout
-    - Maximum time (milliseconds) to wait for the searchers other than the main one: for their results when Fess fuses them itself (rank.fusion.mode=legacy), and for their queries, such as the embedding of the semantic query, when the search engine fuses them. A searcher that has not answered by then is left out of that search, and the results are flagged as partial and timed out. The main searcher is always waited for. 0 or less waits without a limit.
+    - Maximum time (milliseconds) to wait for the searchers other than the main one: for their results when |Fess| fuses them itself (rank.fusion.mode=legacy), and for their queries, such as the embedding of the semantic query, when the search engine fuses them. A searcher that has not answered by then is left out of that search, and the results are flagged as partial and timed out. The main searcher is always waited for. 0 or less waits without a limit.
     - ``10000``
   * - rank.fusion.score_field
     - Score field for rank fusion.
@@ -1521,7 +1521,7 @@ Index
     - How the search engine combines the fused scores: rrf, arithmetic_mean, geometric_mean or harmonic_mean.
     - ``rrf``
   * - rank.fusion.normalization.technique
-    - How scores are normalized before they are combined: min_max, l2 or z_score. Ignored by rrf. z_score can only be combined with arithmetic_mean; any other mean is refused and Fess fuses the results itself.
+    - How scores are normalized before they are combined: min_max, l2 or z_score. Ignored by rrf. z_score can only be combined with arithmetic_mean; any other mean is refused and |Fess| fuses the results itself.
     - ``min_max``
   * - rank.fusion.combination.weights
     - Weight per searcher for engine-side fusion, as name:weight pairs, e.g. default:0.7,semantic_chunk:0.3. The weights must sum to 1.0 and must name every searcher taking part. Empty weights them equally.
@@ -1953,7 +1953,7 @@ Web
     - Whether the thumbnail crawler is enabled.
     - ``true``
   * - thumbnail.fetch.other.host.enabled
-    - Whether a thumbnail image on a host other than the one of its document is fetched. When true, it is fetched over http or https without the request headers, authentication and cookies of the crawl configuration. This lets Fess request any http or https address that a crawled page names, including ones that only the server can reach.
+    - Whether a thumbnail image on a host other than the one of its document is fetched. When true, it is fetched over http or https without the request headers, authentication and cookies of the crawl configuration. This lets |Fess| request any http or https address that a crawled page names, including ones that only the server can reach.
     - ``false``
   * - thumbnail.system.monitor.interval
     - Interval for system monitor in thumbnail processing.
@@ -2596,7 +2596,7 @@ Web
     - Value of the frame-ancestors directive in the Content-Security-Policy of the theme's HTML pages: the origins that may embed them in a frame. The default 'none' lets no page embed them. WebKit (Safari) applies frame-ancestors to the blob: frames that the file preview and the cache view of a theme use, so it shows them blank while the value is 'none'. Leave the value empty to drop the directive; X-Frame-Options: DENY is sent either way and then keeps the pages out of frames in every browser (a browser that honors frame-ancestors ignores that header).
     - ``'none'``
   * - theme.api.csrf.server.origins
-    - Optional: canonical external origin(s) of this Fess instance (comma/newline separated), e.g. https://fess.example.com. When set, these are treated as same-origin for the v2 CSRF Origin check WITHOUT trusting forwarded headers. Recommended behind reverse proxies that are not listed in rate.limit.trusted.proxies. When empty, the target origin is reconstructed from trusted-proxy X-Forwarded-\* headers, then from the servlet request.
+    - Optional: canonical external origin(s) of this |Fess| instance (comma/newline separated), e.g. https://fess.example.com. When set, these are treated as same-origin for the v2 CSRF Origin check WITHOUT trusting forwarded headers. Recommended behind reverse proxies that are not listed in rate.limit.trusted.proxies. When empty, the target origin is reconstructed from trusted-proxy X-Forwarded-\* headers, then from the servlet request.
     - (empty)
   * - theme.api.login.rate.limit.per.ip.per.minute
     - Login attempts allowed per client IP each minute; 0 or less disables the gate.

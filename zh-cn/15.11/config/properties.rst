@@ -1,13 +1,13 @@
-=============================
-Fess Configuration Properties
-=============================
+===============================
+|Fess| Configuration Properties
+===============================
 
-Every configuration property Fess reads, with its description and its default value.
+Every configuration property |Fess| reads, with its description and its default value.
 The values themselves live in ``fess_config.properties``; see :doc:`crawler-advanced`
 for how to override them.
 
 The tables below are generated from ``fess_config.properties``. To correct a
-description, change the comment above the property in the Fess repository. To translate
+description, change the comment above the property in the |Fess| repository. To translate
 one, fill in ``properties.po`` beside this file.
 
 .. GENERATED-BEGIN: properties -- from fess_config.properties via tools/update_properties_doc.sh
@@ -255,7 +255,7 @@ one, fill in ``properties.po`` beside this file.
     - 用于过滤作业的系统属性的模式。
     - (empty)
   * - job.stop.processes.on.shutdown
-    - 关闭 Fess 时是否停止其作业的进程（crawler、suggest、thumbnail 等）。
+    - 关闭 |Fess| 时是否停止其作业的进程（crawler、suggest、thumbnail 等）。
     - ``true``
   * - processors
     - 要使用的处理器数量。
@@ -1500,7 +1500,7 @@ HTTP
     - Description
     - Default
   * - rank.fusion.mode
-    - 文档搜索将关键词搜索与向量搜索相结合的方式。keyword：仅关键词搜索。hybrid：搜索引擎将各搜索器融合为一个请求，因此分面和总命中数描述的是融合后的结果集。推荐用于混合搜索。fusion：[Experimental] 与 hybrid 类似，但使用 OpenSearch 3.10 或更高版本的 fusion 块代替搜索管道。最多可翻页浏览 1023 条结果。在搜索结果被折叠期间，搜索按 hybrid 的方式发送。legacy：[已弃用] Fess 运行每个搜索器并自行融合其结果。更改此值需要重启。
+    - 文档搜索将关键词搜索与向量搜索相结合的方式。keyword：仅关键词搜索。hybrid：搜索引擎将各搜索器融合为一个请求，因此分面和总命中数描述的是融合后的结果集。推荐用于混合搜索。fusion：[Experimental] 与 hybrid 类似，但使用 OpenSearch 3.10 或更高版本的 fusion 块代替搜索管道。最多可翻页浏览 1023 条结果。在搜索结果被折叠期间，搜索按 hybrid 的方式发送。legacy：[已弃用] |Fess| 运行每个搜索器并自行融合其结果。更改此值需要重启。
     - ``keyword``
   * - rank.fusion.window_size
     - Rank Fusion 的窗口大小。
@@ -1512,7 +1512,7 @@ HTTP
     - Rank Fusion 的线程数。
     - ``-1``
   * - rank.fusion.timeout
-    - 等待主搜索器以外的搜索器的最长时间（毫秒）：当 Fess 自行融合结果时（rank.fusion.mode=legacy）等待它们的结果；当由搜索引擎融合时，等待它们的查询（例如语义查询的嵌入）。到那时仍未应答的搜索器将被排除在该次搜索之外，并且结果会被标记为部分结果和已超时。始终会等待主搜索器。0 或更小的值表示无限期等待。
+    - 等待主搜索器以外的搜索器的最长时间（毫秒）：当 |Fess| 自行融合结果时（rank.fusion.mode=legacy）等待它们的结果；当由搜索引擎融合时，等待它们的查询（例如语义查询的嵌入）。到那时仍未应答的搜索器将被排除在该次搜索之外，并且结果会被标记为部分结果和已超时。始终会等待主搜索器。0 或更小的值表示无限期等待。
     - ``10000``
   * - rank.fusion.score_field
     - Rank Fusion 的分数字段。
@@ -1521,7 +1521,7 @@ HTTP
     - 搜索引擎组合融合分数的方式：rrf、arithmetic_mean、geometric_mean 或 harmonic_mean。
     - ``rrf``
   * - rank.fusion.normalization.technique
-    - 分数在组合之前的归一化方式：min_max、l2 或 z_score。rrf 会忽略该设置。z_score 只能与 arithmetic_mean 组合；任何其他平均方式都会被拒绝，并由 Fess 自行融合结果。
+    - 分数在组合之前的归一化方式：min_max、l2 或 z_score。rrf 会忽略该设置。z_score 只能与 arithmetic_mean 组合；任何其他平均方式都会被拒绝，并由 |Fess| 自行融合结果。
     - ``min_max``
   * - rank.fusion.combination.weights
     - 引擎端融合中每个搜索器的权重，格式为 name:weight 对，例如 default:0.7,semantic_chunk:0.3。权重之和必须为 1.0，并且必须列出每个参与的搜索器。为空时各搜索器权重相等。
@@ -1953,7 +1953,7 @@ Web
     - 是否启用缩略图爬虫。
     - ``true``
   * - thumbnail.fetch.other.host.enabled
-    - 是否获取与其文档位于不同主机上的缩略图图片。为 true 时，通过 http 或 https 获取，且不带爬取配置中的请求头、认证和 Cookie。这使 Fess 可以请求被爬取页面指定的任意 http 或 https 地址，包括只有服务器才能访问的地址。
+    - 是否获取与其文档位于不同主机上的缩略图图片。为 true 时，通过 http 或 https 获取，且不带爬取配置中的请求头、认证和 Cookie。这使 |Fess| 可以请求被爬取页面指定的任意 http 或 https 地址，包括只有服务器才能访问的地址。
     - ``false``
   * - thumbnail.system.monitor.interval
     - 缩略图处理中系统监控的间隔。
@@ -2596,7 +2596,7 @@ Web
     - 主题的 HTML 页面的 Content-Security-Policy 中 frame-ancestors 指令的值：允许将这些页面嵌入框架的来源。默认值 'none' 表示任何页面都不能嵌入它们。WebKit（Safari）会将 frame-ancestors 应用于主题的文件预览和缓存视图所使用的 blob: 框架，因此当该值为 'none' 时，它会将这些框架显示为空白。将该值留空可去掉该指令；无论哪种情况都会发送 X-Frame-Options: DENY，并使这些页面在所有浏览器中都无法出现在框架内（遵循 frame-ancestors 的浏览器会忽略该头）。
     - ``'none'``
   * - theme.api.csrf.server.origins
-    - 可选：此 Fess 实例的规范外部来源（逗号/换行分隔），例如 https://fess.example.com。设置后，这些来源在 v2 CSRF Origin 检查中被视为同源，且不会信任转发请求头。建议用于未列在 rate.limit.trusted.proxies 中的反向代理之后。为空时，目标来源将先根据受信任代理的 X-Forwarded-\* 头重建，然后再根据 Servlet 请求重建。
+    - 可选：此 |Fess| 实例的规范外部来源（逗号/换行分隔），例如 https://fess.example.com。设置后，这些来源在 v2 CSRF Origin 检查中被视为同源，且不会信任转发请求头。建议用于未列在 rate.limit.trusted.proxies 中的反向代理之后。为空时，目标来源将先根据受信任代理的 X-Forwarded-\* 头重建，然后再根据 Servlet 请求重建。
     - (empty)
   * - theme.api.login.rate.limit.per.ip.per.minute
     - 每个客户端 IP 每分钟允许的登录尝试次数；0 或更小的值表示禁用该限制。

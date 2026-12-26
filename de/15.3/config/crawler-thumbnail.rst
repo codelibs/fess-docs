@@ -61,4 +61,4 @@ Um den Thumbnail-Job zu deaktivieren, konfigurieren Sie Folgendes:
 
     thumbnail.crawler.enabled=false
 
-3. Starten Sie den Fess-Dienst neu.
+3. Starten Sie den |Fess|-Dienst neu.

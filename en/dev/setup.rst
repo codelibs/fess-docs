@@ -189,7 +189,7 @@ Importing the Project
 1. Launch Eclipse
 2. Select ``File`` > ``Import``
 3. Select ``Maven`` > ``Existing Maven Projects``
-4. Specify the Fess source code directory
+4. Specify the |Fess| source code directory
 5. Click ``Finish``
 
 Setting Run Configuration
@@ -199,7 +199,7 @@ Setting Run Configuration
 2. Right-click ``Java Application`` and select ``New Configuration``
 3. Configure the following:
 
-   - **Name**: Fess Boot
+   - **Name**: |Fess| Boot
    - **Project**: fess
    - **Main class**: ``org.codelibs.fess.FessBoot``
 
@@ -222,7 +222,7 @@ Importing the Project
 
 1. Launch IntelliJ IDEA
 2. Select ``Open``
-3. Select the ``pom.xml`` in the Fess source code directory
+3. Select the ``pom.xml`` in the |Fess| source code directory
 4. Click ``Open as Project``
 5. It will be automatically imported as a Maven project
 
@@ -233,7 +233,7 @@ Setting Run Configuration
 2. Click the ``+`` button and select ``Application``
 3. Configure the following:
 
-   - **Name**: Fess Boot
+   - **Name**: |Fess| Boot
    - **Module**: fess
    - **Main class**: ``org.codelibs.fess.FessBoot``
    - **JRE**: Java 21
@@ -264,7 +264,7 @@ Opening the Project
 
 1. Launch VS Code
 2. Select ``File`` > ``Open Folder``
-3. Select the Fess source code directory
+3. Select the |Fess| source code directory
 
 Obtaining Source Code
 ==============
@@ -288,7 +288,7 @@ If using SSH:
 
 .. tip::
 
-   If you want to fork and develop, first fork the Fess repository on GitHub,
+   If you want to fork and develop, first fork the |Fess| repository on GitHub,
    then clone your forked repository:
 
    .. code-block:: bash
@@ -303,7 +303,7 @@ Building the Project
 Downloading OpenSearch Plugins
 ---------------------------------
 
-Plugins for OpenSearch are required to run Fess.
+Plugins for OpenSearch are required to run |Fess|.
 Download them with the following command:
 
 .. code-block:: bash
@@ -340,8 +340,8 @@ If the build is successful, you will see messages like:
     [INFO] Total time: xx:xx min
     [INFO] Finished at: 2024-xx-xxTxx:xx:xx+09:00
 
-Running Fess
-==========
+Running |Fess|
+==============
 
 Running from Command Line
 --------------------
@@ -383,7 +383,7 @@ For VS Code
 Verifying Startup
 --------
 
-Fess startup takes 1-2 minutes.
+|Fess| startup takes 1-2 minutes.
 Once startup is complete, you can access the following in a browser to verify operation:
 
 - **Search screen**: http://localhost:8080/
@@ -438,9 +438,9 @@ For VS Code
 Remote Debugging
 --------------
 
-You can also attach a debugger to Fess started from the command line.
+You can also attach a debugger to |Fess| started from the command line.
 
-Add the following to ``FESS_JAVA_OPTS`` in ``bin/fess.in.sh`` and start Fess:
+Add the following to ``FESS_JAVA_OPTS`` in ``bin/fess.in.sh`` and start |Fess|:
 
 .. code-block:: bash
 

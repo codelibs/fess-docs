@@ -216,9 +216,9 @@ Files to Back Up
    * - ``/etc/fess/system.properties``
      - System configuration (for RPM/DEB packages)
    * - ``app/WEB-INF/classes/fess_config.properties``
-     - Detailed Fess configuration
+     - Detailed |Fess| configuration
    * - ``/etc/fess/fess_config.properties``
-     - Detailed Fess configuration (RPM/DEB packages)
+     - Detailed |Fess| configuration (RPM/DEB packages)
    * - ``app/WEB-INF/classes/log4j2.xml``
      - Log configuration
    * - ``/etc/fess/log4j2.xml``

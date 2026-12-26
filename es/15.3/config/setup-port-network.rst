@@ -22,15 +22,15 @@ Puertos Predeterminados
 
    * - Servicio
      - Número de Puerto
-   * - Aplicación Web Fess
+   * - Aplicación Web |Fess|
      - 8080
    * - OpenSearch (HTTP)
      - 9201
    * - OpenSearch (Transport)
      - 9301
 
-Cambio de Puerto de la Aplicación Web Fess
--------------------------------------------
+Cambio de Puerto de la Aplicación Web |Fess|
+---------------------------------------------
 
 Configuración en Entorno Linux
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

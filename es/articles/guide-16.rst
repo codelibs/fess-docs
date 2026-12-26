@@ -1,6 +1,6 @@
-===============================================
-Gestionar Fess como código y recrear su entorno
-===============================================
+=================================================
+Gestionar |Fess| como código y recrear su entorno
+=================================================
 
 Introducción
 ============
@@ -8,8 +8,8 @@ Introducción
 En la configuración acumulada a través de la consola de administración no se puede rastrear después quién cambió qué ni cuándo.
 Y cuando lleva a producción una configuración validada en un entorno de pruebas, termina repitiendo a mano las mismas operaciones en pantalla.
 
-En este artículo escribimos la configuración de Fess 15.10 como archivos de un repositorio Git, la aplicamos con un script a un entorno Docker recién iniciado y comprobamos que se ha aplicado.
-Para ello usamos los archivos Compose de docker-fess, la API de administración de Fess (Admin API) y fessctl, su cliente de línea de comandos.
+En este artículo escribimos la configuración de |Fess| 15.10 como archivos de un repositorio Git, la aplicamos con un script a un entorno Docker recién iniciado y comprobamos que se ha aplicado.
+Para ello usamos los archivos Compose de docker-fess, la API de administración de |Fess| (Admin API) y fessctl, su cliente de línea de comandos.
 
 El alcance de las copias de seguridad y el procedimiento de restauración no se tratan aquí.
 Consulte :doc:`guide-10`.
@@ -17,7 +17,7 @@ Consulte :doc:`guide-10`.
 Decidir cómo gestionar cada configuración según dónde se guarda
 ===============================================================
 
-La configuración de Fess no está concentrada en un solo lugar.
+La configuración de |Fess| no está concentrada en un solo lugar.
 La forma de convertirla en código depende de dónde se guarda.
 
 .. list-table::
@@ -27,7 +27,7 @@ La forma de convertirla en código depende de dónde se guarda.
    * - Configuración
      - Dónde se guarda
      - Cómo convertirla en código
-   * - Versión de Fess, plugins
+   * - Versión de |Fess|, plugins
      - Imagen Docker, contenedor
      - Tag de imagen en el archivo Compose y ``FESS_PLUGINS``
    * - Elementos de ``fess_config.properties`` (como ``app.cipher.key``)
@@ -98,7 +98,7 @@ Cree ``compose-site.yaml``.
           - "FESS_CONFIG_APP_CIPHER_KEY=${FESS_CIPHER_KEY:?FESS_CIPHER_KEY is not set}"
           - "FESS_JAVA_OPTS=-Dfess.system.purge.searchlog.day=180"
 
-- En ``FESS_PLUGINS`` se indican, separados por espacios, los plugins que se descargan al arrancar, con el formato ``nombre:versión``. Use la misma versión 15.10.x que Fess. El plugin ``fess-ds-git`` del ejemplo sirve para rastrear repositorios Git con un almacén de datos. El origen de la descarga está fijado en ``maven.codelibs.org``, por lo que aquí solo puede indicar plugins publicados, y el contenedor debe poder salir a Internet
+- En ``FESS_PLUGINS`` se indican, separados por espacios, los plugins que se descargan al arrancar, con el formato ``nombre:versión``. Use la misma versión 15.10.x que |Fess|. El plugin ``fess-ds-git`` del ejemplo sirve para rastrear repositorios Git con un almacén de datos. El origen de la descarga está fijado en ``maven.codelibs.org``, por lo que aquí solo puede indicar plugins publicados, y el contenedor debe poder salir a Internet
 - ``-Dfess.config.<clave>`` tiene prioridad sobre el elemento del mismo nombre de ``fess_config.properties``
 - Pase los valores secretos, como la clave de cifrado, en una variable de entorno ``FESS_CONFIG_<KEY>`` (la clave en mayúsculas, con todo carácter que no sea letra o dígito sustituido por ``_``). A diferencia de una opción ``-D``, no la muestran ``ps`` ni ``docker top``
 - ``-Dfess.system.<clave>`` pasa a ser el valor predeterminado de un elemento de [General]. ``purge.searchlog.day`` en el ejemplo es el número de días de "Eliminar registros de búsqueda anteriores" en [General]
@@ -180,7 +180,7 @@ Requiere Python 3.13 o posterior.
 También puede usar ``uv tool install fessctl==0.4.0``.
 Los scripts siguientes usan además ``jq`` y ``curl`` para extraer valores de las respuestas.
 
-fessctl lee el destino de ``FESS_ENDPOINT`` (valor predeterminado ``http://localhost:8080``), el token de ``FESS_ACCESS_TOKEN`` y la versión del Fess al que se conecta de ``FESS_VERSION``.
+fessctl lee el destino de ``FESS_ENDPOINT`` (valor predeterminado ``http://localhost:8080``), el token de ``FESS_ACCESS_TOKEN`` y la versión del |Fess| al que se conecta de ``FESS_VERSION``.
 Indique ``15.10.0`` en ``FESS_VERSION``.
 El motivo es que la forma de llamar a la API cambia según la versión.
 
@@ -298,7 +298,7 @@ Cuando ``apply.sh`` termine con el código de salida 0, compruebe lo siguiente e
        $ fessctl plugin installed
 
    Si ``fess-ds-git`` 15.10.0 aparece en la lista, está instalado.
-   Aunque falle la descarga de un plugin de ``FESS_PLUGINS``, Fess arranca igualmente y solo aparece ``Failed to download`` en ``docker compose ... logs fess01``, así que compruébelo aquí.
+   Aunque falle la descarga de un plugin de ``FESS_PLUGINS``, |Fess| arranca igualmente y solo aparece ``Failed to download`` en ``docker compose ... logs fess01``, así que compruébelo aquí.
 
 2. El valor de [General] se ha aplicado
 

@@ -22,15 +22,15 @@ Puertos Predeterminados
 
    * - Servicio
      - Número de Puerto
-   * - Aplicación Web Fess
+   * - Aplicación Web |Fess|
      - 8080
    * - OpenSearch (HTTP)
      - 9201
    * - OpenSearch (Transport)
      - 9301
 
-Cambio de Puerto de la Aplicación Web Fess
--------------------------------------------
+Cambio de Puerto de la Aplicación Web |Fess|
+---------------------------------------------
 
 Configuración en Entorno Linux
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -151,7 +151,7 @@ Exclusión de Hosts Específicos del Proxy
 
 La configuración de proxy del rastreador no soporta nonProxyHosts.
 Para excluir hosts específicos del proxy, utilice la variable de entorno ``FESS_NON_PROXY_HOSTS``.
-Esta configuración se convierte en la propiedad del sistema Java ``http.nonProxyHosts`` y se aplica a toda la comunicación HTTP de Fess.
+Esta configuración se convierte en la propiedad del sistema Java ``http.nonProxyHosts`` y se aplica a toda la comunicación HTTP de |Fess|.
 
 ::
 
@@ -174,7 +174,7 @@ Esta configuración se aplica solo a la comunicación HTTP del rastreador. No se
    Las contraseñas se almacenan sin cifrar. Configure los permisos de archivo apropiados.
 
 .. note::
-   Para usar un proxy en toda la aplicación Fess (incluyendo SSO, integración LLM, etc.), utilice las variables de entorno ``FESS_PROXY_HOST`` y ``FESS_PROXY_PORT``. Consulte "Configuración de Proxy mediante Variables de Entorno" a continuación para más detalles.
+   Para usar un proxy en toda la aplicación |Fess| (incluyendo SSO, integración LLM, etc.), utilice las variables de entorno ``FESS_PROXY_HOST`` y ``FESS_PROXY_PORT``. Consulte "Configuración de Proxy mediante Variables de Entorno" a continuación para más detalles.
 
 Configuración de Proxy mediante Variables de Entorno
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -192,7 +192,7 @@ Para paquetes RPM, configure en ``/etc/sysconfig/fess``. Para paquetes DEB, conf
 
 .. note::
    La configuración ``http.proxy.*`` en ``fess_config.properties`` se usa como proxy predeterminado del rastreador.
-   Para usar un proxy en toda la aplicación Fess incluyendo la autenticación SSO y la integración LLM, configure las variables de entorno anteriores.
+   Para usar un proxy en toda la aplicación |Fess| incluyendo la autenticación SSO y la integración LLM, configure las variables de entorno anteriores.
 
 Configuración de Comunicación HTTP
 ===================================

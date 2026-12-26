@@ -176,7 +176,7 @@ Pour créer une configuration d'exploration Web qui explore les pages sous https
    * - Élément de configuration
      - Valeur de configuration
    * - Nom
-     - Fess
+     - |Fess|
    * - URL
      - https://fess.codelibs.org/
    * - URL incluses
@@ -187,7 +187,7 @@ Les autres valeurs de configuration utilisent les valeurs par défaut.
 Exploration Web de site avec authentification Web
 -------------------------------------------------
 
-Fess prend en charge l'exploration pour l'authentification BASIC, DIGEST et NTLM.
+|Fess| prend en charge l'exploration pour l'authentification BASIC, DIGEST et NTLM.
 Pour plus de détails sur l'authentification Web, consultez la page d'authentification Web.
 
 Redmine

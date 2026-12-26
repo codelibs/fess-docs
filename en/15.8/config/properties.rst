@@ -1,8 +1,8 @@
-=============================
-Fess Configuration Properties
-=============================
+===============================
+|Fess| Configuration Properties
+===============================
 
-This document describes the configuration properties of Fess.
+This document describes the configuration properties of |Fess|.
 The default values can be found in ``fess_config.properties``
 
 See table bellow for the list of configuration
@@ -19,7 +19,7 @@ Core
     - Default
   * - domain.tile
     - The domain name of the tile server.
-    - Fess
+    - |Fess|
   * - search_engine.type
     - The type of search engine.
     - default
@@ -74,7 +74,7 @@ Core
     - Description
     - Default
   * - jvm.crawler.options
-    - The options for the Fess crawler.
+    - The options for the |Fess| crawler.
     - | -Djava.awt.headless=true\n\
       | -Dfile.encoding=UTF-8\n\
       | -Djna.nosys=true\n\
@@ -115,7 +115,7 @@ Core
       | -Dsun.java2d.cmm=sun.java2d.cmm.kcms.KcmsServiceProvider\n\
       | -Dorg.apache.pdfbox.rendering.UsePureJavaCMYKConversion=true\n\
   * - jvm.suggest.options
-    - The options for the Fess suggest.
+    - The options for the |Fess| suggest.
     - | -Djava.awt.headless=true\n\
       | -Dfile.encoding=UTF-8\n\
       | -Djna.nosys=true\n\
@@ -145,7 +145,7 @@ Core
       | -Dlog4j2.formatMsgNoLookups=true\n\
       | -Dlog4j.skipJansi=true\n\
   * - jvm.thumbnail.options
-    - The options for the Fess thumbnail.
+    - The options for the |Fess| thumbnail.
     - | -Djava.awt.headless=true\n\
       | -Dfile.encoding=UTF-8\n\
       | -Djna.nosys=true\n\
@@ -406,7 +406,7 @@ Index
     - The protocols for file crawling.
     - file,smb,smb1,ftp,storage
   * - crawler.data.env.param.key.pattern
-    - The regex pattern for Fess environment parameter keys.
+    - The regex pattern for |Fess| environment parameter keys.
     - ``^FESS_ENV_.*``
   * - crawler.ignore.robots.txt
     - Whether to ignore robots.txt.

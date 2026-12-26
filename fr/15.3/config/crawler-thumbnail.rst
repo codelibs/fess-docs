@@ -61,4 +61,4 @@ Pour désactiver le travail de vignettes, configurez ce qui suit.
 
     thumbnail.crawler.enabled=false
 
-3. Redémarrez le service Fess.
+3. Redémarrez le service |Fess|.

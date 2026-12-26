@@ -1,28 +1,28 @@
-=======================================
-Fess per MCP aus KI-Agenten durchsuchen
-=======================================
+=========================================
+|Fess| per MCP aus KI-Agenten durchsuchen
+=========================================
 
 Einleitung
 ==========
 
-Wenn ein KI-Agent wie Claude Code interne Dokumente recherchieren soll, kann er die indexierten Dokumente direkt als Belege verwenden, sofern er die Fess-Suche selbst aufrufen kann.
+Wenn ein KI-Agent wie Claude Code interne Dokumente recherchieren soll, kann er die indexierten Dokumente direkt als Belege verwenden, sofern er die |Fess|-Suche selbst aufrufen kann.
 Der Mechanismus dafür ist MCP (Model Context Protocol).
-In Fess fügt das Plugin ``fess-webapp-mcp`` unter ``/mcp`` einen MCP-Server-Endpunkt hinzu.
+In |Fess| fügt das Plugin ``fess-webapp-mcp`` unter ``/mcp`` einen MCP-Server-Endpunkt hinzu.
 
-Dieser Artikel beschreibt, wie Sie das Plugin in Fess 15.10 installieren, die Authentifizierung verpflichtend machen, sich aus einem KI-Agenten verbinden und die Funktion überprüfen.
+Dieser Artikel beschreibt, wie Sie das Plugin in |Fess| 15.10 installieren, die Authentifizierung verpflichtend machen, sich aus einem KI-Agenten verbinden und die Funktion überprüfen.
 
 Nach den Schritten dieses Artikels ist Folgendes erreicht:
 
 - Sie können mit ``curl`` prüfen, dass ``/mcp`` funktioniert
 - Aufrufe ohne Zugriffstoken werden abgelehnt
 - Welche Dokumente der Agent durchsuchen kann, legen Sie über die Berechtigungen des Tokens fest
-- Claude Code kann das Fess-Werkzeug ``search`` aufrufen
+- Claude Code kann das |Fess|-Werkzeug ``search`` aufrufen
 
 .. note::
 
    Die Aufrufrichtung ist umgekehrt zum KI-Suchmodus aus :doc:`guide-19`.
-   Im KI-Suchmodus ruft Fess ein LLM (Ollama, OpenAI usw.) auf, um Antworten zu erzeugen. Ollama ist dabei die Laufzeitumgebung für das LLM, kein MCP-Client.
-   Bei MCP ruft ein externer KI-Agent Fess als Suchwerkzeug auf, und die Antwort erzeugt das LLM auf der Seite des Agenten.
+   Im KI-Suchmodus ruft |Fess| ein LLM (Ollama, OpenAI usw.) auf, um Antworten zu erzeugen. Ollama ist dabei die Laufzeitumgebung für das LLM, kein MCP-Client.
+   Bei MCP ruft ein externer KI-Agent |Fess| als Suchwerkzeug auf, und die Antwort erzeugt das LLM auf der Seite des Agenten.
 
 Was ``/mcp`` bereitstellt
 =========================
@@ -31,7 +31,7 @@ Was ``/mcp`` bereitstellt
 Suchen durchlaufen dieselbe Verarbeitung wie die Suchseite, sodass die rollenbasierte Filterung der Suchergebnisse unverändert greift.
 
 Das Plugin in Version 15.10.0 stellt Folgendes bereit.
-Alles ist schreibgeschützt; nichts davon verändert Daten in Fess.
+Alles ist schreibgeschützt; nichts davon verändert Daten in |Fess|.
 
 .. list-table::
    :header-rows: 1
@@ -68,9 +68,9 @@ Sowohl die Auszüge von ``search`` als auch der Text von ``get_document`` werden
 Das Plugin installieren
 =======================
 
-Die Plugin-Version richtet sich nach der Minor-Version von Fess.
-Für Fess 15.10 verwenden Sie ``fess-webapp-mcp`` 15.10.x.
-Installieren Sie es auf einem der folgenden Wege und starten Sie Fess danach neu.
+Die Plugin-Version richtet sich nach der Minor-Version von |Fess|.
+Für |Fess| 15.10 verwenden Sie ``fess-webapp-mcp`` 15.10.x.
+Installieren Sie es auf einem der folgenden Wege und starten Sie |Fess| danach neu.
 
 - Administrationsoberfläche: Klicken Sie unter [System] > [Plugin] auf [Installieren], wählen Sie auf der Registerkarte [Remote] ``fess-webapp-mcp`` aus und installieren Sie es
 - Kommandozeile: ``bin/fess-setup install plugin fess-webapp-mcp:15.10.0``
@@ -86,8 +86,8 @@ Prüfen Sie nach dem Hinzufügen im Startprotokoll, ob das Plugin heruntergelade
 
 .. warning::
 
-   Ersetzen Sie bei einem Upgrade von Fess auch dieses Plugin durch die neue Version, bevor Sie Fess starten.
-   Bleibt die jar-Datei einer alten Plugin-Version in ``WEB-INF/plugin`` liegen, kann der Start von Fess fehlschlagen. Starten Sie zum Beispiel Fess 15.9 mit der noch vorhandenen jar-Datei für 15.8, liefern nicht nur ``/mcp``, sondern alle Seiten und APIs 404. Es ist bestätigt, dass für 15.9.0 gebaute Plugins auch unter 15.10 starten; ``bin/fess-setup check`` meldet jedoch FAIL, ersetzen Sie sie daher durch die Versionen für 15.10.
+   Ersetzen Sie bei einem Upgrade von |Fess| auch dieses Plugin durch die neue Version, bevor Sie |Fess| starten.
+   Bleibt die jar-Datei einer alten Plugin-Version in ``WEB-INF/plugin`` liegen, kann der Start von |Fess| fehlschlagen. Starten Sie zum Beispiel |Fess| 15.9 mit der noch vorhandenen jar-Datei für 15.8, liefern nicht nur ``/mcp``, sondern alle Seiten und APIs 404. Es ist bestätigt, dass für 15.9.0 gebaute Plugins auch unter 15.10 starten; ``bin/fess-setup check`` meldet jedoch FAIL, ersetzen Sie sie daher durch die Versionen für 15.10.
    Auf der Kommandozeile können Sie die Plugins mit ``bin/fess-setup upgrade plugins`` ersetzen.
 
 Erscheint nach dem Neustart in der Protokolldatei ``fess.log`` die folgende WARN-Meldung, ist der Endpunkt aktiv.
@@ -109,7 +109,7 @@ Zunächst ohne Authentifizierung testen
    Beschränken Sie Tests in diesem Zustand auf Ihre lokale Umgebung und machen Sie die Authentifizierung wie im nächsten Abschnitt beschrieben verpflichtend.
    Ist unter [System] > [Allgemein] „Anmeldung erforderlich“ aktiviert, lehnt ``/mcp`` in diesem Zustand jeden Aufruf mit HTTP 403 ab. Fahren Sie in diesem Fall mit dem nächsten Abschnitt fort.
 
-Angenommen, Fess läuft unter ``http://localhost:8080``. Rufen Sie ``server/discover`` auf.
+Angenommen, |Fess| läuft unter ``http://localhost:8080``. Rufen Sie ``server/discover`` auf.
 
 ::
 
@@ -142,7 +142,7 @@ Weichen sie ab, ist das Ergebnis HTTP 400 (Fehlercode ``-32020``).
 Authentifizierung verpflichtend machen
 ======================================
 
-Wechseln Sie in den Modus ``fess_token``, der mit Fess-Zugriffstokens authentifiziert.
+Wechseln Sie in den Modus ``fess_token``, der mit |Fess|-Zugriffstokens authentifiziert.
 Daneben gibt es den Modus ``oauth``, der mit JWTs eines externen Autorisierungsservers authentifiziert.
 Die Konfiguration dafür finden Sie im Abschnitt „OAuth 2.1 reference“ der README.
 
@@ -158,7 +158,7 @@ Ein Zugriffstoken erstellen
 mcp.auth.mode einstellen
 ------------------------
 
-Alle ``mcp.*``-Einstellungen werden aus den Systemeigenschaften von Fess (``system.properties``) gelesen.
+Alle ``mcp.*``-Einstellungen werden aus den Systemeigenschaften von |Fess| (``system.properties``) gelesen.
 Einträge in ``fess_config.properties`` oder als ``-Dfess.config.*`` werden ignoriert, ohne Fehler und ohne Protokollmeldung.
 
 Fügen Sie bei der ZIP-Version in ``app/WEB-INF/conf/system.properties``, bei den RPM/DEB-Versionen in ``/etc/fess/system.properties`` die folgende Zeile hinzu.
@@ -229,7 +229,7 @@ Zur Überprüfung führen Sie ``search`` für dasselbe Wort mit zwei Tokens unte
 .. warning::
 
    Weisen Sie einem Token für Agenten nicht ``{role}admin-api`` zu.
-   Ein Token mit ``{role}admin-api`` kann die gesamte Admin API von Fess aufrufen.
+   Ein Token mit ``{role}admin-api`` kann die gesamte Admin API von |Fess| aufrufen.
    Zudem liefert ``search`` mit einem Token, das nur ``{role}admin-api`` besitzt, 0 Treffer, da kein Dokument diese Rolle hat.
 
 ``get_index_stats`` verfügbar machen
@@ -281,7 +281,7 @@ Bei booleschen Werten gilt nur ``true`` als wahr; ``1`` oder ``yes`` gelten als 
      - ``true``
      - Akzeptiert auch ältere Clients (``2025-11-25`` / ``2025-06-18``), die sich mit ``initialize`` verbinden
 
-Die folgenden zwei Einstellungen gehören im Gegensatz zu ``mcp.*`` in die ``fess_config.properties`` von Fess (in der Docker-Version ``-Dfess.config.<Schlüssel>``).
+Die folgenden zwei Einstellungen gehören im Gegensatz zu ``mcp.*`` in die ``fess_config.properties`` von |Fess| (in der Docker-Version ``-Dfess.config.<Schlüssel>``).
 
 - Laufen Aufrufe über einen Reverse-Proxy auf einem anderen Host, fügen Sie die IP-Adresse des Proxys zu ``rate.limit.trusted.proxies`` (Standardwert ``127.0.0.1,::1``) hinzu. Andernfalls teilen sich alle Aufrufer hinter dem Proxy dieselbe Obergrenze
 - Bei Aufrufen aus dem Browser von einem anderen Origin fügen Sie zusätzlich zu ``mcp.allowed.origins`` die Header ``MCP-Protocol-Version``, ``Mcp-Method`` und ``Mcp-Name`` zu ``api.cors.allow.headers`` hinzu. Details finden Sie im Abschnitt „Browser clients“ der README
@@ -293,7 +293,7 @@ Claude Code
 -----------
 
 Claude Code kann sich direkt mit ``2026-07-28`` verbinden.
-Registrieren Sie Fess mit ``claude mcp add`` als HTTP-MCP-Server und übergeben Sie das Token mit ``--header``.
+Registrieren Sie |Fess| mit ``claude mcp add`` als HTTP-MCP-Server und übergeben Sie das Token mit ``--header``.
 
 ::
 
@@ -301,7 +301,7 @@ Registrieren Sie Fess mit ``claude mcp add`` als HTTP-MCP-Server und übergeben 
         --header "Authorization: Bearer <Token>"
 
 ``claude mcp list`` zeigt den registrierten Eintrag ``fess`` an; dort lässt sich auch der Verbindungsstatus prüfen.
-Bitten Sie Claude Code etwa „Suche in Fess nach dem Ablauf der Reisekostenabrechnung“, ruft der Agent das Werkzeug ``search`` mit Argumenten wie den folgenden auf und liest anschließend mit ``get_document`` und der ``doc_id`` aus den Ergebnissen den Text.
+Bitten Sie Claude Code etwa „Suche in |Fess| nach dem Ablauf der Reisekostenabrechnung“, ruft der Agent das Werkzeug ``search`` mit Argumenten wie den folgenden auf und liest anschließend mit ``get_document`` und der ``doc_id`` aus den Ergebnissen den Text.
 
 .. code-block:: json
 
@@ -314,7 +314,7 @@ Bitten Sie Claude Code etwa „Suche in Fess nach dem Ablauf der Reisekostenabre
       }
     }
 
-Für ``label`` in ``fields`` geben Sie den Wert eines Fess-Labels an (ohne Filterung nach Label lassen Sie es weg).
+Für ``label`` in ``fields`` geben Sie den Wert eines |Fess|-Labels an (ohne Filterung nach Label lassen Sie es weg).
 Weitere Argumente von ``search`` sind unter anderem ``start`` (Paginierung), ``sort`` (z. B. ``last_modified.desc``) und ``lang``.
 
 Andere Clients
@@ -357,7 +357,7 @@ Weiterführende Artikel
 ======================
 
 - Über MCP sichtbare Dokumente nach Rollen trennen: :doc:`guide-05`
-- Fess selbst mit einem LLM antworten lassen: :doc:`guide-19`
+- |Fess| selbst mit einem LLM antworten lassen: :doc:`guide-19`
 - Bedeutungsähnliche Dokumente auch ohne übereinstimmende Schlüsselwörter finden: :doc:`guide-18`
 - Die Such-API aus Geschäftsanwendungen nutzen oder Zugriffstokens je nach Zweck trennen: :doc:`guide-11`
 - SSO und Zugriffsschutz gemeinsam einrichten: :doc:`guide-15`

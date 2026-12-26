@@ -18,8 +18,8 @@ Versiones Compatibles
 
 Estos procedimientos de actualización son compatibles con actualizaciones entre las siguientes versiones:
 
-- Fess 14.x → Fess 15.4
-- Fess 15.x → Fess 15.4
+- |Fess| 14.x → |Fess| 15.4
+- |Fess| 15.x → |Fess| 15.4
 
 .. note::
 
@@ -136,7 +136,7 @@ Haga un respaldo de los volúmenes Docker::
 Paso 2: Detención de la Versión Actual
 =======================================
 
-Detenga Fess y OpenSearch.
+Detenga |Fess| y OpenSearch.
 
 Versión TAR.GZ/ZIP::
 
@@ -331,7 +331,7 @@ Preguntas Frecuentes
 P: ¿Se puede actualizar sin tiempo de inactividad?
 ---------------------------------------------------
 
-R: La actualización de Fess requiere la detención del servicio. Para minimizar el tiempo de inactividad, considere:
+R: La actualización de |Fess| requiere la detención del servicio. Para minimizar el tiempo de inactividad, considere:
 
 - Verificar los procedimientos con anticipación en un entorno de prueba
 - Hacer el respaldo con anticipación
@@ -340,7 +340,7 @@ R: La actualización de Fess requiere la detención del servicio. Para minimizar
 P: ¿Es necesario actualizar también OpenSearch?
 ------------------------------------------------
 
-R: Dependiendo de la versión de Fess, se requiere una versión específica de OpenSearch.
+R: Dependiendo de la versión de |Fess|, se requiere una versión específica de OpenSearch.
 Verifique la versión recomendada de OpenSearch en las notas de lanzamiento.
 
 P: ¿Es necesario recrear el índice?

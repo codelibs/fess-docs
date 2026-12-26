@@ -68,7 +68,7 @@ Pour vérifier l'enregistrement :
     setspn -L <utilisateur d'accès AD>
 
 .. note::
-   Après l'enregistrement du SPN, si vous avez exécuté la commande sur le serveur Fess, déconnectez-vous de Windows et reconnectez-vous.
+   Après l'enregistrement du SPN, si vous avez exécuté la commande sur le serveur |Fess|, déconnectez-vous de Windows et reconnectez-vous.
 
 Configuration de base
 =====================
@@ -321,7 +321,7 @@ Internet Explorer / Microsoft Edge
 1. Ouvrir les Options Internet
 2. Sélectionner l'onglet "Sécurité"
 3. Cliquer sur "Sites" pour la zone "Intranet local"
-4. Cliquer sur "Avancé" et ajouter l'URL de Fess
+4. Cliquer sur "Avancé" et ajouter l'URL de |Fess|
 5. Cliquer sur "Personnaliser le niveau" pour la zone "Intranet local"
 6. Sous "Authentification utilisateur" -> "Connexion", sélectionner "Connexion automatique uniquement dans la zone Intranet"
 7. Dans l'onglet "Avancé", cocher "Activer l'authentification Windows intégrée"
@@ -337,7 +337,7 @@ Mozilla Firefox
 
 1. Entrer ``about:config`` dans la barre d'adresse
 2. Rechercher ``network.negotiate-auth.trusted-uris``
-3. Définir l'URL ou le domaine du serveur Fess (ex : ``https://fess-server.example.local``)
+3. Définir l'URL ou le domaine du serveur |Fess| (ex : ``https://fess-server.example.local``)
 
 Exemples de configuration
 =========================
@@ -429,7 +429,7 @@ Problèmes courants et solutions
 La boîte de dialogue d'authentification apparaît
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- Vérifiez que le serveur Fess est ajouté à la zone Intranet local dans les paramètres du navigateur
+- Vérifiez que le serveur |Fess| est ajouté à la zone Intranet local dans les paramètres du navigateur
 - Vérifiez que "Activer l'authentification Windows intégrée" est activé
 - Vérifiez que le SPN est correctement enregistré (``setspn -L <nom d'utilisateur>``)
 

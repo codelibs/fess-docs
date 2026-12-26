@@ -402,7 +402,7 @@ Para desactivar el trabajo de miniaturas, configure lo siguiente:
 
     thumbnail.crawler.enabled=false
 
-3. Reinicie el servicio de Fess.
+3. Reinicie el servicio de |Fess|.
 
 Solución de Problemas
 =====================
@@ -438,7 +438,7 @@ Las Miniaturas No Se Generan
 Errores con Archivos GIF/TIFF
 -----------------------------
 
-Al usar ImageMagick 6, especifique el tipo MIME para habilitar las indicaciones de formato. Esto se hace automáticamente si Fess está configurado correctamente.
+Al usar ImageMagick 6, especifique el tipo MIME para habilitar las indicaciones de formato. Esto se hace automáticamente si |Fess| está configurado correctamente.
 
 Ejemplo de error::
 

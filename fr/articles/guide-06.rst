@@ -7,7 +7,7 @@ Introduction
 
 Les informations d'une équipe de développement sont réparties entre plusieurs outils : le code et les README dans Git, les documents de conception dans Confluence, les tickets dans Jira et les discussions dans Slack.
 Chercher successivement dans les quatre outils chaque fois que l'on veut savoir « où cette spécification a-t-elle été décidée ? » est fastidieux.
-Avec les plugins de magasin de données de Fess, vous pouvez rechercher les informations des quatre outils depuis une seule page de recherche.
+Avec les plugins de magasin de données de |Fess|, vous pouvez rechercher les informations des quatre outils depuis une seule page de recherche.
 
 Une configuration erronée conduit toutefois à des situations comme celles-ci :
 
@@ -19,7 +19,7 @@ Une configuration erronée conduit toutefois à des situations comme celles-ci :
 Pour chaque outil, cet article présente une configuration minimale qui fonctionne telle quelle, et explique comment chaque réglage évite les pièges ci-dessus.
 Les étapes communes à tous les magasins de données, comme l'installation des plugins, la saisie du nom du gestionnaire, des paramètres et du script, ou la création des tâches, sont regroupées dans :doc:`datastore-basics`.
 Lisez d'abord cet article avant de poursuivre.
-Les réglages de cet article correspondent à Fess 15.10 et à la version 15.10.0 de chaque plugin.
+Les réglages de cet article correspondent à |Fess| 15.10 et à la version 15.10.0 de chaque plugin.
 
 Ce que nous allons construire
 =============================
@@ -45,14 +45,14 @@ Ce que nous allons construire
      - ``SlackDataStore``
      - Le Bot User OAuth Token (``xoxb-``) d'une application Slack
 
-Si Fess tourne sous Docker, vous pouvez installer tous les plugins au démarrage en listant leurs noms et versions, séparés par des espaces, dans la variable d'environnement ``FESS_PLUGINS``.
+Si |Fess| tourne sous Docker, vous pouvez installer tous les plugins au démarrage en listant leurs noms et versions, séparés par des espaces, dans la variable d'environnement ``FESS_PLUGINS``.
 
 .. code-block:: yaml
 
     environment:
       - FESS_PLUGINS=fess-ds-git:15.10.0 fess-ds-atlassian:15.10.0 fess-ds-slack:15.10.0
 
-Si vous les installez depuis la console d'administration ou avec ``fess-setup``, redémarrez Fess après l'installation.
+Si vous les installez depuis la console d'administration ou avec ``fess-setup``, redémarrez |Fess| après l'installation.
 
 À décider d'abord : qui peut voir les résultats
 ===============================================
@@ -60,7 +60,7 @@ Si vous les installez depuis la console d'administration ou avec ``fess-setup``,
 Lorsque vous créez une nouvelle configuration de magasin de données, le champ « Autorisations » contient déjà ``{role}guest``.
 Si vous le laissez ainsi, les informations importées sont trouvées aussi par les utilisateurs non connectés.
 
-Les plugins Git, Confluence et Jira ne transposent pas dans Fess les droits d'accès de l'outil d'origine.
+Les plugins Git, Confluence et Jira ne transposent pas dans |Fess| les droits d'accès de l'outil d'origine.
 Tout ce que le compte d'exploration peut lire est importé, et devient visible pour quiconque possède un rôle ou un groupe inscrit dans le champ « Autorisations ».
 Vous définissez donc la portée en combinant les deux points suivants :
 
@@ -119,7 +119,7 @@ Exploration différentielle et expiration
 Lorsqu'une exploration réussit, ``fess-ds-git`` réécrit son ID de commit dans ``prev_commit_id`` du champ « Paramètres ».
 À partir de la deuxième exploration, il n'enregistre que les fichiers figurant dans le diff par rapport au commit précédent, et supprime les documents des fichiers supprimés ou renommés (la prise en compte des suppressions nécessite ``base_url``).
 
-Cette exploration différentielle s'accorde mal avec l'expiration des documents de Fess ; c'est pourquoi l'exemple ci-dessus précise ``time_to_live``.
+Cette exploration différentielle s'accorde mal avec l'expiration des documents de |Fess| ; c'est pourquoi l'exemple ci-dessus précise ``time_to_live``.
 Les documents d'un magasin de données reçoivent une date d'expiration lors de leur enregistrement.
 Par défaut, elle est déterminée par « Supprimer les anciens documents » dans [Système] > [Général] (3 jours par défaut), et les documents expirés sont supprimés par la tâche « Doc Purger », exécutée chaque minute.
 En exploration différentielle, les fichiers inchangés ne sont pas réenregistrés ; leur expiration n'est donc pas prolongée et ils disparaissent quelques jours après la première exploration.
@@ -289,9 +289,9 @@ Dans la deuxième configuration de magasin de données, supprimez ``{role}guest`
 - Avec cette configuration, l'avertissement ``default_permissions is not set and this crawl's DataConfig permission field is empty`` s'affiche au démarrage de l'exploration. Tant qu'aucun canal public n'est inclus, ce n'est pas un problème.
 - Les canaux dont les membres n'ont pas pu être récupérés, ou pour lesquels aucune adresse e-mail n'a pu être résolue (par exemple parce que ``users:read.email`` a été oublié), ne sont pas importés lors de cette exploration. Ils sont enregistrés dans [Informations système] > [URL d'échec] avec l'ID et le nom du canal.
 
-Lors de la recherche, le nom de l'utilisateur connecté à Fess est comparé à ces adresses e-mail.
-Le nom d'utilisateur Fess doit donc correspondre à l'adresse e-mail Slack.
-Slack traite les adresses e-mail en minuscules ; les noms d'utilisateur Fess doivent donc aussi être en minuscules.
+Lors de la recherche, le nom de l'utilisateur connecté à |Fess| est comparé à ces adresses e-mail.
+Le nom d'utilisateur |Fess| doit donc correspondre à l'adresse e-mail Slack.
+Slack traite les adresses e-mail en minuscules ; les noms d'utilisateur |Fess| doivent donc aussi être en minuscules.
 Les utilisateurs sans correspondance ne voient simplement pas les documents des canaux privés ; ils ne voient jamais les documents d'autres personnes.
 Pour savoir quelle valeur devient le nom d'utilisateur lors d'une connexion par SSO, consultez :doc:`guide-15`.
 
@@ -343,7 +343,7 @@ Pour la configuration de cet article, vérifiez en outre les points suivants :
 4. Déconnecté, recherchez un mot qui n'apparaît que dans un canal privé et vérifiez qu'aucun résultat ne s'affiche
 5. Connectez-vous en tant que membre de ce canal et vérifiez que le même mot est trouvé
 
-S'il n'est pas trouvé à l'étape 5, vérifiez que le nom d'utilisateur Fess correspond à l'adresse e-mail Slack, et que ``fess-crawler.log`` ne contient pas l'avertissement ``private channel(s) skipped``.
+S'il n'est pas trouvé à l'étape 5, vérifiez que le nom d'utilisateur |Fess| correspond à l'adresse e-mail Slack, et que ``fess-crawler.log`` ne contient pas l'avertissement ``private channel(s) skipped``.
 Si une configuration échoue dans son ensemble, par exemple à cause d'une erreur d'authentification, l'échec est enregistré par configuration dans [Informations système] > [URL d'échec].
 
 Résumé

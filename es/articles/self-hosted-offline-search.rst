@@ -6,11 +6,11 @@ Introducción
 ============
 
 Esta página está dirigida a lectores cuyos datos deben permanecer dentro de la organización, o que tienen que ejecutar un servidor de búsqueda en una red sin acceso a Internet.
-Muestra qué se ejecuta en sus propios servidores, qué necesita acceso a la red y cómo prepararlo de antemano con Fess, un servidor de búsqueda empresarial de código abierto bajo la Apache License 2.0.
+Muestra qué se ejecuta en sus propios servidores, qué necesita acceso a la red y cómo prepararlo de antemano con |Fess|, un servidor de búsqueda empresarial de código abierto bajo la Apache License 2.0.
 
-El contenido se basa en Fess 15.10 y Docker.
+El contenido se basa en |Fess| 15.10 y Docker.
 Ejecutamos los pasos con los contenedores en una red de Docker marcada como ``internal``, que no tiene ruta hacia el exterior.
-En esa red, Fess y OpenSearch arrancaron con volúmenes vacíos, Fess rastreó archivos de un directorio montado, la búsqueda funcionó y el modo de búsqueda con IA respondió a una pregunta con un Ollama local.
+En esa red, |Fess| y OpenSearch arrancaron con volúmenes vacíos, |Fess| rastreó archivos de un directorio montado, la búsqueda funcionó y el modo de búsqueda con IA respondió a una pregunta con un Ollama local.
 
 Esta página describe cómo se comporta el software. No es una evaluación de seguridad y no ofrece ninguna garantía sobre el cumplimiento de leyes o normas.
 
@@ -23,7 +23,7 @@ Qué se ejecuta en sus servidores
 
    * - Componente
      - Función
-   * - Fess
+   * - |Fess|
      - La página de búsqueda, la consola de administración, la API y el rastreador
    * - OpenSearch
      - Almacena el índice, la configuración, los usuarios y los registros
@@ -54,7 +54,7 @@ Qué necesita acceso a la red
      - No se pueden descargar
      - Guárdelas con ``docker save`` y cárguelas con ``docker load``
    * - Plugins indicados en ``FESS_PLUGINS``
-     - La descarga se intenta cada vez que arranca el contenedor. Falla con una línea ``ERROR`` en el registro, y Fess arranca **sin** el plugin
+     - La descarga se intenta cada vez que arranca el contenedor. Falla con una línea ``ERROR`` en el registro, y |Fess| arranca **sin** el plugin
      - Cree una imagen que contenga los plugins y deje ``FESS_PLUGINS`` sin definir
    * - Modelos para Ollama
      - ``ollama pull`` falla
@@ -75,7 +75,7 @@ Qué necesita acceso a la red
      - Apuntan a ``fess.codelibs.org``
      - Conserve una copia de la documentación que necesite
 
-Los plugins para scripts Groovy, almacenamiento S3 y GCS e inicio de sesión único ya están en la imagen de Fess.
+Los plugins para scripts Groovy, almacenamiento S3 y GCS e inicio de sesión único ya están en la imagen de |Fess|.
 Los demás plugins, incluidos los de almacén de datos y los de LLM, no lo están.
 
 En nuestra prueba, el HTML, el JavaScript y el CSS de la página de búsqueda, la página de chat y la página de inicio de sesión no cargaron archivos de otros servidores.
@@ -188,16 +188,16 @@ Puertos y autenticación
 
 Compruebe estos puntos antes de que otras personas puedan acceder al servidor.
 
-- El **puerto 8080** (Fess) se publica en todas las interfaces del host. La configuración de Compose sirve HTTP sin cifrar
+- El **puerto 8080** (|Fess|) se publica en todas las interfaces del host. La configuración de Compose sirve HTTP sin cifrar
 - El **puerto 9200** (OpenSearch) lo publican en todas las interfaces los archivos de Compose de la etiqueta ``v15.10.0``, y el plugin de seguridad de OpenSearch está deshabilitado en ellos. Cualquiera que pueda acceder al puerto puede leer, modificar y eliminar los datos sin iniciar sesión. Los archivos de la rama ``main`` de docker-fess lo vinculan a ``127.0.0.1``
 - **La búsqueda no requiere inicio de sesión** de forma predeterminada. Una configuración de rastreo nueva tiene ``{role}guest`` en **Permisos**, así que cualquiera que pueda acceder al puerto 8080 puede encontrar lo que rastrea. Active **Requiere inicio de sesión** en **Sistema** → **General** o cambie los permisos. Con **Requiere inicio de sesión** activado, los usuarios corrientes con sesión iniciada no tienen el rol ``guest``, así que asigne a los documentos roles que esos usuarios tengan (:doc:`guide-05`)
-- **El administrador** empieza como ``admin`` con la contraseña ``admin``. En el primer inicio de sesión, Fess le pide que establezca una nueva
+- **El administrador** empieza como ``admin`` con la contraseña ``admin``. En el primer inicio de sesión, |Fess| le pide que establezca una nueva
 - **La clave de cifrado** que cifra las contraseñas almacenadas tiene un valor predeterminado público. Establezca la suya antes de registrar credenciales (`Seguridad <https://fess.codelibs.org/es/stable/install/security.html>`__). Con Docker, añada ``FESS_CONFIG_APP_CIPHER_KEY`` (16, 24 o 32 caracteres) en ``environment`` de ``fess01`` y conserve el mismo valor a partir de entonces: las contraseñas almacenadas no se pueden descifrar con otra clave
 - **Ollama** no tiene autenticación en esta configuración. La superposición anterior no publica ningún puerto para él. El archivo ``compose-ollama.yaml`` de docker-fess publica el puerto 11434 en todas las interfaces
 
 .. warning::
 
-   La configuración guardada en **Sistema** → **General**, incluido **Requiere inicio de sesión**, se pierde al volver a crear el contenedor de Fess, por ejemplo después de cambiar un archivo de Compose.
+   La configuración guardada en **Sistema** → **General**, incluido **Requiere inicio de sesión**, se pierde al volver a crear el contenedor de |Fess|, por ejemplo después de cambiar un archivo de Compose.
    Descargue antes ``system.properties`` desde **Información del sistema** → **Copia de seguridad**, súbalo después y, a continuación, haga clic en **Actualizar** en **Sistema** → **General** para guardarlo (:doc:`guide-15`).
    Para conservar solo **Requiere inicio de sesión**, puede en su lugar añadir ``FESS_SYSTEM_LOGIN_REQUIRED=true`` en ``environment`` de ``fess01``.
    Los datos almacenados en OpenSearch, como las configuraciones de rastreo y la contraseña del administrador, se conservan en su volumen.
@@ -205,7 +205,7 @@ Compruebe estos puntos antes de que otras personas puedan acceder al servidor.
 Más información
 ===============
 
-- Qué puede rastrear Fess: :doc:`connectors`
+- Qué puede rastrear |Fess|: :doc:`connectors`
 - Implantar la búsqueda de texto completo para servidores de archivos: :doc:`file-server-search`
 - Modo de búsqueda con IA: :doc:`guide-19`
-- Operar Fess: :doc:`guide-10`
+- Operar |Fess|: :doc:`guide-10`

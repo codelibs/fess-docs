@@ -18,8 +18,8 @@ Unterstützte Versionen
 
 Dieses Upgrade-Verfahren unterstützt Upgrades zwischen folgenden Versionen:
 
-- Fess 14.x → Fess 15.7
-- Fess 15.x → Fess 15.7
+- |Fess| 14.x → |Fess| 15.7
+- |Fess| 15.x → |Fess| 15.7
 
 .. note::
 
@@ -161,7 +161,7 @@ Stoppen Sie die Container und erstellen Sie dann ein Backup der Volumes::
 Schritt 2: Stopp der aktuellen Version
 =======================================
 
-Stoppen Sie Fess und OpenSearch.
+Stoppen Sie |Fess| und OpenSearch.
 
 TAR.GZ/ZIP-Version::
 
@@ -253,7 +253,7 @@ Bei Upgrade von OpenSearch befolgen Sie bitte folgende Schritte.
    .. note::
 
       Die Versionen dieser Plugins müssen mit der verwendeten OpenSearch-Version übereinstimmen.
-      Fess 15.7 ist kompatibel mit OpenSearch 3.7.0. Bei Versionsabweichungen schlägt die Plugin-Installation fehl.
+      |Fess| 15.7 ist kompatibel mit OpenSearch 3.7.0. Bei Versionsabweichungen schlägt die Plugin-Installation fehl.
 
 3. OpenSearch starten::
 
@@ -355,7 +355,7 @@ Oder Wiederherstellung des Verzeichnisses aus dem Backup::
 .. note::
 
    Die über die Verwaltungsseite heruntergeladenen Konfigurationsdaten (``*.bulk``-Dateien) können nach dem Start von
-   Fess über die Upload-Funktion auf der Seite „Systeminformationen" → „Sicherung" erneut importiert und
+   |Fess| über die Upload-Funktion auf der Seite „Systeminformationen" → „Sicherung" erneut importiert und
    wiederhergestellt werden.
 
 Schritt 4: Start und Überprüfung des Dienstes
@@ -374,7 +374,7 @@ Häufig gestellte Fragen
 F: Ist ein Upgrade ohne Ausfallzeit möglich?
 ---------------------------------------------
 
-A: Ein Upgrade von Fess erfordert einen Dienststopp. Um die Ausfallzeit zu minimieren, sollten Sie Folgendes in Betracht ziehen:
+A: Ein Upgrade von |Fess| erfordert einen Dienststopp. Um die Ausfallzeit zu minimieren, sollten Sie Folgendes in Betracht ziehen:
 
 - Überprüfung der Vorgehensweise in der Testumgebung im Voraus
 - Backup im Voraus erstellen
@@ -383,9 +383,9 @@ A: Ein Upgrade von Fess erfordert einen Dienststopp. Um die Ausfallzeit zu minim
 F: Muss auch OpenSearch aktualisiert werden?
 ---------------------------------------------
 
-A: Je nach Fess-Version ist eine bestimmte Version von OpenSearch erforderlich.
-Fess 15.7 ist kompatibel mit OpenSearch 3.7.0.
-Da Fess-spezifische OpenSearch-Plugins wie ``opensearch-analysis-fess`` exakt mit der OpenSearch-Version
+A: Je nach |Fess|-Version ist eine bestimmte Version von OpenSearch erforderlich.
+|Fess| 15.7 ist kompatibel mit OpenSearch 3.7.0.
+Da |Fess|-spezifische OpenSearch-Plugins wie ``opensearch-analysis-fess`` exakt mit der OpenSearch-Version
 übereinstimmen müssen, aktualisieren Sie beim Upgrade von OpenSearch die Plugins auf die entsprechende
 Version (3.7.0).
 

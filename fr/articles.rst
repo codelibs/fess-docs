@@ -79,7 +79,7 @@ Articles en japonais
 .. note::
 
    Tous les articles de cette section sont rédigés en japonais ; seuls leurs titres sont traduits ici.
-   Beaucoup d'entre eux ont été écrits pour des versions antérieures de Fess.
+   Beaucoup d'entre eux ont été écrits pour des versions antérieures de |Fess|.
 
 Série MyNavi (en japonais)
 --------------------------

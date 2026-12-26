@@ -54,7 +54,7 @@ Cada archivo de superposición añade un plugin ``fess-llm-*`` a ``fess01`` y es
 Amazon Bedrock y Anthropic Claude no tienen archivo de superposición. Consulte :doc:`llm-bedrock` o :doc:`llm-claude`.
 
 Todos los archivos de superposición establecen además ``-Dfess.config.rag.chat.enabled=true`` en ``FESS_JAVA_OPTS``.
-En OpenAI y Gemini, la clave de API se pasa como variable de entorno ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` o ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` (Fess 15.10 o posterior), de modo que la clave no aparece en la lista de procesos.
+En OpenAI y Gemini, la clave de API se pasa como variable de entorno ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` o ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` (|Fess| 15.10 o posterior), de modo que la clave no aparece en la lista de procesos.
 En Ollama, el archivo establece ``-Dfess.config.rag.llm.ollama.api.url=http://ollama01:11434``, porque ``localhost`` dentro del contenedor ``fess01`` es el propio contenedor.
 
 De dónde procede el plugin

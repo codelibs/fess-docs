@@ -293,7 +293,7 @@ Durch Übergabe von ``executor`` an die ``execute()``-Methode des Jobs wird die 
 .. note::
    Ein geplantes Aufgaben-Skript wird als vollständiges Skript in einem einzigen Durchlauf ausgewertet.
    Die Skript-Engine versucht zunächst, es als Ausdruck zu kompilieren, und interpretiert es nur bei einem Fehlschlag als Block von Anweisungen neu. Daher können mehrzeilige Anweisungen, ``let`` / ``const``-Deklarationen, Kontrollstrukturen und eine ``return``-Anweisung auf oberster Ebene verwendet werden (Details siehe „Wie Skripte ausgewertet werden" oben).
-   Die nachfolgenden Beispiele unter „Java-Klassen verwenden", „Zugriff auf Fess-Komponenten", „Fehlerbehandlung" und „Debugging und Protokollausgabe" setzen ebenfalls diesen vollständigen Skript-Kontext voraus.
+   Die nachfolgenden Beispiele unter „Java-Klassen verwenden", „Zugriff auf |Fess|-Komponenten", „Fehlerbehandlung" und „Debugging und Protokollausgabe" setzen ebenfalls diesen vollständigen Skript-Kontext voraus.
 
 Crawl-Aufgabe ausführen
 -------------------------
@@ -335,7 +335,7 @@ Java-Klassen verwenden
 ========================
 
 Innerhalb von JavaScript-Skripten können Sie dank der Java-Interoperabilität von Sai
-(Nashorn) Java-Standardbibliotheken und Fess-Klassen direkt verwenden. JavaScript kennt
+(Nashorn) Java-Standardbibliotheken und |Fess|-Klassen direkt verwenden. JavaScript kennt
 keine ``import``-Anweisung, daher werden Klassen stets mit ihrem vollständig
 qualifizierten Namen (FQCN) geschrieben.
 
@@ -377,10 +377,10 @@ HTTP-Kommunikation
    Der Zugriff auf externe Ressourcen beeinträchtigt die Leistung,
    halten Sie ihn daher auf ein Minimum.
 
-Zugriff auf Fess-Komponenten
-==============================
+Zugriff auf |Fess|-Komponenten
+================================
 
-Sie können mit ``container`` auf Fess-Komponenten zugreifen.
+Sie können mit ``container`` auf |Fess|-Komponenten zugreifen.
 
 System-Helfer
 ---------------

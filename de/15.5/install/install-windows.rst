@@ -128,11 +128,11 @@ Konfiguration von OpenSearch
        network.host: 0.0.0.0
        discovery.type: single-node
 
-Schritt 2: Installation von Fess
-=================================
+Schritt 2: Installation von |Fess|
+===================================
 
-Download von Fess
------------------
+Download von |Fess|
+-------------------
 
 1. Laden Sie das ZIP-Paket für Windows von der `Download-Site <https://fess.codelibs.org/de/downloads.html>`__ herunter.
 
@@ -146,8 +146,8 @@ Download von Fess
 
       Es wird empfohlen, ein Verzeichnis ohne japanische Zeichen oder Leerzeichen im Pfad zu wählen.
 
-Konfiguration von Fess
------------------------
+Konfiguration von |Fess|
+-------------------------
 
 Öffnen Sie ``bin\fess.in.bat`` mit einem Texteditor und fügen Sie folgende Einstellungen hinzu oder ändern Sie sie.
 
@@ -195,11 +195,11 @@ Beispiel mit NSSM
 
        C:\> nssm install OpenSearch C:\opensearch-3.5.0\bin\opensearch.bat
 
-3. Registrieren Sie Fess als Dienst::
+3. Registrieren Sie |Fess| als Dienst::
 
        C:\> nssm install Fess C:\fess-15.5.0\bin\fess.bat
 
-4. Konfigurieren Sie Dienstabhängigkeiten (Fess hängt von OpenSearch ab)::
+4. Konfigurieren Sie Dienstabhängigkeiten (|Fess| hängt von OpenSearch ab)::
 
        C:\> sc config Fess depend= OpenSearch
 
@@ -220,7 +220,7 @@ Firewall-Konfiguration
    - Regeltyp: Port
    - Protokoll und Ports: TCP, 8080
    - Aktion: Verbindung zulassen
-   - Name: Fess Web Interface
+   - Name: |Fess| Web Interface
 
 Oder führen Sie in PowerShell aus::
 

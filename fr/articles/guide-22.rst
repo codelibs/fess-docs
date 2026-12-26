@@ -5,7 +5,7 @@ Les journaux de recherche dans OpenSearch Dashboards
 Introduction
 ============
 
-Dans Fess 15.10, [Informations système] > [Journal de recherche] de l'interface d'administration affiche le taux de zéro résultat, le taux de clics, la répartition des positions de clic, les temps de réponse, le nombre de recherches par jour de la semaine et par heure, ainsi que le nombre de recherches par rôle et par groupe.
+Dans |Fess| 15.10, [Informations système] > [Journal de recherche] de l'interface d'administration affiche le taux de zéro résultat, le taux de clics, la répartition des positions de clic, les temps de réponse, le nombre de recherches par jour de la semaine et par heure, ainsi que le nombre de recherches par rôle et par groupe.
 Chaque tableau peut être téléchargé au format CSV.
 La démarche consistant à repérer les termes de recherche problématiques puis à les corriger avec des synonymes ou des correspondances de clé est décrite dans :doc:`guide-08`.
 
@@ -17,17 +17,17 @@ En revanche, cet écran ne permet pas les agrégations suivantes :
 - Un tableau de bord réunissant des graphiques selon les axes de votre choix
 
 Les journaux de recherche et de clics sont stockés dans des index OpenSearch ; vous pouvez donc les agréger directement dans OpenSearch Dashboards.
-Cet article démarre OpenSearch Dashboards avec les fichiers Compose de docker-fess, importe le tableau de bord fourni avec Fess, examine les champs des journaux, puis construit les quatre agrégations ci-dessus.
+Cet article démarre OpenSearch Dashboards avec les fichiers Compose de docker-fess, importe le tableau de bord fourni avec |Fess|, examine les champs des journaux, puis construit les quatre agrégations ci-dessus.
 
 Avant de commencer : restreindre l'accès
 ========================================
 
 Dans docker-fess, OpenSearch Dashboards fonctionne sans le plugin de sécurité, tout comme OpenSearch lui-même.
 Toute personne qui peut atteindre le port 5601 peut lire, sans se connecter, tous les champs des journaux de recherche (identifiants d'utilisateur, adresses IP, etc.).
-De plus, depuis Dev Tools, elle peut modifier ou supprimer n'importe quel index, y compris les index de Fess contenant les utilisateurs et les paramètres.
+De plus, depuis Dev Tools, elle peut modifier ou supprimer n'importe quel index, y compris les index de |Fess| contenant les utilisateurs et les paramètres.
 
 Rendez donc le port 5601 (et le 9200) accessible uniquement depuis les postes des administrateurs.
-Si vous souhaitez montrer les statistiques des journaux de recherche à des personnes qui ne sont pas administrateurs, ne publiez pas OpenSearch Dashboards : créez plutôt, dans Fess, un rôle nommé ``admin-searchlog-view`` sous [Utilisateur] > [Rôle] et attribuez-le à ces personnes.
+Si vous souhaitez montrer les statistiques des journaux de recherche à des personnes qui ne sont pas administrateurs, ne publiez pas OpenSearch Dashboards : créez plutôt, dans |Fess|, un rôle nommé ``admin-searchlog-view`` sous [Utilisateur] > [Rôle] et attribuez-le à ces personnes.
 Ce rôle permet de consulter [Informations système] > [Journal de recherche], mais pas de supprimer les journaux.
 
 Démarrer OpenSearch Dashboards
@@ -60,7 +60,7 @@ Les objets enregistrés, comme les tableaux de bord, sont stockés dans l'index 
 Importer le tableau de bord fourni
 ==================================
 
-Fess est livré avec une définition de tableau de bord pour les journaux de recherche, ``fess_log.ndjson``.
+|Fess| est livré avec une définition de tableau de bord pour les journaux de recherche, ``fess_log.ndjson``.
 Avec Docker, copiez-la depuis le conteneur.
 Dans la version ZIP, elle se trouve dans ``extension/kibana/fess_log.ndjson`` du répertoire décompressé.
 
@@ -109,11 +109,11 @@ Si des champs apparaissent par la suite (par exemple lorsque la première recher
 Gestion de l'heure
 ------------------
 
-Fess enregistre les dates et heures en UTC.
+|Fess| enregistre les dates et heures en UTC.
 Par défaut, OpenSearch Dashboards les affiche dans le fuseau horaire du navigateur et découpe aussi les journées selon celui-ci.
 Pour les afficher dans un autre fuseau horaire, remplacez ``dateFormat:tz`` dans [Dashboards Management] > [Advanced settings] par votre fuseau horaire, par exemple ``Asia/Tokyo``.
 
-L'écran [Journal de recherche] de Fess découpe les journées selon le fuseau horaire du serveur.
+L'écran [Journal de recherche] de |Fess| découpe les journées selon le fuseau horaire du serveur.
 Les conteneurs docker-fess sont en UTC par défaut ; si vous comparez les chiffres quotidiens des deux côtés, ils peuvent donc différer en raison du décalage des limites de journée.
 
 Champs des journaux
@@ -161,7 +161,7 @@ Les champs les plus utilisés pour les agrégations sont les suivants.
      - La valeur du cookie qui identifie l'utilisateur, l'adresse IP, le navigateur, la page de provenance et l'hôte virtuel
 
 Le journal de clics (``fess_log.click_log``) est enregistré lorsqu'un lien des résultats de recherche est ouvert via ``/go/``.
-Toutefois, il n'est pas enregistré pour les requêtes dont le navigateur n'a pas de session Fess (n'envoie pas de cookie de session valide).
+Toutefois, il n'est pas enregistré pour les requêtes dont le navigateur n'a pas de session |Fess| (n'envoie pas de cookie de session valide).
 
 .. list-table::
    :header-rows: 1
@@ -338,7 +338,7 @@ Dépannage
    * - Les nombres sont plus élevés que dans l'écran [Journal de recherche]
      - ``fess_log*`` compte-t-il aussi les journaux de clics ou de chat ? Le filtre sur le type d'accès et le fuseau horaire des limites de journée sont-ils identiques ?
    * - Le nombre de clics est faible
-     - Les liens ne passent pas par ``/go/``, « Journal de recherche » est désactivé dans [Général], ou le navigateur ouvre ``/go/`` sans session Fess. Vérifiez aussi les prérequis de :doc:`guide-08`
+     - Les liens ne passent pas par ``/go/``, « Journal de recherche » est désactivé dans [Général], ou le navigateur ouvre ``/go/`` sans session |Fess|. Vérifiez aussi les prérequis de :doc:`guide-08`
 
 Pour aller plus loin
 ====================

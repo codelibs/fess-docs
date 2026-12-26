@@ -22,15 +22,15 @@
 
    * - 服务
      - 端口号
-   * - Fess Web 应用程序
+   * - |Fess| Web 应用程序
      - 8080
    * - OpenSearch (HTTP)
      - 9201
    * - OpenSearch (Transport)
      - 9301
 
-Fess Web 应用程序端口变更
---------------------------------------
+|Fess| Web 应用程序端口变更
+----------------------------------------
 
 Linux 环境配置
 ~~~~~~~~~~~~~~~~~
@@ -157,7 +157,7 @@ Windows 环境:
 
 爬虫的代理设置不支持 nonProxyHosts。
 要从代理中排除特定主机,请使用环境变量 ``FESS_NON_PROXY_HOSTS``。
-此设置会被转换为 Java 系统属性 ``http.nonProxyHosts``，并应用于 Fess 的所有 HTTP 通信。
+此设置会被转换为 Java 系统属性 ``http.nonProxyHosts``，并应用于 |Fess| 的所有 HTTP 通信。
 
 ::
 
@@ -180,7 +180,7 @@ Windows 环境:
    密码将以未加密形式保存。请设置适当的文件权限。
 
 .. note::
-   如需在整个 Fess 应用程序（包括 SSO、LLM 集成等）中使用代理，请使用环境变量 ``FESS_PROXY_HOST`` 和 ``FESS_PROXY_PORT``。详情请参阅下文的"通过环境变量配置代理"。
+   如需在整个 |Fess| 应用程序（包括 SSO、LLM 集成等）中使用代理，请使用环境变量 ``FESS_PROXY_HOST`` 和 ``FESS_PROXY_PORT``。详情请参阅下文的"通过环境变量配置代理"。
 
 通过环境变量配置代理
 ~~~~~~~~~~~~~~~~~~~~
@@ -198,7 +198,7 @@ Windows 环境:
 
 .. note::
    ``fess_config.properties`` 中的 ``http.proxy.*`` 设置用作爬虫的默认代理。
-   如需在包括 SSO 认证和 LLM 集成在内的整个 Fess 应用程序中使用代理，请配置上述环境变量。
+   如需在包括 SSO 认证和 LLM 集成在内的整个 |Fess| 应用程序中使用代理，请配置上述环境变量。
 
 HTTP 通信配置
 ============

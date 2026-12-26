@@ -492,7 +492,7 @@ Permissions and Access Control
 Reflecting Dropbox Sharing Permissions
 ---------------------------------------
 
-Dropbox sharing settings can be reflected in Fess permissions:
+Dropbox sharing settings can be reflected in |Fess| permissions:
 
 Parameters:
 

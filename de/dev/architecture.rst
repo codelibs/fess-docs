@@ -252,7 +252,7 @@ Implementiert Datensammlungsfunktionen.
 crawler-Paket (fess main)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Crawler-Integration in der Fess-Hauptanwendung.
+Crawler-Integration in der |Fess|-Hauptanwendung.
 
 **Hauptklassen:**
 

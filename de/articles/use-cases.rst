@@ -1,17 +1,17 @@
-=============================================
-Anwendungsfälle und Einsatzszenarien für Fess
-=============================================
+===============================================
+Anwendungsfälle und Einsatzszenarien für |Fess|
+===============================================
 
 Einleitung
 ==========
 
-Diese Seite stellt typische Einsatzsituationen von Fess vor, gegliedert nach Branche, nach Größe und nach technischem Ziel.
-Zu jedem Szenario werden das zu lösende Problem, die verwendeten Fess-Funktionen und Plugins sowie die Artikel genannt, die die Schritte erklären.
+Diese Seite stellt typische Einsatzsituationen von |Fess| vor, gegliedert nach Branche, nach Größe und nach technischem Ziel.
+Zu jedem Szenario werden das zu lösende Problem, die verwendeten |Fess|-Funktionen und Plugins sowie die Artikel genannt, die die Schritte erklären.
 Die eigentlichen Konfigurationsschritte stehen in den jeweiligen Artikeln; wählen Sie also das Szenario, das Ihrer Situation am nächsten kommt, und lesen Sie die dort genannten Artikel.
 
-Die Namen von Funktionen und Plugins in diesem Artikel entsprechen Fess 15.10.
+Die Namen von Funktionen und Plugins in diesem Artikel entsprechen |Fess| 15.10.
 In 15.10 werden der Import aus Datenbanken und SaaS-Diensten, SSO sowie das Crawlen von S3 und GCS durch Plugins bereitgestellt.
-Verwenden Sie für Plugins dieselbe Version 15.10.x wie für Fess und starten Sie Fess nach der Installation neu.
+Verwenden Sie für Plugins dieselbe Version 15.10.x wie für |Fess| und starten Sie |Fess| nach der Installation neu.
 Wie Sie Plugins installieren, lesen Sie unter `Plugins <https://fess.codelibs.org/de/stable/admin/plugin-guide.html>`__.
 
 .. note::
@@ -55,7 +55,7 @@ Funktionen nach Ziel finden
    * - Mit der unternehmensweiten Anmeldung suchen lassen
      - ``fess-sso-entraid``, ``fess-sso-oidc``, ``fess-sso-saml``, ``fess-sso-spnego``
      - :doc:`guide-15`
-   * - Eine Fess-Instanz für mehrere Organisationen nutzen
+   * - Eine |Fess|-Instanz für mehrere Organisationen nutzen
      - Virtuelle Hosts, Rollen, Labels
      - :doc:`guide-13`
    * - Begriffe ohne Treffer und das Suchverhalten untersuchen und verbessern
@@ -65,7 +65,7 @@ Funktionen nach Ziel finden
      - Semantische Suche, KI-Suchmodus, ``fess-webapp-mcp``
      - :doc:`guide-18`, :doc:`guide-19`, :doc:`guide-20`
    * - Auf mehr Dokumente und Nutzer vorbereiten
-     - OpenSearch auslagern und clustern, mehrere Fess-Server betreiben
+     - OpenSearch auslagern und clustern, mehrere |Fess|-Server betreiben
      - :doc:`guide-14`
    * - Stabil im Produktivbetrieb laufen
      - ``/api/v2/health``, Sicherung, Protokolle
@@ -85,7 +85,7 @@ Fertigung: Verstreute technische Dokumente finden
 - Legen Sie Labels mit Anzeigenamen wie „Konstruktion“ und „Qualität“ an, ordnen Sie die Dokumente über die erfassten Pfade zu und ermöglichen Sie so das Eingrenzen auf der Suchseite
 - Eingescannte Papierunterlagen werden im Text durchsuchbar, wenn Sie OCR aktivieren. OCR ist standardmäßig deaktiviert und erfordert ``tesseract`` auf dem Host, auf dem der Crawler läuft (`OCR-Konfiguration <https://fess.codelibs.org/de/stable/config/crawler-ocr.html>`__)
 
-Dateien in Formaten, aus denen Fess keinen Text extrahieren kann, werden nur über Dateinamen oder Pfad gefunden.
+Dateien in Formaten, aus denen |Fess| keinen Text extrahieren kann, werden nur über Dateinamen oder Pfad gefunden.
 Welche Formate unterstützt werden, sehen Sie unter `Unterstützte Dateien <../supported-files.html>`__.
 
 **Zu lesende Artikel**: Bauen Sie die Konfiguration mit :doc:`guide-04` auf, prüfen Sie die Voraussetzungen für ACLs in :doc:`file-server-search` und richten Sie die abteilungsabhängige Anzeige mit :doc:`guide-05` ein.
@@ -142,7 +142,7 @@ Die empfohlenen Serveranforderungen für den Produktivbetrieb (4 oder mehr CPU-K
 Mit einem Server beginnen
 -------------------------
 
-Für die Einführung in einer Abteilung oder einen Testbetrieb lassen Sie Fess und OpenSearch auf einem einzigen Server laufen.
+Für die Einführung in einer Abteilung oder einen Testbetrieb lassen Sie |Fess| und OpenSearch auf einem einzigen Server laufen.
 Mit Docker Compose starten Sie mit den zwei Dateien ``compose.yaml`` und ``compose-opensearch3.yaml``.
 Die Schritte stehen in :doc:`guide-02`.
 
@@ -154,15 +154,15 @@ Auch bei einem einzelnen Server sollten Sie die folgenden zwei Punkte von Anfang
 Wenn weitere Abteilungen hinzukommen
 ------------------------------------
 
-Wenn Suche oder Crawling langsam werden, klären Sie zuerst, ob die Ursache bei Fess selbst, beim Crawler oder bei OpenSearch liegt.
+Wenn Suche oder Crawling langsam werden, klären Sie zuerst, ob die Ursache bei |Fess| selbst, beim Crawler oder bei OpenSearch liegt.
 In den meisten Fällen erweitern Sie in der folgenden Reihenfolge.
 
-1. Auf dem einzelnen Server die Heap-Größen von Fess, Crawler und OpenSearch sowie die Parallelität des Crawlings anpassen
+1. Auf dem einzelnen Server die Heap-Größen von |Fess|, Crawler und OpenSearch sowie die Parallelität des Crawlings anpassen
 2. OpenSearch auf einen eigenen Server auslagern
 3. OpenSearch zu einem Cluster aus drei Knoten ausbauen
-4. Mehrere Fess-Server betreiben und die Anfragen per Load Balancer verteilen
+4. Mehrere |Fess|-Server betreiben und die Anfragen per Load Balancer verteilen
 
-Bei mehreren Fess-Servern halten Sie die Einstellungen unter [Allgemein], ``app.cipher.key`` in ``fess_config.properties`` und die installierten Plugins auf allen Servern identisch.
+Bei mehreren |Fess|-Servern halten Sie die Einstellungen unter [Allgemein], ``app.cipher.key`` in ``fess_config.properties`` und die installierten Plugins auf allen Servern identisch.
 Anmeldesitzungen werden standardmäßig im Arbeitsspeicher des jeweiligen Servers gehalten. Wenn Sie Seiten verteilen, auf denen Nutzer angemeldet arbeiten, aktivieren Sie daher Sticky Sessions am Load Balancer.
 Sie können auch auf allen Servern die Umgebungsvariable ``FESS_SESSION_STORE=opensearch`` setzen und die Sitzungen in OpenSearch teilen (experimentell; `HTTP-Sitzungen zwischen Knoten teilen <https://fess.codelibs.org/de/stable/config/session-store.html>`__).
 
@@ -173,9 +173,9 @@ Unternehmensweit einsetzen
 
 Im unternehmensweiten Maßstab sollten Sie zusätzlich zur obigen Konfiguration Folgendes berücksichtigen.
 
-- Legen Sie einen Fess-Server für das Crawling fest (``scheduler.target.name`` und „Ziel“ des Jobs). So belastet das Crawling nicht die Server, die Suchanfragen beantworten
+- Legen Sie einen |Fess|-Server für das Crawling fest (``scheduler.target.name`` und „Ziel“ des Jobs). So belastet das Crawling nicht die Server, die Suchanfragen beantworten
 - Verwenden Sie ``/api/v2/health`` für den Load Balancer und das Monitoring. Der Endpunkt liefert 503, wenn der OpenSearch-Cluster ``RED`` ist oder nicht erreichbar ist
-- Um Suchseite oder Suchziele je Organisation zu trennen, verwenden Sie virtuelle Hosts oder getrennte Fess-Instanzen (:doc:`guide-13`)
+- Um Suchseite oder Suchziele je Organisation zu trennen, verwenden Sie virtuelle Hosts oder getrennte |Fess|-Instanzen (:doc:`guide-13`)
 - Prüfen Sie im Suchprotokoll regelmäßig Begriffe ohne Treffer und Begriffe, deren Ergebnisse nicht angeklickt werden (:doc:`guide-08`)
 
 Für den Betrieb auf Kubernetes können Sie das von CodeLibs veröffentlichte `Helm-Chart <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__ verwenden.
@@ -217,7 +217,7 @@ Wenn Sie Bereiche erfassen, die nur ein eingeschränkter Personenkreis lesen dar
 Dateiserver einheitlich durchsuchen
 -----------------------------------
 
-Das Datei-Crawling in Fess 15.10 unterstützt die folgenden Protokolle.
+Das Datei-Crawling in |Fess| 15.10 unterstützt die folgenden Protokolle.
 
 .. list-table::
    :header-rows: 1
@@ -230,7 +230,7 @@ Das Datei-Crawling in Fess 15.10 unterstützt die folgenden Protokolle.
    * - ``smb1://``
      - Ältere Server, die nur SMB1 unterstützen
    * - ``file:``
-     - Verzeichnisse, die vom Fess-Server aus sichtbar sind. NFS-Freigaben binden Sie zuerst im Betriebssystem ein und geben sie dann in diesem Format an
+     - Verzeichnisse, die vom |Fess|-Server aus sichtbar sind. NFS-Freigaben binden Sie zuerst im Betriebssystem ein und geben sie dann in diesem Format an
    * - ``ftp://``
      - FTP-Server
    * - ``s3://`` / ``gcs://``
@@ -245,9 +245,9 @@ Suche innerhalb einer Website
 
 Es gibt drei Wege, eine öffentliche Website mit einer Suche auszustatten, und sie lassen sich kombinieren.
 
-- Ein Suchformular platzieren, das auf die Suchseite von Fess weiterleitet. Auf der Fess-Seite ist keine zusätzliche Konfiguration nötig
-- Mit Fess Site Search (FSS) die Suchergebnisse innerhalb einer bestehenden Seite anzeigen. FSS ruft ``/api/v1`` auf und benötigt daher in 15.10 das Plugin ``fess-webapp-v1-api``. Das JavaScript von FSS wird nicht von Fess ausgeliefert; erzeugen Sie es mit dem FSS JS Generator und legen Sie es auf Ihrer eigenen Website ab
-- Die Suchseite von Fess per Theme an das Erscheinungsbild der bestehenden Website anpassen
+- Ein Suchformular platzieren, das auf die Suchseite von |Fess| weiterleitet. Auf der |Fess|-Seite ist keine zusätzliche Konfiguration nötig
+- Mit Fess Site Search (FSS) die Suchergebnisse innerhalb einer bestehenden Seite anzeigen. FSS ruft ``/api/v1`` auf und benötigt daher in 15.10 das Plugin ``fess-webapp-v1-api``. Das JavaScript von FSS wird nicht von |Fess| ausgeliefert; erzeugen Sie es mit dem FSS JS Generator und legen Sie es auf Ihrer eigenen Website ab
+- Die Suchseite von |Fess| per Theme an das Erscheinungsbild der bestehenden Website anpassen
 
 Die Schritte stehen in :doc:`guide-03`.
 Für eine eigene Suchseite verwenden Sie ``/api/v2/search`` (:doc:`guide-11`).
@@ -267,7 +267,7 @@ Mit generativer KI kombinieren
 
 - Dokumente mit ähnlicher Bedeutung finden, auch wenn die Stichwörter nicht übereinstimmen: semantische Suche (:doc:`guide-18`)
 - Eine KI auf Grundlage interner Dokumente antworten lassen: KI-Suchmodus. Er funktioniert auch ohne Vektorsuche (:doc:`guide-19`)
-- KI-Agenten wie Claude Code in Fess suchen lassen: ``fess-webapp-mcp`` (:doc:`guide-20`)
+- KI-Agenten wie Claude Code in |Fess| suchen lassen: ``fess-webapp-mcp`` (:doc:`guide-20`)
 
 Bei allen Methoden werden die durchsuchten Dokumente mit denselben Berechtigungen gefiltert wie bei der normalen Suche (im KI-Suchmodus die des angemeldeten Nutzers, bei MCP die des Zugriffstokens bzw. Gastberechtigungen, wenn MCP ohne Authentifizierung verwendet wird).
 Diese Berechtigungen bestimmen auch, welche Dokumente an die KI gelangen. Schließen Sie daher zuerst den Berechtigungsentwurf aus :doc:`guide-05` ab.
@@ -275,9 +275,9 @@ Diese Berechtigungen bestimmen auch, welche Dokumente an die KI gelangen. Schlie
 Vorgehen bei der Einführung
 ===========================
 
-1. Fess mit :doc:`guide-02` starten, einen Teil der Ziele crawlen und die Suche ausprobieren
+1. |Fess| mit :doc:`guide-02` starten, einen Teil der Ziele crawlen und die Suche ausprobieren
 2. Aus der obigen Tabelle die zu Ihrem Problem passenden Artikel auswählen und die Konfiguration vornehmen
-3. Berechtigungen (:doc:`guide-05`) und Betrieb (:doc:`guide-10`) festlegen, bevor Sie Fess für die Nutzer freigeben
+3. Berechtigungen (:doc:`guide-05`) und Betrieb (:doc:`guide-10`) festlegen, bevor Sie |Fess| für die Nutzer freigeben
 
 Weiterführende Informationen
 ============================

@@ -22,15 +22,15 @@ Standard-Ports
 
    * - Dienst
      - Portnummer
-   * - Fess-Webanwendung
+   * - |Fess|-Webanwendung
      - 8080
    * - OpenSearch (HTTP)
      - 9201
    * - OpenSearch (Transport)
      - 9301
 
-Ändern des Ports der Fess-Webanwendung
---------------------------------------
+Ändern des Ports der |Fess|-Webanwendung
+----------------------------------------
 
 Konfiguration in Linux-Umgebungen
 ~~~~~~~~~~~~~~~~~
@@ -152,7 +152,7 @@ Ausschluss bestimmter Hosts vom Proxy
 
 Die Crawler-Proxy-Einstellungen unterstützen nonProxyHosts nicht.
 Um bestimmte Hosts vom Proxy auszuschließen, verwenden Sie die Umgebungsvariable ``FESS_NON_PROXY_HOSTS``.
-Diese Einstellung wird in die Java-Systemeigenschaft ``http.nonProxyHosts`` umgewandelt und gilt für die gesamte HTTP-Kommunikation von Fess.
+Diese Einstellung wird in die Java-Systemeigenschaft ``http.nonProxyHosts`` umgewandelt und gilt für die gesamte HTTP-Kommunikation von |Fess|.
 
 ::
 
@@ -164,7 +164,7 @@ Standard-Proxy-Konfiguration für den Crawler
 Um einen Standard-Proxy festzulegen, wenn ``client.proxyHost`` nicht in den einzelnen Crawl-Konfigurationen angegeben ist, konfigurieren Sie dies in ``fess_config.properties``.
 Diese Einstellung gilt für den Standard-Proxy des Crawlers sowie für die HTTP-Kommunikation der LLM-Integration und für Plugin-Downloads.
 Sie gilt jedoch nicht für die Kommunikation einiger Java-Bibliotheken wie der SSO-Authentifizierung.
-Um einen Proxy für die gesamte Fess-Anwendung (einschließlich SSO-Authentifizierung) anzuwenden, verwenden Sie die weiter unten beschriebenen Umgebungsvariablen (``FESS_PROXY_HOST`` usw.).
+Um einen Proxy für die gesamte |Fess|-Anwendung (einschließlich SSO-Authentifizierung) anzuwenden, verwenden Sie die weiter unten beschriebenen Umgebungsvariablen (``FESS_PROXY_HOST`` usw.).
 
 ::
 
@@ -178,7 +178,7 @@ Um einen Proxy für die gesamte Fess-Anwendung (einschließlich SSO-Authentifizi
 
 .. note::
    Die Einstellungen ``http.proxy.*`` gelten nicht für die SSO-Authentifizierung usw.
-   Um einen Proxy für die gesamte Fess-Anwendung einschließlich SSO-Authentifizierung (JVM-weite HTTP-Kommunikation) zu verwenden, setzen Sie die Umgebungsvariablen ``FESS_PROXY_HOST`` und ``FESS_PROXY_PORT``.
+   Um einen Proxy für die gesamte |Fess|-Anwendung einschließlich SSO-Authentifizierung (JVM-weite HTTP-Kommunikation) zu verwenden, setzen Sie die Umgebungsvariablen ``FESS_PROXY_HOST`` und ``FESS_PROXY_PORT``.
    Einzelheiten siehe „Proxy-Konfiguration über Umgebungsvariablen" weiter unten.
 
 Proxy-Konfiguration über Umgebungsvariablen
@@ -197,7 +197,7 @@ Für RPM-Pakete konfigurieren Sie in ``/etc/sysconfig/fess``. Für DEB-Pakete ko
 
 .. note::
    Die Einstellungen ``http.proxy.*`` in ``fess_config.properties`` werden für den Standard-Proxy des Crawlers sowie für die LLM-Integration und Plugin-Downloads verwendet.
-   Um einen Proxy für die gesamte Fess-Anwendung einschließlich SSO-Authentifizierung (JVM-weite HTTP-Kommunikation) zu verwenden, setzen Sie die oben genannten Umgebungsvariablen.
+   Um einen Proxy für die gesamte |Fess|-Anwendung einschließlich SSO-Authentifizierung (JVM-weite HTTP-Kommunikation) zu verwenden, setzen Sie die oben genannten Umgebungsvariablen.
 
 HTTP-Kommunikationseinstellungen
 ============

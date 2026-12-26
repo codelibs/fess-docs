@@ -544,7 +544,7 @@ Points importants :
 Serveur Ollama distant
 ------------------------
 
-Si Ollama s'exécute sur un serveur distinct de celui de Fess :
+Si Ollama s'exécute sur un serveur distinct de celui de |Fess| :
 
 ::
 

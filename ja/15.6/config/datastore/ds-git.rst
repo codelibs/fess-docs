@@ -187,7 +187,7 @@ GitHub Personal Access Token
 https://github.com/settings/tokens にアクセス:
 
 1. 「Generate new token」→「Generate new token (classic)」をクリック
-2. トークン名を入力（例: Fess Crawler）
+2. トークン名を入力（例: |Fess| Crawler）
 3. スコープで「repo」にチェック
 4. 「Generate token」をクリック
 5. 生成されたトークンをコピー

@@ -306,7 +306,7 @@ Salesforce Setupで:
 2. 「新規接続アプリケーション」をクリック
 3. 基本情報を入力:
 
-   - 接続アプリケーション名: Fess Crawler
+   - 接続アプリケーション名: |Fess| Crawler
    - API参照名: Fess_Crawler
    - 連絡先メール: your-email@example.com
 

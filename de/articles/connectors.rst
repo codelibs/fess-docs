@@ -1,17 +1,17 @@
-========================================
-Was Fess crawlen kann: Konnektorenliste
-========================================
+==========================================
+Was |Fess| crawlen kann: Konnektorenliste
+==========================================
 
 Einleitung
 ==========
 
-Diese Seite führt die Quellen auf, die Fess, ein Open-Source-Enterprise-Suchserver unter der Apache License 2.0, durchsuchbar machen kann.
+Diese Seite führt die Quellen auf, die |Fess|, ein Open-Source-Enterprise-Suchserver unter der Apache License 2.0, durchsuchbar machen kann.
 Für jede Quelle zeigt sie, was importiert wird und ob die Berechtigungen der Quelle mitkommen.
-Die Angaben beziehen sich auf Fess 15.10, und die hier aufgeführten Plugins sind als Version 15.10.0 veröffentlicht.
+Die Angaben beziehen sich auf |Fess| 15.10, und die hier aufgeführten Plugins sind als Version 15.10.0 veröffentlicht.
 
-Fess sammelt Inhalte auf zwei Arten.
+|Fess| sammelt Inhalte auf zwei Arten.
 
-- **Crawlen**: Fess folgt Links auf Websites und durchläuft Verzeichnisse auf Dateiservern und in Objektspeichern
+- **Crawlen**: |Fess| folgt Links auf Websites und durchläuft Verzeichnisse auf Dateiservern und in Objektspeichern
 - **Datenspeicher-Plugins** (``fess-ds-*``): Ein Plugin liest Datensätze oder Dateien aus einem Dienst über dessen API, aus einer Datenbank oder aus einer Datei
 
 Berechtigungen vor dem Crawlen prüfen
@@ -25,7 +25,7 @@ Um einzuschränken, wer was sieht, tun Sie vor dem ersten Crawlen eines der folg
 - Löschen Sie ``{role}guest`` aus **Berechtigungen** und tragen Sie die Gruppen oder Rollen ein, die die Dokumente sehen sollen, oder lassen Sie diese aus den Berechtigungen der Quelle kommen
 - Aktivieren Sie unter **System** → **Allgemein** die Option **Anmeldung erforderlich**, damit niemand ohne Anmeldung suchen kann. Angemeldete Benutzer haben die Rolle ``guest`` nicht, sofern sie ihnen nicht zugewiesen ist. Sie sehen daher nur die Dokumente, deren übrige Rollen sie besitzen. Ein Dokument, dessen einzige Rolle ``guest`` ist, bleibt ihnen dann verborgen
 
-Die Berechtigungen einer Quelle zu importieren, ist nur die halbe Arbeit: Die Benutzer, die suchen, müssen in Fess dieselben Benutzer- oder Gruppennamen haben, über LDAP, Active Directory oder Single Sign-On.
+Die Berechtigungen einer Quelle zu importieren, ist nur die halbe Arbeit: Die Benutzer, die suchen, müssen in |Fess| dieselben Benutzer- oder Gruppennamen haben, über LDAP, Active Directory oder Single Sign-On.
 Berechtigungen werden beim Crawlen eines Dokuments in den Index geschrieben. Eine Änderung in der Quelle wirkt sich daher erst auf die Suche aus, wenn das Dokument erneut gecrawlt wurde.
 Die Rolle ``guest`` erhält auch der mitgelieferte Benutzer ``admin``. Testen Sie deshalb mit anderen Benutzern.
 
@@ -48,7 +48,7 @@ Diese Quellen werden über **Crawler** → **Web** oder **Crawler** → **Dateis
      - Dateien unter ``smb://``- und ``smb1://``-Pfaden
      - Ja, standardmäßig: die Zugriffssteuerungsliste (ACL) jeder Datei. Freigabeberechtigungen werden nicht gelesen
    * - `Lokale und eingehängte Verzeichnisse <https://fess.codelibs.org/de/stable/admin/fileconfig-guide.html>`__
-     - Dateien unter ``file:``-Pfaden auf dem Fess-Server
+     - Dateien unter ``file:``-Pfaden auf dem |Fess|-Server
      - Ja, standardmäßig: unter Windows die ACL. Unter Linux nur Besitzer und Gruppe der Datei, auch wenn die Gruppe keine Leseberechtigung hat; POSIX-ACLs, auch die eines eingehängten NAS, werden nicht gelesen
    * - `FTP-Server <https://fess.codelibs.org/de/stable/admin/fileconfig-guide.html>`__
      - Dateien unter ``ftp://``-Pfaden
@@ -67,7 +67,7 @@ Für Seiten, die ihren Inhalt mit JavaScript aufbauen, wird das `Playwright-Craw
 Datenspeicher-Plugins
 =====================
 
-Bei den ZIP-, RPM- oder DEB-Paketen werden Datenspeicher-Plugins über **System** → **Plugin** hinzugefügt (starten Sie Fess danach neu).
+Bei den ZIP-, RPM- oder DEB-Paketen werden Datenspeicher-Plugins über **System** → **Plugin** hinzugefügt (starten Sie |Fess| danach neu).
 Bei Docker führen Sie sie in ``FESS_PLUGINS`` auf, zum Beispiel ``fess-ds-slack:15.10.0``, denn Plugins, die über die Administrationsoberfläche installiert wurden, gehen beim Neuerstellen des Containers verloren.
 Legen Sie anschließend unter **Crawler** → **Datenspeicher** eine Konfiguration an.
 
@@ -151,4 +151,4 @@ Nächste Schritte
 
 - Wie Datenspeicher-Einstellungen, Skripte, Labels und Zeitpläne funktionieren: :doc:`datastore-basics`
 - Ergebnisse nach Benutzer und Gruppe einschränken: :doc:`guide-05`
-- Fess dort betreiben, wo es keinen Internetzugang gibt: :doc:`self-hosted-offline-search`
+- |Fess| dort betreiben, wo es keinen Internetzugang gibt: :doc:`self-hosted-offline-search`

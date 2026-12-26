@@ -7,24 +7,24 @@ Einleitung
 
 Die Inhalte von Google Drive, Slack oder einer Datenbank lassen sich weder per Web-Crawling noch per Datei-Crawling durchsuchbar machen.
 Auch eine CSV-Datei wird beim Datei-Crawling zu einem einzigen Dokument, sodass sich die einzelnen Zeilen nicht durchsuchen lassen.
-Fess behandelt solche Quellen als „Datenspeicher“ und importiert sie über Plugins (Datenspeicher-Konnektoren) Datensatz für Datensatz.
+|Fess| behandelt solche Quellen als „Datenspeicher“ und importiert sie über Plugins (Datenspeicher-Konnektoren) Datensatz für Datensatz.
 
 Der Einstellungsbildschirm für Datenspeicher hat andere Felder als die Einstellungsbildschirme für Web und Dateisystem.
 Welche Werte zur URL, zum Titel usw. werden, müssen Sie selbst angeben, und mit den Standardwerten werden die Dokumente so registriert, dass sie ohne Anmeldung durchsucht werden können.
 Selbst wenn die Verarbeitung fehlschlägt, kann der Job als „OK“ angezeigt werden.
 
-Dieser Artikel erklärt anhand von Fess 15.10 die Mechanismen, die allen Konnektoren gemeinsam sind.
+Dieser Artikel erklärt anhand von |Fess| 15.10 die Mechanismen, die allen Konnektoren gemeinsam sind.
 An einem kleinen Beispiel mit einer CSV-Datei gehen wir den gesamten Ablauf durch: Installation des Plugins, Konfiguration, Ausführung und Prüfung der Ergebnisse.
 Authentifizierung und Parameter der einzelnen Konnektoren finden Sie in den Artikeln und Referenzen, die am Ende aufgeführt sind.
 
 Unterschiede zum Web- und Datei-Crawling
 ========================================
 
-Beim Web- und Datei-Crawling folgt Fess Links und Ordnern und extrahiert Titel und Text automatisch aus den abgerufenen Dokumenten.
+Beim Web- und Datei-Crawling folgt |Fess| Links und Ordnern und extrahiert Titel und Text automatisch aus den abgerufenen Dokumenten.
 Beim Datenspeicher-Crawling liest ein Konnektor Datensätze aus einer API oder einer Datei.
 Welcher Wert eines Datensatzes in welches Feld des Index kommt, legen Sie im „Skript“ der Konfiguration fest.
 
-Fess selbst enthält keine Datenspeicher-Handler.
+|Fess| selbst enthält keine Datenspeicher-Handler.
 Die Auswahlliste „Handler-Name“ unter [Crawler] > [Datenspeicher] zeigt nur die Handler an, die von installierten ``fess-ds-*``-Plugins bereitgestellt werden.
 
 Darüber hinaus unterscheiden sich Datenspeicher-Konfigurationen in folgenden Punkten (Erläuterung in späteren Abschnitten):
@@ -36,7 +36,7 @@ Das Plugin installieren
 =======================
 
 Als Beispiel verwenden wir hier den CSV-Konnektor ``fess-ds-csv``.
-Die Plugin-Version muss zur Minor-Version des verwendeten Fess passen (für Fess 15.10 also 15.10.x).
+Die Plugin-Version muss zur Minor-Version des verwendeten |Fess| passen (für |Fess| 15.10 also 15.10.x).
 
 Um es über die Administrationsoberfläche zu installieren, klicken Sie unter [System] > [Plugin] auf [Installieren].
 Wählen Sie auf der Registerkarte [Remote] in der Auswahlliste ``fess-ds-csv`` aus und klicken Sie auf [Installieren].
@@ -65,7 +65,7 @@ Bei Docker ist ``FESS_PLUGINS`` daher der zuverlässigere Weg.
 Wenn Sie eine Umgebungsvariable ändern und ``up -d`` ausführen, wird der Container neu erstellt.
 Welche Einstellungen dabei verloren gehen, lesen Sie in :doc:`guide-02`.
 
-Wenn Sie das Plugin über die Administrationsoberfläche oder mit ``fess-setup`` installiert haben, starten Sie Fess neu (``FESS_PLUGINS`` installiert die Plugins vor dem Start von Fess, daher ist dort kein Neustart nötig).
+Wenn Sie das Plugin über die Administrationsoberfläche oder mit ``fess-setup`` installiert haben, starten Sie |Fess| neu (``FESS_PLUGINS`` installiert die Plugins vor dem Start von |Fess|, daher ist dort kein Neustart nötig).
 Erscheint nach dem Neustart unter [Crawler] > [Datenspeicher] > [Neu erstellen] im Feld „Handler-Name“ der Eintrag ``CsvDataStore``, ist das Plugin installiert.
 
 Die drei zentralen Felder des Einstellungsbildschirms
@@ -132,8 +132,8 @@ Speichern Sie den folgenden Inhalt in UTF-8 als ``faq.csv``.
 
 Eine mit Excel gespeicherte CSV-Datei ist oft nicht in UTF-8, sondern in einer älteren Windows-Codierung gespeichert, etwa windows-1252 bei deutschsprachigem Excel oder MS932 bei japanischem Excel.
 Geben Sie in diesem Fall die Codierung in den unten gezeigten Parametern an, z. B. ``file_encoding=windows-1252`` oder ``file_encoding=MS932``.
-Legen Sie die Datei unter einem Pfad ab, den der Fess-Crawler lesen kann.
-Der Crawler läuft auf demselben Server wie Fess; in einer ZIP- oder RPM-/DEB-Umgebung legen Sie die Datei daher in ein Verzeichnis, das der Benutzer lesen kann, unter dem Fess läuft.
+Legen Sie die Datei unter einem Pfad ab, den der |Fess|-Crawler lesen kann.
+Der Crawler läuft auf demselben Server wie |Fess|; in einer ZIP- oder RPM-/DEB-Umgebung legen Sie die Datei daher in ein Verzeichnis, das der Benutzer lesen kann, unter dem |Fess| läuft.
 Wenn Sie es mit Docker nur ausprobieren möchten, ist das Kopieren in den Container am einfachsten (die Datei verschwindet, wenn der Container neu erstellt wird).
 
 .. code-block:: bash
@@ -313,7 +313,7 @@ Ergebnisse prüfen
 =================
 
 Beim Datenspeicher-Crawling bedeutet der Jobstatus „OK“ nicht unbedingt, dass alles erfolgreich war.
-Auch wenn im Konnektor eine Ausnahme auftritt, protokolliert Fess sie pro Konfiguration oder pro Datensatz und setzt die Verarbeitung fort.
+Auch wenn im Konnektor eine Ausnahme auftritt, protokolliert |Fess| sie pro Konfiguration oder pro Datensatz und setzt die Verarbeitung fort.
 Daher lautet der Status im Jobprotokoll „OK“, und auch der „Crawler-Status“ unter [Systeminformationen] > [Crawling-Informationen] ändert sich nicht.
 Prüfen Sie Folgendes der Reihe nach:
 

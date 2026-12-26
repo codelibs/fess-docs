@@ -29,8 +29,8 @@ Para iniciar en segundo plano::
 
     $ ./bin/opensearch -d
 
-Inicio de Fess
-~~~~~~~~~~~~~~
+Inicio de |Fess|
+~~~~~~~~~~~~~~~~
 
 ::
 
@@ -60,10 +60,10 @@ O desde el Símbolo del sistema::
     C:\> cd C:\opensearch-3.7.0
     C:\opensearch-3.7.0> bin\opensearch.bat
 
-Inicio de Fess
-~~~~~~~~~~~~~~
+Inicio de |Fess|
+~~~~~~~~~~~~~~~~
 
-1. Abra el directorio de instalación de Fess
+1. Abra el directorio de instalación de |Fess|
 2. Haga doble clic en ``fess.bat`` dentro de la carpeta ``bin``
 
 O desde el Símbolo del sistema::
@@ -78,7 +78,7 @@ Inicio de OpenSearch::
 
     $ sudo service opensearch start
 
-Inicio de Fess::
+Inicio de |Fess|::
 
     $ sudo service fess start
 
@@ -93,7 +93,7 @@ Inicio de OpenSearch::
 
     $ sudo systemctl start opensearch.service
 
-Inicio de Fess::
+Inicio de |Fess|::
 
     $ sudo systemctl start fess.service
 
@@ -137,7 +137,7 @@ Acceda a la siguiente URL desde un navegador o usando el comando curl::
 
     http://localhost:8080/
 
-Si se ha iniciado normalmente, se mostrará la pantalla de búsqueda de Fess.
+Si se ha iniciado normalmente, se mostrará la pantalla de búsqueda de |Fess|.
 
 Verificación desde la línea de comandos::
 
@@ -184,7 +184,7 @@ Pantalla de Búsqueda
 
 **URL**: http://localhost:8080/
 
-Se mostrará la pantalla de búsqueda de Fess. En el estado inicial, como no se ha realizado ninguna configuración de rastreo, no se mostrarán resultados de búsqueda.
+Se mostrará la pantalla de búsqueda de |Fess|. En el estado inicial, como no se ha realizado ninguna configuración de rastreo, no se mostrarán resultados de búsqueda.
 
 Pantalla de Administración
 ---------------------------
@@ -332,8 +332,8 @@ Métodos de Detención
 En Caso de Versión TAR.GZ/ZIP
 ------------------------------
 
-Detención de Fess
-~~~~~~~~~~~~~~~~~
+Detención de |Fess|
+~~~~~~~~~~~~~~~~~~~
 
 Elimine el proceso::
 
@@ -350,7 +350,7 @@ Detención de OpenSearch::
 En Caso de Versión RPM/DEB (chkconfig)
 ---------------------------------------
 
-Detención de Fess::
+Detención de |Fess|::
 
     $ sudo service fess stop
 
@@ -361,7 +361,7 @@ Detención de OpenSearch::
 En Caso de Versión RPM/DEB (systemd)
 -------------------------------------
 
-Detención de Fess::
+Detención de |Fess|::
 
     $ sudo systemctl stop fess.service
 

@@ -6,15 +6,15 @@ Introduction
 ============
 
 Lorsque les services utilisent tour à tour Google Drive, SharePoint Online et Box, on passe de plus en plus de temps à se demander où un document a été rangé.
-Avec les plugins de magasin de données de Fess, les fichiers des trois services deviennent consultables depuis une seule page de recherche.
+Avec les plugins de magasin de données de |Fess|, les fichiers des trois services deviennent consultables depuis une seule page de recherche.
 
 Le stockage cloud mélange toutefois des fichiers dont les droits d'accès diffèrent.
 Une erreur de configuration peut faire apparaître des fichiers confidentiels, comme des contrats, dans les résultats de recherche d'utilisateurs qui ne sont même pas connectés.
-Cet article présente, pour chaque service, une configuration minimale qui fonctionne telle quelle, ainsi que la façon de reporter les autorisations d'origine dans Fess.
+Cet article présente, pour chaque service, une configuration minimale qui fonctionne telle quelle, ainsi que la façon de reporter les autorisations d'origine dans |Fess|.
 
 Les étapes communes à tous les magasins de données — installation des plugins, noms de gestionnaire, paramètres, écriture des scripts et création des tâches — sont regroupées dans :doc:`datastore-basics`.
 Lisez d'abord cet article avant de continuer.
-Les valeurs de configuration de cet article correspondent à Fess 15.10 et à la version 15.10.0 de chaque plugin.
+Les valeurs de configuration de cet article correspondent à |Fess| 15.10 et à la version 15.10.0 de chaque plugin.
 
 Ce que nous allons construire
 =============================
@@ -40,14 +40,14 @@ Ce que nous allons construire
      - ``BoxDataStore``
      - Une application personnalisée Box avec authentification JWT
 
-Si Fess tourne sous Docker, indiquez les noms et versions des plugins, séparés par des espaces, dans la variable d'environnement ``FESS_PLUGINS`` pour les installer tous au démarrage.
+Si |Fess| tourne sous Docker, indiquez les noms et versions des plugins, séparés par des espaces, dans la variable d'environnement ``FESS_PLUGINS`` pour les installer tous au démarrage.
 
 .. code-block:: yaml
 
     environment:
       - FESS_PLUGINS=fess-ds-gsuite:15.10.0 fess-ds-microsoft365:15.10.0 fess-ds-box:15.10.0
 
-Si vous les installez depuis l'interface d'administration ou avec ``fess-setup``, redémarrez Fess après l'installation (``FESS_PLUGINS`` installe les plugins avant le démarrage de Fess, aucun redémarrage n'est donc nécessaire).
+Si vous les installez depuis l'interface d'administration ou avec ``fess-setup``, redémarrez |Fess| après l'installation (``FESS_PLUGINS`` installe les plugins avant le démarrage de |Fess|, aucun redémarrage n'est donc nécessaire).
 
 À décider d'abord : qui peut voir les résultats
 ===============================================
@@ -85,8 +85,8 @@ Ces deux points sont nécessaires parce que les plugins traitent le champ « Aut
 - SharePoint : les utilisateurs sont leur ID d'objet et leur UPN, les groupes leur ID et leur nom d'affichage. Un lien de partage destiné aux « personnes de votre organisation » devient le groupe ``EVERYONE_IN_TENANT``.
 - Box : les utilisateurs sont leur ID utilisateur Box et leur identifiant de connexion (adresse e-mail), les groupes leur ID de groupe Box. Outre les collaborations du fichier lui-même, les collaborations et les propriétaires des dossiers parents sont inclus.
 
-Lors de la recherche, ces valeurs sont comparées au nom d'utilisateur et aux noms de groupe de l'utilisateur connecté à Fess.
-Par exemple, pour que les autorisations utilisateur de Google Drive s'appliquent, le nom d'utilisateur Fess doit correspondre à l'adresse e-mail.
+Lors de la recherche, ces valeurs sont comparées au nom d'utilisateur et aux noms de groupe de l'utilisateur connecté à |Fess|.
+Par exemple, pour que les autorisations utilisateur de Google Drive s'appliquent, le nom d'utilisateur |Fess| doit correspondre à l'adresse e-mail.
 Pour le fonctionnement des rôles, voir :doc:`guide-05` ; pour la connexion par SSO, voir :doc:`guide-15`.
 
 La configuration de magasin de données n'a pas de champ dédié aux étiquettes qui permettent de filtrer les résultats par service.
@@ -282,9 +282,9 @@ L'ID de dossier est le nombre situé à la fin de l'URL lorsque vous ouvrez le d
 Supprimez impérativement ``{role}guest`` du champ « Autorisations ».
 Dans Box, la valeur du champ est fusionnée dans ``file.roles`` ; si vous la laissez, les contrats sont trouvables par les utilisateurs non connectés.
 
-Les groupes Box deviennent des rôles sous forme d'ID de groupe et ne correspondent donc pas tels quels aux noms de groupe de Fess.
-Dans cet exemple, ``default_permissions={group}legal`` rend tous les fichiers visibles au groupe Fess ``legal``.
-Les utilisateurs avec qui un fichier est partagé individuellement dans Box peuvent en plus le trouver, à condition que leur identifiant de connexion (adresse e-mail) corresponde à leur nom d'utilisateur Fess.
+Les groupes Box deviennent des rôles sous forme d'ID de groupe et ne correspondent donc pas tels quels aux noms de groupe de |Fess|.
+Dans cet exemple, ``default_permissions={group}legal`` rend tous les fichiers visibles au groupe |Fess| ``legal``.
+Les utilisateurs avec qui un fichier est partagé individuellement dans Box peuvent en plus le trouver, à condition que leur identifiant de connexion (adresse e-mail) corresponde à leur nom d'utilisateur |Fess|.
 Pour ajouter un rôle aux fichiers dotés d'un lien partagé à l'échelle de l'entreprise, utilisez ``company_shared_link_role``.
 
 Lire les fichiers de tous les utilisateurs

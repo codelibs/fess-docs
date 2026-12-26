@@ -1,28 +1,28 @@
-=========================================
-Fess im Vergleich zu anderen Suchlösungen
-=========================================
+===========================================
+|Fess| im Vergleich zu anderen Suchlösungen
+===========================================
 
 Einleitung
 ==========
 
-Wenn Sie eine Suche für interne Dokumente oder eine Website einrichten, kommen neben Suchsystemen wie Fess auch eine Eigenentwicklung auf Basis einer Suchmaschine wie OpenSearch oder Apache Solr, externe Websuchdienste und kommerzielle Enterprise-Search-Produkte infrage.
-Dieser Artikel stellt zunächst übersichtlich zusammen, was Fess 15.10 bereitstellt, und vergleicht anschließend, wie sich seine Rolle von den anderen Optionen unterscheidet.
+Wenn Sie eine Suche für interne Dokumente oder eine Website einrichten, kommen neben Suchsystemen wie |Fess| auch eine Eigenentwicklung auf Basis einer Suchmaschine wie OpenSearch oder Apache Solr, externe Websuchdienste und kommerzielle Enterprise-Search-Produkte infrage.
+Dieser Artikel stellt zunächst übersichtlich zusammen, was |Fess| 15.10 bereitstellt, und vergleicht anschließend, wie sich seine Rolle von den anderen Optionen unterscheidet.
 
 .. note::
 
-   Die Angaben zu Fess beziehen sich auf Version 15.10.
+   Die Angaben zu |Fess| beziehen sich auf Version 15.10.
    Bei anderen Produkten und Diensten behandelt dieser Artikel nur architektonische Unterschiede, die sich kaum ändern. Funktionen, Preise und Verfügbarkeit können sich ändern; prüfen Sie daher die aktuelle Dokumentation des jeweiligen Produkts.
 
-Was Fess bereitstellt
-=====================
+Was |Fess| bereitstellt
+=======================
 
-Fess ist ein Suchsystem, das OpenSearch als Suchmaschine verwendet.
+|Fess| ist ein Suchsystem, das OpenSearch als Suchmaschine verwendet.
 Crawler, Administrationsoberfläche, Suchoberfläche und APIs werden als eine einzige Anwendung bereitgestellt; Index und Crawl-Einstellungen werden in OpenSearch gespeichert.
 Elasticsearch oder Solr können nicht als Suchmaschine verwendet werden.
 Die Lizenz ist die Apache License 2.0.
 
 Viele Funktionen werden als Plugins bereitgestellt, und Sie installieren nur die, die Sie benötigen.
-Einträge, deren Spalte „Voraussetzung“ in der folgenden Tabelle leer ist, funktionieren mit Fess allein.
+Einträge, deren Spalte „Voraussetzung“ in der folgenden Tabelle leer ist, funktionieren mit |Fess| allein.
 
 .. list-table::
    :header-rows: 1
@@ -68,15 +68,15 @@ Einträge, deren Spalte „Voraussetzung“ in der folgenden Tabelle leer ist, f
      - Ein LLM beantwortet Fragen auf Grundlage der Suchergebnisse. Experimentelle Funktion, standardmäßig deaktiviert
      - Eines von ``fess-llm-ollama``, ``fess-llm-openai``, ``fess-llm-gemini``, ``fess-llm-bedrock``
    * - MCP-Server
-     - Ermöglicht KI-Agenten, Fess über ``/mcp`` zu durchsuchen
+     - Ermöglicht KI-Agenten, |Fess| über ``/mcp`` zu durchsuchen
      - ``fess-webapp-mcp``
    * - Bildsuche
      - Multimodale Suche, die Bilder (GIF, JPEG, PNG) anhand einer Textbeschreibung findet (nutzt die experimentelle semantische Suche)
      - ``fess-webapp-multimodal`` und ein CLIP-Server
 
 Das Docker-Image enthält die vier SSO-Plugins, ``fess-storage-s3``, ``fess-storage-gcs`` und ``fess-script-groovy``.
-Andere Plugins installieren Sie unter [System] > [Plugin] und starten Fess anschließend neu.
-Wählen Sie die Plugin-Version passend zur Minor-Version von Fess (15.10.x für 15.10).
+Andere Plugins installieren Sie unter [System] > [Plugin] und starten |Fess| anschließend neu.
+Wählen Sie die Plugin-Version passend zur Minor-Version von |Fess| (15.10.x für 15.10).
 
 Datenspeicher-Konnektoren
 -------------------------
@@ -110,7 +110,7 @@ Sie übernehmen Indexierung und Suche, enthalten aber weder einen Crawler zum Sa
 Diese Teile entwickeln Sie selbst oder kombinieren andere Software.
 Für das Web-Crawling gibt es zum Beispiel eigenständige Projekte wie Apache Nutch.
 
-Fess ist eine Anwendung, die diese Teile auf Basis von OpenSearch bereitstellt.
+|Fess| ist eine Anwendung, die diese Teile auf Basis von OpenSearch bereitstellt.
 Die Unterschiede sind wie folgt.
 
 .. list-table::
@@ -118,7 +118,7 @@ Die Unterschiede sind wie folgt.
    :widths: 24 38 38
 
    * - Aspekt
-     - Fess
+     - |Fess|
      - Eigenentwicklung auf Basis einer Suchmaschine
    * - Datenerfassung
      - Web-, Datei- und Datenspeicher-Crawls werden in der Administrationsoberfläche konfiguriert
@@ -130,16 +130,16 @@ Die Unterschiede sind wie folgt.
      - Rollen und Dateiberechtigungen werden an jedem Dokument gespeichert, und die Suche wird nach dem angemeldeten Benutzer gefiltert
      - Die Übernahme der Dokumentberechtigungen und die Filterung bei der Suche entwerfen und implementieren
    * - Index-Design
-     - Verwendet den von Fess definierten Index. Analyzer für viele Sprachen, darunter Deutsch, sind vorkonfiguriert
+     - Verwendet den von |Fess| definierten Index. Analyzer für viele Sprachen, darunter Deutsch, sind vorkonfiguriert
      - Frei nach Einsatzzweck gestaltbar
    * - Was Sie betreiben
-     - Fess und OpenSearch
+     - |Fess| und OpenSearch
      - Die Suchmaschine und alle selbst entwickelten Teile
 
 Wenn Sie den Suchmechanismus von Grund auf entwerfen oder eigene Datenstrukturen durchsuchen möchten, ist die direkte Nutzung einer Suchmaschine besser geeignet.
-Wenn das Ziel dagegen ist, Dokumente zu sammeln und im Unternehmen durchsuchbar zu machen, hält ein Start mit Fess, dessen Lücken Sie mit der API oder mit Plugins schließen, den Entwicklungsumfang kleiner.
+Wenn das Ziel dagegen ist, Dokumente zu sammeln und im Unternehmen durchsuchbar zu machen, hält ein Start mit |Fess|, dessen Lücken Sie mit der API oder mit Plugins schließen, den Entwicklungsumfang kleiner.
 
-Fess kann auch an einen bestehenden OpenSearch-Cluster angebunden werden.
+|Fess| kann auch an einen bestehenden OpenSearch-Cluster angebunden werden.
 Bei Diensten wie Amazon OpenSearch Service, in denen sich die CodeLibs-Plugins nicht installieren lassen, setzen Sie ``search_engine.type`` auf ``aws`` oder ``vanilla``.
 In diesem Fall stehen einige Funktionen wie die Wörterbuchverwaltung und die Erkennung doppelter Dokumente nicht zur Verfügung (siehe `Suchmaschinentyp <https://fess.codelibs.org/de/stable/config/search-engine-type.html>`__).
 
@@ -150,11 +150,11 @@ Eine Site-Suche lässt sich auch mit dem Index eines Suchdienstanbieters bereits
 Bei diesem Ansatz sind nur öffentliche Seiten durchsuchbar, die der Crawler des Anbieters abgerufen hat.
 Seiten mit Anmeldung und interne Dateiserver lassen sich nicht einbeziehen, und wann gecrawlt wird und in welcher Reihenfolge die Ergebnisse erscheinen, hängt ebenfalls vom Anbieter ab.
 
-Mit Fess legen Sie selbst fest, was wann gecrawlt wird, und der Index liegt in Ihrer eigenen Umgebung.
+Mit |Fess| legen Sie selbst fest, was wann gecrawlt wird, und der Index liegt in Ihrer eigenen Umgebung.
 Zur Feinabstimmung der Suchergebnisse können Sie unter anderem Schlüsselübereinstimmung (bestimmte Dokumente für bestimmte Begriffe weiter oben anzeigen), Dokument-Boost und Verwandte Abfrage verwenden.
-Es gibt zwei Möglichkeiten, Fess in eine bestehende Website einzubinden.
+Es gibt zwei Möglichkeiten, |Fess| in eine bestehende Website einzubinden.
 
-- Ein Suchformular platzieren, das zur Suchoberfläche (Theme) von Fess weiterleitet
+- Ein Suchformular platzieren, das zur Suchoberfläche (Theme) von |Fess| weiterleitet
 - Das JavaScript von Fess Site Search (FSS) einbetten, um die Suchergebnisse innerhalb der Seite anzuzeigen
 
 FSS ruft ``/api/v1`` auf; in 15.10 ist daher das Plugin ``fess-webapp-v1-api`` erforderlich.
@@ -164,14 +164,14 @@ Vergleich mit kommerziellen Enterprise-Search-Produkten
 =======================================================
 
 Beim Vergleich mit kommerziellen Produkten unterscheidet sich der Funktionsumfang von Produkt zu Produkt stark, sodass sich keine allgemeine Aussage darüber treffen lässt, was besser ist.
-Wir empfehlen, die infrage kommenden Produkte und Fess unter denselben Bedingungen anhand der folgenden Aspekte zu prüfen.
+Wir empfehlen, die infrage kommenden Produkte und |Fess| unter denselben Bedingungen anhand der folgenden Aspekte zu prüfen.
 
 .. list-table::
    :header-rows: 1
    :widths: 24 76
 
    * - Aspekt
-     - Bei Fess
+     - Bei |Fess|
    * - Unterstützte Datenquellen
      - Prüfen Sie die Tabelle im vorherigen Abschnitt und die Liste der Datenspeicher-Konnektoren. Fehlt etwas, können Sie ein eigenes Plugin schreiben
    * - Zugriffskontrolle
@@ -185,25 +185,25 @@ Wir empfehlen, die infrage kommenden Produkte und Fess unter denselben Bedingung
    * - Kosten und Support
      - Es fallen keine Lizenzkosten an. Die Kosten sind Server und Betriebsaufwand. Kommerziellen Support finden Sie unter `Kommerzieller Support <https://fess.codelibs.org/de/support-services.html>`__
    * - Anpassbarkeit
-     - Der Quellcode ist öffentlich, und Fess lässt sich mit Themes, Plugins und der API erweitern
+     - Der Quellcode ist öffentlich, und |Fess| lässt sich mit Themes, Plugins und der API erweitern
 
 Kommerzielle Produkte eignen sich, wenn das Produkt die benötigten Konnektoren und Verwaltungsfunktionen bereits mitbringt und Sie den Betrieb dem Hersteller überlassen möchten.
-Fess eignet sich, wenn Sie eine Suchplattform aus den benötigten Funktionen zusammenstellen und die Daten dabei in Ihrer eigenen Umgebung behalten möchten.
+|Fess| eignet sich, wenn Sie eine Suchplattform aus den benötigten Funktionen zusammenstellen und die Daten dabei in Ihrer eigenen Umgebung behalten möchten.
 
 Glean
 -----
 
 Glean ist ein kommerzielles Produkt, das eine Unternehmenssuche enthält.
 Laut der `Dokumentation von Glean <https://docs.glean.com/get-started/prepare/about-deployment>`__ wird es entweder in der Umgebung von Glean gehostet oder läuft in der GCP- oder AWS-Umgebung des Kunden; in beiden Fällen betreibt Glean den Dienst.
-Fess ist Software, die Sie selbst installieren und betreiben.
+|Fess| ist Software, die Sie selbst installieren und betreiben.
 Wie sich die Funktionen entsprechen, steht unter :doc:`self-hosted-glean-alternative`.
 
 Entscheidungshilfe
 ==================
 
-Beantworten Sie die folgenden Fragen der Reihe nach, um zu entscheiden, ob Fess infrage kommt.
+Beantworten Sie die folgenden Fragen der Reihe nach, um zu entscheiden, ob |Fess| infrage kommt.
 
-1. Sind die Daten, die Sie durchsuchen möchten, durch die Crawl-Ziele oder Datenspeicher-Konnektoren von Fess abgedeckt?
+1. Sind die Daten, die Sie durchsuchen möchten, durch die Crawl-Ziele oder Datenspeicher-Konnektoren von |Fess| abgedeckt?
 
    - Falls nicht, schätzen Sie den Entwicklungsaufwand für ein eigenes Plugin (:doc:`guide-17`) oder für die Registrierung über die API (:doc:`guide-11`) ab.
 
@@ -211,25 +211,25 @@ Beantworten Sie die folgenden Fragen der Reihe nach, um zu entscheiden, ob Fess 
 
    - Zur Nutzung der Berechtigungen des Dateiservers siehe :doc:`file-server-search`, zum Rollendesign :doc:`guide-05` und zu SSO :doc:`guide-15`.
 
-3. Reicht das Theme von Fess für Ihre Suchoberfläche aus?
+3. Reicht das Theme von |Fess| für Ihre Suchoberfläche aus?
 
    - Um die Suche in eine eigene Anwendung einzubinden, verwenden Sie ``/api/v2`` (:doc:`guide-11`).
 
-4. Können Sie Fess und OpenSearch selbst betreiben?
+4. Können Sie |Fess| und OpenSearch selbst betreiben?
 
-   - Falls nicht, oder wenn Sie den Betrieb einem Hersteller überlassen möchten, ziehen Sie kommerziellen Support für Fess oder ein kommerzielles Produkt in Betracht.
+   - Falls nicht, oder wenn Sie den Betrieb einem Hersteller überlassen möchten, ziehen Sie kommerziellen Support für |Fess| oder ein kommerzielles Produkt in Betracht.
 
 5. Benötigen Sie Antworten durch generative KI oder eine semantische Suche?
 
    - Legen Sie das zu verwendende LLM fest und prüfen Sie die erforderliche Konfiguration in :doc:`guide-19` und :doc:`guide-18`.
 
-Lauten die Antworten auf 1 und 4 „Ja“, ist es am zuverlässigsten, Fess auszuprobieren und die Suchergebnisse mit Ihren tatsächlichen Dokumenten zu prüfen.
+Lauten die Antworten auf 1 und 4 „Ja“, ist es am zuverlässigsten, |Fess| auszuprobieren und die Suchergebnisse mit Ihren tatsächlichen Dokumenten zu prüfen.
 
 Ausprobieren
 ============
 
 Eine Vergleichstabelle allein zeigt nicht, wie gut sich Ihre eigenen Dokumente durchsuchen lassen.
-Starten Sie Fess mit Docker nach den Schritten in :doc:`guide-02`, crawlen Sie einen Teil der Inhalte, die Sie durchsuchen möchten, und prüfen Sie Folgendes.
+Starten Sie |Fess| mit Docker nach den Schritten in :doc:`guide-02`, crawlen Sie einen Teil der Inhalte, die Sie durchsuchen möchten, und prüfen Sie Folgendes.
 
 - Ob die Zieldokumente indexiert wurden (prüfen Sie unter [Systeminformationen] > [Jobprotokoll] und [Fehler-URL], ob URLs mit Fehlern beendet wurden)
 - Ob eine Suche nach häufig verwendeten Begriffen die erwarteten Dokumente oben anzeigt
@@ -238,12 +238,12 @@ Starten Sie Fess mit Docker nach den Schritten in :doc:`guide-02`, crawlen Sie e
 Weiterführende Artikel
 ======================
 
-- Aufbau von Fess und Wegweiser durch die Artikel: :doc:`guide-01`
-- Fess zuerst lokal ausprobieren: :doc:`guide-02`
+- Aufbau von |Fess| und Wegweiser durch die Artikel: :doc:`guide-01`
+- |Fess| zuerst lokal ausprobieren: :doc:`guide-02`
 - Suche in eine bestehende Website einbinden: :doc:`guide-03`
-- Alle Quellen ansehen, die Fess crawlen kann: :doc:`connectors`
+- Alle Quellen ansehen, die |Fess| crawlen kann: :doc:`connectors`
 - Daten aus Datenbanken oder SaaS durchsuchen: :doc:`datastore-basics`
-- Fess in einem Netzwerk ohne Internetzugang betreiben: :doc:`self-hosted-offline-search`
+- |Fess| in einem Netzwerk ohne Internetzugang betreiben: :doc:`self-hosted-offline-search`
 - Berechtigungen des Dateiservers in den Suchergebnissen berücksichtigen: :doc:`file-server-search`
 - Generative KI auf Grundlage interner Dokumente antworten lassen: :doc:`guide-19`
 - Auf wachsende Datenmengen vorbereiten: :doc:`guide-14`

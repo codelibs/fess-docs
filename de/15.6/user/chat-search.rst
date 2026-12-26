@@ -19,7 +19,7 @@ Anstatt Schlüsselwörter zu formulieren, können Sie wie in einem normalen Gesp
 
 Beispiele:
 
-- "Wie installiere ich Fess?"
+- "Wie installiere ich |Fess|?"
 - "Wie kann ich Dateien crawlen?"
 - "Was kann ich tun, wenn keine Suchergebnisse angezeigt werden?"
 
@@ -104,7 +104,7 @@ Konkrete Fragen liefern bessere Antworten als vage Fragen.
    * - Vage Frage
      - Konkrete Frage
    * - Wie konfiguriert man das?
-     - Wie ändere ich die Speichereinstellungen von Fess?
+     - Wie ändere ich die Speichereinstellungen von |Fess|?
    * - Es gibt einen Fehler
      - Ich bekomme bei der Suche den Fehler "Index nicht gefunden"
    * - Über Crawling
@@ -117,15 +117,15 @@ Wenn Sie die Situation oder den Zweck beschreiben, erhalten Sie gezieltere Antwo
 
 Gute Beispiele:
 
-- "Ich betreibe Fess in einer Docker-Umgebung. Wie kann ich den Log-Speicherort ändern?"
-- "Ich benutze Fess zum ersten Mal. Was sollte ich zuerst tun?"
+- "Ich betreibe |Fess| in einer Docker-Umgebung. Wie kann ich den Log-Speicherort ändern?"
+- "Ich benutze |Fess| zum ersten Mal. Was sollte ich zuerst tun?"
 
 Schrittweise fragen
 -------------------
 
 Bei komplexen Problemen wird es durch schrittweises Fragen verständlicher.
 
-1. "Kann Fess Dateifreigaben crawlen?"
+1. "Kann |Fess| Dateifreigaben crawlen?"
 2. "Wie verbinde ich mich über das SMB-Protokoll?"
 3. "Was mache ich bei einem Freigabeordner mit Authentifizierung?"
 

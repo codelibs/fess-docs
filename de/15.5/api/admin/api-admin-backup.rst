@@ -268,7 +268,7 @@ Hinweise
 - Backups enthalten auch Passwortinformationen, daher sollten sie sicher aufbewahrt werden
 - Bei Angabe von ``overwrite=true`` werden bestehende Einstellungen überschrieben
 - Bei umfangreichen Konfigurationen kann der Export/Import einige Zeit in Anspruch nehmen
-- Der Import zwischen verschiedenen Fess-Versionen kann zu Kompatibilitätsproblemen führen
+- Der Import zwischen verschiedenen |Fess|-Versionen kann zu Kompatibilitätsproblemen führen
 
 Referenzinformationen
 =====================

@@ -265,7 +265,7 @@ API 版本对应表
    :header-rows: 1
    :widths: 20 20 60
 
-   * - Fess 版本
+   * - |Fess| 版本
      - API 版本
      - 备注
    * - 15.7 及以后

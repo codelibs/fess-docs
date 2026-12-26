@@ -1,11 +1,11 @@
-===================================
-开源全文搜索服务器 Fess
-===================================
+=====================================
+开源全文搜索服务器 |Fess|
+=====================================
 
 概述
 ====
 
-Fess 是一款基于 OpenSearch 构建的开源\ **企业搜索服务器**——"**可在5分钟内轻松构建的全文搜索服务器**"。
+|Fess| 是一款基于 OpenSearch 构建的开源\ **企业搜索服务器**——"**可在5分钟内轻松构建的全文搜索服务器**"。
 
 这是一款开源的企业搜索（企业内搜索）软件，可以对网站、文件服务器、数据库等分散在企业内部的文档进行横向的全文搜索。
 
@@ -52,7 +52,7 @@ Fess 是一款基于 OpenSearch 构建的开源\ **企业搜索服务器**——
    文档搜索
 
 只要有 Java 或 Docker 运行环境，就可以在任何操作系统上运行。
-Fess 采用 Apache 许可证提供，可以免费使用（自由软件）。
+|Fess| 采用 Apache 许可证提供，可以免费使用（自由软件）。
 
 
 下载
@@ -143,9 +143,9 @@ Fess 采用 Apache 许可证提供，可以免费使用（自由软件）。
 商业支持
 ============
 
-Fess 是采用 Apache 许可证提供的开源产品，个人和商业用途均可免费使用。
+|Fess| 是采用 Apache 许可证提供的开源产品，个人和商业用途均可免费使用。
 
-如需 Fess 的定制、导入、构建等支持服务，请参阅\ `商业支持（收费） <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-index-support>`__\ 。
+如需 |Fess| 的定制、导入、构建等支持服务，请参阅\ `商业支持（收费） <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-index-support>`__\ 。
 此外，商业支持还提供搜索质量和爬取速度改善等性能调优服务。
 
 - `N2 Search <https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-index-n2search>`__ (优化的 Fess 商业包)
@@ -159,7 +159,7 @@ Fess Site Search
 ================
 
 CodeLibs 项目提供 `Fess Site Search(FSS) <https://fss-generator.codelibs.org/ja/>`__\ 。
-只需在现有站点中放置 JavaScript，即可嵌入 Fess 的搜索页面。
+只需在现有站点中放置 JavaScript，即可嵌入 |Fess| 的搜索页面。
 使用 FSS 可以轻松从 Google Site Search 或 Yahoo! 搜索定制服务迁移。
 如需价格实惠的 Fess 服务器，请参阅 `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-index-fss>`__\ 。
 

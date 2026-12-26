@@ -2,19 +2,19 @@
 Cómo Usar
 ======
 
-Esta página explica el uso básico de Fess.
-Si aún no ha instalado Fess, consulte :doc:`setup` o :doc:`quick-start`.
+Esta página explica el uso básico de |Fess|.
+Si aún no ha instalado |Fess|, consulte :doc:`setup` o :doc:`quick-start`.
 
 .. note::
 
-   Para buscar con Fess, primero debe configurar y ejecutar un rastreo para construir el índice.
+   Para buscar con |Fess|, primero debe configurar y ejecutar un rastreo para construir el índice.
    Inmediatamente después de la instalación, los resultados de búsqueda devolverán 0 resultados.
    Para la configuración del rastreo, consulte `Pantalla de Administración (Para Administradores)`_.
 
-Acerca de la interfaz de usuario de Fess
-===================
+Acerca de la interfaz de usuario de |Fess|
+==========================================
 
-Fess proporciona las siguientes interfaces de usuario:
+|Fess| proporciona las siguientes interfaces de usuario:
 
 -  Interfaz de búsqueda y resultados mediante navegador (para usuarios generales)
 -  Interfaz de administración mediante navegador (para administradores)
@@ -25,7 +25,7 @@ Pantalla de Búsqueda (Para Usuarios Generales)
 Acceso a la Pantalla de Búsqueda
 ------------------
 
-Esta es la interfaz de usuario para que los usuarios generales busquen documentos indexados por Fess.
+Esta es la interfaz de usuario para que los usuarios generales busquen documentos indexados por |Fess|.
 
 Al acceder a http://localhost:8080/, se mostrará el campo de entrada de términos de búsqueda y el botón de búsqueda.
 
@@ -86,7 +86,7 @@ Pantalla de Administración (Para Administradores)
 Acceso a la Pantalla de Administración
 ------------------
 
-Esta es la interfaz de usuario para que los administradores gestionen Fess.
+Esta es la interfaz de usuario para que los administradores gestionen |Fess|.
 
 Al acceder a http://localhost:8080/admin/, se mostrará la pantalla de inicio de sesión.
 

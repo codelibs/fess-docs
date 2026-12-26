@@ -357,7 +357,7 @@ Notes :
 Serveur Ollama distant
 ----------------------
 
-Lorsqu'Ollama s'execute sur un serveur different de Fess :
+Lorsqu'Ollama s'execute sur un serveur different de |Fess| :
 
 ::
 

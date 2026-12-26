@@ -92,7 +92,7 @@ ZIP 版でのインストール
        $ cd /path/to/fess-15.10.0
        $ bin/fess-setup install opensearch
 
-   この方法で導入した OpenSearch は ``bin/fess.in.sh`` が見つけて ``FESS_DICTIONARY_PATH`` を自動で設定するため、OpenSearch を同じホストで動かす限り、ステップ 2 の「Fess の設定」で変更は必要ありません。コマンドは、追加した設定と、 ``bin/fess.in.sh`` がこのインストールを見つけられるかどうかを表示します。OpenSearch を ``localhost`` 以外のアドレスで待ち受けさせる前に、手順 3 の警告を確認してください。
+   この方法で導入した OpenSearch は ``bin/fess.in.sh`` が見つけて ``FESS_DICTIONARY_PATH`` を自動で設定するため、OpenSearch を同じホストで動かす限り、ステップ 2 の「|Fess| の設定」で変更は必要ありません。コマンドは、追加した設定と、 ``bin/fess.in.sh`` がこのインストールを見つけられるかどうかを表示します。OpenSearch を ``localhost`` 以外のアドレスで待ち受けさせる前に、手順 3 の警告を確認してください。
 
    手順を個別に確認したい場合や、既存の OpenSearch を使う場合は、以下に従ってください。
    既存の OpenSearch にプラグインだけを入れる場合は
@@ -106,7 +106,7 @@ ZIP 版でのインストール
        $ brew install opensearch
        $ bin/fess-setup install opensearch-plugins --opensearch-home $(brew --prefix opensearch)
 
-   そのうえで、手順 3 のとおりに OpenSearch を設定し、ステップ 2 の「Fess の設定」のとおりに ``FESS_DICTIONARY_PATH`` を設定してください。
+   そのうえで、手順 3 のとおりに OpenSearch を設定し、ステップ 2 の「|Fess| の設定」のとおりに ``FESS_DICTIONARY_PATH`` を設定してください。
 
 1. OpenSearch のダウンロード
 
@@ -188,10 +188,10 @@ ZIP 版でのインストール
       OpenSearch のヒープサイズは ``config/jvm.options`` の ``-Xms`` / ``-Xmx`` で設定します。
       利用可能な物理メモリの半分以下、かつ 32GB 未満を目安に、``-Xms`` と ``-Xmx`` には同じ値を指定することを推奨します。
 
-ステップ 2: Fess のインストール
--------------------------------
+ステップ 2: |Fess| のインストール
+---------------------------------
 
-1. Fess のダウンロードと展開
+1. |Fess| のダウンロードと展開
 
    `ダウンロードサイト <https://fess.codelibs.org/ja/downloads.html>`__ から ZIP 版をダウンロードします。
 
@@ -205,7 +205,7 @@ ZIP 版でのインストール
 
       パスに空白文字が含まれないディレクトリを選択してください（macOS でも同様です）。パスに空白文字が含まれると、``bin/fess`` は起動せず ``Could not find or load main class`` と表示されます。
 
-2. Fess の設定
+2. |Fess| の設定
 
    OpenSearch への接続情報は ``bin/fess.in.sh`` にあります。 ``bin/fess-setup install opensearch`` で |Fess| のディレクトリの ``opensearch/`` に導入し、同じホストで動かしている OpenSearch であれば、このファイルを変更する必要はありません。 ``SEARCH_ENGINE_HTTP_URL`` の既定値は ``http://localhost:9200`` で、 ``FESS_DICTIONARY_PATH`` には ``dictionary/`` が設定されます。OpenSearch はこの相対パスを自身の設定ディレクトリを基準に解決するため、その OpenSearch の ``config/dictionary`` ディレクトリを指します。 |Fess| は作成する各インデックスのアナライザー設定にこの値を書き込むため、相対パスであれば、OpenSearch のディレクトリが移動した場合（たとえば隣のディレクトリへアップグレードした場合）でもインデックスは使い続けられます。絶対パスを設定することもできます（後述）。
 
@@ -330,10 +330,10 @@ RPM 版は、Red Hat Enterprise Linux、CentOS、Fedora などの RPM ベース�
       本番環境では ``plugins.security.disabled: true`` を使用しないでください。
       :doc:`security` を参照して、適切なセキュリティ設定を行ってください。
 
-ステップ 2: Fess のインストール
--------------------------------
+ステップ 2: |Fess| のインストール
+---------------------------------
 
-1. Fess RPM のインストール
+1. |Fess| RPM のインストール
 
    `ダウンロードサイト <https://fess.codelibs.org/ja/downloads.html>`__ から RPM パッケージをダウンロードしてインストールします。
 
@@ -342,7 +342,7 @@ RPM 版は、Red Hat Enterprise Linux、CentOS、Fedora などの RPM ベース�
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.10.0/fess-15.10.0.rpm
        $ sudo rpm -ivh fess-15.10.0.rpm
 
-2. Fess の設定
+2. |Fess| の設定
 
    RPM 版では、環境変数の設定ファイル ``/etc/sysconfig/fess`` を編集します。
    このファイルはパッケージのアップグレード時も保持されます（``/usr/share/fess/bin/fess.in.sh`` はアップグレード時に上書きされるため、直接編集しないでください）。
@@ -452,10 +452,10 @@ DEB 版は、Debian、Ubuntu などの DEB ベースの Linux ディストリビ
       本番環境では ``plugins.security.disabled: true`` を使用しないでください。
       :doc:`security` を参照して、適切なセキュリティ設定を行ってください。
 
-ステップ 2: Fess のインストール
--------------------------------
+ステップ 2: |Fess| のインストール
+---------------------------------
 
-1. Fess DEB のインストール
+1. |Fess| DEB のインストール
 
    `ダウンロードサイト <https://fess.codelibs.org/ja/downloads.html>`__ から DEB パッケージをダウンロードしてインストールします。
 
@@ -464,7 +464,7 @@ DEB 版は、Debian、Ubuntu などの DEB ベースの Linux ディストリビ
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.10.0/fess-15.10.0.deb
        $ sudo dpkg -i fess-15.10.0.deb
 
-2. Fess の設定
+2. |Fess| の設定
 
    DEB 版では、環境変数の設定ファイル ``/etc/default/fess`` を編集します。
    このファイルはパッケージのアップグレード時も保持されます（``/usr/share/fess/bin/fess.in.sh`` はアップグレード時に上書きされるため、直接編集しないでください）。
@@ -560,11 +560,11 @@ A: |Fess| は特定のバージョンの OpenSearch に依存しています。
 プラグインの互換性を確保するため、推奨されるバージョン（3.10.1）を使用することを強く推奨します。
 他のバージョンを使用する場合は、プラグインのバージョンも適切に調整する必要があります。
 
-Q: 複数の Fess インスタンスで同じ OpenSearch を共有できますか？
-------------------------------------------------------------------
+Q: 複数の |Fess| インスタンスで同じ OpenSearch を共有できますか？
+--------------------------------------------------------------------
 
-A: 可能ですが、推奨されません。各 Fess インスタンスには専用の OpenSearch クラスターを用意することを推奨します。
-複数の Fess インスタンスで OpenSearch を共有する場合は、インデックス名の衝突に注意してください。
+A: 可能ですが、推奨されません。各 |Fess| インスタンスには専用の OpenSearch クラスターを用意することを推奨します。
+複数の |Fess| インスタンスで OpenSearch を共有する場合は、インデックス名の衝突に注意してください。
 
 Q: OpenSearch をクラスター構成にする方法は？
 ------------------------------------------------------------------

@@ -221,7 +221,7 @@ Pasar ``executor`` al método ``execute()`` del trabajo habilita el control de d
 .. note::
    Un script de trabajo programado se evalúa como un único script Groovy completo.
    Por lo tanto, a diferencia de los scripts de data store, puede usar sentencias ``import``, declaraciones ``def`` multilínea y estructuras de control multilínea.
-   Los ejemplos de "Uso de clases Java", "Acceso a componentes de Fess", "Manejo de errores" y "Depuración y salida de logs" que aparecen a continuación también asumen este contexto de script completo.
+   Los ejemplos de "Uso de clases Java", "Acceso a componentes de |Fess|", "Manejo de errores" y "Depuración y salida de logs" que aparecen a continuación también asumen este contexto de script completo.
 
 Ejecución de trabajo de crawl
 -----------------------------
@@ -264,7 +264,7 @@ Ejecución secuencial de múltiples trabajos
 Uso de clases Java
 ==================
 
-Dentro de los scripts Groovy, puede usar la biblioteca estándar de Java y las clases de Fess.
+Dentro de los scripts Groovy, puede usar la biblioteca estándar de Java y las clases de |Fess|.
 
 Fecha y hora
 ------------
@@ -301,10 +301,10 @@ Comunicación HTTP
    El acceso a recursos externos afecta el rendimiento,
    manténgalo al mínimo necesario.
 
-Acceso a componentes de Fess
-============================
+Acceso a componentes de |Fess|
+==============================
 
-Puede acceder a los componentes de Fess usando ``container``.
+Puede acceder a los componentes de |Fess| usando ``container``.
 
 System Helper
 -------------

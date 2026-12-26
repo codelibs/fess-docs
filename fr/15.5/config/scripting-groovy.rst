@@ -209,7 +209,7 @@ Execution sequentielle de plusieurs jobs
 Utilisation des classes Java
 ================
 
-Dans les scripts Groovy, vous pouvez utiliser les bibliotheques standard Java et les classes Fess.
+Dans les scripts Groovy, vous pouvez utiliser les bibliotheques standard Java et les classes |Fess|.
 
 Date et heure
 ----------
@@ -246,10 +246,10 @@ Communication HTTP
    L'acces aux ressources externes affecte les performances,
    utilisez-le au minimum necessaire.
 
-Acces aux composants Fess
-==============================
+Acces aux composants |Fess|
+================================
 
-Utilisez ``container`` pour acceder aux composants Fess.
+Utilisez ``container`` pour acceder aux composants |Fess|.
 
 System Helper
 ----------------

@@ -1,11 +1,11 @@
-===================================
-オープンソース全文検索サーバー Fess
-===================================
+=====================================
+オープンソース全文検索サーバー |Fess|
+=====================================
 
 概要
 ====
 
-Fess (フェス) は「\ **5 分で簡単に構築可能な全文検索サーバー**\ 」です。
+|Fess| (フェス) は「\ **5 分で簡単に構築可能な全文検索サーバー**\ 」です。
 
 Web サイトやファイルサーバー、データベースなど社内に散在するドキュメントを横断的に全文検索できる、オープンソースのエンタープライズサーチ（企業内検索）ソフトウェアです。
 検索エンジンには OpenSearch を採用しており、キーワード検索・ファセット検索・ロールベース検索を標準で提供します。オプションのプラグインにより、セマンティック（ベクトル）検索、ハイブリッド検索、および Ollama・OpenAI・Google Gemini などの LLM を活用した AI 検索モード（RAG）を追加できます。
@@ -51,7 +51,7 @@ Web サイトやファイルサーバー、データベースなど社内に散�
    ドキュメント検索
 
 JavaまたはDockerの実行環境があればどの OS でも実行可能です。
-Fess は Apache ライセンスで提供され、無料 (フリーソフト) でご利用いただけます。
+|Fess| は Apache ライセンスで提供され、無料 (フリーソフト) でご利用いただけます。
 
 
 ダウンロード
@@ -144,9 +144,9 @@ Fess は Apache ライセンスで提供され、無料 (フリーソフト) で
 商用サポート
 ============
 
-Fess は Apache ライセンスで提供されるオープンソース製品で、個人や商用向けでも無料でご自由にご利用いただけます。
+|Fess| は Apache ライセンスで提供されるオープンソース製品で、個人や商用向けでも無料でご自由にご利用いただけます。
 
-Fess のカスタマイズや導入・構築などのサポートサービスが必要な場合は、\ `商用サポート(有償) <https://www.n2sm.net/campaign/n2search/?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ja-index-body>`__\ をご覧ください。
+|Fess| のカスタマイズや導入・構築などのサポートサービスが必要な場合は、\ `商用サポート(有償) <https://www.n2sm.net/campaign/n2search/?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ja-index-body>`__\ をご覧ください。
 また、検索品質やクロール速度の改善などのパフォーマンスチューニングも商用サポートで対応しています。
 
 - `N2 Search <https://www.n2sm.net/campaign/n2search/?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ja-index-list>`__ (最適化されたFessの商用向けパッケージ)
@@ -160,7 +160,7 @@ Fess Site Search
 ================
 
 CodeLibsプロジェクトでは `Fess Site Search(FSS) <https://fss-generator.codelibs.org/ja/>`__ を提供しています。
-既存のサイトにJavaScriptを配置するだけで、Fessの検索ページを組み込むことができます。
+既存のサイトにJavaScriptを配置するだけで、|Fess|\ の検索ページを組み込むことができます。
 FSSを利用することで、Google Site SearchやYahoo!検索カスタムサーチからの移行も簡単にできます。
 安価なFessサーバが必要な場合は、 `N2 Search Super Lite <https://www.n2sm.net/services/n2search-asp-lite.html>`__ をご覧ください。
 

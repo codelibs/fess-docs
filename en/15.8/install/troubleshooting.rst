@@ -84,12 +84,12 @@ Plugin Installation Fails
 Startup Issues
 ==============
 
-Fess Won't Start
-----------------
+|Fess| Won't Start
+------------------
 
 **Symptoms:**
 
-Fess startup command produces an error or exits immediately.
+|Fess| startup command produces an error or exits immediately.
 
 **Verification Items:**
 
@@ -211,15 +211,15 @@ Port Conflict
        $ sudo netstat -tuln | grep 8080
        $ sudo lsof -i :8080
 
-2. Stop the process using the port, or change Fess port number
+2. Stop the process using the port, or change |Fess| port number
 
     For port number changes, see :doc:`Port and Network Settings <../config/setup-port-network>`.
 
 Connection Issues
 =================
 
-Fess Cannot Connect to OpenSearch
-----------------------------------
+|Fess| Cannot Connect to OpenSearch
+------------------------------------
 
 **Symptoms:**
 
@@ -254,8 +254,8 @@ Logs show errors like the following::
        $ ping opensearch-host
        $ telnet opensearch-host 9200
 
-Cannot Access Fess from Browser
---------------------------------
+Cannot Access |Fess| from Browser
+----------------------------------
 
 **Symptoms:**
 
@@ -263,7 +263,7 @@ Cannot access http://localhost:8080/ in browser.
 
 **Solution:**
 
-1. **Verify Fess is running**::
+1. **Verify** |Fess| **is running**::
 
        $ ps aux | grep fess
 
@@ -279,7 +279,7 @@ Cannot access http://localhost:8080/ in browser.
 
 4. **When accessing from another host**
 
-   Verify Fess is listening beyond localhost::
+   Verify |Fess| is listening beyond localhost::
 
        $ netstat -tuln | grep 8080
 
@@ -438,8 +438,8 @@ Container does not start with ``docker compose up``.
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml config
 
-Container Starts But Cannot Access Fess
-----------------------------------------
+Container Starts But Cannot Access |Fess|
+------------------------------------------
 
 **Solution:**
 
@@ -519,7 +519,7 @@ Community Support
 
   When reporting issues, include the following information:
 
-  - Fess version
+  - |Fess| version
   - OpenSearch version
   - OS and version
   - Error messages (excerpts from logs)

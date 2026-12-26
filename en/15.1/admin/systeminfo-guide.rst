@@ -28,12 +28,12 @@ Lists the server's environment variables.
 System properties
 :::::::::::::::::
 
-Lists the system properties set for Fess.
+Lists the system properties set for |Fess|.
 
 App properties
 ::::::::::::::
 
-Allows you to view information on the Fess settings.
+Allows you to view information on the |Fess| settings.
 
 Bug report properties
 :::::::::::::::::::::

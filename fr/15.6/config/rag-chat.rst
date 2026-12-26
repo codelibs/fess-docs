@@ -521,7 +521,7 @@ de recherche, et acceder a ``/chat`` redirige vers la page d'accueil.
    - Quand ``rag.llm.gemini.api.key`` / ``rag.llm.openai.api.key`` est vide, ``checkAvailabilityNow`` retourne ``false`` et le mode IA est desactive
    - Activer DEBUG sur ``org.codelibs.fess.llm.gemini`` dans ``log4j2.xml`` fait apparaitre des messages comme ``[LLM:GEMINI] Gemini is not available. apiKey is blank``
 
-6. L'hote Fess peut-il atteindre le fournisseur LLM ?
+6. L'hote |Fess| peut-il atteindre le fournisseur LLM ?
 
    - Pour les API cloud (Gemini / OpenAI), le conteneur doit avoir un acces sortant a Internet
    - En cas de proxy, definissez ``http.proxy.host`` / ``http.proxy.port`` (et au besoin ``http.proxy.username`` / ``http.proxy.password``) dans ``fess_config.properties``. Dans un environnement Docker, ajoutez ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` a ``FESS_JAVA_OPTS`` (depuis |Fess| 15.6.1, les clients LLM partagent la configuration de proxy commune a |Fess|)

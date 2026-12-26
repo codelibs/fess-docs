@@ -128,11 +128,11 @@ PowerShell 的情况::
        network.host: 0.0.0.0
        discovery.type: single-node
 
-步骤 2: 安装 Fess
-=============================
+步骤 2: 安装 |Fess|
+===============================
 
-下载 Fess
------------------
+下载 |Fess|
+-------------------
 
 1. 从 `下载站点 <https://fess.codelibs.org/zh-cn/downloads.html>`__ 下载 Windows 用的 ZIP 包。
 
@@ -146,8 +146,8 @@ PowerShell 的情况::
 
       建议选择路径中不包含日文或空格的目录。
 
-配置 Fess
-----------
+配置 |Fess|
+------------
 
 使用文本编辑器打开 ``bin\fess.in.bat``，添加或更改以下配置。
 
@@ -195,11 +195,11 @@ PowerShell 的情况::
 
        C:\> nssm install OpenSearch C:\opensearch-3.4.0\bin\opensearch.bat
 
-3. 将 Fess 注册为服务::
+3. 将 |Fess| 注册为服务::
 
        C:\> nssm install Fess C:\fess-15.4.0\bin\fess.bat
 
-4. 设置服务依赖关系（Fess 依赖于 OpenSearch）::
+4. 设置服务依赖关系（|Fess| 依赖于 OpenSearch）::
 
        C:\> sc config Fess depend= OpenSearch
 
@@ -220,7 +220,7 @@ PowerShell 的情况::
    - 规则类型: 端口
    - 协议和端口: TCP、8080
    - 操作: 允许连接
-   - 名称: Fess Web Interface
+   - 名称: |Fess| Web Interface
 
 或者，在 PowerShell 中执行::
 

@@ -18,8 +18,8 @@ Supported Versions
 
 This upgrade procedure supports upgrades between the following versions:
 
-- Fess 14.x → Fess 15.9
-- Fess 15.x → Fess 15.9
+- |Fess| 14.x → |Fess| 15.9
+- |Fess| 15.x → |Fess| 15.9
 
 .. important::
 
@@ -223,7 +223,7 @@ prefix, for ``-v`` in ``docker run``::
 Step 2: Stop Current Version
 =============================
 
-Stop Fess and OpenSearch.
+Stop |Fess| and OpenSearch.
 
 The ZIP version does not include a stop script. If you started ``bin/fess`` with the
 ``-p`` option, stop it using the PID file::
@@ -1486,7 +1486,7 @@ Restore from snapshot. OpenSearch must be running and |Fess| stopped:
 
        $ sudo systemctl start opensearch.service
 
-2. A snapshot cannot be restored over an index that exists, so delete every Fess index first,
+2. A snapshot cannot be restored over an index that exists, so delete every |Fess| index first,
    including the ones created after the upgrade (for example by re-indexing), and the ``configsync``
    index that the OpenSearch plugin creates. If you delete only the indices that are in the
    snapshot, an index created by re-indexing stays behind, ``fess.search`` points at two indices,
@@ -1566,7 +1566,7 @@ Frequently Asked Questions
 Q: Can I upgrade without downtime?
 -----------------------------------
 
-A: Upgrading Fess requires service shutdown. To minimize downtime, consider the following:
+A: Upgrading |Fess| requires service shutdown. To minimize downtime, consider the following:
 
 - Verify procedures in a test environment first
 - Create backups in advance

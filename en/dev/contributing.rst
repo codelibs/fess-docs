@@ -446,7 +446,7 @@ Q: Can I ask questions in Japanese?
 -------------------------------
 
 A: Yes, both Japanese and English are fine.
-Since Fess is a project from Japan, Japanese support is also comprehensive.
+Since |Fess| is a project from Japan, Japanese support is also comprehensive.
 
 Type-Specific Contribution Guides
 ================

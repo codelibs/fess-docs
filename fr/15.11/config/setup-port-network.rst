@@ -22,15 +22,15 @@ Ports par défaut
 
    * - Service
      - Numéro de port
-   * - Application web Fess
+   * - Application web |Fess|
      - 8080
    * - OpenSearch (HTTP)
      - 9200
    * - OpenSearch (Transport)
      - 9300
 
-Modification du port de l'application web Fess
-----------------------------------------------
+Modification du port de l'application web |Fess|
+------------------------------------------------
 
 Configuration sous Linux
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -152,7 +152,7 @@ Exclusion d'hôtes spécifiques du proxy
 
 Les paramètres de proxy du robot d'exploration ne prennent pas en charge nonProxyHosts.
 Pour exclure des hôtes spécifiques du proxy, utilisez la variable d'environnement ``FESS_NON_PROXY_HOSTS``.
-Ce paramètre est converti en propriété système Java ``http.nonProxyHosts`` et s'applique à toutes les communications HTTP de Fess.
+Ce paramètre est converti en propriété système Java ``http.nonProxyHosts`` et s'applique à toutes les communications HTTP de |Fess|.
 
 ::
 
@@ -162,7 +162,7 @@ Configuration du proxy par défaut du robot d'exploration
 --------------------------------------------------------
 
 Pour définir un proxy par défaut lorsque ``client.proxyHost`` n'est pas spécifié dans les configurations d'exploration individuelles, configurez dans ``fess_config.properties``.
-Ce paramètre s'applique au proxy par défaut du robot d'exploration, ainsi qu'à la communication HTTP de l'intégration LLM et aux téléchargements de plugins. En revanche, il ne s'applique pas à la communication de certaines bibliothèques Java telles que l'authentification SSO. Pour appliquer un proxy à l'ensemble de l'application Fess (y compris l'authentification SSO), utilisez les variables d'environnement décrites ci-dessous (``FESS_PROXY_HOST``, etc.).
+Ce paramètre s'applique au proxy par défaut du robot d'exploration, ainsi qu'à la communication HTTP de l'intégration LLM et aux téléchargements de plugins. En revanche, il ne s'applique pas à la communication de certaines bibliothèques Java telles que l'authentification SSO. Pour appliquer un proxy à l'ensemble de l'application |Fess| (y compris l'authentification SSO), utilisez les variables d'environnement décrites ci-dessous (``FESS_PROXY_HOST``, etc.).
 
 ::
 
@@ -175,7 +175,7 @@ Ce paramètre s'applique au proxy par défaut du robot d'exploration, ainsi qu'�
    Les mots de passe sont stockés sans chiffrement. Configurez les permissions de fichier appropriées.
 
 .. note::
-   Les paramètres ``http.proxy.*`` ne s'appliquent pas à l'authentification SSO, etc. Pour utiliser un proxy pour l'ensemble de l'application Fess, y compris l'authentification SSO (communication HTTP à l'échelle de la JVM), définissez les variables d'environnement ``FESS_PROXY_HOST`` et ``FESS_PROXY_PORT``. Pour plus de détails, voir « Configuration du proxy via les variables d'environnement » ci-dessous.
+   Les paramètres ``http.proxy.*`` ne s'appliquent pas à l'authentification SSO, etc. Pour utiliser un proxy pour l'ensemble de l'application |Fess|, y compris l'authentification SSO (communication HTTP à l'échelle de la JVM), définissez les variables d'environnement ``FESS_PROXY_HOST`` et ``FESS_PROXY_PORT``. Pour plus de détails, voir « Configuration du proxy via les variables d'environnement » ci-dessous.
 
 Configuration du proxy via les variables d'environnement
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -201,7 +201,7 @@ Si vous exécutez |Fess| en tant que service Windows, enregistrez-le à nouveau 
 
 .. note::
    Les paramètres ``http.proxy.*`` de ``fess_config.properties`` sont utilisés pour le proxy par défaut du robot d'exploration, ainsi que pour l'intégration LLM et les téléchargements de plugins.
-   Pour utiliser un proxy pour l'ensemble de l'application Fess, y compris l'authentification SSO (communication HTTP à l'échelle de la JVM), définissez les variables d'environnement ci-dessus.
+   Pour utiliser un proxy pour l'ensemble de l'application |Fess|, y compris l'authentification SSO (communication HTTP à l'échelle de la JVM), définissez les variables d'environnement ci-dessus.
 
 Configuration de la communication HTTP
 ======================================

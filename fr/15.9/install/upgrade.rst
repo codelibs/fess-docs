@@ -18,8 +18,8 @@ Versions compatibles
 
 Cette procédure de mise à niveau est compatible avec les mises à niveau entre les versions suivantes :
 
-- Fess 14.x → Fess 15.9
-- Fess 15.x → Fess 15.9
+- |Fess| 14.x → |Fess| 15.9
+- |Fess| 15.x → |Fess| 15.9
 
 .. important::
 
@@ -226,7 +226,7 @@ indiquez le nom réel du volume, préfixe inclus ::
 Étape 2 : Arrêt de la version actuelle
 =========================================
 
-Arrêtez Fess et OpenSearch.
+Arrêtez |Fess| et OpenSearch.
 
 La version ZIP ne fournit pas de script d'arrêt. Si vous aviez démarré ``bin/fess`` avec
 l'option ``-p``, arrêtez-le à l'aide du fichier PID ::
@@ -1579,7 +1579,7 @@ Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et 
        $ sudo systemctl start opensearch.service
 
 2. Un snapshot ne peut pas être restauré par-dessus un index existant ; supprimez donc d'abord tous
-   les index Fess, y compris ceux créés après la mise à niveau (par exemple par une
+   les index |Fess|, y compris ceux créés après la mise à niveau (par exemple par une
    réindexation), ainsi que l'index ``configsync`` que crée le plugin OpenSearch. Si vous ne
    supprimez que les index présents dans le snapshot, un index créé par la réindexation subsiste,
    ``fess.search`` pointe sur deux index et la 15.8.0 ne démarre pas ::
@@ -1661,7 +1661,7 @@ Questions fréquemment posées
 Q : Peut-on effectuer une mise à niveau sans temps d'arrêt ?
 --------------------------------------------------------------
 
-R : La mise à niveau de Fess nécessite l'arrêt du service. Pour minimiser le temps d'arrêt, envisagez ce qui suit :
+R : La mise à niveau de |Fess| nécessite l'arrêt du service. Pour minimiser le temps d'arrêt, envisagez ce qui suit :
 
 - Vérifier les procédures dans un environnement de test au préalable
 - Effectuer la sauvegarde à l'avance

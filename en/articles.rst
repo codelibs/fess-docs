@@ -79,7 +79,7 @@ Japanese-Language Articles
 .. note::
 
    All articles in this section are written in Japanese; only their titles are translated here.
-   Many of them were written for earlier versions of Fess.
+   Many of them were written for earlier versions of |Fess|.
 
 MyNavi Series (Japanese)
 ------------------------

@@ -485,7 +485,7 @@ API配额错误
 反映Google Drive的共享权限
 ----------------------------
 
-将Google Drive的共享设置反映到Fess的权限:
+将Google Drive的共享设置反映到\ |Fess|\ 的权限:
 
 参数:
 

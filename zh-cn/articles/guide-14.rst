@@ -1,28 +1,28 @@
-=========================
-随文档和用户增长扩展 Fess
-=========================
+===========================
+随文档和用户增长扩展 |Fess|
+===========================
 
 前言
 ====
 
-文档和用户增多后，会出现“爬取到早上还没完成”“搜索变慢了”“Fess 因 OutOfMemoryError 停止了”之类的问题。
+文档和用户增多后，会出现“爬取到早上还没完成”“搜索变慢了”“|Fess| 因 OutOfMemoryError 停止了”之类的问题。
 这时直接增加服务器，未必能解决问题。
-因为 Fess 由多个 JVM 进程运行，而不够用的往往只是其中一个。
+因为 |Fess| 由多个 JVM 进程运行，而不够用的往往只是其中一个。
 
-本文以 Fess 15.10 为对象，按以下顺序说明扩展步骤。
+本文以 |Fess| 15.10 为对象，按以下顺序说明扩展步骤。
 
 1. 确认哪个进程的什么资源不足
 2. 保持单台服务器，调整内存和爬取并行度
 3. 将 OpenSearch 分离到其他服务器
 4. 将 OpenSearch 组成 3 节点集群
-5. 将 Fess 扩展为多台
+5. 将 |Fess| 扩展为多台
 
 监控机制的搭建（健康检查、日志、通知）和备份在 :doc:`guide-10` 中介绍。
 
-构成 Fess 的进程
-================
+构成 |Fess| 的进程
+==================
 
-即使 Fess 只在 1 台服务器上运行，其内存设置也分为以下几部分。
+即使 |Fess| 只在 1 台服务器上运行，其内存设置也分为以下几部分。
 
 .. list-table::
    :header-rows: 1
@@ -32,7 +32,7 @@
      - 作用
      - 堆的默认值
      - 设置位置
-   * - Fess 主体
+   * - |Fess| 主体
      - 搜索页面、管理页面、API、调度器
      - ZIP 版最小 256m、最大 2g（Windows 上最大 1g），RPM/DEB 版和 Docker 镜像为 512m
      - 环境变量 ``FESS_HEAP_SIZE``
@@ -71,12 +71,12 @@
      - 在 [系统信息] > [作业日志] 中，查看爬取作业开始时间和结束时间的变化趋势。如果 ``fess-crawler.log`` 中持续出现 ``Cpu Load XX% is greater than 50%``，说明爬取正被后文所述的负载控制挂起等待。
    * - 爬虫停止
      - 在 ``fess-crawler.log`` 中查找 ``OutOfMemoryError``。
-   * - Fess 主体停止、管理页面卡顿
+   * - |Fess| 主体停止、管理页面卡顿
      - 查看 ``fess.log`` 中的 ``OutOfMemoryError``，以及 ``/api/admin/stats`` 的 ``response.stats.jvm.memory.heap.percent``。
    * - OpenSearch 卡顿
      - 查看 ``/api/admin/stats`` 的 ``response.stats.engine.status``，以及 OpenSearch 的 ``_cat/nodes`` 中的堆使用率。``circuit_breaker_exception`` 是堆不足的征兆。
 
-``/api/admin/stats`` 返回的是接收请求的 Fess 主体的 JVM 和 OS，以及 OpenSearch 集群的状态。
+``/api/admin/stats`` 返回的是接收请求的 |Fess| 主体的 JVM 和 OS，以及 OpenSearch 集群的状态。
 不包括爬虫的 JVM 和 OpenSearch 各节点的堆。
 调用时需要具有 ``admin-api`` 权限的访问令牌。
 创建方法请参阅 `Admin API 概述 <https://fess.codelibs.org/zh-cn/stable/api/admin/api-admin-overview.html>`__，响应字段请参阅 `Stats API <https://fess.codelibs.org/zh-cn/stable/api/admin/api-admin-stats.html>`__。
@@ -97,8 +97,8 @@ OpenSearch 各节点的堆，直接向 OpenSearch 查询。
 保持单台进行调整
 ================
 
-修改 Fess 主体的堆
-------------------
+修改 |Fess| 主体的堆
+--------------------
 
 使用 Docker 时，在 ``compose.yaml`` 中 ``fess01`` 的 ``environment`` 里添加 ``FESS_HEAP_SIZE``。
 
@@ -116,8 +116,8 @@ OpenSearch 各节点的堆，直接向 OpenSearch 查询。
 本文其他步骤中修改 ``compose.yaml`` 时也是如此。
 请先按照 :doc:`guide-10` 的步骤进行备份。
 
-RPM 版修改 ``/etc/sysconfig/fess``、DEB 版修改 ``/etc/default/fess`` 中的 ``FESS_HEAP_SIZE=512m``，然后重启 Fess。
-ZIP 版请在启动 Fess 的环境中设置 ``FESS_HEAP_SIZE``\ （Linux / macOS 上使用 ``export``，Windows 上使用 ``set``）。对于 Windows 服务，请在设置后通过 ``service.bat remove`` 和 ``service.bat install`` 重新注册服务。
+RPM 版修改 ``/etc/sysconfig/fess``、DEB 版修改 ``/etc/default/fess`` 中的 ``FESS_HEAP_SIZE=512m``，然后重启 |Fess|。
+ZIP 版请在启动 |Fess| 的环境中设置 ``FESS_HEAP_SIZE``\ （Linux / macOS 上使用 ``export``，Windows 上使用 ``set``）。对于 Windows 服务，请在设置后通过 ``service.bat remove`` 和 ``service.bat install`` 重新注册服务。
 
 是否生效，可以通过运行中进程的参数确认。
 Docker 的情况如下。
@@ -129,8 +129,8 @@ Docker 的情况如下。
     org.codelibs.fess.FessBoot
 
 ``-Xmx`` 的下一行就是该进程的类型。
-``FessBoot`` 是 Fess 主体，``exec.Crawler`` 是爬虫。
-Linux 上的 RPM/DEB 版和 ZIP 版中，请在 Fess 服务器上直接执行 ``sh -c`` 中的命令及其后面的部分。
+``FessBoot`` 是 |Fess| 主体，``exec.Crawler`` 是爬虫。
+Linux 上的 RPM/DEB 版和 ZIP 版中，请在 |Fess| 服务器上直接执行 ``sh -c`` 中的命令及其后面的部分。
 
 修改爬虫的堆
 ------------
@@ -150,7 +150,7 @@ Linux 上的 RPM/DEB 版和 ZIP 版中，请在 Fess 服务器上直接执行 ``
 由于这个值跨多行，不适合用 ``FESS_JAVA_OPTS`` 中的 ``-Dfess.config.`` 来指定。
 步骤请参阅 `使用 Docker 安装（详细） <https://fess.codelibs.org/zh-cn/stable/install/install-docker.html>`__ 中的“如何应用配置文件”。
 
-重启 Fess 后，在 [系统信息] > [配置信息] 的「应用程序属性」中确认 ``jvm.crawler.options`` 包含 ``-Xmx1g``。
+重启 |Fess| 后，在 [系统信息] > [配置信息] 的「应用程序属性」中确认 ``jvm.crawler.options`` 包含 ``-Xmx1g``。
 更改从下一次启动的爬虫开始生效。
 在爬取运行期间执行上一节的命令，``org.codelibs.fess.exec.Crawler`` 的上一行会显示 ``-Xmx1g``。
 
@@ -182,7 +182,7 @@ Linux 上的 RPM/DEB 版和 ZIP 版中，请在 Fess 服务器上直接执行 ``
 索引大小与堆的对应参考值见 `内存配置 <https://fess.codelibs.org/zh-cn/stable/config/setup-memory.html>`__。
 从参考值开始，一边观察前面提到的 ``_cat/nodes`` 中的堆使用率和搜索响应时间，一边调整。
 
-在同一台服务器上运行 Fess 和 OpenSearch 时，要确保 Fess 主体、爬虫和 OpenSearch 的堆合计不超过物理内存。
+在同一台服务器上运行 |Fess| 和 OpenSearch 时，要确保 |Fess| 主体、爬虫和 OpenSearch 的堆合计不超过物理内存。
 
 修改爬取并行度
 --------------
@@ -210,7 +210,7 @@ Linux 上的 RPM/DEB 版和 ZIP 版中，请在 Fess 服务器上直接执行 ``
 爬取外部网站或业务中正在使用的服务器时，不要把间隔设得过短。
 
 单台部署中容易忽略的是 ``fess_config.properties`` 的 ``adaptive.load.control``\ （默认值 ``50``）。
-当运行 Fess 的服务器的 CPU 使用率在该值以上时，爬取和索引注册线程会等待。
+当运行 |Fess| 的服务器的 CPU 使用率在该值以上时，爬取和索引注册线程会等待。
 如果同一台服务器上的 OpenSearch 正在使用 CPU 写入索引或执行搜索，爬取可能几乎无法推进。
 这时 ``fess-crawler.log`` 中会出现 ``Cpu Load XX% is greater than 50%``。
 也可以调高该值，但如果 CPU 长期不足，根本对策是像下一节那样将 OpenSearch 分离到其他服务器。
@@ -224,9 +224,9 @@ Linux 上的 RPM/DEB 版和 ZIP 版中，请在 Fess 服务器上直接执行 ``
 OpenSearch 端需要的内容
 -----------------------
 
-Fess 使用的 OpenSearch 需要以下 2 项。
+|Fess| 使用的 OpenSearch 需要以下 2 项。
 
-- Fess 用的 4 个插件（``opensearch-analysis-fess``、``opensearch-analysis-extension``、``opensearch-minhash``、``opensearch-configsync``）。版本要与 OpenSearch 一致（Fess 15.10 对应 OpenSearch 3.10.1）
+- |Fess| 用的 4 个插件（``opensearch-analysis-fess``、``opensearch-analysis-extension``、``opensearch-minhash``、``opensearch-configsync``）。版本要与 OpenSearch 一致（|Fess| 15.10 对应 OpenSearch 3.10.1）
 - ``opensearch.yml`` 的 ``configsync.config_path``。以绝对路径指定 OpenSearch 配置目录下用于存放词典文件的目录
 
 安装命令见 `在 Linux 上安装（详细步骤） <https://fess.codelibs.org/zh-cn/stable/install/install-linux.html>`__。
@@ -237,17 +237,17 @@ docker-fess 的 ``ghcr.io/codelibs/fess-opensearch`` 镜像中已预装这些内
 请勿在禁用安全插件的状态下用于生产环境。
 设置方法请参阅 :doc:`guide-15` 和 `安全配置 <https://fess.codelibs.org/zh-cn/stable/install/security.html>`__。
 
-Fess 端的设置
--------------
+|Fess| 端的设置
+---------------
 
-在 Fess 中，用 2 个环境变量指定连接目标和词典位置。
+在 |Fess| 中，用 2 个环境变量指定连接目标和词典位置。
 
 - ``SEARCH_ENGINE_HTTP_URL`` : OpenSearch 的 URL
 - ``FESS_DICTIONARY_PATH`` : 与 OpenSearch 端 ``configsync.config_path`` 相同的路径
 
 ``FESS_DICTIONARY_PATH`` 是 OpenSearch 服务器上的路径。
-Fess 通过 ``configsync`` 插件写入词典文件，因此不需要从 Fess 服务器挂载该目录。
-如果没有设置，Fess 无法创建索引，也无法启动。
+|Fess| 通过 ``configsync`` 插件写入词典文件，因此不需要从 |Fess| 服务器挂载该目录。
+如果没有设置，|Fess| 无法创建索引，也无法启动。
 
 设置位置：RPM 版为 ``/etc/sysconfig/fess``，DEB 版为 ``/etc/default/fess``，ZIP 版为 ``bin/fess.in.sh``。Windows 的 ZIP 版使用 ``bin\fess.in.bat``，其中 URL 通过 ``-Dfess.search_engine.http_address`` 行设置，而不是通过环境变量 ``SEARCH_ENGINE_HTTP_URL``。
 使用 Docker 时不使用 ``compose-opensearch3.yaml``，而是在 ``compose.yaml`` 中 ``fess01`` 的 ``environment`` 里指定。
@@ -264,7 +264,7 @@ v15.10.0 的 ``compose.yaml`` 中，``fess01`` 有等待 ``search01`` 的 ``depe
 
 这种情况下，之后的 ``docker compose`` 命令只用 ``-f compose.yaml`` 执行。
 
-ZIP 版可以在启动 Fess 之前，用 ``bin/fess-setup check`` 确认连接、4 个插件以及 ``configsync`` 的响应。
+ZIP 版可以在启动 |Fess| 之前，用 ``bin/fess-setup check`` 确认连接、4 个插件以及 ``configsync`` 的响应。
 
 ::
 
@@ -300,18 +300,18 @@ OpenSearch 在单台服务器上运行时，该服务器一旦停止，搜索也
     cluster.initial_cluster_manager_nodes: [ "search01", "search02", "search03" ]
     configsync.config_path: /etc/opensearch/dictionary/
 
-Fess 用的 4 个插件，要在 3 台上都安装相同版本。
+|Fess| 用的 4 个插件，要在 3 台上都安装相同版本。
 ``configsync.config_path`` 在 3 台上也使用相同路径。
-这是因为 Fess 只向索引设置写入一个 ``FESS_DICTIONARY_PATH`` 的值，所有节点都从该路径读取词典。
+这是因为 |Fess| 只向索引设置写入一个 ``FESS_DICTIONARY_PATH`` 的值，所有节点都从该路径读取词典。
 
 docker-fess 的 ``compose/snapshot/compose-cluster.yaml`` 中有用 Docker 组建多节点的示例。
-该文件以与开发版 Fess 镜像组合使用为前提，请将其作为 OpenSearch 环境变量写法的参考。
+该文件以与开发版 |Fess| 镜像组合使用为前提，请将其作为 OpenSearch 环境变量写法的参考。
 
-从 Fess 连接
-------------
+从 |Fess| 连接
+--------------
 
 在 ``SEARCH_ENGINE_HTTP_URL`` 中，用逗号分隔列出各节点的 URL。
-即使部分节点停止，Fess 也会连接其余节点。
+即使部分节点停止，|Fess| 也会连接其余节点。
 
 ::
 
@@ -320,8 +320,8 @@ docker-fess 的 ``compose/snapshot/compose-cluster.yaml`` 中有用 Docker 组�
 分片与副本
 ----------
 
-Fess 使用 ``fess_config.properties`` 的 ``index.number_of_shards``\ （默认值 ``5``，主分片数）和 ``index.auto_expand_replicas``\ （默认值 ``0-1``，根据数据节点数在 0～1 的范围内自动增减副本）创建文档用的索引。
-由于默认值为 ``0-1``，数据节点达到 2 台以上时，无需修改 Fess 设置，每个分片就会创建 1 个副本。
+|Fess| 使用 ``fess_config.properties`` 的 ``index.number_of_shards``\ （默认值 ``5``，主分片数）和 ``index.auto_expand_replicas``\ （默认值 ``0-1``，根据数据节点数在 0～1 的范围内自动增减副本）创建文档用的索引。
+由于默认值为 ``0-1``，数据节点达到 2 台以上时，无需修改 |Fess| 设置，每个分片就会创建 1 个副本。
 集群状态变为 ``green`` 时，所有副本均已分配。
 
 分片数在创建索引时就已确定，之后即使修改 ``index.number_of_shards``，也不会反映到现有索引上。
@@ -344,16 +344,16 @@ Fess 使用 ``fess_config.properties`` 的 ``index.number_of_shards``\ （默认
     $ curl -s 'http://search01:9200/_cluster/health?pretty'
 
 如果显示 3 个节点，且 ``status`` 为 ``green``，即告完成。
-在 Fess 的 ``/api/admin/stats`` 中，也可以通过 ``response.stats.engine.number_of_nodes`` 和 ``response.stats.engine.status`` 确认同样的内容。
+在 |Fess| 的 ``/api/admin/stats`` 中，也可以通过 ``response.stats.engine.number_of_nodes`` 和 ``response.stats.engine.status`` 确认同样的内容。
 
-将 Fess 扩展为多台
-==================
+将 |Fess| 扩展为多台
+====================
 
-当搜索用户增加导致 Fess 主体 CPU 不足，或希望 Fess 本身也实现冗余时，将多台 Fess 连接到同一个 OpenSearch。
-另外，docker-fess 的 ``compose/multi-instance/`` 是每个 Fess 使用各自索引、并列运行独立搜索服务的构成，与这里说明的构成不同（按组织划分时请参阅 :doc:`guide-13`）。
+当搜索用户增加导致 |Fess| 主体 CPU 不足，或希望 |Fess| 本身也实现冗余时，将多台 |Fess| 连接到同一个 OpenSearch。
+另外，docker-fess 的 ``compose/multi-instance/`` 是每个 |Fess| 使用各自索引、并列运行独立搜索服务的构成，与这里说明的构成不同（按组织划分时请参阅 :doc:`guide-13`）。
 
-爬取配置、用户、作业和作业日志保存在 OpenSearch 中，因此从任何一台 Fess 看都是相同的。
-而以下内容是每台 Fess 服务器各自持有的，需要在所有服务器上保持一致。
+爬取配置、用户、作业和作业日志保存在 OpenSearch 中，因此从任何一台 |Fess| 看都是相同的。
+而以下内容是每台 |Fess| 服务器各自持有的，需要在所有服务器上保持一致。
 
 - [系统] > [通用] 的设置（各服务器上的 ``system.properties``）。在设置页面中修改，只会改变该服务器的值
 - ``fess_config.properties`` 以及 ``FESS_HEAP_SIZE`` 等环境变量
@@ -364,7 +364,7 @@ Fess 使用 ``fess_config.properties`` 的 ``index.number_of_shards``\ （默认
 --------------------
 
 默认作业的「目标」都是 ``all``。
-``all`` 与任何 Fess 都匹配，因此保持原样时，「Default Crawler」会在所有服务器上同一时刻运行。
+``all`` 与任何 |Fess| 都匹配，因此保持原样时，「Default Crawler」会在所有服务器上同一时刻运行。
 
 要把爬取交给 1 台服务器，需要同时完成以下 2 项。
 
@@ -385,7 +385,7 @@ Fess 使用 ``fess_config.properties`` 的 ``index.number_of_shards``\ （默认
 负载均衡器的设置
 ----------------
 
-Fess 的登录会话默认保存在各台 Fess 的内存中。
+|Fess| 的登录会话默认保存在各台 |Fess| 的内存中。
 用负载均衡器分发需要登录使用的搜索页面或管理页面时，请启用粘性会话，让同一用户始终被转发到同一台服务器，或者在所有服务器上设置环境变量 ``FESS_SESSION_STORE=opensearch``\ ，在 OpenSearch（``fess_config.session`` 索引）中共享会话。
 共享是实验性功能。故障时的行为等限制请参见 `在节点之间共享HTTP会话 <https://fess.codelibs.org/zh-cn/stable/config/session-store.html>`__；使用 SSO 时的注意事项请参见 :doc:`guide-15`\ 。
 
@@ -395,7 +395,7 @@ Fess 的登录会话默认保存在各台 Fess 的内存中。
 维护操作的互斥
 --------------
 
-[系统信息] > [维护] 中的「重新索引」「重新加载文档索引」「删除爬虫索引」「重建配置索引」会进行互斥控制，避免多台 Fess 同时执行。
+[系统信息] > [维护] 中的「重新索引」「重新加载文档索引」「删除爬虫索引」「重建配置索引」会进行互斥控制，避免多台 |Fess| 同时执行。
 如果其他服务器正在执行，会显示“操作已在 <主机名> 上运行。”
 这种互斥只针对维护操作，并不会在服务器之间协调作业或 [通用] 的设置。
 
@@ -410,7 +410,7 @@ Fess 的登录会话默认保存在各台 Fess 的内存中。
 - 根据索引的 ``store.size``，参照 `内存配置 <https://fess.codelibs.org/zh-cn/stable/config/setup-memory.html>`__ 中的参考表确定 OpenSearch 的堆
 - 如果搜索日志的 p95 变差，且 ``_cat/nodes`` 的堆使用率或 CPU 居高不下，就增加 OpenSearch 的堆或节点
 - 如果作业日志中的爬取时间变长，并出现 ``Cpu Load`` 日志，就将 OpenSearch 分离到其他服务器
-- 如果 OpenSearch 尚有余力而 Fess 主体的 CPU 很高，就将 Fess 扩展为多台
+- 如果 OpenSearch 尚有余力而 |Fess| 主体的 CPU 很高，就将 |Fess| 扩展为多台
 
 接下来阅读的文章
 ================
@@ -418,7 +418,7 @@ Fess 的登录会话默认保存在各台 Fess 的内存中。
 - 想完善监控、日志和备份以投入生产运行：:doc:`guide-10`
 - 想保护访问，包括 OpenSearch 的公开范围和登录：:doc:`guide-15`
 - 想用代码管理多台服务器设置的统一工作：:doc:`guide-16`
-- 想让一个 Fess 按组织分别使用：:doc:`guide-13`
+- 想让一个 |Fess| 按组织分别使用：:doc:`guide-13`
 - 想整理部署各阶段需要确认的事项：:doc:`guide-23`
 
 参考资料

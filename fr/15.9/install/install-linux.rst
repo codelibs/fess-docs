@@ -100,7 +100,7 @@ Installation avec la version ZIP
        $ bin/fess-setup install opensearch
 
    ``bin/fess.in.sh`` trouve un OpenSearch installé de cette façon et définit
-   ``FESS_DICTIONARY_PATH`` par lui-même : « Configuration de Fess » à l'Étape 2 ne nécessite donc
+   ``FESS_DICTIONARY_PATH`` par lui-même : « Configuration de |Fess| » à l'Étape 2 ne nécessite donc
    aucune modification tant qu'OpenSearch s'exécute sur le même hôte. La commande affiche les
    paramètres ajoutés et indique si ``bin/fess.in.sh`` trouve l'installation. Lisez
    l'avertissement de l'étape 3 avant qu'OpenSearch n'écoute sur une autre adresse que
@@ -121,7 +121,7 @@ Installation avec la version ZIP
        $ bin/fess-setup install opensearch-plugins --opensearch-home $(brew --prefix opensearch)
 
    Configurez ensuite cet OpenSearch comme à l'étape 3, et définissez ``FESS_DICTIONARY_PATH``
-   comme décrit dans « Configuration de Fess » à l'Étape 2.
+   comme décrit dans « Configuration de |Fess| » à l'Étape 2.
 
 1. Téléchargement d'OpenSearch
 
@@ -203,10 +203,10 @@ Installation avec la version ZIP
       La taille du tas (heap) d'OpenSearch se configure via ``-Xms`` / ``-Xmx`` dans ``config/jvm.options``.
       Il est recommandé d'utiliser une valeur inférieure ou égale à la moitié de la mémoire physique disponible, et inférieure à 32 Go, en indiquant la même valeur pour ``-Xms`` et ``-Xmx``.
 
-Étape 2 : Installation de Fess
----------------------------------
+Étape 2 : Installation de |Fess|
+-----------------------------------
 
-1. Téléchargement et décompression de Fess
+1. Téléchargement et décompression de |Fess|
 
    Téléchargez la version ZIP depuis le `site de téléchargement <https://fess.codelibs.org/fr/downloads.html>`__.
 
@@ -220,7 +220,7 @@ Installation avec la version ZIP
 
       Choisissez un répertoire dont le chemin ne contient pas d'espaces (sous macOS également). Si le chemin contient un espace, ``bin/fess`` ne démarre pas et affiche ``Could not find or load main class``.
 
-2. Configuration de Fess
+2. Configuration de |Fess|
 
    Les informations de connexion à OpenSearch se trouvent dans ``bin/fess.in.sh``. Avec un OpenSearch que ``bin/fess-setup install opensearch`` a installé dans ``opensearch/`` du répertoire de |Fess| et qui s'exécute sur le même hôte, ce fichier ne nécessite aucune modification : ``SEARCH_ENGINE_HTTP_URL`` vaut ``http://localhost:9200`` par défaut, et ``FESS_DICTIONARY_PATH`` est défini sur le répertoire ``config/dictionary`` de cet OpenSearch.
 
@@ -330,10 +330,10 @@ La version RPM est utilisée sur les distributions Linux basées sur RPM telles 
       N'utilisez pas ``plugins.security.disabled: true`` en environnement de production.
       Consultez :doc:`security` pour configurer une sécurité appropriée.
 
-Étape 2 : Installation de Fess
----------------------------------
+Étape 2 : Installation de |Fess|
+-----------------------------------
 
-1. Installation du RPM Fess
+1. Installation du RPM |Fess|
 
    Téléchargez et installez le package RPM depuis le `site de téléchargement <https://fess.codelibs.org/fr/downloads.html>`__.
 
@@ -342,7 +342,7 @@ La version RPM est utilisée sur les distributions Linux basées sur RPM telles 
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.9.0/fess-15.9.0.rpm
        $ sudo rpm -ivh fess-15.9.0.rpm
 
-2. Configuration de Fess
+2. Configuration de |Fess|
 
    Pour la version RPM, modifiez le fichier de configuration des variables d'environnement ``/etc/sysconfig/fess``.
    Ce fichier est conservé lors des mises à niveau du package (ne modifiez pas directement ``/usr/share/fess/bin/fess.in.sh``, car il est écrasé lors des mises à niveau).
@@ -442,10 +442,10 @@ La version DEB est utilisée sur les distributions Linux basées sur DEB telles 
       N'utilisez pas ``plugins.security.disabled: true`` en environnement de production.
       Consultez :doc:`security` pour configurer une sécurité appropriée.
 
-Étape 2 : Installation de Fess
----------------------------------
+Étape 2 : Installation de |Fess|
+-----------------------------------
 
-1. Installation du DEB Fess
+1. Installation du DEB |Fess|
 
    Téléchargez et installez le package DEB depuis le `site de téléchargement <https://fess.codelibs.org/fr/downloads.html>`__.
 
@@ -454,7 +454,7 @@ La version DEB est utilisée sur les distributions Linux basées sur DEB telles 
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.9.0/fess-15.9.0.deb
        $ sudo dpkg -i fess-15.9.0.deb
 
-2. Configuration de Fess
+2. Configuration de |Fess|
 
    Pour la version DEB, modifiez le fichier de configuration des variables d'environnement ``/etc/default/fess``.
    Ce fichier est conservé lors des mises à niveau du package (ne modifiez pas directement ``/usr/share/fess/bin/fess.in.sh``, car il est écrasé lors des mises à niveau).
@@ -550,11 +550,11 @@ R : |Fess| dépend d'une version spécifique d'OpenSearch.
 Pour garantir la compatibilité des plugins, il est fortement recommandé d'utiliser la version recommandée (3.9.0).
 Si vous utilisez une autre version, vous devrez également ajuster les versions des plugins de manière appropriée.
 
-Q : Peut-on partager le même OpenSearch avec plusieurs instances Fess ?
-------------------------------------------------------------------------
+Q : Peut-on partager le même OpenSearch avec plusieurs instances |Fess| ?
+--------------------------------------------------------------------------
 
-R : C'est possible, mais ce n'est pas recommandé. Nous recommandons de prévoir un cluster OpenSearch dédié pour chaque instance Fess.
-Si vous partagez OpenSearch avec plusieurs instances Fess, faites attention aux collisions de noms d'index.
+R : C'est possible, mais ce n'est pas recommandé. Nous recommandons de prévoir un cluster OpenSearch dédié pour chaque instance |Fess|.
+Si vous partagez OpenSearch avec plusieurs instances |Fess|, faites attention aux collisions de noms d'index.
 
 Q : Comment configurer OpenSearch en cluster ?
 -----------------------------------------------

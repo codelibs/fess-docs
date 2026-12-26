@@ -5,20 +5,20 @@ Installation
 Requirements
 ============
 
-Fess can be used in the following environments:
+|Fess| can be used in the following environments:
 
 - OS: Operating system that can run Java or Docker (such as Windows or Linux)
 - `Java 21 <https://adoptium.net/>`__ (for installing the TAR.GZ/ZIP/RPM/DEB version)
 - `Docker <https://docs.docker.com/get-docker/>`__ (for installing the Docker version)
 
-Using Fess in a production environment or for load testing is not recommended with the embedded OpenSearch.
+Using |Fess| in a production environment or for load testing is not recommended with the embedded OpenSearch.
 
 For the TAR.GZ/ZIP/RPM/DEB version, you must install the correct version of OpenSearch.
 
 Download
 ========
 
-Download Fess from the `Download Site <https://fess.codelibs.org/downloads.html>`__.
+Download |Fess| from the `Download Site <https://fess.codelibs.org/downloads.html>`__.
 
 Using TAR.GZ Package
 ====================
@@ -53,11 +53,11 @@ Specify the absolute path of $OPENSEARCH_HOME/data/config in configsync.config_p
     configsync.config_path: [absolute path of $OPENSEARCH_HOME]/data/config/
     plugins.security.disabled: true
 
-Install Fess
-------------
+Install |Fess|
+--------------
 
-Extract the Fess zip file to $FESS_HOME.
-To connect Fess to the OpenSearch cluster, specify the following startup options.
+Extract the |Fess| zip file to $FESS_HOME.
+To connect |Fess| to the OpenSearch cluster, specify the following startup options.
 Modify $FESS_HOME/bin/fess.in.sh.
 
 ::
@@ -98,8 +98,8 @@ Specify the absolute path of $OPENSEARCH_HOME\\data\\config for configsync.confi
     configsync.config_path: [$absolute path of $OPENSEARCH_HOME]/data/config/
     plugins.security.disabled: true
 
-Install Fess
-------------
+Install |Fess|
+--------------
 
 Extract the ZIP file of |Fess| to $FESS_HOME.
 To connect |Fess| to the OpenSearch cluster, specify the following startup options in $FESS_HOME\\bin\\fess.in.bat.
@@ -140,8 +140,8 @@ Add the following settings to /etc/opensearch/opensearch.yml (common for RPM/DEB
     configsync.config_path: /var/lib/opensearch/data/config/
     plugins.security.disabled: true
 
-Install Fess
-------------
+Install |Fess|
+--------------
 
 Next, install the RPM/DEB package of |Fess|.
 

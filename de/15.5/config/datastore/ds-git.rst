@@ -157,7 +157,7 @@ GitHub Personal Access Token
 Besuchen Sie https://github.com/settings/tokens:
 
 1. Klicken Sie auf "Generate new token" -> "Generate new token (classic)"
-2. Geben Sie den Token-Namen ein (z.B.: Fess Crawler)
+2. Geben Sie den Token-Namen ein (z.B.: |Fess| Crawler)
 3. Aktivieren Sie unter Scopes "repo"
 4. Klicken Sie auf "Generate token"
 5. Kopieren Sie das generierte Token

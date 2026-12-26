@@ -6,14 +6,14 @@ Introducción
 ============
 
 Si un usuario busca "quiero cobrar el sueldo en otro banco" pero la normativa interna se titula "Trámite para cambiar la cuenta de nómina", la búsqueda por palabras clave no la encontrará.
-En Fess 15.10, la "búsqueda semántica", que convierte el texto en vectores que representan su significado y busca con ellos, está integrada en el núcleo y funciona sin plugins (según dónde se ejecute el modelo de embedding, se añade un plugin).
+En |Fess| 15.10, la "búsqueda semántica", que convierte el texto en vectores que representan su significado y busca con ellos, está integrada en el núcleo y funciona sin plugins (según dónde se ejecute el modelo de embedding, se añade un plugin).
 La búsqueda semántica es una función experimental que en el futuro puede cambiar de forma incompatible o eliminarse (consulte `Funciones experimentales <https://fess.codelibs.org/es/stable/config/experimental-features.html>`__).
 
 Siguiendo los pasos de este artículo, podrá:
 
 - Distinguir cuándo ayuda la búsqueda semántica y cuándo basta con la búsqueda por palabras clave
 - Poner en marcha de inmediato con Docker un entorno con la búsqueda semántica ya configurada
-- Configurar ``content_chunker.*`` en un Fess existente y generar los vectores con el trabajo del indexador
+- Configurar ``content_chunker.*`` en un |Fess| existente y generar los vectores con el trabajo del indexador
 - Comprobar con el campo ``searcher`` si un resultado de búsqueda se encontró mediante la búsqueda vectorial
 
 La configuración del modo de búsqueda IA (RAG) se trata en :doc:`guide-19`.
@@ -21,7 +21,7 @@ La configuración del modo de búsqueda IA (RAG) se trata en :doc:`guide-19`.
 Cuándo ayuda la búsqueda semántica
 ==================================
 
-La búsqueda semántica de Fess no sustituye a la búsqueda por palabras clave (BM25).
+La búsqueda semántica de |Fess| no sustituye a la búsqueda por palabras clave (BM25).
 Funciona como una "búsqueda híbrida": ejecuta tanto la búsqueda por palabras clave como la búsqueda vectorial y combina los resultados en una única clasificación mediante Rank Fusion (RRF).
 
 .. list-table::
@@ -40,8 +40,8 @@ Funciona como una "búsqueda híbrida": ejecuta tanto la búsqueda por palabras 
 Si las combinaciones de paráfrasis son limitadas, es más sencillo probar primero con un diccionario de sinónimos.
 Para registrar sinónimos a partir de los términos sin resultados del registro de búsqueda, consulte :doc:`guide-08`.
 
-Flujo de procesamiento dentro de Fess
-=====================================
+Flujo de procesamiento dentro de |Fess|
+=======================================
 
 #. El rastreador registra los documentos en el índice como de costumbre. En este momento todavía no hay vectores.
 #. El trabajo del programador ``Content Chunk Vector Indexer`` localiza los documentos sin procesar, divide el texto en chunks (fragmentos), crea un vector de embedding para cada chunk y lo guarda en el campo ``content_chunk_vector``. El resultado se registra en el campo ``content_chunk_status``.
@@ -55,9 +55,9 @@ Requisitos previos
 
 **OpenSearch con el plugin k-NN**
 
-El índice de búsqueda que crea Fess 15.10 contiene un campo de tipo ``knn_vector``, se use o no la búsqueda semántica.
+El índice de búsqueda que crea |Fess| 15.10 contiene un campo de tipo ``knn_vector``, se use o no la búsqueda semántica.
 La imagen de Docker ``ghcr.io/codelibs/fess-opensearch`` y la distribución estándar de OpenSearch incluyen el plugin k-NN.
-Con la distribución minimal, que no incluye el plugin k-NN, no se puede crear el índice y Fess no arranca.
+Con la distribución minimal, que no incluye el plugin k-NN, no se puede crear el índice y |Fess| no arranca.
 
 **Proveedor de embeddings**
 
@@ -86,13 +86,13 @@ Con ``content_chunker.embedding.name`` se elige dónde se ejecuta el modelo que 
      - Plugin ``fess-llm-bedrock``
      - Usa un modelo de embedding de Amazon Bedrock
 
-Instale el plugin en la misma versión menor que Fess (15.10.x) y reinicie Fess después de instalarlo.
+Instale el plugin en la misma versión menor que |Fess| (15.10.x) y reinicie |Fess| después de instalarlo.
 OpenAI, Gemini y Bedrock se facturan por uso, por lo que la primera ejecución del trabajo genera de una sola vez el coste de todos los documentos existentes.
 
 El camino más corto: probar con docker-semanticsearch
 =====================================================
 
-El repositorio docker-semanticsearch inicia con Docker Compose un Fess 15.10 con la búsqueda semántica ya configurada.
+El repositorio docker-semanticsearch inicia con Docker Compose un |Fess| 15.10 con la búsqueda semántica ya configurada.
 Despliega automáticamente un modelo de embedding multilingüe (``paraphrase-multilingual-MiniLM-L12-v2``, 384 dimensiones) en OpenSearch ML Commons e incluso habilita el trabajo del indexador.
 
 ::
@@ -104,12 +104,12 @@ Despliega automáticamente un modelo de embedding multilingüe (``paraphrase-mul
     $ docker compose logs -f init-semantic init-fess-chunk
 
 ``setup.sh`` obtiene el tema ``semanticlens`` de la página de búsqueda del repositorio ``fess-themes``.
-El valor predeterminado de ``FESS_THEMES_REF`` es ``15.10.x``, por lo que el tema se obtiene de ``15.10.x``, la rama de ``fess-themes`` para Fess 15.10.
+El valor predeterminado de ``FESS_THEMES_REF`` es ``15.10.x``, por lo que el tema se obtiene de ``15.10.x``, la rama de ``fess-themes`` para |Fess| 15.10.
 
 La primera vez, la descarga del modelo (unos 490MB) tarda varios minutos.
 Todo está listo cuando ``docker compose ps -a`` muestra ``fess01`` como healthy e ``init-semantic`` e ``init-fess-chunk`` como ``Exited (0)``.
 
-A continuación, igual que en un Fess normal, cree una configuración de rastreo en la consola de administración (``http://localhost:8080/admin``) y ejecute el rastreo.
+A continuación, igual que en un |Fess| normal, cree una configuración de rastreo en la consola de administración (``http://localhost:8080/admin``) y ejecute el rastreo.
 En este entorno, el trabajo del indexador se ejecuta cada hora.
 Si quiere crear los vectores de inmediato, abra ``Content Chunk Vector Indexer`` en [Sistema] > [Programador] y haga clic en [Iniciar ahora].
 
@@ -122,8 +122,8 @@ Además de la configuración que se explica más adelante en este artículo, est
 
 Para cambiar estos valores, consulte la sección Configuration del README del repositorio.
 
-Habilitar la búsqueda semántica en un Fess existente
-====================================================
+Habilitar la búsqueda semántica en un |Fess| existente
+======================================================
 
 Aquí se muestran los pasos con el ejemplo de ``embeddinggemma`` de Ollama (768 dimensiones, multilingüe).
 Si usa el proveedor integrado ``opensearch``, en lugar de los pasos 1 y 2, despliegue un modelo en ML Commons y configure ``content_chunker.embedding.name=opensearch`` y ``content_chunker.embedding.opensearch.model.id``.
@@ -132,7 +132,7 @@ El procedimiento está en "Procedimiento de configuración (ejemplo con el prove
 Paso 1: instalar el plugin
 --------------------------
 
-En [Sistema] > [Plugin] > [Instalar], seleccione ``fess-llm-ollama`` en la versión 15.10.x, instálelo y reinicie Fess.
+En [Sistema] > [Plugin] > [Instalar], seleccione ``fess-llm-ollama`` en la versión 15.10.x, instálelo y reinicie |Fess|.
 Con Docker, indique ``FESS_PLUGINS=fess-llm-ollama:15.10.0`` para ``fess01`` en ``compose.yaml``.
 
 Paso 2: preparar el modelo de embedding
@@ -176,21 +176,21 @@ Escriba lo siguiente:
     content_chunker.embedding.ollama.model=embeddinggemma
     content_chunker.search.enabled=true
 
-``api.url`` es la dirección de Ollama vista desde Fess.
-Si Fess se ejecuta en Docker, ``localhost`` apunta al propio contenedor, así que cámbiela por una dirección accesible desde el contenedor.
+``api.url`` es la dirección de Ollama vista desde |Fess|.
+Si |Fess| se ejecuta en Docker, ``localhost`` apunta al propio contenedor, así que cámbiela por una dirección accesible desde el contenedor.
 
 ``content_chunker.embedding.dimension`` debe coincidir siempre con la dimensión de salida del modelo.
 Este valor se escribe en el mapeo al crear el índice y no se puede cambiar después.
 
-Paso 4: reiniciar Fess
-----------------------
+Paso 4: reiniciar |Fess|
+------------------------
 
 El cambio de ``content_chunker.search.enabled`` a ``true`` no se aplica hasta reiniciar (el resto de ``content_chunker.*`` se vuelve a leer durante la ejecución).
 
 Paso 5: reconstruir el índice existente
 ---------------------------------------
 
-En un entorno en el que Fess se haya iniciado aunque sea una vez, el mapeo con la nueva dimensión no está aplicado al índice.
+En un entorno en el que |Fess| se haya iniciado aunque sea una vez, el mapeo con la nueva dimensión no está aplicado al índice.
 En [Información del sistema] > [Mantenimiento], active "Actualizar alias" en "Reindexación" y haga clic en [Iniciar].
 No es necesario en un entorno nuevo en el que haya completado el paso 3 antes del primer arranque.
 
@@ -316,7 +316,7 @@ El valor adecuado depende del modelo y de los documentos, así que ajústelo bus
 
 **Los resultados cambian de carácter a partir de la segunda mitad de la página 2**
 
-En la configuración predeterminada, en la que la fusión se hace en el lado de Fess, solo los primeros 100 documentos (la mitad de ``rank.fusion.window_size`` (valor predeterminado 200)) se ordenan según la clasificación fusionada, y a partir del resultado 101 se sigue el orden de la búsqueda por palabras clave.
+En la configuración predeterminada, en la que la fusión se hace en el lado de |Fess|, solo los primeros 100 documentos (la mitad de ``rank.fusion.window_size`` (valor predeterminado 200)) se ordenan según la clasificación fusionada, y a partir del resultado 101 se sigue el orden de la búsqueda por palabras clave.
 El número de resultados también aumenta en la cantidad de documentos que solo encontró la búsqueda vectorial.
 Para el funcionamiento de la fusión y las opciones de ajuste (``rank.fusion.rank_constant``, fusión en el lado de OpenSearch), consulte `Búsqueda híbrida y Rank Fusion <https://fess.codelibs.org/es/stable/config/rank-fusion.html>`__.
 
@@ -327,7 +327,7 @@ El modo de búsqueda IA (RAG) se puede usar sin habilitar la búsqueda semántic
 En los documentos cuyos vectores se han creado con ``content_chunker.enabled=true``, el texto que se usa para la respuesta se limita a los chunks más cercanos a la pregunta, de modo que incluso en documentos largos se pueden pasar al LLM las partes relevantes.
 Para configurar el modo de búsqueda IA, consulte :doc:`guide-19`.
 
-La búsqueda multimodal (``fess-webapp-multimodal``), que busca en imágenes y texto a la vez, no se puede usar en el mismo Fess al mismo tiempo que la búsqueda semántica de texto de este artículo.
+La búsqueda multimodal (``fess-webapp-multimodal``), que busca en imágenes y texto a la vez, no se puede usar en el mismo |Fess| al mismo tiempo que la búsqueda semántica de texto de este artículo.
 Para más detalles, consulte :doc:`guide-21`.
 
 Artículos siguientes

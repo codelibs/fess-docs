@@ -6,13 +6,13 @@ Introducción
 ============
 
 Si utiliza Elastic Enterprise Search (App Search, Workplace Search o el rastreador web gestionado) o Amazon Kendra para la búsqueda en sitios web o la búsqueda interna, ambos proveedores han publicado cambios en la disponibilidad de estos productos.
-Esta página está dirigida a quienes necesitan decidir adónde trasladar esa búsqueda y quieren saber qué puede asumir Fess y qué hay que volver a construir.
-Enumera las fechas publicadas por los proveedores con enlaces a las fuentes, relaciona las partes de esos productos con las funciones equivalentes de Fess e indica el orden de trabajo para una migración.
+Esta página está dirigida a quienes necesitan decidir adónde trasladar esa búsqueda y quieren saber qué puede asumir |Fess| y qué hay que volver a construir.
+Enumera las fechas publicadas por los proveedores con enlaces a las fuentes, relaciona las partes de esos productos con las funciones equivalentes de |Fess| e indica el orden de trabajo para una migración.
 
-Las afirmaciones sobre Fess corresponden a la versión 15.10.
+Las afirmaciones sobre |Fess| corresponden a la versión 15.10.
 La información de los proveedores se comprobó en diciembre de 2026 en las páginas que se enumeran en «Lo que han publicado los proveedores».
 Las páginas de los proveedores pueden cambiar, así que vuelva a comprobarlas antes de decidir.
-Esta página no clasifica los productos. Solo trata lo que hace Fess y lo que usted necesita volver a construir.
+Esta página no clasifica los productos. Solo trata lo que hace |Fess| y lo que usted necesita volver a construir.
 
 Lo que han publicado los proveedores
 ====================================
@@ -37,22 +37,22 @@ Fuentes (última comprobación: diciembre de 2026):
 - `Amazon Kendra availability change (AWS documentation) <https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html>`__
 - `Amazon Kendra (AWS) <https://aws.amazon.com/kendra/>`__
 
-Fess es un posible destino.
+|Fess| es un posible destino.
 Las vías que recomiendan los proveedores siguen disponibles.
-Fess es una opción si desea una búsqueda que usted mismo opere y cuyo código fuente sea público.
+|Fess| es una opción si desea una búsqueda que usted mismo opere y cuyo código fuente sea público.
 
-Qué cambia al migrar a Fess
-===========================
+Qué cambia al migrar a |Fess|
+=============================
 
-- Fess es software de código abierto bajo la Apache License 2.0 que usted opera por su cuenta, junto con OpenSearch. Fess almacena su índice en OpenSearch; no utiliza Elasticsearch como motor de búsqueda
-- Fess no importa un índice de Elasticsearch, un motor de App Search ni un índice de Kendra existentes. Usted vuelve a construir el índice, ya sea rastreando de nuevo los datos originales o registrando documentos mediante la API
-- La configuración y la API son distintas. Los ajustes de rastreo, los ajustes de permisos y el código de cliente que llama a la API de búsqueda deben volver a escribirse para Fess
-- Las funciones no se corresponden una a una. Ejecute Fess con sus propios documentos y consultas y compare los resultados, como se describe más abajo
+- |Fess| es software de código abierto bajo la Apache License 2.0 que usted opera por su cuenta, junto con OpenSearch. |Fess| almacena su índice en OpenSearch; no utiliza Elasticsearch como motor de búsqueda
+- |Fess| no importa un índice de Elasticsearch, un motor de App Search ni un índice de Kendra existentes. Usted vuelve a construir el índice, ya sea rastreando de nuevo los datos originales o registrando documentos mediante la API
+- La configuración y la API son distintas. Los ajustes de rastreo, los ajustes de permisos y el código de cliente que llama a la API de búsqueda deben volver a escribirse para |Fess|
+- Las funciones no se corresponden una a una. Ejecute |Fess| con sus propios documentos y consultas y compare los resultados, como se describe más abajo
 
 Cómo se corresponden las partes
 ===============================
 
-La tabla enumera las partes que nombran las páginas de los proveedores y la función de Fess que usaría para cada una.
+La tabla enumera las partes que nombran las páginas de los proveedores y la función de |Fess| que usaría para cada una.
 Relaciona funciones, no equivalencia de características.
 
 .. list-table::
@@ -60,7 +60,7 @@ Relaciona funciones, no equivalencia de características.
    :widths: 30 40 30
 
    * - En Elastic Enterprise Search o Kendra
-     - En Fess
+     - En |Fess|
      - Dónde leer más
    * - Rastreadores web (App Search Web Crawler, Elastic Web Crawler, Open Crawler)
      - Configuración de rastreo web en [Rastreador] > [Web]: URL de inicio, patrones de URL que se incluyen y se excluyen, y autenticación web (BASIC, DIGEST, NTLM y formulario)
@@ -72,7 +72,7 @@ Relaciona funciones, no equivalencia de características.
      - Plugins de almacén de datos (``fess-ds-*``). Consulte la lista en la sección siguiente
      - :doc:`datastore-basics`
    * - Índice de Kendra; motores y documentos de App Search
-     - El índice que Fess crea y administra en OpenSearch, por lo que no es necesario diseñar un índice por motor. Use etiquetas para que los usuarios acoten los resultados por origen, y roles para controlar quién ve qué. Para atender a organizaciones distintas desde un único Fess, consulte el artículo sobre hosts virtuales
+     - El índice que |Fess| crea y administra en OpenSearch, por lo que no es necesario diseñar un índice por motor. Use etiquetas para que los usuarios acoten los resultados por origen, y roles para controlar quién ve qué. Para atender a organizaciones distintas desde un único |Fess|, consulte el artículo sobre hosts virtuales
      - :doc:`guide-13`
    * - Documentos enviados mediante una API (por ejemplo, ``BatchPutDocument`` de Kendra)
      - ``PUT /api/admin/documents/bulk`` de la API de administración
@@ -87,7 +87,7 @@ Relaciona funciones, no equivalencia de características.
      - ``GET /api/v2/suggest-words``. Las palabras proceden de los documentos rastreados, de los términos de búsqueda y de las palabras que registra un administrador
      - `API de sugerencias <https://fess.codelibs.org/es/stable/api/api-suggest.html>`__
    * - Sinónimos (el tesauro de Kendra)
-     - El diccionario de sinónimos en [Sistema] > [Diccionario]. Los datos deben introducirse de nuevo en el formato de Fess
+     - El diccionario de sinónimos en [Sistema] > [Diccionario]. Los datos deben introducirse de nuevo en el formato de |Fess|
      - `Diccionario de Sinónimos <https://fess.codelibs.org/es/stable/admin/synonym-guide.html>`__
    * - Control de acceso por usuario y grupo
      - Roles, grupos y usuarios en las configuraciones de rastreo y en los documentos; LDAP y inicio de sesión único
@@ -96,8 +96,8 @@ Relaciona funciones, no equivalencia de características.
      - Modo de búsqueda IA (experimental, desactivado de forma predeterminada). Consulte «Funciones de búsqueda IA» más abajo
      - :doc:`guide-19`
 
-Orígenes de datos que Fess puede recopilar
-------------------------------------------
+Orígenes de datos que |Fess| puede recopilar
+--------------------------------------------
 
 Además de los rastreos web y de archivos, para la versión 15.10 se publican los siguientes plugins de almacén de datos.
 Si un origen que usa no está en esta lista, puede escribir un plugin de almacén de datos (:doc:`guide-17`) o registrar documentos mediante la API de administración.
@@ -123,9 +123,9 @@ No dé por hecho que todos los conectores que usa hoy tienen aquí un equivalent
 Control de acceso
 =================
 
-Fess puede filtrar los resultados de búsqueda por rol.
+|Fess| puede filtrar los resultados de búsqueda por rol.
 Los documentos reciben permisos como ``{role}name``, ``{group}name`` o ``{user}name`` a partir del campo Permisos de una configuración de rastreo o de los datos que los registran, y una búsqueda devuelve solo los documentos cuyos permisos coinciden con el usuario que busca (un visitante que no ha iniciado sesión se trata como invitado).
-Los roles, grupos y usuarios pueden proceder del propio Fess, de LDAP (incluido Active Directory) o del inicio de sesión único con OpenID Connect, SAML, SPNEGO (Kerberos) o Microsoft Entra ID.
+Los roles, grupos y usuarios pueden proceder del propio |Fess|, de LDAP (incluido Active Directory) o del inicio de sesión único con OpenID Connect, SAML, SPNEGO (Kerberos) o Microsoft Entra ID.
 Al rastrear archivos SMB o locales, los permisos de los archivos también pueden importarse como roles (consulte :doc:`file-server-search`); lo que se toma depende del sistema de archivos.
 
 La forma en que se toman los permisos de un origen de datos depende del plugin de almacén de datos, y algunos plugins no importan ninguno.
@@ -135,7 +135,7 @@ Consulte la documentación de cada plugin que utilice y, antes de confiar en ell
 Páginas de búsqueda y clientes
 ==============================
 
-Fess proporciona una página de búsqueda generada por un tema, por lo que puede usarla tal cual o cambiar su aspecto.
+|Fess| proporciona una página de búsqueda generada por un tema, por lo que puede usarla tal cual o cambiar su aspecto.
 Para conservar su propia aplicación o página de búsqueda del sitio, llame desde ella a ``/api/v2/search`` y a los demás puntos de conexión ``/api/v2`` relacionados.
 ``/api/v1`` y las API JSON anteriores solo están disponibles con los plugins ``fess-webapp-v1-api`` y ``fess-webapp-classic-api``.
 
@@ -151,20 +151,20 @@ Orden de trabajo
 ================
 
 1. **Haga una lista de lo que utiliza hoy.** Anote los orígenes de datos, quién puede ver qué documentos, las páginas y aplicaciones que llaman a la API de búsqueda y las palabras que ha ajustado (sinónimos, sugerencias)
-2. **Ponga en marcha Fess y rastree una parte de sus datos.** Siga :doc:`guide-02`
+2. **Ponga en marcha** |Fess| **y rastree una parte de sus datos.** Siga :doc:`guide-02`
 3. **Reconstruya la recopilación.** Cree configuraciones web, de archivos y de almacén de datos para cada origen y establezca la programación. Registre mediante la API de administración los documentos que proceden de sus propios sistemas
 4. **Reconstruya los permisos.** Establezca permisos en cada configuración e inicie sesión como usuarios con distintos roles para comprobar qué ven
-5. **Migre los clientes.** Cambie la aplicación o la página que llama a la antigua API de búsqueda para que llame a ``/api/v2/search``, o pase a la página de búsqueda de Fess
+5. **Migre los clientes.** Cambie la aplicación o la página que llama a la antigua API de búsqueda para que llame a ``/api/v2/search``, o pase a la página de búsqueda de |Fess|
 6. **Compare.** Ejecute en ambos sistemas las consultas que más escriben sus usuarios y compruebe los resultados. :doc:`guide-08` muestra cómo encontrar las búsquedas sin resultados y corregirlas con sinónimos y coincidencia de clave (Key Match)
-7. **Cambie y retire.** Cambie el punto de entrada a Fess, conserve el sistema anterior hasta que esté satisfecho y después retírelo. Para Elastic Enterprise Search, planifique esto antes de la fecha de fin de soporte indicada más arriba
+7. **Cambie y retire.** Cambie el punto de entrada a |Fess|, conserve el sistema anterior hasta que esté satisfecho y después retírelo. Para Elastic Enterprise Search, planifique esto antes de la fecha de fin de soporte indicada más arriba
 
 Compruebe lo siguiente antes de decidir la migración.
 
-- Si los orígenes que utiliza están cubiertos por los rastreos y los plugins de almacén de datos de Fess, o pueden cubrirse con un plugin o con la API
-- Si puede operar usted mismo Fess y OpenSearch (:doc:`guide-10` y :doc:`guide-14`)
-- Si los permisos en los que se apoya pueden reproducirse en Fess
+- Si los orígenes que utiliza están cubiertos por los rastreos y los plugins de almacén de datos de |Fess|, o pueden cubrirse con un plugin o con la API
+- Si puede operar usted mismo |Fess| y OpenSearch (:doc:`guide-10` y :doc:`guide-14`)
+- Si los permisos en los que se apoya pueden reproducirse en |Fess|
 
-Para ver cómo se compara Fess con otros tipos de soluciones de búsqueda, lea :doc:`comparison`.
+Para ver cómo se compara |Fess| con otros tipos de soluciones de búsqueda, lea :doc:`comparison`.
 
 Referencias
 ===========

@@ -216,9 +216,9 @@ OpenSearch のインデックスとは別に、以下の設定ファイルもバ
    * - ``/etc/fess/system.properties``
      - システム設定(RPM/DEBパッケージの場合)
    * - ``app/WEB-INF/classes/fess_config.properties``
-     - Fess の詳細設定
+     - |Fess| の詳細設定
    * - ``/etc/fess/fess_config.properties``
-     - Fess の詳細設定(RPM/DEBパッケージ)
+     - |Fess| の詳細設定(RPM/DEBパッケージ)
    * - ``app/WEB-INF/classes/log4j2.xml``
      - ログ設定
    * - ``/etc/fess/log4j2.xml``

@@ -65,7 +65,7 @@ Active Directory端配置
     setspn -L <AD访问用户>
 
 .. note::
-   注册SPN后，如果在Fess服务器上执行了命令，请从Windows注销并重新登录。
+   注册SPN后，如果在\ |Fess|\ 服务器上执行了命令，请从Windows注销并重新登录。
 
 基本配置
 ========
@@ -304,7 +304,7 @@ Internet Explorer / Microsoft Edge
 1. 打开Internet选项
 2. 选择"安全"选项卡
 3. 点击"本地Intranet"区域的"站点"
-4. 点击"高级"并添加Fess的URL
+4. 点击"高级"并添加\ |Fess|\ 的URL
 5. 点击"本地Intranet"区域的"自定义级别"
 6. 在"用户身份验证"→"登录"下，选择"仅在Intranet区域自动登录"
 7. 在"高级"选项卡中，勾选"启用集成Windows身份验证"
@@ -320,7 +320,7 @@ Mozilla Firefox
 
 1. 在地址栏中输入 ``about:config``
 2. 搜索 ``network.negotiate-auth.trusted-uris``
-3. 设置Fess服务器URL或域（例如：``https://fess-server.example.local``）
+3. 设置\ |Fess|\ 服务器URL或域（例如：``https://fess-server.example.local``）
 
 配置示例
 ========
@@ -412,7 +412,7 @@ Mozilla Firefox
 出现认证对话框
 ~~~~~~~~~~~~~~
 
-- 验证Fess服务器是否已添加到浏览器设置中的本地Intranet区域
+- 验证\ |Fess|\ 服务器是否已添加到浏览器设置中的本地Intranet区域
 - 检查"启用集成Windows身份验证"是否已启用
 - 验证SPN是否正确注册（ ``setspn -L <用户名>`` ）
 

@@ -7,7 +7,7 @@ Introduction
 
 A development team's information is split across tools: code and READMEs live in Git, design documents in Confluence, issues in Jira, and discussions in Slack.
 Searching all four tools one after another every time you need to find "where was that specification decided?" is tedious.
-With the Fess data store plugins, you can search the information in all four tools from a single search page.
+With the |Fess| data store plugins, you can search the information in all four tools from a single search page.
 
 If the configuration is wrong, however, you end up with situations like these:
 
@@ -19,7 +19,7 @@ If the configuration is wrong, however, you end up with situations like these:
 For each tool, this article shows a minimal configuration that works as written, and explains how each setting avoids the pitfalls above.
 The steps common to all data stores, such as installing plugins, writing the handler name, parameters and script, and creating jobs, are covered in :doc:`datastore-basics`.
 Read that article first before continuing.
-The settings in this article match Fess 15.10 and version 15.10.0 of each plugin.
+The settings in this article match |Fess| 15.10 and version 15.10.0 of each plugin.
 
 What We Will Build
 ==================
@@ -45,14 +45,14 @@ What We Will Build
      - ``SlackDataStore``
      - The Bot User OAuth Token (``xoxb-``) of a Slack app
 
-If you run Fess on Docker, you can install all of the plugins at startup by listing the plugin names and versions, separated by spaces, in the ``FESS_PLUGINS`` environment variable.
+If you run |Fess| on Docker, you can install all of the plugins at startup by listing the plugin names and versions, separated by spaces, in the ``FESS_PLUGINS`` environment variable.
 
 .. code-block:: yaml
 
     environment:
       - FESS_PLUGINS=fess-ds-git:15.10.0 fess-ds-atlassian:15.10.0 fess-ds-slack:15.10.0
 
-If you install them from the admin console or with ``fess-setup``, restart Fess after installation.
+If you install them from the admin console or with ``fess-setup``, restart |Fess| after installation.
 
 Decide First: Who Can See the Search Results
 ============================================
@@ -60,7 +60,7 @@ Decide First: Who Can See the Search Results
 When you create a new data store configuration, the "Permissions" field is prefilled with ``{role}guest``.
 If you leave it as is, the imported information can be found by users who are not logged in.
 
-The Git, Confluence and Jira plugins do not carry the access rights of the original tool over into Fess.
+The Git, Confluence and Jira plugins do not carry the access rights of the original tool over into |Fess|.
 Everything the crawl account can read is imported, and it is visible to anyone who has a role or group written in the "Permissions" field.
 You therefore decide the scope by combining the following two points:
 
@@ -119,7 +119,7 @@ Differential Crawling and Expiration
 When a crawl succeeds, ``fess-ds-git`` writes its commit ID back to ``prev_commit_id`` in the "Parameters" field.
 From the second crawl on, it registers only the files in the diff from the previous commit, and deletes the documents of files that were deleted or renamed (reflecting deletions requires ``base_url``).
 
-This differential crawling does not work well with Fess's document expiration, which is why the example above specifies ``time_to_live``.
+This differential crawling does not work well with |Fess|'s document expiration, which is why the example above specifies ``time_to_live``.
 Data store documents are given an expiration date when they are registered.
 By default it is determined by "Delete old documents" in [System] > [General] (3 days by default), and documents past their expiration are deleted by the "Doc Purger" job, which runs every minute.
 In differential crawling, unchanged files are not registered again, so their expiration is not extended and they disappear a few days after the first crawl.
@@ -289,9 +289,9 @@ In the second data store configuration, delete ``{role}guest`` from the "Permiss
 - With this configuration, the warning ``default_permissions is not set and this crawl's DataConfig permission field is empty`` is shown when the crawl starts. As long as no public channels are included, this is not a problem.
 - Channels whose members could not be retrieved, or for which not a single email address could be resolved (for example, because ``users:read.email`` was forgotten), are not imported in that crawl. They are recorded in [System Info] > [Failure URL] with the channel ID and channel name.
 
-At search time, the user name of the user logged in to Fess is matched against these email addresses.
-The Fess user name must therefore match the Slack email address.
-Slack handles email addresses in lowercase, so Fess user names should be lowercase too.
+At search time, the user name of the user logged in to |Fess| is matched against these email addresses.
+The |Fess| user name must therefore match the Slack email address.
+Slack handles email addresses in lowercase, so |Fess| user names should be lowercase too.
 Users who do not match simply do not see the private channel documents; they never see anyone else's documents.
 For which value becomes the user name when users log in with SSO, see :doc:`guide-15`.
 
@@ -343,7 +343,7 @@ For the setup in this article, also check the following:
 4. While logged out, search for a word that appears only in a private channel, and confirm that nothing is found
 5. Log in as a member of that channel and confirm that the same word is found
 
-If it is not found in step 5, check whether the Fess user name matches the Slack email address, and whether ``fess-crawler.log`` contains the warning ``private channel(s) skipped``.
+If it is not found in step 5, check whether the |Fess| user name matches the Slack email address, and whether ``fess-crawler.log`` contains the warning ``private channel(s) skipped``.
 If an entire configuration fails, for example because of an authentication error, it is recorded per configuration in [System Info] > [Failure URL].
 
 Summary

@@ -5,7 +5,7 @@ Fichiers recherchables
 Formats de fichiers pris en charge
 ============================
 
-Voici la liste des formats de fichiers que Fess a confirmés pour le crawling et la recherche.
+Voici la liste des formats de fichiers que |Fess| a confirmés pour le crawling et la recherche.
 
 - Texte (txt)
 
@@ -31,7 +31,7 @@ Voici la liste des formats de fichiers que Fess a confirmés pour le crawling et
 
 - Fichiers ai (compatible PDF)
 
-Fess extrait également du texte à partir de divers types de fichiers inconnus. Les fichiers non répertoriés ci-dessus peuvent également être crawlés et recherchés. Si vous souhaitez vérifier un fichier spécifique, veuillez soumettre une pull request au \ `référentiel de données de test pour systèmes de recherche <https://github.com/codelibs/fess-testdata>`__\ .
+|Fess| extrait également du texte à partir de divers types de fichiers inconnus. Les fichiers non répertoriés ci-dessus peuvent également être crawlés et recherchés. Si vous souhaitez vérifier un fichier spécifique, veuillez soumettre une pull request au \ `référentiel de données de test pour systèmes de recherche <https://github.com/codelibs/fess-testdata>`__\ .
 
 Autres
 ======

@@ -65,8 +65,8 @@ Docker 版::
 TAR.GZ/ZIP 版的卸载
 ===================
 
-步骤 1: 删除 Fess
------------------
+步骤 1: 删除 |Fess|
+-------------------
 
 删除安装目录::
 
@@ -99,8 +99,8 @@ TAR.GZ/ZIP 版的卸载
 RPM 版的卸载
 ============
 
-步骤 1: 卸载 Fess
------------------
+步骤 1: 卸载 |Fess|
+-------------------
 
 卸载 RPM 包::
 
@@ -190,8 +190,8 @@ systemd 的情况::
 DEB 版的卸载
 ============
 
-步骤 1: 卸载 Fess
------------------
+步骤 1: 卸载 |Fess|
+-------------------
 
 卸载 DEB 包::
 
@@ -378,29 +378,29 @@ DEB 版::
 部分卸载
 ========
 
-仅删除 Fess 保留 OpenSearch
----------------------------
+仅删除 |Fess| 保留 OpenSearch
+-----------------------------
 
-如果 OpenSearch 也被其他应用程序使用，可以仅删除 Fess。
+如果 OpenSearch 也被其他应用程序使用，可以仅删除 |Fess|。
 
-1. 停止 Fess
-2. 删除 Fess 的包或目录
-3. 删除 Fess 的数据目录（如 ``/var/lib/fess``）
+1. 停止 |Fess|
+2. 删除 |Fess| 的包或目录
+3. 删除 |Fess| 的数据目录（如 ``/var/lib/fess``）
 4. 删除 OpenSearch 中创建的 |Fess| 索引（如 ``fess.*``、``.fess_*``）
 5. 不删除 OpenSearch
 
-仅删除 OpenSearch 保留 Fess
----------------------------
+仅删除 OpenSearch 保留 |Fess|
+-----------------------------
 
 .. warning::
 
-   删除 OpenSearch 后，Fess 将无法工作。
+   删除 OpenSearch 后，|Fess| 将无法工作。
    请更改配置以连接到其他 OpenSearch 集群。
 
 1. 停止 OpenSearch
 2. 删除 OpenSearch 的包或目录
 3. 删除 OpenSearch 的数据目录（如 ``/var/lib/opensearch``）
-4. 更新 Fess 的配置以指定其他 OpenSearch 集群
+4. 更新 |Fess| 的配置以指定其他 OpenSearch 集群
 
 故障排除
 ========
@@ -468,4 +468,4 @@ DEB 版::
 
 - 要安装新版本，请参阅 :doc:`install`
 - 要迁移数据，请参阅 :doc:`upgrade`
-- 要考虑替代的搜索解决方案，请参阅 Fess 官方网站
+- 要考虑替代的搜索解决方案，请参阅 |Fess| 官方网站

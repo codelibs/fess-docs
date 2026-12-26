@@ -8,7 +8,7 @@ Introduction
 Internal documents tend to be spread across several places: the intranet portal, departmental shared folders, a directory that holds old documents for archiving, and so on.
 Anyone looking for something first has to remember where it lives, and then search each place separately.
 
-In this article, we use Fess 15.10 to crawl the following three locations so that they can all be searched from a single search box.
+In this article, we use |Fess| 15.10 to crawl the following three locations so that they can all be searched from a single search box.
 On the search page, we make it possible to narrow results with labels, such as "portal only" or "shared folder only".
 
 - The intranet portal (a website)
@@ -84,7 +84,7 @@ After making the change, recreate the containers.
 Because ``fess01`` is recreated, any settings you changed under [System] > [General] up to this point are lost (see "Stopping and Restarting" in :doc:`guide-02`).
 Make any changes in [General] after this step.
 
-Fess inside the container runs as the user ``fess`` (UID 1001).
+|Fess| inside the container runs as the user ``fess`` (UID 1001).
 Confirm that this user can list the files.
 
 ::
@@ -324,7 +324,7 @@ If the "Labels" list does not appear in "Search Options", check that the label's
 Search Result Links and Path Mapping
 ====================================
 
-When you click a search result from the shared folder or the archive, Fess reads the file and returns it to the browser.
+When you click a search result from the shared folder or the archive, |Fess| reads the file and returns it to the browser.
 This is done by "Search File Proxy" in [General], which is enabled by default.
 Files can be opened even though the browser cannot open ``smb://`` or ``file:`` URLs directly.
 

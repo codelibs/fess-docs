@@ -128,11 +128,11 @@ OpenSearch 설정
        network.host: 0.0.0.0
        discovery.type: single-node
 
-단계 2: Fess 설치
-=============================
+단계 2: |Fess| 설치
+===============================
 
-Fess 다운로드
------------------
+|Fess| 다운로드
+-------------------
 
 1. `다운로드 사이트 <https://fess.codelibs.org/ko/downloads.html>`__ 에서 Windows용 ZIP 패키지를 다운로드합니다.
 
@@ -146,8 +146,8 @@ Fess 다운로드
 
       경로에 한국어나 공백 문자가 포함되지 않은 디렉터리를 선택할 것을 권장합니다.
 
-Fess 설정
-----------
+|Fess| 설정
+------------
 
 ``bin\fess.in.bat`` 을 텍스트 편집기로 열고 다음 설정을 추가하거나 변경합니다.
 
@@ -195,11 +195,11 @@ NSSM 사용 예
 
        C:\> nssm install OpenSearch C:\opensearch-3.6.0\bin\opensearch.bat
 
-3. Fess를 서비스로 등록::
+3. |Fess|\ 를 서비스로 등록::
 
        C:\> nssm install Fess C:\fess-15.6.1\bin\fess.bat
 
-4. 서비스 종속성 설정(Fess는 OpenSearch에 종속)::
+4. 서비스 종속성 설정(|Fess|\ 는 OpenSearch에 종속)::
 
        C:\> sc config Fess depend= OpenSearch
 
@@ -220,7 +220,7 @@ Windows Defender 방화벽에서 필요한 포트를 개방합니다.
    - 규칙 유형: 포트
    - 프로토콜 및 포트: TCP, 8080
    - 작업: 연결 허용
-   - 이름: Fess Web Interface
+   - 이름: |Fess| Web Interface
 
 또는 PowerShell에서 실행::
 

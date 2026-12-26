@@ -73,7 +73,7 @@ Step 1: Install OpenSearch
        > bin\fess-setup install opensearch
 
    ``bin\fess.in.bat`` finds an OpenSearch installed this way and passes ``dictionary/``, which
-   names its ``config\dictionary`` directory, to |Fess|, so "Configure Fess" in Step 2 needs no
+   names its ``config\dictionary`` directory, to |Fess|, so "Configure |Fess|" in Step 2 needs no
    change as long as OpenSearch runs on the same host. The command prints the settings it added and
    whether ``bin\fess.in.bat`` finds the installation. Read the warning in "Configure OpenSearch"
    before OpenSearch listens on any address other than ``localhost``.
@@ -165,11 +165,11 @@ Open ``config\opensearch.yml`` with a text editor and add the following settings
    The OpenSearch heap size is configured via ``-Xms`` / ``-Xmx`` in ``config\jvm.options``.
    It is recommended to set both ``-Xms`` and ``-Xmx`` to the same value, targeting no more than half of available physical memory and less than 32 GB.
 
-Step 2: Install Fess
-=====================
+Step 2: Install |Fess|
+=======================
 
-Download Fess
--------------
+Download |Fess|
+---------------
 
 1. Download the |Fess| ZIP package (``fess-x.y.z.zip``) from the `download site <https://fess.codelibs.org/downloads.html>`__. The same package is used on Linux, macOS and Windows.
 
@@ -183,8 +183,8 @@ Download Fess
 
       It is recommended to select a directory that does not contain Japanese characters or spaces in the path.
 
-Configure Fess
---------------
+Configure |Fess|
+----------------
 
 With an OpenSearch that ``bin\fess-setup install opensearch`` installed into ``opensearch\`` in the
 |Fess| directory and that runs on the same host, nothing needs to be configured here. Otherwise, for
@@ -218,7 +218,7 @@ After::
 
 .. tip::
 
-   Set the |Fess| heap size with the ``FESS_HEAP_SIZE`` environment variable (or ``FESS_MIN_MEM`` / ``FESS_MAX_MEM`` separately; default ``256m`` / ``1g``). For a Windows service, set it before running ``bin\service.bat install``. Editing the defaults in ``fess.in.bat`` applies only when you start Fess with ``bin\fess.bat``.
+   Set the |Fess| heap size with the ``FESS_HEAP_SIZE`` environment variable (or ``FESS_MIN_MEM`` / ``FESS_MAX_MEM`` separately; default ``256m`` / ``1g``). For a Windows service, set it before running ``bin\service.bat install``. Editing the defaults in ``fess.in.bat`` applies only when you start |Fess| with ``bin\fess.bat``.
 
 Verify Installation
 -------------------
@@ -247,8 +247,8 @@ This script uses Apache Commons Daemon (procrun), so no third-party tools such a
 
    Before running ``service.bat``, verify that the ``JAVA_HOME`` environment variable is configured correctly.
 
-Register Fess Service
----------------------
+Register |Fess| Service
+-----------------------
 
 Open Command Prompt **with administrator privileges** and execute the following commands.
 
@@ -275,7 +275,7 @@ Open Command Prompt **with administrator privileges** and execute the following 
 
 .. note::
 
-   - ``service.bat`` loads ``bin\fess.in.bat`` when you register the service, so the external OpenSearch connection settings configured in the "Configure Fess" section are also applied to the service. If you change them after registering, ``remove`` and ``install`` the service again.
+   - ``service.bat`` loads ``bin\fess.in.bat`` when you register the service, so the external OpenSearch connection settings configured in the "Configure |Fess|" section are also applied to the service. If you change them after registering, ``remove`` and ``install`` the service again.
    - For some options such as ``-Dfess.port``, the values in ``FESS_PARAMS`` of ``service.bat`` take precedence (see :doc:`run`).
    - Environment variables such as ``PLAYWRIGHT_NODEJS_PATH`` are not passed to the service, so set them as system environment variables.
    - The default startup type is "Manual". To start automatically at system boot, either set the environment variable ``FESS_START_TYPE`` to ``auto`` before registering the service, or change the startup type to "Automatic" in the Services management tool (``services.msc``) after registration.
@@ -293,7 +293,7 @@ Open the necessary ports in Windows Defender Firewall.
    - Rule type: Port
    - Protocol and port: TCP, 8080
    - Action: Allow the connection
-   - Name: Fess Web Interface
+   - Name: |Fess| Web Interface
 
 Or execute in PowerShell::
 

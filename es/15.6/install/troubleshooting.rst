@@ -84,12 +84,12 @@ Falla la Instalación de Plugin
 Problemas Durante el Inicio
 ============================
 
-Fess no Inicia
---------------
+|Fess| no Inicia
+----------------
 
 **Síntoma:**
 
-Aparece un error al ejecutar el comando de inicio de Fess, o termina inmediatamente.
+Aparece un error al ejecutar el comando de inicio de |Fess|, o termina inmediatamente.
 
 **Elementos a Verificar:**
 
@@ -184,15 +184,15 @@ Conflicto de Número de Puerto
        $ sudo netstat -tuln | grep 8080
        $ sudo lsof -i :8080
 
-2. Detenga el proceso en uso, o cambie el número de puerto de Fess
+2. Detenga el proceso en uso, o cambie el número de puerto de |Fess|
 
     ara cambiar el número de puerto, consulte :doc:`Configuración de Puerto y Red <../config/setup-port-network>`.
 
 Problemas de Conexión
 ======================
 
-Fess no Puede Conectarse a OpenSearch
---------------------------------------
+|Fess| no Puede Conectarse a OpenSearch
+----------------------------------------
 
 **Síntoma:**
 
@@ -227,8 +227,8 @@ Aparecen errores como los siguientes en el registro::
        $ ping opensearch-host
        $ telnet opensearch-host 9200
 
-No se Puede Acceder a Fess desde el Navegador
-----------------------------------------------
+No se Puede Acceder a |Fess| desde el Navegador
+------------------------------------------------
 
 **Síntoma:**
 
@@ -236,7 +236,7 @@ No se puede acceder a http://localhost:8080/ desde el navegador.
 
 **Solución:**
 
-1. **Verificar que Fess esté en ejecución**::
+1. **Verificar que** |Fess| **esté en ejecución**::
 
        $ ps aux | grep fess
 
@@ -252,7 +252,7 @@ No se puede acceder a http://localhost:8080/ desde el navegador.
 
 4. **Al acceder desde otro host**
 
-   Verifique que Fess esté escuchando en algo distinto de localhost::
+   Verifique que |Fess| esté escuchando en algo distinto de localhost::
 
        $ netstat -tuln | grep 8080
 
@@ -411,8 +411,8 @@ Los contenedores no inician con ``docker compose up``.
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml config
 
-Los Contenedores Inician pero no se Puede Acceder a Fess
----------------------------------------------------------
+Los Contenedores Inician pero no se Puede Acceder a |Fess|
+-----------------------------------------------------------
 
 **Solución:**
 
@@ -492,7 +492,7 @@ Soporte de la Comunidad
 
   Al informar problemas, incluya la siguiente información:
 
-  - Versión de Fess
+  - Versión de |Fess|
   - Versión de OpenSearch
   - SO y versión
   - Mensaje de error (extracto del registro)

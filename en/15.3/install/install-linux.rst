@@ -107,10 +107,10 @@ Step 1: Install OpenSearch
           network.host: 0.0.0.0
           discovery.type: single-node
 
-Step 2: Install Fess
----------------------
+Step 2: Install |Fess|
+-----------------------
 
-1. Download and Extract Fess
+1. Download and Extract |Fess|
 
    Download the TAR.GZ version from the `download site <https://fess.codelibs.org/downloads.html>`__.
 
@@ -120,7 +120,7 @@ Step 2: Install Fess
        $ tar -xzf fess-15.3.2.tar.gz
        $ cd fess-15.3.2
 
-2. Configure Fess
+2. Configure |Fess|
 
    Edit ``bin/fess.in.sh`` to set the connection information to OpenSearch.
 
@@ -200,10 +200,10 @@ Step 1: Install OpenSearch
       Do not use ``plugins.security.disabled: true`` in production environments.
       Refer to :doc:`security` for appropriate security configuration.
 
-Step 2: Install Fess
----------------------
+Step 2: Install |Fess|
+-----------------------
 
-1. Install Fess RPM
+1. Install |Fess| RPM
 
    Download the RPM package from the `download site <https://fess.codelibs.org/downloads.html>`__ and install it.
 
@@ -212,7 +212,7 @@ Step 2: Install Fess
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.3.2/fess-15.3.2.rpm
        $ sudo rpm -ivh fess-15.3.2.rpm
 
-2. Configure Fess
+2. Configure |Fess|
 
    Edit ``/usr/share/fess/bin/fess.in.sh``.
 
@@ -290,10 +290,10 @@ Step 1: Install OpenSearch
       Do not use ``plugins.security.disabled: true`` in production environments.
       Refer to :doc:`security` for appropriate security configuration.
 
-Step 2: Install Fess
----------------------
+Step 2: Install |Fess|
+-----------------------
 
-1. Install Fess DEB
+1. Install |Fess| DEB
 
    Download the DEB package from the `download site <https://fess.codelibs.org/downloads.html>`__ and install it.
 
@@ -302,7 +302,7 @@ Step 2: Install Fess
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.3.2/fess-15.3.2.deb
        $ sudo dpkg -i fess-15.3.2.deb
 
-2. Configure Fess
+2. Configure |Fess|
 
    Edit ``/usr/share/fess/bin/fess.in.sh``.
 
@@ -336,7 +336,7 @@ After installation is complete, verify the following:
 1. **Verify Configuration Files**
 
    - OpenSearch configuration file (opensearch.yml)
-   - Fess configuration file (fess.in.sh)
+   - |Fess| configuration file (fess.in.sh)
 
 2. **Directory Permissions**
 
@@ -377,11 +377,11 @@ A: |Fess| depends on a specific version of OpenSearch.
 It is strongly recommended to use the recommended version (3.3.2) to ensure plugin compatibility.
 If you use a different version, you must also adjust the plugin versions appropriately.
 
-Q: Can multiple Fess instances share the same OpenSearch?
-----------------------------------------------------------
+Q: Can multiple |Fess| instances share the same OpenSearch?
+------------------------------------------------------------
 
-A: Possible, but not recommended. We recommend providing a dedicated OpenSearch cluster for each Fess instance.
-If you share OpenSearch among multiple Fess instances, be careful of index name conflicts.
+A: Possible, but not recommended. We recommend providing a dedicated OpenSearch cluster for each |Fess| instance.
+If you share OpenSearch among multiple |Fess| instances, be careful of index name conflicts.
 
 Q: How do I configure OpenSearch as a cluster?
 -----------------------------------------------

@@ -190,7 +190,7 @@ Importación del Proyecto
 1. Inicie Eclipse
 2. Seleccione ``File`` > ``Import``
 3. Seleccione ``Maven`` > ``Existing Maven Projects``
-4. Especifique el directorio del código fuente de Fess
+4. Especifique el directorio del código fuente de |Fess|
 5. Haga clic en ``Finish``
 
 Configuración de Ejecución
@@ -200,7 +200,7 @@ Configuración de Ejecución
 2. Haga clic derecho en ``Java Application`` y seleccione ``New Configuration``
 3. Configure lo siguiente:
 
-   - **Name**: Fess Boot
+   - **Name**: |Fess| Boot
    - **Project**: fess
    - **Main class**: ``org.codelibs.fess.FessBoot``
 
@@ -223,7 +223,7 @@ Importación del Proyecto
 
 1. Inicie IntelliJ IDEA
 2. Seleccione ``Open``
-3. Seleccione ``pom.xml`` del directorio del código fuente de Fess
+3. Seleccione ``pom.xml`` del directorio del código fuente de |Fess|
 4. Haga clic en ``Open as Project``
 5. Se importa automáticamente como proyecto Maven
 
@@ -234,7 +234,7 @@ Configuración de Ejecución
 2. Haga clic en el botón ``+`` y seleccione ``Application``
 3. Configure lo siguiente:
 
-   - **Name**: Fess Boot
+   - **Name**: |Fess| Boot
    - **Module**: fess
    - **Main class**: ``org.codelibs.fess.FessBoot``
    - **JRE**: Java 21
@@ -265,7 +265,7 @@ Abrir Proyecto
 
 1. Inicie VS Code
 2. Seleccione ``File`` > ``Open Folder``
-3. Seleccione el directorio del código fuente de Fess
+3. Seleccione el directorio del código fuente de |Fess|
 
 Obtención del Código Fuente
 ==============
@@ -289,7 +289,7 @@ Si usa SSH:
 
 .. tip::
 
-   Si desarrolla bifurcando, primero bifurque el repositorio de Fess en GitHub,
+   Si desarrolla bifurcando, primero bifurque el repositorio de |Fess| en GitHub,
    luego clone su repositorio bifurcado:
 
    .. code-block:: bash
@@ -304,7 +304,7 @@ Construcción del Proyecto
 Descarga de Plugins de OpenSearch
 ---------------------------------
 
-Se necesitan plugins para OpenSearch para ejecutar Fess.
+Se necesitan plugins para OpenSearch para ejecutar |Fess|.
 Descárguelos con el siguiente comando:
 
 .. code-block:: bash
@@ -341,8 +341,8 @@ Si la construcción es exitosa, aparecerá el siguiente mensaje:
     [INFO] Total time: xx:xx min
     [INFO] Finished at: 2024-xx-xxTxx:xx:xx+09:00
 
-Ejecución de Fess
-==========
+Ejecución de |Fess|
+===================
 
 Ejecución desde Línea de Comandos
 --------------------
@@ -384,7 +384,7 @@ En caso de VS Code
 Confirmación de Inicio
 --------
 
-Fess tarda 1-2 minutos en iniciarse.
+|Fess| tarda 1-2 minutos en iniciarse.
 Una vez que el inicio esté completo, puede verificar el funcionamiento accediendo a lo siguiente en el navegador:
 
 - **Pantalla de búsqueda**: http://localhost:8080/
@@ -439,9 +439,9 @@ En caso de VS Code
 Depuración Remota
 --------------
 
-También puede conectar un depurador a Fess iniciado desde la línea de comandos.
+También puede conectar un depurador a |Fess| iniciado desde la línea de comandos.
 
-Agregue lo siguiente a ``FESS_JAVA_OPTS`` en ``bin/fess.in.sh`` e inicie Fess:
+Agregue lo siguiente a ``FESS_JAVA_OPTS`` en ``bin/fess.in.sh`` e inicie |Fess|:
 
 .. code-block:: bash
 

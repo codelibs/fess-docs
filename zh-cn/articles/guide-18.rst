@@ -6,14 +6,14 @@
 ====
 
 用户搜索“我想换一张领薪水的银行卡”，而公司规章里写的是“工资账户变更手续”，关键词搜索就找不到这份文档。
-在 Fess 15.10 中，将正文转换为表示语义的向量再进行搜索的“语义搜索”已内置于本体，无需插件即可使用（根据嵌入模型的连接目标，有时需要添加插件）。
+在 |Fess| 15.10 中，将正文转换为表示语义的向量再进行搜索的“语义搜索”已内置于本体，无需插件即可使用（根据嵌入模型的连接目标，有时需要添加插件）。
 语义搜索是实验性功能，今后可能进行不兼容的变更或被删除（参见 `实验性（Experimental）功能 <https://fess.codelibs.org/zh-cn/stable/config/experimental-features.html>`__）。
 
 按照本文的步骤操作后，您将能够：
 
 - 区分语义搜索能发挥作用的场景与关键词搜索就已足够的场景
 - 使用 Docker 立即运行已配置好语义搜索的环境
-- 在现有的 Fess 上配置 ``content_chunker.*``，并通过索引器任务生成向量
+- 在现有的 |Fess| 上配置 ``content_chunker.*``，并通过索引器任务生成向量
 - 通过 ``searcher`` 字段确认搜索结果是否由向量搜索找到
 
 AI 搜索模式（RAG）的配置在 :doc:`guide-19` 中介绍。
@@ -21,7 +21,7 @@ AI 搜索模式（RAG）的配置在 :doc:`guide-19` 中介绍。
 语义搜索能发挥作用的场景
 ========================
 
-Fess 的语义搜索并不取代关键词搜索（BM25）。
+|Fess| 的语义搜索并不取代关键词搜索（BM25）。
 它以“混合搜索”的方式工作：同时执行关键词搜索和向量搜索，再用 Rank Fusion（RRF）将结果合并为一个排名。
 
 .. list-table::
@@ -40,8 +40,8 @@ Fess 的语义搜索并不取代关键词搜索（BM25）。
 如果换种说法的组合有限，先尝试同义词词典会更简便。
 根据搜索日志中的零命中词登记同义词的步骤，请参阅 :doc:`guide-08`。
 
-Fess 内部的处理流程
-===================
+|Fess| 内部的处理流程
+=====================
 
 #. 爬虫照常将文档登记到索引中。此时还没有向量。
 #. 调度器任务 ``Content Chunk Vector Indexer`` 找出未处理的文档，将正文切分为分块（片段），为每个分块生成嵌入向量并保存到 ``content_chunk_vector`` 字段。结果记录在 ``content_chunk_status`` 字段中。
@@ -55,9 +55,9 @@ Fess 内部的处理流程
 
 **带有 k-NN 插件的 OpenSearch**
 
-无论是否使用语义搜索，Fess 15.10 创建的搜索索引都包含 ``knn_vector`` 类型的字段。
+无论是否使用语义搜索，|Fess| 15.10 创建的搜索索引都包含 ``knn_vector`` 类型的字段。
 Docker 的 ``ghcr.io/codelibs/fess-opensearch`` 镜像和标准发行版 OpenSearch 都包含 k-NN 插件。
-在不包含 k-NN 插件的 minimal 发行版中，无法创建索引，Fess 也无法启动。
+在不包含 k-NN 插件的 minimal 发行版中，无法创建索引，|Fess| 也无法启动。
 
 **嵌入提供商**
 
@@ -86,13 +86,13 @@ Docker 的 ``ghcr.io/codelibs/fess-opensearch`` 镜像和标准发行版 OpenSea
      - 插件 ``fess-llm-bedrock``
      - 使用 Amazon Bedrock 的嵌入模型
 
-请安装与 Fess 相同次版本（15.10.x）的插件，并在安装后重启 Fess。
+请安装与 |Fess| 相同次版本（15.10.x）的插件，并在安装后重启 |Fess|。
 OpenAI、Gemini 和 Bedrock 按用量计费，首次执行任务时会一次性产生全部现有文档的使用费用。
 
 最快的方法：用 docker-semanticsearch 试用
 =========================================
 
-docker-semanticsearch 仓库通过 Docker Compose 启动已配置好语义搜索的 Fess 15.10。
+docker-semanticsearch 仓库通过 Docker Compose 启动已配置好语义搜索的 |Fess| 15.10。
 它会自动将多语言嵌入模型（``paraphrase-multilingual-MiniLM-L12-v2``，384 维）部署到 OpenSearch 的 ML Commons，并完成索引器任务的启用。
 
 ::
@@ -104,12 +104,12 @@ docker-semanticsearch 仓库通过 Docker Compose 启动已配置好语义搜索
     $ docker compose logs -f init-semantic init-fess-chunk
 
 ``setup.sh`` 会从 ``fess-themes`` 仓库获取搜索页面的主题 ``semanticlens``。
-``FESS_THEMES_REF`` 的默认值是 ``15.10.x``\ ，因此主题从 ``fess-themes`` 中面向 Fess 15.10 的分支 ``15.10.x`` 获取。
+``FESS_THEMES_REF`` 的默认值是 ``15.10.x``\ ，因此主题从 ``fess-themes`` 中面向 |Fess| 15.10 的分支 ``15.10.x`` 获取。
 
 首次启动时下载模型（约 490MB）需要几分钟。
 当 ``docker compose ps -a`` 中 ``fess01`` 变为 healthy，且 ``init-semantic`` 和 ``init-fess-chunk`` 变为 ``Exited (0)`` 时，即准备就绪。
 
-之后与普通 Fess 一样，在管理界面（\ ``http://localhost:8080/admin``\ ）中创建爬取配置并执行爬取。
+之后与普通 |Fess| 一样，在管理界面（\ ``http://localhost:8080/admin``\ ）中创建爬取配置并执行爬取。
 在此配置中，索引器任务每小时运行一次。
 如需立即生成向量，请在 [系统] > [调度器] 中打开 ``Content Chunk Vector Indexer``，然后点击 [立即开始]。
 
@@ -122,8 +122,8 @@ docker-semanticsearch 仓库通过 Docker Compose 启动已配置好语义搜索
 
 值的修改方法请参阅仓库 README 中的 Configuration 部分。
 
-在现有的 Fess 上启用语义搜索
-============================
+在现有的 |Fess| 上启用语义搜索
+==============================
 
 这里以使用 Ollama 的 ``embeddinggemma``\ （768 维，支持多语言）为例说明步骤。
 使用内置的 ``opensearch`` 提供商时，请代替步骤 1、2，将模型部署到 ML Commons，并设置 ``content_chunker.embedding.name=opensearch`` 和 ``content_chunker.embedding.opensearch.model.id``。
@@ -132,7 +132,7 @@ docker-semanticsearch 仓库通过 Docker Compose 启动已配置好语义搜索
 步骤 1：安装插件
 ----------------
 
-在 [系统] > [插件] > [安装] 中选择 ``fess-llm-ollama`` 的 15.10.x 进行安装，然后重启 Fess。
+在 [系统] > [插件] > [安装] 中选择 ``fess-llm-ollama`` 的 15.10.x 进行安装，然后重启 |Fess|。
 使用 Docker 时，在 ``compose.yaml`` 的 ``fess01`` 中指定 ``FESS_PLUGINS=fess-llm-ollama:15.10.0``。
 
 步骤 2：准备嵌入模型
@@ -176,21 +176,21 @@ Docker 容器内的 ``/opt/fess/system.properties`` 也会被读取，但 docker
     content_chunker.embedding.ollama.model=embeddinggemma
     content_chunker.search.enabled=true
 
-``api.url`` 是从 Fess 看到的 Ollama 地址。
-如果 Fess 运行在 Docker 中，``localhost`` 指向容器自身，请改为从容器可以访问到的地址。
+``api.url`` 是从 |Fess| 看到的 Ollama 地址。
+如果 |Fess| 运行在 Docker 中，``localhost`` 指向容器自身，请改为从容器可以访问到的地址。
 
 ``content_chunker.embedding.dimension`` 必须与模型的输出维数一致。
 该值会在创建索引时写入映射，之后无法更改。
 
-步骤 4：重启 Fess
------------------
+步骤 4：重启 |Fess|
+-------------------
 
 将 ``content_chunker.search.enabled`` 改为 ``true`` 的变更在重启之前不会生效（其他 ``content_chunker.*`` 会在运行中重新读取）。
 
 步骤 5：重新创建现有索引
 ------------------------
 
-在曾经启动过 Fess 的环境中，新维数的映射尚未反映到索引上。
+在曾经启动过 |Fess| 的环境中，新维数的映射尚未反映到索引上。
 在 [系统信息] > [维护] 的「重新索引」中启用「更新别名」，然后点击 [开始]。
 在首次启动前就已完成步骤 3 的新环境中无需此操作。
 
@@ -316,7 +316,7 @@ Docker 容器内的 ``/opt/fess/system.properties`` 也会被读取，但 docker
 
 **第 2 页以后的后半部分结果倾向发生变化**
 
-在 Fess 端进行融合的默认配置中，只有前 100 条（\ ``rank.fusion.window_size``\ （默认 200）的一半）按融合后的顺序排列，第 101 条以后按关键词搜索的顺序排列。
+在 |Fess| 端进行融合的默认配置中，只有前 100 条（\ ``rank.fusion.window_size``\ （默认 200）的一半）按融合后的顺序排列，第 101 条以后按关键词搜索的顺序排列。
 命中数也会增加仅由向量搜索找到的文档数。
 融合机制和调整项（\ ``rank.fusion.rank_constant``\ 、在 OpenSearch 端融合）请参阅 `混合搜索与 Rank Fusion <https://fess.codelibs.org/zh-cn/stable/config/rank-fusion.html>`__。
 
@@ -327,7 +327,7 @@ AI 搜索模式（RAG）在不启用语义搜索的情况下也可以使用。
 对于已通过 ``content_chunker.enabled=true`` 生成向量的文档，用于回答的正文会被限定为与问题相近的分块，因此即使是长文档也能将相关部分传给 LLM。
 AI 搜索模式的配置请参阅 :doc:`guide-19`。
 
-同时搜索图像和文本的多模态搜索（\ ``fess-webapp-multimodal``\ ）不能在同一个 Fess 中与本文的文本语义搜索同时使用。
+同时搜索图像和文本的多模态搜索（\ ``fess-webapp-multimodal``\ ）不能在同一个 |Fess| 中与本文的文本语义搜索同时使用。
 详情请参阅 :doc:`guide-21`。
 
 延伸阅读

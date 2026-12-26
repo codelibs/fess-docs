@@ -32,7 +32,7 @@
 
 |Fess| 的 Docker 镜像由以下组件构成：
 
-- **Fess**: 全文搜索系统主体
+- |Fess|: 全文搜索系统主体
 - **OpenSearch**: 搜索引擎
 
 官方 Docker 镜像发布在 `GitHub Container Registry <https://github.com/codelibs/docker-fess/pkgs/container/fess>`__。
@@ -70,11 +70,11 @@
 ``compose.yaml`` 的内容
 ----------------------
 
-``compose.yaml`` 包含 Fess 的基本配置。
+``compose.yaml`` 包含 |Fess| 的基本配置。
 
 主要配置项：
 
-- **端口号**: Fess Web 界面的端口（默认: 8080）
+- **端口号**: |Fess| Web 界面的端口（默认: 8080）
 - **环境变量**: Java 堆大小等配置
 - **卷**: 数据持久化配置
 
@@ -114,7 +114,7 @@
 基本启动
 ----------
 
-使用以下命令启动 Fess 和 OpenSearch：
+使用以下命令启动 |Fess| 和 OpenSearch：
 
 ::
 
@@ -225,7 +225,7 @@
 |Fess| 相关的卷：
 
 - ``fess-es-data``: OpenSearch 的索引数据
-- ``fess-data``: Fess 的配置数据
+- ``fess-data``: |Fess| 的配置数据
 
 .. important::
 
@@ -269,7 +269,7 @@
    * - 环境变量
      - 说明
    * - ``FESS_HEAP_SIZE``
-     - Fess 的 JVM 堆大小（默认: 1g）
+     - |Fess| 的 JVM 堆大小（默认: 1g）
    * - ``SEARCH_ENGINE_HTTP_URL``
      - OpenSearch 的 HTTP 端点
    * - ``TZ``
@@ -467,7 +467,7 @@ Linux 的情况::
 Q: Docker 镜像有多大？
 --------------------------------------------
 
-A: Fess 镜像约 1GB，OpenSearch 镜像约 800MB。
+A: |Fess| 镜像约 1GB，OpenSearch 镜像约 800MB。
 首次启动时可能需要较长的下载时间。
 
 Q: 可以在 Kubernetes 上运行吗？
@@ -475,7 +475,7 @@ Q: 可以在 Kubernetes 上运行吗？
 
 A: 可以。可以将 Docker Compose 文件转换为 Kubernetes 清单，
 或使用 Helm Chart 在 Kubernetes 上运行。
-详情请参阅 Fess 官方文档。
+详情请参阅 |Fess| 官方文档。
 
 Q: 如何更新容器？
 ----------------------------------------------

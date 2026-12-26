@@ -216,9 +216,9 @@ OpenSearch의 인덱스와는 별도로 다음 설정 파일도 백업하십시�
    * - ``/etc/fess/system.properties``
      - 시스템 설정(RPM/DEB 패키지의 경우)
    * - ``app/WEB-INF/classes/fess_config.properties``
-     - Fess 상세 설정
+     - |Fess| 상세 설정
    * - ``/etc/fess/fess_config.properties``
-     - Fess 상세 설정(RPM/DEB 패키지)
+     - |Fess| 상세 설정(RPM/DEB 패키지)
    * - ``app/WEB-INF/classes/log4j2.xml``
      - 로그 설정
    * - ``/etc/fess/log4j2.xml``

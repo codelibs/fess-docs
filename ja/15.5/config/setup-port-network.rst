@@ -22,15 +22,15 @@
 
    * - サービス
      - ポート番号
-   * - Fess ウェブアプリケーション
+   * - |Fess| ウェブアプリケーション
      - 8080
    * - OpenSearch (HTTP)
      - 9201
    * - OpenSearch (Transport)
      - 9301
 
-Fess ウェブアプリケーションのポート変更
---------------------------------------
+|Fess| ウェブアプリケーションのポート変更
+-----------------------------------------
 
 Linux環境での設定
 ~~~~~~~~~~~~~~~~~
@@ -173,7 +173,7 @@ SSO認証などのJavaライブラリがプロキシを使用する場合は、�
 RPMパッケージでは ``/etc/sysconfig/fess``、DEBパッケージでは ``/etc/default/fess`` に設定します。
 
 .. note::
-   ``fess_config.properties`` の ``http.proxy.*`` 設定は Fess 内部のHTTP通信で使用されます。
+   ``fess_config.properties`` の ``http.proxy.*`` 設定は |Fess| 内部のHTTP通信で使用されます。
    SSO認証などの外部Javaライブラリがプロキシを使用する場合は、上記の環境変数も設定してください。
 
 HTTP通信設定

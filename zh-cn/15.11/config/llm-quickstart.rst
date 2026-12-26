@@ -54,7 +54,7 @@ AI 搜索模式默认禁用（``rag.chat.enabled=false``），overlay 文件会�
 Amazon Bedrock 和 Anthropic Claude 没有 overlay 文件。请参阅 :doc:`llm-bedrock` 或 :doc:`llm-claude` 。
 
 所有 overlay 文件还会在 ``FESS_JAVA_OPTS`` 中设置 ``-Dfess.config.rag.chat.enabled=true``。
-对于 OpenAI 和 Gemini，API 密钥通过环境变量 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 或 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` 传递（Fess 15.10 或更高版本），这样密钥就不会出现在进程列表中。
+对于 OpenAI 和 Gemini，API 密钥通过环境变量 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 或 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` 传递（|Fess| 15.10 或更高版本），这样密钥就不会出现在进程列表中。
 对于 Ollama，文件会设置 ``-Dfess.config.rag.llm.ollama.api.url=http://ollama01:11434``，因为 ``fess01`` 容器内的 ``localhost`` 指的是容器自身。
 
 插件的获取来源

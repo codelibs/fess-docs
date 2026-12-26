@@ -18,8 +18,8 @@ Unterstützte Versionen
 
 Dieses Upgrade-Verfahren unterstützt Upgrades zwischen folgenden Versionen:
 
-- Fess 14.x → Fess 15.9
-- Fess 15.x → Fess 15.9
+- |Fess| 14.x → |Fess| 15.9
+- |Fess| 15.x → |Fess| 15.9
 
 .. important::
 
@@ -225,7 +225,7 @@ Stoppen Sie die Container und erstellen Sie dann ein Backup der Volumes. Geben S
 Schritt 2: Stopp der aktuellen Version
 =======================================
 
-Stoppen Sie Fess und OpenSearch.
+Stoppen Sie |Fess| und OpenSearch.
 
 Die ZIP-Version enthält kein Skript zum Stoppen. Wenn Sie ``bin/fess`` mit der Option ``-p``
 gestartet haben, stoppen Sie den Prozess anhand der PID-Datei::
@@ -1573,7 +1573,7 @@ Wiederherstellung aus Snapshot. OpenSearch muss laufen und |Fess| gestoppt sein:
        $ sudo systemctl start opensearch.service
 
 2. Ein Snapshot lässt sich nicht über einen vorhandenen Index wiederherstellen. Löschen Sie daher
-   zuerst jeden Fess-Index, auch die nach dem Upgrade (zum Beispiel durch eine Neuindizierung)
+   zuerst jeden |Fess|-Index, auch die nach dem Upgrade (zum Beispiel durch eine Neuindizierung)
    erstellten, sowie den Index ``configsync``, den das OpenSearch-Plugin anlegt. Löschen Sie nur die
    Indizes, die im Snapshot enthalten sind, bleibt ein durch die Neuindizierung erstellter Index
    zurück, ``fess.search`` zeigt auf zwei Indizes, und 15.8.0 startet nicht::
@@ -1657,7 +1657,7 @@ Häufig gestellte Fragen
 F: Ist ein Upgrade ohne Ausfallzeit möglich?
 ---------------------------------------------
 
-A: Ein Upgrade von Fess erfordert einen Dienststopp. Um die Ausfallzeit zu minimieren, sollten Sie Folgendes in Betracht ziehen:
+A: Ein Upgrade von |Fess| erfordert einen Dienststopp. Um die Ausfallzeit zu minimieren, sollten Sie Folgendes in Betracht ziehen:
 
 - Überprüfung der Vorgehensweise in der Testumgebung im Voraus
 - Backup im Voraus erstellen

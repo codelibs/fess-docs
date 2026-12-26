@@ -62,8 +62,8 @@ Docker-Version::
 Deinstallation der TAR.GZ/ZIP-Version
 ======================================
 
-Schritt 1: Löschen von Fess
-----------------------------
+Schritt 1: Löschen von |Fess|
+------------------------------
 
 Löschen Sie das Installationsverzeichnis::
 
@@ -79,7 +79,7 @@ Löschen Sie das OpenSearch-Installationsverzeichnis::
 Schritt 3: Löschen des Datenverzeichnisses (Optional)
 ------------------------------------------------------
 
-Standardmäßig befindet sich das Datenverzeichnis im Fess-Installationsverzeichnis.
+Standardmäßig befindet sich das Datenverzeichnis im |Fess|-Installationsverzeichnis.
 Falls Sie einen anderen Speicherort angegeben haben, löschen Sie auch dieses Verzeichnis::
 
     $ rm -rf /path/to/data
@@ -95,8 +95,8 @@ Löschen Sie die Protokolldateien::
 Deinstallation der RPM-Version
 ===============================
 
-Schritt 1: Deinstallation von Fess
------------------------------------
+Schritt 1: Deinstallation von |Fess|
+-------------------------------------
 
 Deinstallieren Sie das RPM-Paket::
 
@@ -164,8 +164,8 @@ Falls Sie Systembenutzer und -gruppen löschen möchten::
 Deinstallation der DEB-Version
 ===============================
 
-Schritt 1: Deinstallation von Fess
------------------------------------
+Schritt 1: Deinstallation von |Fess|
+-------------------------------------
 
 Deinstallieren Sie das DEB-Paket::
 
@@ -254,7 +254,7 @@ Liste der Volumes überprüfen::
 
     $ docker volume ls
 
-Fess-bezogene Volumes löschen::
+|Fess|-bezogene Volumes löschen::
 
     $ docker volume rm fess-es-data
     $ docker volume rm fess-data
@@ -349,28 +349,28 @@ Wenn nichts angezeigt wird, sind die Pakete gelöscht.
 Teilweise Deinstallation
 ========================
 
-Nur Fess löschen und OpenSearch behalten
------------------------------------------
+Nur |Fess| löschen und OpenSearch behalten
+-------------------------------------------
 
-Falls Sie OpenSearch auch für andere Anwendungen verwenden, können Sie nur Fess löschen.
+Falls Sie OpenSearch auch für andere Anwendungen verwenden, können Sie nur |Fess| löschen.
 
-1. Fess stoppen
-2. Fess-Paket oder -Verzeichnis löschen
-3. Fess-Datenverzeichnis löschen (``/var/lib/fess`` usw.)
+1. |Fess| stoppen
+2. |Fess|-Paket oder -Verzeichnis löschen
+3. |Fess|-Datenverzeichnis löschen (``/var/lib/fess`` usw.)
 4. OpenSearch nicht löschen
 
-Nur OpenSearch löschen und Fess behalten
------------------------------------------
+Nur OpenSearch löschen und |Fess| behalten
+-------------------------------------------
 
 .. warning::
 
-   Wenn Sie OpenSearch löschen, funktioniert Fess nicht mehr.
+   Wenn Sie OpenSearch löschen, funktioniert |Fess| nicht mehr.
    Ändern Sie die Konfiguration, um sich mit einem anderen OpenSearch-Cluster zu verbinden.
 
 1. OpenSearch stoppen
 2. OpenSearch-Paket oder -Verzeichnis löschen
 3. OpenSearch-Datenverzeichnis löschen (``/var/lib/opensearch`` usw.)
-4. Fess-Konfiguration aktualisieren und anderen OpenSearch-Cluster angeben
+4. |Fess|-Konfiguration aktualisieren und anderen OpenSearch-Cluster angeben
 
 Fehlerbehebung
 ==============
@@ -438,4 +438,4 @@ Nach Abschluss der Deinstallation:
 
 - Bei Installation einer neuen Version siehe :doc:`install`
 - Bei Datenmigration siehe :doc:`upgrade`
-- Bei Erwägung alternativer Suchlösungen siehe die offizielle Fess-Website
+- Bei Erwägung alternativer Suchlösungen siehe die offizielle |Fess|-Website

@@ -8,14 +8,14 @@ Descripción General
 En aplicaciones Java, es necesario configurar la memoria heap máxima utilizada por cada proceso.
 En |Fess|, la configuración de memoria se realiza para cada uno de los siguientes tres componentes:
 
-- Aplicación Web Fess
+- Aplicación Web |Fess|
 - Proceso del Rastreador
 - OpenSearch
 
 Una configuración de memoria apropiada permite mejorar el rendimiento y lograr una operación estable.
 
-Configuración de Memoria de la Aplicación Web Fess
-===================================================
+Configuración de Memoria de la Aplicación Web |Fess|
+=====================================================
 
 Cuándo es Necesaria la Configuración
 -------------------------------------
@@ -321,8 +321,8 @@ Monitoreo y Ajuste de Memoria
 Verificación del Uso de Memoria
 --------------------------------
 
-Uso de Memoria de Fess
-~~~~~~~~~~~~~~~~~~~~~~~
+Uso de Memoria de |Fess|
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Puede verificar en "Información del Sistema" en la pantalla de administración.
 
@@ -346,7 +346,7 @@ Síntomas de Falta de Memoria
 
 Si aparecen los siguientes síntomas, es posible que haya falta de memoria.
 
-**Aplicación Web Fess:**
+**Aplicación Web** |Fess|:
 
 - Respuesta lenta
 - ``OutOfMemoryError`` registrado en logs
@@ -412,7 +412,7 @@ Solución de Problemas
 Ocurre OutOfMemoryError
 ------------------------
 
-**Aplicación Web Fess:**
+**Aplicación Web** |Fess|:
 
 1. Aumente ``FESS_HEAP_SIZE``.
 2. Limite el número de accesos simultáneos.

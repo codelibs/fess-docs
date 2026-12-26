@@ -1,6 +1,6 @@
-====================================================
-Essayer Fess sous Windows avec Docker Desktop
-====================================================
+======================================================
+Essayer |Fess| sous Windows avec Docker Desktop
+======================================================
 
 À propos de cette page
 ======================
@@ -25,8 +25,8 @@ Suivez ces étapes dans l'ordre :
 
 1. Installer Docker Desktop
 2. Configurer le système d'exploitation (ajuster vm.max_map_count)
-3. Télécharger les fichiers de démarrage de Fess
-4. Démarrer Fess et vérifier le fonctionnement
+3. Télécharger les fichiers de démarrage de |Fess|
+4. Démarrer |Fess| et vérifier le fonctionnement
 
 Installation de Docker Desktop
 ==============================
@@ -80,8 +80,8 @@ Avec le backend WSL 2 de Docker Desktop, ouvrez une invite de commandes et défi
 Si OpenSearch ne démarre plus après un redémarrage de Windows ou de Docker Desktop, vérifiez de nouveau cette valeur.
 Pour Linux et les autres environnements, consultez `Configure important host settings <https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/#configure-important-host-settings>`__ dans la documentation d'OpenSearch.
 
-Configuration de Fess
-=====================
+Configuration de |Fess|
+=======================
 
 Création des fichiers de démarrage
 ----------------------------------
@@ -100,10 +100,10 @@ Vous pouvez également les télécharger avec la commande curl comme suit :
     curl -o compose.yaml https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose.yaml
     curl -o compose-opensearch3.yaml https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose-opensearch3.yaml
 
-Démarrage de Fess
------------------
+Démarrage de |Fess|
+-------------------
 
-Démarrez Fess avec la commande docker compose.
+Démarrez |Fess| avec la commande docker compose.
 
 Ouvrez l'invite de commandes, déplacez-vous vers le dossier contenant le fichier compose.yaml et exécutez la commande suivante :
 
@@ -148,10 +148,10 @@ Pour explorer un premier site web et y effectuer des recherches, poursuivez avec
 Autres
 ======
 
-Arrêt de Fess
--------------
+Arrêt de |Fess|
+---------------
 
-Pour arrêter Fess, exécutez la commande suivante dans le dossier où Fess a été démarré :
+Pour arrêter |Fess|, exécutez la commande suivante dans le dossier où |Fess| a été démarré :
 
 .. code-block:: bash
 
@@ -185,7 +185,7 @@ Pour modifier de nouveau le mot de passe après la première connexion :
 Prochaines étapes
 =================
 
-Maintenant que Fess est configuré, consultez la documentation suivante pour commencer :
+Maintenant que |Fess| est configuré, consultez la documentation suivante pour commencer :
 
 - :doc:`quick-start` — Explorez votre premier site, puis essayez vos propres données
 - :doc:`15.10/install/run` — Démarrage, arrêt et configuration détaillée

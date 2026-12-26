@@ -18,8 +18,8 @@ Supported Versions
 
 This upgrade procedure supports upgrades between the following versions:
 
-- Fess 14.x → Fess 15.10
-- Fess 15.x → Fess 15.10
+- |Fess| 14.x → |Fess| 15.10
+- |Fess| 15.x → |Fess| 15.10
 
 .. important::
 
@@ -240,7 +240,7 @@ prefix, for ``-v`` in ``docker run``::
 Step 2: Stop Current Version
 =============================
 
-Stop Fess and OpenSearch.
+Stop |Fess| and OpenSearch.
 
 The ZIP version does not include a stop script for Linux / macOS. If you started ``bin/fess`` with the
 ``-p`` option, stop it using the PID file::
@@ -251,7 +251,7 @@ The ZIP version does not include a stop script for Linux / macOS. If you started
 If you started it without ``-p``, find the process ID and ``kill`` it manually (``-d`` alone does
 not create a PID file).
 
-With the Windows ZIP package, press ``Ctrl+C`` in the console running ``fess.bat``. If Fess is registered as a Windows service, run ``bin\service.bat stop``. Stop OpenSearch as well.
+With the Windows ZIP package, press ``Ctrl+C`` in the console running ``fess.bat``. If |Fess| is registered as a Windows service, run ``bin\service.bat stop``. Stop OpenSearch as well.
 
 RPM/DEB version (systemd)::
 
@@ -610,7 +610,7 @@ ZIP version (Windows)::
     C:\> cd C:\fess-15.10.0
     C:\fess-15.10.0> bin\fess.bat
 
-To run Fess as a Windows service, set environment variables such as ``FESS_START_TYPE``, then run ``bin\service.bat install`` and ``bin\service.bat start`` in the new directory instead.
+To run |Fess| as a Windows service, set environment variables such as ``FESS_START_TYPE``, then run ``bin\service.bat install`` and ``bin\service.bat start`` in the new directory instead.
 
 RPM/DEB version::
 
@@ -2156,7 +2156,7 @@ Restore from snapshot. OpenSearch must be running and |Fess| stopped:
 
    With the ZIP version, start it with ``bin/opensearch -d`` in the OpenSearch directory (``bin\opensearch.bat`` on Windows).
 
-2. A snapshot cannot be restored over an index that exists, so delete every Fess index first,
+2. A snapshot cannot be restored over an index that exists, so delete every |Fess| index first,
    including the ones created after the upgrade (for example by re-indexing), and the ``configsync``
    index that the OpenSearch plugin creates. If you delete only the indices that are in the
    snapshot, an index created by re-indexing stays behind, ``fess.search`` points at two indices,
@@ -2173,7 +2173,7 @@ Restore from snapshot. OpenSearch must be running and |Fess| stopped:
            -H 'Content-Type: application/json' \
            -d '{"indices":"fess*,.fess*,configsync,.configsync*","include_global_state":false}'
 
-   A snapshot taken as in Step 1 holds every index of the cluster, including system indices of OpenSearch plugins such as ``.plugins-ml-config`` or ``.opensearch-sap-log-types-config``. Such an index is open on the running cluster, so a restore without the ``indices`` setting is refused with ``cannot restore index [<index>] because an open index with same name already exists``. The setting restores only the Fess indices and the ``configsync`` index.
+   A snapshot taken as in Step 1 holds every index of the cluster, including system indices of OpenSearch plugins such as ``.plugins-ml-config`` or ``.opensearch-sap-log-types-config``. Such an index is open on the running cluster, so a restore without the ``indices`` setting is refused with ``cannot restore index [<index>] because an open index with same name already exists``. The setting restores only the |Fess| indices and the ``configsync`` index.
 
 .. note::
 
@@ -2264,7 +2264,7 @@ Frequently Asked Questions
 Q: Can I upgrade without downtime?
 -----------------------------------
 
-A: Upgrading Fess requires service shutdown. To minimize downtime, consider the following:
+A: Upgrading |Fess| requires service shutdown. To minimize downtime, consider the following:
 
 - Verify procedures in a test environment first
 - Create backups in advance

@@ -200,8 +200,8 @@ Suppression d'un plugin
 Notes importantes
 =================
 
-- Un redemarrage de Fess est necessaire apres l'installation ou la suppression d'un plugin
-- L'installation d'un plugin incompatible peut empecher le demarrage de Fess
+- Un redemarrage de |Fess| est necessaire apres l'installation ou la suppression d'un plugin
+- L'installation d'un plugin incompatible peut empecher le demarrage de |Fess|
 - Soyez prudent lors de la suppression de plugins. Les dependances peuvent affecter le systeme
 
 Informations complementaires

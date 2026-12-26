@@ -10,11 +10,11 @@ Mit der Stichwortsuche lassen sich Bilder nur über Wörter finden, die im Datei
 
 Mit dem Plugin für multimodale Suche ``fess-webapp-multimodal`` können Sie mit Wörtern wie „Sonnenuntergang in den Bergen“ oder „Hund“ nach Bildern suchen, deren Inhalt diesen Wörtern nahekommt.
 Dieses Plugin nutzt die semantische Suche, eine experimentelle Funktion (siehe `Experimentelle Funktionen <https://fess.codelibs.org/de/stable/config/experimental-features.html>`__).
-In diesem Artikel gehen wir mit Fess 15.10 folgende Schritte durch.
+In diesem Artikel gehen wir mit |Fess| 15.10 folgende Schritte durch.
 
 - Die Docker-Umgebung ``docker-multimodalsearch`` zum Ausprobieren in der Version 15.10 starten, Bilder crawlen und durchsuchen
 - Anhand der Antwort der Such-API bestätigen, dass Bilder über die Vektorsuche gefunden wurden
-- Die Einstellungen für die Integration in ein bestehendes Fess und typische Stolpersteine kennenlernen
+- Die Einstellungen für die Integration in ein bestehendes |Fess| und typische Stolpersteine kennenlernen
 
 Was möglich ist und was nicht
 =============================
@@ -38,7 +38,7 @@ Zunächst grenzen wir den Funktionsumfang von ``fess-webapp-multimodal`` in 15.1
    * - Suchbegriffe in anderen Sprachen als Englisch (z. B. Deutsch)
      - Erfordern ein mehrsprachiges CLIP-Modell. Das Standardmodell von ``docker-multimodalsearch`` ist laut README ein mehrsprachiges Modell, das nicht auf Englisch beschränkt ist (die README nennt als Beispiel Japanisch)
    * - Semantische Suche über Text
-     - Kann nicht im selben Fess verwendet werden (siehe unten)
+     - Kann nicht im selben |Fess| verwendet werden (siehe unten)
 
 Zu OCR siehe `OCR-Konfiguration <https://fess.codelibs.org/de/stable/config/crawler-ocr.html>`__.
 
@@ -48,7 +48,7 @@ Funktionsweise
 CLIP ist ein Modell, das Text und Bilder in denselben Vektorraum überführt.
 Der Vektor des Texts „Hund“ liegt in der Nähe der Vektoren von Bildern, auf denen ein Hund zu sehen ist; daher lassen sich Bilder über die Nähe der Vektoren zueinander suchen.
 
-Seit Fess 15.8 übernimmt Fess selbst das Speichern und Durchsuchen der Vektoren.
+Seit |Fess| 15.8 übernimmt |Fess| selbst das Speichern und Durchsuchen der Vektoren.
 Das Plugin ergänzt nur die Kommunikation mit dem CLIP-Server.
 
 .. list-table::
@@ -58,7 +58,7 @@ Das Plugin ergänzt nur die Kommunikation mit dem CLIP-Server.
    * - Zeitpunkt
      - Verarbeitung
    * - Beim Crawlen
-     - GIF-, JPEG- und PNG-Bilder werden an den CLIP-Server gesendet, in Vektoren umgewandelt und in das Vektorfeld ``content_chunk_vector`` von Fess geschrieben
+     - GIF-, JPEG- und PNG-Bilder werden an den CLIP-Server gesendet, in Vektoren umgewandelt und in das Vektorfeld ``content_chunk_vector`` von |Fess| geschrieben
    * - Bei der Suche
      - Der Suchbegriff wird vom CLIP-Server in einen Vektor umgewandelt, und es wird nach nahe gelegenen Bildern gesucht. Diese Suche läuft parallel zur Stichwortsuche, und beide werden per Rank Fusion zu einem Ergebnis zusammengeführt
    * - Ergebnis
@@ -79,7 +79,7 @@ Mit dem Tag ``v15.10.0`` starten die folgenden Dienste.
    * - Dienst
      - Aufgabe
    * - ``fess01``
-     - Fess selbst. Das Image ist ``ghcr.io/codelibs/fess:15.10.0-noble``; beim Start wird das Plugin ``fess-webapp-multimodal:15.10.0`` eingebunden. Die Suchseite verwendet das Bildergalerie-Theme ``mosaic``
+     - |Fess| selbst. Das Image ist ``ghcr.io/codelibs/fess:15.10.0-noble``; beim Start wird das Plugin ``fess-webapp-multimodal:15.10.0`` eingebunden. Die Suchseite verwendet das Bildergalerie-Theme ``mosaic``
    * - ``search01``
      - OpenSearch 3.10.1. Port 9200 wird nur auf der Loopback-Schnittstelle des Hosts (127.0.0.1) veröffentlicht
    * - ``clip_server``
@@ -107,10 +107,10 @@ Der Standard-Branch von ``docker-multimodalsearch`` wird für spätere Versionen
     $ cd docker-multimodalsearch
     $ cp .env.example .env
 
-``FESS_THEMES_REF=15.10.x`` in ``.env`` lädt die Themes aus ``15.10.x``, dem Branch von ``fess-themes`` für Fess 15.10.
+``FESS_THEMES_REF=15.10.x`` in ``.env`` lädt die Themes aus ``15.10.x``, dem Branch von ``fess-themes`` für |Fess| 15.10.
 
 Lassen Sie ``FESS_VERSION=15.10.0`` und ``FESS_PLUGINS=fess-webapp-multimodal:15.10.0`` in ``.env`` unverändert.
-Die Plugin-Version muss mit der Fess-Version übereinstimmen.
+Die Plugin-Version muss mit der |Fess|-Version übereinstimmen.
 
 Einrichten und starten
 ----------------------
@@ -224,15 +224,15 @@ Da kein Fehler gemeldet wird, fällt dies leicht nicht auf.
 
 Verwenden Sie dagegen zusammen mit dem Suchbegriff eine Feldangabe wie ``filetype:jpg`` oder einen Label-Filter, wird die Vektorsuche ausgeführt und durch diese Bedingung eingeschränkt.
 
-In ein bestehendes Fess integrieren
-===================================
+In ein bestehendes |Fess| integrieren
+=====================================
 
-Um die Funktion ohne ``docker-multimodalsearch`` in ein bestehendes Fess 15.10 zu integrieren, gehen Sie wie folgt vor.
+Um die Funktion ohne ``docker-multimodalsearch`` in ein bestehendes |Fess| 15.10 zu integrieren, gehen Sie wie folgt vor.
 
 1. Das Plugin installieren
 --------------------------
 
-Installieren Sie ``fess-webapp-multimodal`` 15.10.x auf einem der folgenden Wege und starten Sie Fess anschließend neu.
+Installieren Sie ``fess-webapp-multimodal`` 15.10.x auf einem der folgenden Wege und starten Sie |Fess| anschließend neu.
 
 - In der Administrationsoberfläche unter [System] > [Plugin] > [Installieren]
 - ``bin/fess-setup install plugin fess-webapp-multimodal:15.10.0``
@@ -266,7 +266,7 @@ Die Datei liegt beim ZIP-Paket unter ``app/WEB-INF/conf/system.properties``, bei
     content_chunker.search.enabled=true
 
 - Setzen Sie ``content_chunker.embedding.dimension`` auf die Anzahl der Dimensionen, die das CLIP-Modell ausgibt (512 bei der ViT-B/32-Familie)
-- ``content_chunker.search.enabled`` wird nur beim Start gelesen; starten Sie Fess nach der Einstellung daher neu
+- ``content_chunker.search.enabled`` wird nur beim Start gelesen; starten Sie |Fess| nach der Einstellung daher neu
 - Um die Werte als Startoptionen zu übergeben, verwenden Sie ``-Dfess.system.<Schlüssel>``. Einträge in ``fess_config.properties`` oder als ``-Dfess.config.<Schlüssel>`` werden ohne jede Warnung ignoriert
 - Werte in ``system.properties`` haben Vorrang vor ``-Dfess.system.*``. Ist ein Schlüssel an beiden Stellen gesetzt, wird der Wert aus der Datei verwendet
 - In den Compose-Dateien von docker-fess hat ``fess01`` kein Volume, sodass ``docker compose down`` die ``system.properties`` verwirft. Bei Docker ist es am zuverlässigsten, ``-Dfess.system.<Schlüssel>=<Wert>`` in der Umgebungsvariablen ``FESS_JAVA_OPTS`` aufzuführen (auch die ``compose.yaml`` von ``docker-multimodalsearch`` macht es so)
@@ -278,7 +278,7 @@ Die multimodale Suche verwendet dieselben ``content_chunker.*``-Schlüssel.
 --------------------------
 
 Das Mapping des Vektorfelds ``content_chunk_vector`` wird beim Anlegen des Index mit der dann eingestellten Anzahl an Dimensionen erstellt.
-Falls Sie Fess vor den obigen Einstellungen schon einmal gestartet haben, führen Sie unter [Systeminformationen] > [Wartung] die „Neuindizierung“ mit aktivierter Option „Aliase ersetzen“ aus.
+Falls Sie |Fess| vor den obigen Einstellungen schon einmal gestartet haben, führen Sie unter [Systeminformationen] > [Wartung] die „Neuindizierung“ mit aktivierter Option „Aliase ersetzen“ aus.
 Einzelheiten finden Sie unter `Wartung <https://fess.codelibs.org/de/stable/admin/maintenance-guide.html>`__.
 
 5. Miniaturansichten aktivieren
@@ -310,10 +310,10 @@ Hinweise für den Betrieb
 Keine Kombination mit der semantischen Suche über Text
 ------------------------------------------------------
 
-Das Plugin ersetzt die Suchverarbeitung der semantischen Suche von Fess (``semanticChunkSearcher``) durch eine für CLIP.
+Das Plugin ersetzt die Suchverarbeitung der semantischen Suche von |Fess| (``semanticChunkSearcher``) durch eine für CLIP.
 Außerdem kann ``content_chunker.embedding.name`` nur einen Wert enthalten.
-Deshalb lassen sich die semantische Suche über Text aus :doc:`guide-18` und die multimodale Suche nicht gleichzeitig in einem Fess verwenden.
-Wenn Sie beides benötigen, bauen Sie getrennte Fess-Instanzen auf.
+Deshalb lassen sich die semantische Suche über Text aus :doc:`guide-18` und die multimodale Suche nicht gleichzeitig in einem |Fess| verwenden.
+Wenn Sie beides benötigen, bauen Sie getrennte |Fess|-Instanzen auf.
 
 Beachten Sie außerdem: Wenn Sie die verwendeten Suchverarbeitungen mit ``rank.fusion.searchers`` einschränken, wird die Vektorsuche ausgeschlossen, sofern ``multi_modal`` nicht enthalten ist.
 Lassen Sie diese Einstellung normalerweise leer.
@@ -345,13 +345,13 @@ Zusammenfassung
 - Zum Ausprobieren verwenden Sie ``v15.10.0`` von ``docker-multimodalsearch``
 - Die Einstellungen ``content_chunker.*`` gehören in ``system.properties`` (oder als ``-Dfess.system.*``)
 - Ob die Vektorsuche verwendet wurde, erkennen Sie an ``multi_modal`` in ``searcher`` der Such-API
-- Suchbegriffe in anderen Sprachen als Englisch (z. B. Deutsch) erfordern ein mehrsprachiges Modell, und die semantische Suche über Text lässt sich nicht im selben Fess mitverwenden
+- Suchbegriffe in anderen Sprachen als Englisch (z. B. Deutsch) erfordern ein mehrsprachiges Modell, und die semantische Suche über Text lässt sich nicht im selben |Fess| mitverwenden
 
 Weiterführende Artikel
 ======================
 
 - :doc:`guide-18` — Textdokumente per Vektor durchsuchen (eine von der multimodalen Suche getrennte Konfiguration)
-- :doc:`guide-02` — Grundlagen zum Betrieb von Fess mit Docker
+- :doc:`guide-02` — Grundlagen zum Betrieb von |Fess| mit Docker
 - :doc:`guide-11` — Mit der Such-API an Geschäftssysteme anbinden
 
 Referenzen

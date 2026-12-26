@@ -190,7 +190,7 @@ Eclipse에는 다음 플러그인이 기본적으로 포함되어 있습니다:
 1. Eclipse 시작
 2. ``File`` > ``Import`` 선택
 3. ``Maven`` > ``Existing Maven Projects`` 선택
-4. Fess 소스 코드 디렉터리 지정
+4. |Fess| 소스 코드 디렉터리 지정
 5. ``Finish`` 클릭
 
 실행 구성 설정
@@ -200,7 +200,7 @@ Eclipse에는 다음 플러그인이 기본적으로 포함되어 있습니다:
 2. ``Java Application`` 을 우클릭하고 ``New Configuration`` 선택
 3. 다음을 설정:
 
-   - **Name**: Fess Boot
+   - **Name**: |Fess| Boot
    - **Project**: fess
    - **Main class**: ``org.codelibs.fess.FessBoot``
 
@@ -223,7 +223,7 @@ IntelliJ IDEA 설치
 
 1. IntelliJ IDEA 시작
 2. ``Open`` 선택
-3. Fess 소스 코드 디렉터리의 ``pom.xml`` 선택
+3. |Fess| 소스 코드 디렉터리의 ``pom.xml`` 선택
 4. ``Open as Project`` 클릭
 5. Maven 프로젝트로 자동 가져오기됨
 
@@ -234,7 +234,7 @@ IntelliJ IDEA 설치
 2. ``+`` 버튼을 클릭하고 ``Application`` 선택
 3. 다음을 설정:
 
-   - **Name**: Fess Boot
+   - **Name**: |Fess| Boot
    - **Module**: fess
    - **Main class**: ``org.codelibs.fess.FessBoot``
    - **JRE**: Java 21
@@ -265,7 +265,7 @@ VS Code 설치
 
 1. VS Code 시작
 2. ``File`` > ``Open Folder`` 선택
-3. Fess 소스 코드 디렉터리 선택
+3. |Fess| 소스 코드 디렉터리 선택
 
 소스 코드 취득
 ==============
@@ -289,7 +289,7 @@ SSH를 사용하는 경우:
 
 .. tip::
 
-   포크하여 개발하는 경우 먼저 GitHub에서 Fess 리포지토리를 포크하고
+   포크하여 개발하는 경우 먼저 GitHub에서 |Fess| 리포지토리를 포크하고
    포크한 리포지토리를 클론합니다:
 
    .. code-block:: bash
@@ -304,7 +304,7 @@ SSH를 사용하는 경우:
 OpenSearch 플러그인 다운로드
 ---------------------------------
 
-Fess 실행에는 OpenSearch용 플러그인이 필요합니다.
+|Fess| 실행에는 OpenSearch용 플러그인이 필요합니다.
 다음 명령으로 다운로드합니다:
 
 .. code-block:: bash
@@ -341,8 +341,8 @@ Fess 실행에는 OpenSearch용 플러그인이 필요합니다.
     [INFO] Total time: xx:xx min
     [INFO] Finished at: 2024-xx-xxTxx:xx:xx+09:00
 
-Fess 실행
-==========
+|Fess| 실행
+============
 
 명령줄에서 실행
 --------------------
@@ -384,7 +384,7 @@ VS Code의 경우
 시작 확인
 --------
 
-Fess 시작에는 1~2분이 소요됩니다.
+|Fess| 시작에는 1~2분이 소요됩니다.
 시작이 완료되면 브라우저에서 다음에 접속하여 동작을 확인할 수 있습니다:
 
 - **검색 화면**: http://localhost:8080/
@@ -439,9 +439,9 @@ VS Code의 경우
 원격 디버그
 --------------
 
-명령줄에서 시작한 Fess에 디버거를 연결할 수도 있습니다.
+명령줄에서 시작한 |Fess|\ 에 디버거를 연결할 수도 있습니다.
 
-``bin/fess.in.sh`` 의 ``FESS_JAVA_OPTS`` 에 다음을 추가하고 Fess를 시작합니다:
+``bin/fess.in.sh`` 의 ``FESS_JAVA_OPTS`` 에 다음을 추가하고 |Fess|\ 를 시작합니다:
 
 .. code-block:: bash
 

@@ -18,8 +18,8 @@ Versiones Compatibles
 
 Estos procedimientos de actualización son compatibles con actualizaciones entre las siguientes versiones:
 
-- Fess 14.x → Fess 15.10
-- Fess 15.x → Fess 15.10
+- |Fess| 14.x → |Fess| 15.10
+- |Fess| 15.x → |Fess| 15.10
 
 .. important::
 
@@ -243,7 +243,7 @@ especifique el nombre real del volumen, incluido el prefijo::
 Paso 2: Detención de la Versión Actual
 ========================================
 
-Detenga Fess y OpenSearch.
+Detenga |Fess| y OpenSearch.
 
 La versión ZIP no incluye un script para detener el servicio en Linux / macOS. Si inició ``bin/fess`` con
 la opción ``-p``, deténgalo usando el archivo PID::
@@ -254,7 +254,7 @@ la opción ``-p``, deténgalo usando el archivo PID::
 Si lo inició sin especificar ``-p``, verifique el ID del proceso y ejecute ``kill`` manualmente
 (con ``-d`` solo no se crea ningún archivo PID).
 
-Con el paquete ZIP para Windows, presione ``Ctrl+C`` en la consola donde se ejecuta ``fess.bat``. Si Fess está registrado como servicio de Windows, ejecute ``bin\service.bat stop``. Detenga también OpenSearch.
+Con el paquete ZIP para Windows, presione ``Ctrl+C`` en la consola donde se ejecuta ``fess.bat``. Si |Fess| está registrado como servicio de Windows, ejecute ``bin\service.bat stop``. Detenga también OpenSearch.
 
 Versión RPM/DEB (systemd)::
 
@@ -624,7 +624,7 @@ Versión ZIP (Windows)::
     C:\> cd C:\fess-15.10.0
     C:\fess-15.10.0> bin\fess.bat
 
-Para ejecutar Fess como servicio de Windows, defina las variables de entorno como ``FESS_START_TYPE`` y ejecute en su lugar ``bin\service.bat install`` y ``bin\service.bat start`` en el directorio nuevo.
+Para ejecutar |Fess| como servicio de Windows, defina las variables de entorno como ``FESS_START_TYPE`` y ejecute en su lugar ``bin\service.bat install`` y ``bin\service.bat start`` en el directorio nuevo.
 
 Versión RPM/DEB::
 
@@ -2240,7 +2240,7 @@ Restaure desde instantánea. OpenSearch debe estar en ejecución y |Fess| deteni
    En la versión ZIP, inícielo con ``bin/opensearch -d`` en el directorio de OpenSearch (``bin\opensearch.bat`` en Windows).
 
 2. Una instantánea no se puede restaurar sobre un índice que existe, así que elimine antes todos los
-   índices de Fess, incluidos los creados después de la actualización (por ejemplo, con la
+   índices de |Fess|, incluidos los creados después de la actualización (por ejemplo, con la
    reindexación) y el índice ``configsync`` que crea el plugin de OpenSearch. Si elimina solo los
    índices que están en la instantánea, un índice creado por la reindexación se queda, ``fess.search``
    apunta a dos índices y 15.8.0 no se inicia::
@@ -2256,7 +2256,7 @@ Restaure desde instantánea. OpenSearch debe estar en ejecución y |Fess| deteni
            -H 'Content-Type: application/json' \
            -d '{"indices":"fess*,.fess*,configsync,.configsync*","include_global_state":false}'
 
-   Una instantánea tomada como en el paso 1 contiene todos los índices del clúster, incluidos índices de sistema de plugins de OpenSearch como ``.plugins-ml-config`` o ``.opensearch-sap-log-types-config``. Un índice así está abierto en el clúster en ejecución, por lo que una restauración sin el ajuste ``indices`` se rechaza con ``cannot restore index [<index>] because an open index with same name already exists``. Con el ajuste solo se restauran los índices de Fess y el índice ``configsync``.
+   Una instantánea tomada como en el paso 1 contiene todos los índices del clúster, incluidos índices de sistema de plugins de OpenSearch como ``.plugins-ml-config`` o ``.opensearch-sap-log-types-config``. Un índice así está abierto en el clúster en ejecución, por lo que una restauración sin el ajuste ``indices`` se rechaza con ``cannot restore index [<index>] because an open index with same name already exists``. Con el ajuste solo se restauran los índices de |Fess| y el índice ``configsync``.
 
 .. note::
 
@@ -2349,7 +2349,7 @@ Preguntas Frecuentes
 P: ¿Se puede actualizar sin tiempo de inactividad?
 ---------------------------------------------------
 
-R: La actualización de Fess requiere la detención del servicio. Para minimizar el tiempo de inactividad, considere:
+R: La actualización de |Fess| requiere la detención del servicio. Para minimizar el tiempo de inactividad, considere:
 
 - Verificar los procedimientos con anticipación en un entorno de prueba
 - Hacer el respaldo con anticipación

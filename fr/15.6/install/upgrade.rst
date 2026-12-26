@@ -18,8 +18,8 @@ Versions compatibles
 
 Cette procédure de mise à niveau est compatible avec les mises à niveau entre les versions suivantes :
 
-- Fess 14.x → Fess 15.6
-- Fess 15.x → Fess 15.6
+- |Fess| 14.x → |Fess| 15.6
+- |Fess| 15.x → |Fess| 15.6
 
 .. note::
 
@@ -136,7 +136,7 @@ Sauvegardez les volumes Docker ::
 Étape 2 : Arrêt de la version actuelle
 =======================================
 
-Arrêtez Fess et OpenSearch.
+Arrêtez |Fess| et OpenSearch.
 
 Version TAR.GZ/ZIP ::
 
@@ -331,7 +331,7 @@ Questions fréquemment posées
 Q : Peut-on effectuer une mise à niveau sans temps d'arrêt ?
 -------------------------------------------------------------
 
-R : La mise à niveau de Fess nécessite l'arrêt du service. Pour minimiser le temps d'arrêt, envisagez ce qui suit :
+R : La mise à niveau de |Fess| nécessite l'arrêt du service. Pour minimiser le temps d'arrêt, envisagez ce qui suit :
 
 - Vérifier les procédures dans un environnement de test au préalable
 - Effectuer la sauvegarde à l'avance
@@ -340,7 +340,7 @@ R : La mise à niveau de Fess nécessite l'arrêt du service. Pour minimiser le 
 Q : Est-il nécessaire de mettre à niveau OpenSearch également ?
 ----------------------------------------------------------------
 
-R : Selon la version de Fess, une version spécifique d'OpenSearch peut être requise.
+R : Selon la version de |Fess|, une version spécifique d'OpenSearch peut être requise.
 Vérifiez la version d'OpenSearch recommandée dans les notes de version.
 
 Q : Est-il nécessaire de recréer l'index ?

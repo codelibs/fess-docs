@@ -107,10 +107,10 @@
           network.host: 0.0.0.0
           discovery.type: single-node
 
-步骤 2: 安装 Fess
------------------------------
+步骤 2: 安装 |Fess|
+-------------------------------
 
-1. 下载和解压 Fess
+1. 下载和解压 |Fess|
 
    从 `下载站点 <https://fess.codelibs.org/zh-cn/downloads.html>`__ 下载 TAR.GZ 版。
 
@@ -120,7 +120,7 @@
        $ tar -xzf fess-15.3.2.tar.gz
        $ cd fess-15.3.2
 
-2. 配置 Fess
+2. 配置 |Fess|
 
    编辑 ``bin/fess.in.sh``，设置到 OpenSearch 的连接信息。
 
@@ -201,10 +201,10 @@ RPM 版用于 Red Hat Enterprise Linux、CentOS、Fedora 等基于 RPM 的 Linux
       在生产环境中不要使用 ``plugins.security.disabled: true``。
       请参阅 :doc:`security` 进行适当的安全配置。
 
-步骤 2: 安装 Fess
------------------------------
+步骤 2: 安装 |Fess|
+-------------------------------
 
-1. 安装 Fess RPM
+1. 安装 |Fess| RPM
 
    从 `下载站点 <https://fess.codelibs.org/zh-cn/downloads.html>`__ 下载 RPM 包并安装。
 
@@ -213,7 +213,7 @@ RPM 版用于 Red Hat Enterprise Linux、CentOS、Fedora 等基于 RPM 的 Linux
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.3.2/fess-15.3.2.rpm
        $ sudo rpm -ivh fess-15.3.2.rpm
 
-2. 配置 Fess
+2. 配置 |Fess|
 
    编辑 ``/usr/share/fess/bin/fess.in.sh``。
 
@@ -291,10 +291,10 @@ DEB 版用于 Debian、Ubuntu 等基于 DEB 的 Linux 发行版。
       在生产环境中不要使用 ``plugins.security.disabled: true``。
       请参阅 :doc:`security` 进行适当的安全配置。
 
-步骤 2: 安装 Fess
------------------------------
+步骤 2: 安装 |Fess|
+-------------------------------
 
-1. 安装 Fess DEB
+1. 安装 |Fess| DEB
 
    从 `下载站点 <https://fess.codelibs.org/zh-cn/downloads.html>`__ 下载 DEB 包并安装。
 
@@ -303,7 +303,7 @@ DEB 版用于 Debian、Ubuntu 等基于 DEB 的 Linux 发行版。
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.3.2/fess-15.3.2.deb
        $ sudo dpkg -i fess-15.3.2.deb
 
-2. 配置 Fess
+2. 配置 |Fess|
 
    编辑 ``/usr/share/fess/bin/fess.in.sh``。
 
@@ -337,7 +337,7 @@ DEB 版用于 Debian、Ubuntu 等基于 DEB 的 Linux 发行版。
 1. **确认配置文件**
 
    - OpenSearch 的配置文件（opensearch.yml）
-   - Fess 的配置文件（fess.in.sh）
+   - |Fess| 的配置文件（fess.in.sh）
 
 2. **目录权限**
 
@@ -378,11 +378,11 @@ A: |Fess| 依赖于特定版本的 OpenSearch。
 为了确保插件兼容性，强烈建议使用推荐版本（3.3.2）。
 如果使用其他版本，需要适当调整插件版本。
 
-Q: 多个 Fess 实例可以共享同一个 OpenSearch 吗？
---------------------------------------------------------------
+Q: 多个 |Fess| 实例可以共享同一个 OpenSearch 吗？
+----------------------------------------------------------------
 
-A: 可以，但不推荐。建议为每个 Fess 实例准备专用的 OpenSearch 集群。
-如果多个 Fess 实例共享 OpenSearch，请注意索引名称的冲突。
+A: 可以，但不推荐。建议为每个 |Fess| 实例准备专用的 OpenSearch 集群。
+如果多个 |Fess| 实例共享 OpenSearch，请注意索引名称的冲突。
 
 Q: 如何将 OpenSearch 配置为集群？
 ------------------------------------------

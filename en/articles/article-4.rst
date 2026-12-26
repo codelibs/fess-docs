@@ -1,18 +1,18 @@
 .. meta::
    :robots: noindex, follow
 
-==============================================================
-Building an OpenSearch-Based Search Server with Fess -- FSS
-==============================================================
+================================================================
+Building an OpenSearch-Based Search Server with |Fess| -- FSS
+================================================================
 
 .. warning::
 
-   **This article is outdated.** It was written for an earlier release of Fess. FSS calls ``/api/v1``, which since Fess 15.7 is provided only by the ``fess-webapp-v1-api`` plugin. For current instructions, see :doc:`guide-03`.
+   **This article is outdated.** It was written for an earlier release of |Fess|. FSS calls ``/api/v1``, which since |Fess| 15.7 is provided only by the ``fess-webapp-v1-api`` plugin. For current instructions, see :doc:`guide-03`.
 
 Introduction
 ============
 
-This article explains how to integrate a search service into a website using a Fess server you have built.
+This article explains how to integrate a search service into a website using a |Fess| server you have built.
 By using the tags and JavaScript file provided by Fess Site Search (FSS), you can display a search box and search results on an existing website.
 
 
@@ -27,14 +27,14 @@ Target Audience
 What is Fess Site Search (FSS)?
 ================================
 
-FSS is a feature for integrating the Fess search server into an existing website. It is provided by the CodeLibs project on the FSS site. Similar to site search services such as Google Site Search (GSS), you can use it simply by embedding a JavaScript tag on the page where you want to use the search service, making migration from GSS easy.
+FSS is a feature for integrating the |Fess| search server into an existing website. It is provided by the CodeLibs project on the FSS site. Similar to site search services such as Google Site Search (GSS), you can use it simply by embedding a JavaScript tag on the page where you want to use the search service, making migration from GSS easy.
 
 What is FSS JS?
 ================
 
-FSS JS is a JavaScript file that displays search results from Fess. By placing this JavaScript file on your website, you can display search results.
+FSS JS is a JavaScript file that displays search results from |Fess|. By placing this JavaScript file on your website, you can display search results.
 FSS JS can be generated and obtained using the FSS JS Generator at "https://fss-generator.codelibs.org/".
-FSS JS supports Fess version 11.3 and above, so please install Fess 11.3 or later when building your Fess server. For instructions on how to build Fess, please refer to the \ :doc:`Installation Guide <article-1>`\ .
+FSS JS supports |Fess| version 11.3 and above, so please install |Fess| 11.3 or later when building your |Fess| server. For instructions on how to build |Fess|, please refer to the \ :doc:`Installation Guide <article-1>`\ .
 
 
 The FSS JS Generator allows you to specify the color scheme and font of the search form.
@@ -51,7 +51,7 @@ Integrating into Your Site
 
 In this example, we will consider adding site search to "`www.n2sm.net`", a site built with static HTML.
 
-Search results will be displayed on search.html within the site, and the Fess server will be set up separately on "nss833024.n2search.net".
+Search results will be displayed on search.html within the site, and the |Fess| server will be set up separately on "nss833024.n2search.net".
 
 The downloaded FSS JS JavaScript file will be placed on the site as /js/fess-ss.min.js.
 
@@ -68,7 +68,7 @@ The information above is summarized as follows.
      - https://www.n2sm.net/search.html
    * - FSS JS
      - https://www.n2sm.net/js/fess-ss.min.js
-   * - Fess Server
+   * - |Fess| Server
      - https://nss833024.n2search.net/
 
 To embed the JavaScript tag, place the following tag at the location within search.html where you want to display the search results.
@@ -111,7 +111,7 @@ To place a search form on other pages and display the search results, add a sear
 Summary
 =======
 
-We have shown how to embed Fess search results into a site simply by placing a JavaScript tag.
+We have shown how to embed |Fess| search results into a site simply by placing a JavaScript tag.
 With FSS, migrating from GSS can also be achieved by simply replacing the existing JavaScript tag.
 FSS JS also offers other display options and ways to integrate search logs with Google Analytics. For other configuration methods, please refer to the `FSS [Manual] <https://fss-generator.codelibs.org/docs/manual>`__.
 

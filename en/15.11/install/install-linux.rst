@@ -30,7 +30,7 @@ For Linux environments, you can choose from the following installation methods:
      - Recommended Environments
      - Features
    * - ZIP
-     - Environments that run Fess from a directory of your choice, without a package manager
+     - Environments that run |Fess| from a directory of your choice, without a package manager
      - Can be extracted to any directory (no systemd unit included)
    * - RPM
      - RHEL, CentOS, Fedora systems
@@ -98,7 +98,7 @@ Step 1: Install OpenSearch
        $ bin/fess-setup install opensearch
 
    ``bin/fess.in.sh`` finds an OpenSearch installed this way and sets ``FESS_DICTIONARY_PATH`` on
-   its own, so "Configure Fess" in Step 2 needs no change as long as OpenSearch runs on the same
+   its own, so "Configure |Fess|" in Step 2 needs no change as long as OpenSearch runs on the same
    host. The command prints the settings it added and whether ``bin/fess.in.sh`` finds the
    installation. Read the warning in step 3 before OpenSearch listens on any address other than
    ``localhost``.
@@ -118,7 +118,7 @@ Step 1: Install OpenSearch
        $ bin/fess-setup install opensearch-plugins --opensearch-home $(brew --prefix opensearch)
 
    Then configure that OpenSearch as in step 3, and set ``FESS_DICTIONARY_PATH`` as described in
-   "Configure Fess" in Step 2.
+   "Configure |Fess|" in Step 2.
 
 1. Download OpenSearch
 
@@ -202,10 +202,10 @@ Step 1: Install OpenSearch
       The OpenSearch heap size is configured with ``-Xms`` / ``-Xmx`` in ``config/jvm.options``.
       As a guideline, use no more than half of the available physical memory and less than 32GB, and it is recommended to specify the same value for ``-Xms`` and ``-Xmx``.
 
-Step 2: Install Fess
----------------------
+Step 2: Install |Fess|
+-----------------------
 
-1. Download and Extract Fess
+1. Download and Extract |Fess|
 
    Download the ZIP version from the `download site <https://fess.codelibs.org/downloads.html>`__.
 
@@ -219,7 +219,7 @@ Step 2: Install Fess
 
       Select a directory that does not contain spaces in the path, on macOS as well. If the path contains a space, ``bin/fess`` does not start and prints ``Could not find or load main class``.
 
-2. Configure Fess
+2. Configure |Fess|
 
    The connection information to OpenSearch is in ``bin/fess.in.sh``. With an OpenSearch that
    ``bin/fess-setup install opensearch`` installed into ``opensearch/`` in the |Fess| directory and
@@ -359,10 +359,10 @@ Step 1: Install OpenSearch
       Do not use ``plugins.security.disabled: true`` in production environments.
       Refer to :doc:`security` for appropriate security configuration.
 
-Step 2: Install Fess
----------------------
+Step 2: Install |Fess|
+-----------------------
 
-1. Install Fess RPM
+1. Install |Fess| RPM
 
    Download the RPM package from the `download site <https://fess.codelibs.org/downloads.html>`__ and install it.
 
@@ -371,7 +371,7 @@ Step 2: Install Fess
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.11.0/fess-15.11.0.rpm
        $ sudo rpm -ivh fess-15.11.0.rpm
 
-2. Configure Fess
+2. Configure |Fess|
 
    For the RPM version, edit the environment variable configuration file ``/etc/sysconfig/fess``.
    This file is preserved across package upgrades (do not edit ``/usr/share/fess/bin/fess.in.sh`` directly, since it is overwritten during upgrades).
@@ -481,10 +481,10 @@ Step 1: Install OpenSearch
       Do not use ``plugins.security.disabled: true`` in production environments.
       Refer to :doc:`security` for appropriate security configuration.
 
-Step 2: Install Fess
----------------------
+Step 2: Install |Fess|
+-----------------------
 
-1. Install Fess DEB
+1. Install |Fess| DEB
 
    Download the DEB package from the `download site <https://fess.codelibs.org/downloads.html>`__ and install it.
 
@@ -493,7 +493,7 @@ Step 2: Install Fess
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.11.0/fess-15.11.0.deb
        $ sudo dpkg -i fess-15.11.0.deb
 
-2. Configure Fess
+2. Configure |Fess|
 
    For the DEB version, edit the environment variable configuration file ``/etc/default/fess``.
    This file is preserved across package upgrades (do not edit ``/usr/share/fess/bin/fess.in.sh`` directly, since it is overwritten during upgrades).
@@ -589,11 +589,11 @@ A: |Fess| depends on a specific version of OpenSearch.
 To ensure plugin compatibility, it is strongly recommended to use the recommended version (3.10.1).
 If you use a different version, you must also adjust the plugin versions appropriately.
 
-Q: Can multiple Fess instances share the same OpenSearch?
--------------------------------------------------------------
+Q: Can multiple |Fess| instances share the same OpenSearch?
+---------------------------------------------------------------
 
-A: It is possible, but not recommended. We recommend providing a dedicated OpenSearch cluster for each Fess instance.
-If you share OpenSearch among multiple Fess instances, be careful of index name conflicts.
+A: It is possible, but not recommended. We recommend providing a dedicated OpenSearch cluster for each |Fess| instance.
+If you share OpenSearch among multiple |Fess| instances, be careful of index name conflicts.
 
 Q: How do I configure OpenSearch as a cluster?
 ---------------------------------------------------

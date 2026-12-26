@@ -18,8 +18,8 @@ Supported Versions
 
 This upgrade procedure supports upgrades between the following versions:
 
-- Fess 14.x → Fess 15.3
-- Fess 15.x → Fess 15.3
+- |Fess| 14.x → |Fess| 15.3
+- |Fess| 15.x → |Fess| 15.3
 
 .. note::
 
@@ -136,7 +136,7 @@ Back up Docker volumes::
 Step 2: Stop Current Version
 =============================
 
-Stop Fess and OpenSearch.
+Stop |Fess| and OpenSearch.
 
 TAR.GZ/ZIP version::
 
@@ -331,7 +331,7 @@ Frequently Asked Questions
 Q: Can I upgrade without downtime?
 -----------------------------------
 
-A: Upgrading Fess requires service shutdown. To minimize downtime, consider the following:
+A: Upgrading |Fess| requires service shutdown. To minimize downtime, consider the following:
 
 - Verify procedures in a test environment first
 - Create backups in advance
@@ -340,7 +340,7 @@ A: Upgrading Fess requires service shutdown. To minimize downtime, consider the 
 Q: Do I need to upgrade OpenSearch too?
 ----------------------------------------
 
-A: Depending on the Fess version, a specific version of OpenSearch may be required.
+A: Depending on the |Fess| version, a specific version of OpenSearch may be required.
 Check the recommended OpenSearch version in the release notes.
 
 Q: Do I need to recreate the index?

@@ -544,7 +544,7 @@ Notes:
 Remote Ollama Server
 --------------------
 
-When running Ollama on a separate server from Fess:
+When running Ollama on a separate server from |Fess|:
 
 ::
 

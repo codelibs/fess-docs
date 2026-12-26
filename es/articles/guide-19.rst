@@ -6,21 +6,21 @@ Introducción
 ============
 
 En lugar de abrir los resultados de búsqueda uno por uno y compararlos, a menudo se desea hacer una pregunta como "¿Cuál es la fecha límite para presentar los gastos?" y recibir una respuesta basada en los documentos internos.
-El modo de búsqueda IA de Fess (chat RAG) hace que el propio Fess busque los documentos relacionados con la pregunta, entrega su contenido a un LLM (modelo de lenguaje de gran tamaño) para que genere una respuesta y la devuelve junto con enlaces a los documentos en los que se basa.
+El modo de búsqueda IA de |Fess| (chat RAG) hace que el propio |Fess| busque los documentos relacionados con la pregunta, entrega su contenido a un LLM (modelo de lenguaje de gran tamaño) para que genere una respuesta y la devuelve junto con enlaces a los documentos en los que se basa.
 
 El modo de búsqueda IA es una función experimental que en el futuro puede cambiar de forma incompatible o eliminarse (consulte `Funciones experimentales <https://fess.codelibs.org/es/stable/config/experimental-features.html>`__).
 
-En este artículo se explica cómo poner en marcha el modo de búsqueda IA en Fess 15.10, cómo limitar quién puede usarlo y qué documentos consulta, y cómo comprobar su funcionamiento en la página de búsqueda y a través de la API.
+En este artículo se explica cómo poner en marcha el modo de búsqueda IA en |Fess| 15.10, cómo limitar quién puede usarlo y qué documentos consulta, y cómo comprobar su funcionamiento en la página de búsqueda y a través de la API.
 Al terminar los pasos de este artículo, podrá:
 
 - Elegir uno de los cuatro proveedores de LLM e instalar el plugin y la configuración correspondientes
-- Conectar un LLM a Fess en Docker con los archivos Compose de superposición que proporciona docker-fess
+- Conectar un LLM a |Fess| en Docker con los archivos Compose de superposición que proporciona docker-fess
 - Limitar qué usuarios pueden usar el chat y en qué documentos se basan las respuestas
 - Comprobar que funciona en la página de búsqueda, a través de ``/api/v2/chat`` y en el registro de búsqueda
 
-Como requisito previo, Fess debe estar en ejecución y debe haber documentos ya rastreados.
+Como requisito previo, |Fess| debe estar en ejecución y debe haber documentos ya rastreados.
 Si no es así, prepárelo siguiendo los pasos de :doc:`guide-02`.
-La búsqueda semántica, que encuentra documentos de significado similar, se trata en :doc:`guide-18`, y MCP, que permite a agentes de IA buscar en Fess, en :doc:`guide-20`.
+La búsqueda semántica, que encuentra documentos de significado similar, se trata en :doc:`guide-18`, y MCP, que permite a agentes de IA buscar en |Fess|, en :doc:`guide-20`.
 
 Cómo funciona el modo de búsqueda IA
 ====================================
@@ -48,14 +48,14 @@ Como una sola pregunta llama al LLM varias veces, las respuestas tardan más que
 Al LLM se envían la pregunta del usuario y el contenido o fragmentos de los documentos encontrados en la búsqueda.
 Al elegir un proveedor, compruebe a dónde se envían estos datos.
 
-Las conversaciones se identifican mediante ``session_id`` y se guardan en la memoria de Fess.
+Las conversaciones se identifican mediante ``session_id`` y se guardan en la memoria de |Fess|.
 De forma predeterminada, una conversación se descarta tras 30 minutos de inactividad (``rag.chat.session.timeout.minutes``), y cada conversación conserva hasta 30 mensajes (``rag.chat.history.max.messages``).
-Las conversaciones también se pierden al reiniciar Fess.
+Las conversaciones también se pierden al reiniciar |Fess|.
 
 Elegir un proveedor de LLM
 ==========================
 
-En Fess 15.10, la conexión con un LLM la proporciona un plugin ``fess-llm-*`` para cada proveedor.
+En |Fess| 15.10, la conexión con un LLM la proporciona un plugin ``fess-llm-*`` para cada proveedor.
 El proveedor que se usa se indica con ``rag.llm.name``.
 
 .. list-table::
@@ -119,7 +119,7 @@ El modo de búsqueda IA solo funciona cuando se cumplen los tres elementos sigui
      - ``-Dfess.system.rag.llm.name=openai``; la clave de API en una variable de entorno como ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY``
 
 El valor predeterminado de ``rag.llm.name`` es ``ollama``.
-Si instala solo el plugin de OpenAI y no cambia ``rag.llm.name``, Fess sigue buscando un cliente de Ollama que no existe y el modo de búsqueda IA no se puede usar.
+Si instala solo el plugin de OpenAI y no cambia ``rag.llm.name``, |Fess| sigue buscando un cliente de Ollama que no existe y el modo de búsqueda IA no se puede usar.
 En ese caso, aparece en el registro la advertencia ``[LLM] LlmClient not found. componentName=ollamaLlmClient``.
 
 ``-Dfess.system.rag.llm.name`` es un valor inicial que solo se usa cuando ``system.properties`` no contiene ningún valor.
@@ -155,7 +155,7 @@ La clave de API y el nombre del modelo se toman de ``OPENAI_API_KEY`` y ``OPENAI
           - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
           - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
 
-Los plugins de ``FESS_PLUGINS`` se instalan al iniciar el contenedor, antes que el propio Fess, así que no hace falta reiniciar por separado.
+Los plugins de ``FESS_PLUGINS`` se instalan al iniciar el contenedor, antes que el propio |Fess|, así que no hace falta reiniciar por separado.
 Si ``fess01`` ya está en ejecución, este comando vuelve a crear ``fess01`` y la configuración que había cambiado en [General] se pierde junto con el contenedor.
 Indique también los mismos tres archivos en los comandos posteriores, como ``ps``, ``logs`` y ``down``.
 
@@ -171,7 +171,7 @@ Este archivo establece el modelo a partir de ``GEMINI_MODEL`` (``gemini-2.5-flas
 Una clave de API pasada en la variable de entorno ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` se muestra enmascarada en [Información del sistema] > [Información de configuración].
 Si la pasa como opción de la JVM, como ``-Dfess.config.rag.llm.openai.api.key``, la clave aparece en la lista de procesos, por lo que al arrancar se escribe una advertencia en ``fess.log``.
 Si necesita salir al exterior a través de un proxy interno, añada ``-Dfess.config.http.proxy.host=...`` y ``-Dfess.config.http.proxy.port=...``.
-Los plugins de LLM usan la configuración de proxy común de Fess.
+Los plugins de LLM usan la configuración de proxy común de |Fess|.
 
 Ejecutar en Docker (Ollama)
 ===========================
@@ -202,7 +202,7 @@ Para usar este archivo se necesita un entorno con NVIDIA Container Toolkit insta
 Para probarlo en un entorno sin GPU, elimine la sección ``deploy:`` de ``ollama01`` en el archivo descargado.
 El modelo se ejecutará en la CPU, por lo que las respuestas tardarán.
 
-Fess solo considera que Ollama está disponible cuando el modelo configurado figura en la lista de modelos de Ollama (``/api/tags``), y hace esta comprobación cada 60 segundos de forma predeterminada.
+|Fess| solo considera que Ollama está disponible cuando el modelo configurado figura en la lista de modelos de Ollama (``/api/tags``), y hace esta comprobación cada 60 segundos de forma predeterminada.
 Por eso, el modo de búsqueda IA pasa a estar disponible aproximadamente un minuto después de descargar el modelo.
 Los comentarios al principio del archivo mencionan otro nombre de archivo y los pasos para descargar ``gpt-oss:20b``, pero siga los pasos anteriores.
 Para usar otro modelo, descárguelo con ``ollama pull`` y añada ``-Dfess.config.rag.llm.ollama.model=<nombre-del-modelo>`` a ``FESS_JAVA_OPTS``.
@@ -224,7 +224,7 @@ Configurar sin Docker (ZIP, RPM y DEB)
        rag.llm.openai.api.key=sk-...
        rag.llm.openai.model=gpt-5.4-mini
 
-3. Reinicie Fess. Tanto el plugin como los cambios en ``fess_config.properties`` se cargan al reiniciar
+3. Reinicie |Fess|. Tanto el plugin como los cambios en ``fess_config.properties`` se cargan al reiniciar
 4. Abra [Sistema] > [General], seleccione ``openai`` en "Proveedor de LLM" de la sección "Búsqueda IA" y haga clic en [Actualizar]
 
 La sección "Búsqueda IA" solo se muestra cuando ``rag.chat.enabled=true`` está definido y hay al menos un plugin de LLM cargado.
@@ -331,7 +331,7 @@ Problemas frecuentes
    * - [Búsqueda IA] no aparece
      - Compruebe en este orden. (1) ¿Se pasa ``rag.chat.enabled=true``? (2) ¿Está instalado el plugin (``Installing`` en el registro)? (3) ¿Coincide ``rag.llm.name`` con el plugin instalado (advertencia ``LlmClient not found``)? (4) ¿La clave de API no está vacía y, en Ollama, se ha descargado el modelo? (5) ¿Ha quedado usted fuera de "Permisos del chat"?
    * - No existe la sección "Búsqueda IA" en [General]
-     - O bien ``rag.chat.enabled`` sigue en ``false``, o bien no hay ningún plugin de LLM cargado. Compruebe que reinició Fess después de definir la configuración e instalar el plugin
+     - O bien ``rag.chat.enabled`` sigue en ``false``, o bien no hay ningún plugin de LLM cargado. Compruebe que reinició |Fess| después de definir la configuración e instalar el plugin
    * - "Proveedor de LLM" volvió a su valor anterior tras ``down`` y ``up -d``
      - Los valores de [General] se guardan en ``system.properties`` dentro del contenedor ``fess01``, por lo que se pierden al volver a crear el contenedor. Indíquelo con ``-Dfess.system.rag.llm.name`` en ``FESS_JAVA_OPTS``
    * - La API devuelve ``403``
@@ -350,7 +350,7 @@ Artículos recomendados
 ======================
 
 - Añadir a los resultados documentos de significado similar aunque las palabras clave no coincidan: :doc:`guide-18`
-- Permitir que agentes de IA como Claude busquen en Fess: :doc:`guide-20`
+- Permitir que agentes de IA como Claude busquen en |Fess|: :doc:`guide-20`
 - Separar los documentos que se pueden buscar según el departamento o el rol: :doc:`guide-05`
 - Mejorar la calidad de la búsqueda a partir del registro de búsqueda: :doc:`guide-08`
 - Hacer que los usuarios inicien sesión con SSO y mostrar documentos distintos a cada uno: :doc:`guide-15`

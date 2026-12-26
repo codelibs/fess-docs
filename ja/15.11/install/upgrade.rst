@@ -18,8 +18,8 @@
 
 このアップグレード手順は、以下のバージョン間のアップグレードに対応しています：
 
-- Fess 14.x → Fess 15.11
-- Fess 15.x → Fess 15.11
+- |Fess| 14.x → |Fess| 15.11
+- |Fess| 15.x → |Fess| 15.11
 
 .. important::
 
@@ -240,7 +240,7 @@ OpenSearch のデータは Docker ボリュームに保存されます。\ ``com
 ステップ 2: 現在のバージョンの停止
 ==================================
 
-Fess と OpenSearch を停止します。
+|Fess| と OpenSearch を停止します。
 
 ZIP 版には、Linux / macOS 向けの停止スクリプトは同梱されていません。\ ``bin/fess`` を ``-p`` オプション付きで
 起動していた場合は、PID ファイルを使って停止します::
@@ -669,8 +669,8 @@ Docker 版::
 
 .. _upgrade-1511-plugins:
 
-プラグインも Fess と一緒に入れ替える
-------------------------------------
+プラグインも |Fess| と一緒に入れ替える
+--------------------------------------
 
 ZIP、RPM、DEB の配布物にはプラグインの JAR が含まれないため、 |Fess| をアップグレードしても ``app/WEB-INF/plugin`` の JAR は入れ替わりません。15.10 向けの ``fess-webapp-v1-api`` （ ``/api/v1`` ）、 ``fess-webapp-classic-api`` （ ``/json`` ）、 ``fess-webapp-mcp`` （ ``/mcp`` の ``search`` ツール）を残したままでも |Fess| 15.11 は起動しますが、これらの検索は ``AbstractMethodError`` で失敗します。 ``/api/v1`` と ``/json`` は ``500`` を返し、エラーは ``logs/server_0.log`` に出力されます。
 
@@ -2373,7 +2373,7 @@ RPM/DEB 版の場合::
 
 2. スナップショットは、存在するインデックスの上には復元できません。そのため、アップグレード後に
    （再インデクシングなどで）作成されたものと、OpenSearch のプラグインが作成する ``configsync``
-   インデックスを含め、Fess のインデックスをすべて先に削除します。スナップショットに含まれる
+   インデックスを含め、|Fess| のインデックスをすべて先に削除します。スナップショットに含まれる
    インデックスだけを削除すると、再インデクシングで作られたインデックスが残り、 ``fess.search`` が
    2 つのインデックスを指して、15.8.0 が起動しません::
 
@@ -2388,7 +2388,7 @@ RPM/DEB 版の場合::
            -H 'Content-Type: application/json' \
            -d '{"indices":"fess*,.fess*,configsync,.configsync*","include_global_state":false}'
 
-   ステップ 1 の方法で取得したスナップショットには、 ``.plugins-ml-config`` や ``.opensearch-sap-log-types-config`` などの OpenSearch プラグインのシステムインデックスを含む、クラスターのすべてのインデックスが含まれています。このようなインデックスは稼働中のクラスターでオープンされているため、 ``indices`` を指定しない復元は ``cannot restore index [<index>] because an open index with same name already exists`` で拒否されます。 ``indices`` を指定すると、Fess のインデックスと ``configsync`` インデックスだけが復元されます。
+   ステップ 1 の方法で取得したスナップショットには、 ``.plugins-ml-config`` や ``.opensearch-sap-log-types-config`` などの OpenSearch プラグインのシステムインデックスを含む、クラスターのすべてのインデックスが含まれています。このようなインデックスは稼働中のクラスターでオープンされているため、 ``indices`` を指定しない復元は ``cannot restore index [<index>] because an open index with same name already exists`` で拒否されます。 ``indices`` を指定すると、|Fess| のインデックスと ``configsync`` インデックスだけが復元されます。
 
 .. note::
 
@@ -2477,7 +2477,7 @@ ZIP 版（Windows）では、OpenSearch の ``bin\opensearch.bat`` を実行し�
 Q: ダウンタイムなしでアップグレードできますか？
 -----------------------------------------------
 
-A: Fess のアップグレードには、サービスの停止が必要です。ダウンタイムを最小限にするには、以下を検討してください：
+A: |Fess| のアップグレードには、サービスの停止が必要です。ダウンタイムを最小限にするには、以下を検討してください：
 
 - 事前にテスト環境で手順を確認する
 - バックアップを事前に取得しておく

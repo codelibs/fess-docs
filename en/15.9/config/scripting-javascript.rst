@@ -291,7 +291,7 @@ Passing ``executor`` to the job's ``execute()`` method enables job stop control.
    block of statements only if that fails, so multi-line statements, ``let`` / ``const``
    declarations, control-flow constructs, and a top-level ``return`` statement can all be used
    (see "How Scripts Are Evaluated" above for details).
-   The "Using Java Classes", "Accessing Fess Components", "Error Handling", and "Debugging and
+   The "Using Java Classes", "Accessing |Fess| Components", "Error Handling", and "Debugging and
    Log Output" examples below also assume this complete-script context.
 
 Execute Crawl Job
@@ -375,10 +375,10 @@ HTTP Communication
    Access to external resources affects performance,
    so keep it to a minimum.
 
-Accessing Fess Components
-=========================
+Accessing |Fess| Components
+===========================
 
-You can access Fess components using ``container``.
+You can access |Fess| components using ``container``.
 
 System Helper
 -------------

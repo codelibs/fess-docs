@@ -18,8 +18,8 @@ Supported Versions
 
 This upgrade procedure supports upgrades between the following versions:
 
-- Fess 14.x → Fess 15.7
-- Fess 15.x → Fess 15.7
+- |Fess| 14.x → |Fess| 15.7
+- |Fess| 15.x → |Fess| 15.7
 
 .. note::
 
@@ -161,7 +161,7 @@ Stop the containers, then back up the volumes::
 Step 2: Stop Current Version
 =============================
 
-Stop Fess and OpenSearch.
+Stop |Fess| and OpenSearch.
 
 TAR.GZ/ZIP version::
 
@@ -252,7 +252,7 @@ If you are also upgrading OpenSearch, follow these procedures.
 
    .. note::
 
-      The version of these plugins must match the version of OpenSearch you use. Fess 15.7 supports
+      The version of these plugins must match the version of OpenSearch you use. |Fess| 15.7 supports
       OpenSearch 3.7.0. Installation fails if the versions do not match.
 
 3. Start OpenSearch::
@@ -355,7 +355,7 @@ Or restore directory from backup::
 .. note::
 
    Configuration data downloaded from the admin screen (``*.bulk`` files) can be re-imported
-   after starting Fess via the upload feature on the "System Info" → "Backup" page.
+   after starting |Fess| via the upload feature on the "System Info" → "Backup" page.
 
 Step 4: Start and Verify Service
 ---------------------------------
@@ -373,7 +373,7 @@ Frequently Asked Questions
 Q: Can I upgrade without downtime?
 -----------------------------------
 
-A: Upgrading Fess requires service shutdown. To minimize downtime, consider the following:
+A: Upgrading |Fess| requires service shutdown. To minimize downtime, consider the following:
 
 - Verify procedures in a test environment first
 - Create backups in advance
@@ -382,8 +382,8 @@ A: Upgrading Fess requires service shutdown. To minimize downtime, consider the 
 Q: Do I need to upgrade OpenSearch too?
 ----------------------------------------
 
-A: Each version of Fess requires a specific version of OpenSearch. Fess 15.7 requires OpenSearch 3.7.0.
-The Fess OpenSearch plugins such as ``opensearch-analysis-fess`` must exactly match the OpenSearch version,
+A: Each version of |Fess| requires a specific version of OpenSearch. |Fess| 15.7 requires OpenSearch 3.7.0.
+The |Fess| OpenSearch plugins such as ``opensearch-analysis-fess`` must exactly match the OpenSearch version,
 so if you upgrade OpenSearch, also update the plugins to the corresponding version (3.7.0).
 
 Q: Do I need to recreate the index?
