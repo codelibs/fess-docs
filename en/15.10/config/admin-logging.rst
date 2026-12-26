@@ -151,8 +151,8 @@ The easiest method is changing from the administration screen.
 
 .. note::
    Log level changes in the administration screen only apply to the running instance.
-   After restart, the log level reverts to the ``FESS_LOG_LEVEL`` setting in ``fess.in.sh``.
-   For permanent changes, edit ``FESS_LOG_LEVEL`` in ``fess.in.sh``.
+   After restart, the log level reverts to the setting in the start script.
+   For permanent changes, edit ``FESS_LOG_LEVEL`` in ``fess.in.sh`` on Linux / macOS, or ``-Dfess.log.level`` in ``fess.in.bat`` on Windows (for a Windows service, see "Configuration via Environment Variables").
 
 Changing via Configuration File
 --------------------------------
@@ -164,6 +164,8 @@ Configuration File Location
 
 - **ZIP installation**: ``app/WEB-INF/classes/log4j2.xml``
 - **RPM/DEB packages**: ``/usr/share/fess/app/WEB-INF/classes/log4j2.xml``
+
+Crawling, suggest, thumbnail generation and chunk processing run as separate processes, which use ``app/WEB-INF/env/{crawler,suggest,thumbnail,chunk}/resources/log4j2.xml``.
 
 Basic Configuration Examples
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -214,6 +216,8 @@ The default value is ``warn``.
    ::
 
        set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.log.level=debug
+
+   In a Windows service registered with ``bin\service.bat``, ``-Dfess.log.level=warn`` in ``FESS_PARAMS`` of ``service.bat`` takes precedence. Edit that one and register the service again.
 
 Crawler Log Configuration
 ==========================

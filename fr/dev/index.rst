@@ -26,7 +26,7 @@ Pour participer au développement de |Fess|, les connaissances suivantes sont ut
 
 **Obligatoire**
 
-- Connaissances de base en programmation Java (Java 21 ou supérieur)
+- Connaissances de base en programmation Java (Java 21)
 - Utilisation de base de Git et GitHub
 - Utilisation de base de Maven
 
@@ -79,7 +79,7 @@ Si vous souhaitez commencer à développer |Fess| immédiatement, suivez ces ét
 
    Les outils suivants sont nécessaires pour le développement :
 
-   - Java 21 ou supérieur
+   - Java 21
    - Maven 3.x ou supérieur
    - Git
    - IDE (Eclipse, IntelliJ IDEA, etc.)

@@ -35,7 +35,7 @@
 本文档针对以下版本：
 
 - **Fess**: 15.3.0
-- **Java**: 21 及以上
+- **Java**: 21
 - **OpenSearch**: 3.10.1
 - **Maven**: 3.x
 
@@ -45,7 +45,7 @@
 Java 21
 ~~~~~~~
 
-|Fess| 是在 Java 21 及以上运行的应用程序。
+|Fess| 是在 Java 21 上运行的应用程序。
 利用最新的 Java 功能，提高性能和可维护性。
 
 - **推荐**: Eclipse Temurin 21（原 AdoptOpenJDK）
@@ -333,7 +333,7 @@ job
 前提条件
 --------
 
-- 已安装 Java 21 及以上
+- 已安装 Java 21
 - 已安装 Git
 - 已安装 Maven 3.x
 

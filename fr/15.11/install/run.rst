@@ -106,6 +106,8 @@ Ou depuis l'invite de commandes :
     C:\> cd C:\fess-15.11.0
     C:\fess-15.11.0> bin\fess.bat
 
+Pour qu'il reste en fonctionnement, enregistrez-le en tant que service Windows avec ``bin\service.bat`` (voir :doc:`install-windows`).
+
 Version RPM/DEB (chkconfig)
 ---------------------------
 
@@ -396,13 +398,15 @@ Les paramètres tels que le numéro de port, la taille du tas JVM et l'URL de co
    - ``FESS_MIN_MEM``, ``FESS_MAX_MEM`` : définissent séparément la taille minimale et maximale du tas (ignorées si ``FESS_HEAP_SIZE`` est défini).
    - ``FESS_DIRECT_SIZE`` : limite de la mémoire directe (``-XX:MaxDirectMemorySize``).
    - ``FESS_DICTIONARY_PATH`` : répertoire des dictionnaires d'OpenSearch, qui doit correspondre à son ``configsync.config_path``. ``dictionary/`` désigne le répertoire ``config\dictionary`` de cet OpenSearch ; c'est la valeur que ``bin\fess.in.bat`` définit lorsque la variable n'est pas définie et que ``opensearch\`` contient exactement un OpenSearch installé par ``bin\fess-setup``.
-   - ``FESS_PROXY_HOST``, ``FESS_PROXY_PORT``, ``FESS_NON_PROXY_HOSTS`` : paramètres du proxy.
+   - ``FESS_PROXY_HOST``, ``FESS_PROXY_PORT``, ``FESS_NON_PROXY_HOSTS`` : paramètres du proxy. Pour spécifier plusieurs hôtes à exclure, voir :doc:`../config/setup-port-network`.
    - ``FESS_JAVA_OPTS`` : ``fess.in.bat`` ajoute ces options JVM après les valeurs déjà configurées.
    - ``PLAYWRIGHT_NODEJS_PATH`` : exécutable Node.js utilisé par le plugin Playwright.
    - ``JAVA_HOME`` : obligatoire.
 
    ``FESS_PORT``, ``FESS_LOG_LEVEL``, ``FESS_TEMP_PATH``, ``FESS_CONF_PATH`` et ``SEARCH_ENGINE_HTTP_URL``
-   ne sont pas lues. Ces valeurs sont écrites directement dans le fichier ; modifiez ``bin\fess.in.bat`` directement pour les changer.
+   ne sont pas lues. Pour modifier le numéro de port, le niveau de journalisation, le répertoire temporaire ou l'URL d'OpenSearch, modifiez directement la ligne ``-Dfess.port``, ``-Dfess.log.level``, ``-Dfess.temp.path`` ou ``-Dfess.search_engine.http_address`` de ``bin\fess.in.bat``.
+
+   Dans un service Windows enregistré avec ``bin\service.bat``, les valeurs de ``-Dfess.port``, ``-Dfess.context.path``, ``-Dfess.log.level``, ``-Dfess.temp.path`` et ``-Dfess.log.path`` dans ``FESS_PARAMS`` de ``service.bat`` sont prioritaires ; modifiez donc ``service.bat``. Définissez la taille du tas avec des variables d'environnement telles que ``FESS_HEAP_SIZE`` avant l'enregistrement. Les paramètres sont pris en compte au moment de l'enregistrement : après les avoir modifiés, exécutez ``bin\service.bat remove`` puis ``bin\service.bat install``.
 
 Configuration du serveur de messagerie
 ---------------------------------------
@@ -453,6 +457,8 @@ Arrêt d'OpenSearch :
 
     $ ps aux | grep opensearch
     $ kill <PID>
+
+Sous Windows, appuyez sur ``Ctrl+C`` dans les consoles qui exécutent ``fess.bat`` et ``opensearch.bat``. Si |Fess| est enregistré en tant que service Windows, exécutez ``bin\service.bat stop``.
 
 Version RPM/DEB (chkconfig)
 ---------------------------
@@ -559,7 +565,7 @@ En cas de non-démarrage
    Si le port 8080 est déjà utilisé, modifiez le numéro de port.
 
    - Version ZIP : modifiez ``FESS_PORT`` dans ``bin/fess.in.sh``
-   - Version ZIP (Windows) : modifiez ``-Dfess.port=8080`` directement dans ``bin\fess.in.bat``
+   - Version ZIP (Windows) : modifiez ``-Dfess.port=8080`` directement dans ``bin\fess.in.bat`` (pour un service Windows, modifiez ``-Dfess.port=8080`` dans ``bin\service.bat`` et enregistrez à nouveau le service)
    - Version RPM : modifiez ``FESS_PORT`` dans ``/etc/sysconfig/fess``
    - Version DEB : modifiez ``FESS_PORT`` dans ``/etc/default/fess``
 
@@ -573,7 +579,7 @@ En cas de non-démarrage
 
        $ java -version
 
-   Vérifiez que Java 21 ou ultérieur est installé.
+   Vérifiez que Java 21 est installé.
 
 Pour un dépannage détaillé, consultez :doc:`troubleshooting`.
 

@@ -60,6 +60,8 @@ Java n'est pas installé, ou la variable d'environnement PATH n'est pas correcte
 
    Pour une configuration permanente, ajoutez à ``~/.bashrc`` ou ``/etc/profile``.
 
+   Sous Windows, ``bin\fess.bat`` et ``bin\service.bat`` utilisent la variable d'environnement ``JAVA_HOME``, et non ``PATH``. Définissez la variable d'environnement système ``JAVA_HOME`` sur l'emplacement du JDK 21.
+
 Échec de l'installation des plugins
 ------------------------------------
 
@@ -155,7 +157,7 @@ Une erreur se produit lors de l'exécution de la commande de démarrage de Fess,
 
        $ java -version
 
-   Vérifiez que Java 21 ou ultérieur est installé.
+   Vérifiez que Java 21 est installé.
 
 5. **Vérifiez s'il y a un manque de mémoire** :
 
@@ -304,11 +306,17 @@ Les journaux affichent des erreurs telles que :
 
 2. **Vérifiez l'URL de connexion**
 
-   Vérifiez que l'URL configurée dans ``fess.in.sh`` ou ``fess.in.bat`` est correcte :
+   Sous Linux / macOS, vérifiez l'URL configurée dans ``bin/fess.in.sh`` ou dans le fichier d'environnement du service :
 
    ::
 
        SEARCH_ENGINE_HTTP_URL=http://localhost:9200
+
+   Le package ZIP Windows ne lit pas ``SEARCH_ENGINE_HTTP_URL``. Vérifiez la ligne suivante de ``bin\fess.in.bat`` (supprimez le ``REM`` en début de ligne pour l'activer) :
+
+   ::
+
+       set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.search_engine.http_address=http://localhost:9200
 
 3. **Vérifiez le pare-feu** :
 

@@ -107,6 +107,8 @@ Respaldo de Datos de Configuración
        $ cp /path/to/fess/app/WEB-INF/classes/fess_config.properties /backup/
        $ cp /path/to/fess/bin/fess.in.sh /backup/
 
+   Con el paquete ZIP para Windows, copie ``app\WEB-INF\conf\system.properties``, ``app\WEB-INF\classes\fess_config.properties`` y ``bin\fess.in.bat`` (y ``bin\service.bat`` si lo ha editado).
+
    Versión RPM::
 
        $ sudo cp /etc/fess/system.properties /backup/
@@ -124,7 +126,7 @@ Respaldo de Datos de Configuración
       ``/etc/sysconfig/fess`` (versión RPM) y ``/etc/default/fess`` (versión DEB) son archivos de
       variables de entorno que especifican ``FESS_PORT``, ``FESS_HEAP_SIZE``, ``SEARCH_ENGINE_HTTP_URL``,
       ``FESS_DICTIONARY_PATH`` y otros valores. En la versión ZIP, la configuración
-      equivalente se encuentra en ``bin/fess.in.sh``.
+      equivalente se encuentra en ``bin/fess.in.sh`` (``bin\fess.in.bat`` en Windows).
 
 3. **Archivos de configuración personalizados**
 
@@ -180,11 +182,25 @@ Método 2: Respaldo de Todo el Directorio
 
 Después de detener OpenSearch, haga un respaldo del directorio de datos.
 
-::
+Versión RPM/DEB::
 
     $ sudo systemctl stop opensearch
     $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch/data
     $ sudo systemctl start opensearch
+
+En la versión ZIP, haga un respaldo de ``data``, dentro del directorio de OpenSearch (en ``opensearch/`` de |Fess| si lo instaló con ``bin/fess-setup``), y del directorio de diccionarios (``configsync.config_path``; ``config/dictionary`` si lo instaló con ``bin/fess-setup``).
+
+Versión ZIP (Linux / macOS)::
+
+    $ kill <opensearch_pid>
+    $ while kill -0 <opensearch_pid> 2>/dev/null; do sleep 1; done
+    $ tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz -C /path/to/opensearch data config/dictionary
+    $ /path/to/opensearch/bin/opensearch -d
+
+Con el paquete ZIP para Windows, detenga OpenSearch y cópielos de la siguiente manera::
+
+    C:\> robocopy C:\path\to\opensearch\data C:\backup\opensearch-data-<YYYYMMDD> /E
+    C:\> robocopy C:\path\to\opensearch\config\dictionary C:\backup\opensearch-dictionary-<YYYYMMDD> /E
 
 Respaldo de Versión Docker
 ---------------------------
@@ -229,7 +245,7 @@ Paso 2: Detención de la Versión Actual
 
 Detenga Fess y OpenSearch.
 
-La versión ZIP no incluye un script para detener el servicio. Si inició ``bin/fess`` con
+La versión ZIP no incluye un script para detener el servicio en Linux / macOS. Si inició ``bin/fess`` con
 la opción ``-p``, deténgalo usando el archivo PID::
 
     $ kill $(cat /path/to/fess/fess.pid)
@@ -237,6 +253,8 @@ la opción ``-p``, deténgalo usando el archivo PID::
 
 Si lo inició sin especificar ``-p``, verifique el ID del proceso y ejecute ``kill`` manualmente
 (con ``-d`` solo no se crea ningún archivo PID).
+
+Con el paquete ZIP para Windows, presione ``Ctrl+C`` en la consola donde se ejecuta ``fess.bat``. Si Fess está registrado como servicio de Windows, ejecute ``bin\service.bat stop``. Detenga también OpenSearch.
 
 Versión RPM/DEB (systemd)::
 
@@ -288,6 +306,8 @@ Versión ZIP
       :ref:`upgrade-1511-carried-over-config` (desde 15.10) para saber qué
       revisar.
 
+   Con el paquete ZIP para Windows, use ``copy`` en lugar de ``cp``. Además, compare ``bin\fess.in.bat`` (no ``bin/fess.in.sh``) con el archivo nuevo y traslade solo los valores que haya cambiado usted (lo mismo se aplica si editó ``service.bat``). Para los directorios del punto 3, use ``robocopy <origen> <destino> /E``.
+
 3. Si tiene personalizaciones, copie también lo siguiente::
 
        # Configuración de Tomcat (aquí se conserva el ajuste SAML tomcat.sameSiteCookies=none)
@@ -336,6 +356,12 @@ Versión ZIP
       :ref:`upgrade-plugin-versions`.
 
 4. Verifique las diferencias de configuración y ajuste según sea necesario
+
+5. Si registró un servicio de Windows, vuelva a registrarlo con la nueva versión. El servicio guarda el directorio desde el que se registró, por lo que sin este paso sigue iniciándose la versión antigua.
+   Ejecute ``bin\service.bat remove`` en el directorio antiguo. Registre la nueva versión en el Paso 5, una vez configurados el directorio de diccionarios y los demás ajustes (el servicio conserva la configuración con la que se registró).
+
+6. El OpenSearch instalado con ``bin/fess-setup install opensearch`` está en ``opensearch/``, dentro del directorio antiguo, junto con los datos del índice. No borre el directorio antiguo.
+   Al actualizar desde 15.10, para seguir usando ese OpenSearch 3.10.1, defina la variable de entorno ``FESS_DICTIONARY_PATH=dictionary/`` (los scripts de inicio del nuevo |Fess| solo buscan ``opensearch/`` en su propio directorio). En Windows, en su lugar, quite ``REM`` de la línea ``-Dfess.dictionary.path`` del nuevo ``bin\fess.in.bat`` y establezca su valor en ``dictionary/``. Al actualizar desde 15.9 o anterior, actualice OpenSearch como se describe en el Paso 4.
 
 Versión RPM/DEB
 ---------------
@@ -564,6 +590,8 @@ anterior, actualícelo siguiendo estos procedimientos.
       está definido en esta disposición, y la "Reindexación" del Paso 7 registra ``Failed to create index``
       y no crea nada.
 
+      En Windows, quite ``REM`` de la línea ``-Dfess.dictionary.path`` de ``bin\fess.in.bat`` del nuevo |Fess| y establezca su valor en ``dictionary/``. Se aplica tanto a ``fess.bat`` como a un servicio de Windows registrado después.
+
       La "Reindexación" del Paso 7 no vuelve a crear ``fess_suggest_analyzer``, por lo que conserva los
       ajustes ``*_path`` absolutos de 15.9.0. Para crearlo de nuevo con rutas relativas, detenga |Fess|,
       elimine ``fess_suggest_analyzer`` e inicie |Fess| con ``FESS_DICTIONARY_PATH=dictionary/``: |Fess|
@@ -580,6 +608,8 @@ anterior, actualícelo siguiendo estos procedimientos.
 Paso 5: Inicio de la Nueva Versión
 ====================================
 
+Con la versión ZIP, si OpenSearch no está en ejecución, inícielo primero en su directorio con ``bin/opensearch -d`` (``bin\opensearch.bat`` en Windows).
+
 Versión ZIP::
 
     $ cd /path/to/fess-15.11.0
@@ -589,6 +619,13 @@ Versión ZIP::
 
    Si especifica ``-p``, se crea un archivo PID que permite detener el servicio la próxima vez
    con ``kill $(cat /path/to/fess-15.11.0/fess.pid)``.
+
+Versión ZIP (Windows)::
+
+    C:\> cd C:\fess-15.11.0
+    C:\fess-15.11.0> bin\fess.bat
+
+Para ejecutar Fess como servicio de Windows, defina las variables de entorno como ``FESS_START_TYPE`` y ejecute en su lugar ``bin\service.bat install`` y ``bin\service.bat start`` en el directorio nuevo.
 
 Versión RPM/DEB::
 
@@ -2359,15 +2396,26 @@ Si la actualización falla, puede revertir con los siguientes procedimientos.
 Paso 1: Detención de la Nueva Versión
 --------------------------------------
 
-::
+Versión RPM/DEB::
 
     $ sudo systemctl stop fess.service
     $ sudo systemctl stop opensearch.service
+
+Versión ZIP (Linux / macOS)::
+
+    $ kill <fess_pid>
+    $ kill <opensearch_pid>
+
+Con el paquete ZIP para Windows, presione ``Ctrl+C`` en las consolas donde se ejecutan ``fess.bat`` y OpenSearch. Si registró la nueva versión como servicio de Windows, ejecute ``bin\service.bat stop`` y ``bin\service.bat remove`` en el directorio nuevo.
 
 Paso 2: Restauración de la Versión Antigua
 -------------------------------------------
 
 Restaure los archivos de configuración y datos desde el respaldo.
+
+En la versión ZIP, utilice tal cual el directorio anterior a la actualización. Los archivos de configuración solo se copiaron al directorio nuevo, por lo que los del directorio antiguo siguen sirviendo (para OpenSearch, consulte el Paso 3).
+Si eliminó el directorio antiguo, vuelva a extraer el ZIP de la versión antigua en la misma ruta y restaure los archivos de configuración que respaldó en el Paso 1. Si había añadido plugins o temas, vuelva a instalar las versiones correspondientes a la versión antigua.
+Si utiliza un servicio de Windows, vuelva a registrarlo ejecutando ``bin\service.bat install`` en el directorio antiguo.
 
 Para la versión RPM/DEB::
 
@@ -2437,11 +2485,23 @@ Paso 3: Restauración de Datos
    instantánea, o restaure el archivo de los volúmenes tomado antes de la actualización, como se
    muestra a continuación.
 
+.. note::
+
+   En la versión ZIP, si apartó el directorio principal antiguo de OpenSearch con el procedimiento "mantenga el directorio principal de OpenSearch en su ruta anterior" del Paso 4, al devolverlo a su ruta original se vuelve al OpenSearch y a los datos anteriores a la actualización (en ese caso no es necesario restaurar ninguna instantánea).
+   Detenga OpenSearch 3.10.1 y ejecute lo siguiente::
+
+       $ while kill -0 <opensearch_pid> 2>/dev/null; do sleep 1; done
+       $ OLD=/path/to/fess-15.9.0/opensearch/opensearch-3.9.0
+       $ mv $OLD /path/to/opensearch-3.10.1
+       $ mv /path/to/opensearch-3.9.0-orig $OLD
+
 Restaure desde instantánea. OpenSearch debe estar en ejecución y |Fess| detenido:
 
 1. Inicie OpenSearch::
 
        $ sudo systemctl start opensearch.service
+
+   En la versión ZIP, inícielo con ``bin/opensearch -d`` en el directorio de OpenSearch (``bin\opensearch.bat`` en Windows).
 
 2. Una instantánea no se puede restaurar sobre un índice que existe, así que elimine antes todos los
    índices de Fess, incluidos los creados después de la actualización (por ejemplo, con la
@@ -2474,6 +2534,19 @@ O restaure el directorio desde el respaldo (use el nombre del archivo que creó 
     $ sudo rm -rf /var/lib/opensearch/data/*
     $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
+
+``old-opensearch`` es el OpenSearch de la versión de la que hizo la copia de seguridad. Si apartó el directorio principal antiguo de OpenSearch, siga la nota anterior y omita esta restauración de directorios.
+
+En la versión ZIP (Linux / macOS), detenga OpenSearch y restaure de la siguiente manera::
+
+    $ while kill -0 <opensearch_pid> 2>/dev/null; do sleep 1; done
+    $ rm -rf /path/to/old-opensearch/data /path/to/old-opensearch/config/dictionary
+    $ tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /path/to/old-opensearch
+
+Con el paquete ZIP para Windows, detenga OpenSearch y restaure de la siguiente manera::
+
+    C:\> robocopy C:\backup\opensearch-data-<YYYYMMDD> C:\path\to\old-opensearch\data /MIR
+    C:\> robocopy C:\backup\opensearch-dictionary-<YYYYMMDD> C:\path\to\old-opensearch\config\dictionary /MIR
 
 En la versión Docker, vuelva al archivo Compose de la versión anterior y restaure el contenido
 de los volúmenes::
@@ -2520,10 +2593,17 @@ de los volúmenes::
 Paso 4: Inicio y Verificación del Servicio
 -------------------------------------------
 
-::
+Versión RPM/DEB::
 
     $ sudo systemctl start opensearch.service
     $ sudo systemctl start fess.service
+
+En la versión ZIP (Linux / macOS), inicie OpenSearch y después |Fess| en el directorio antiguo::
+
+    $ /path/to/old-opensearch/bin/opensearch -d
+    $ /path/to/old-fess/bin/fess -d
+
+Con el paquete ZIP para Windows, ejecute ``bin\opensearch.bat`` de OpenSearch y después ``bin\fess.bat`` en el directorio antiguo (``bin\service.bat start`` en el caso de un servicio de Windows).
 
 Verifique el funcionamiento y confirme que volvió a la normalidad.
 

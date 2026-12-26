@@ -79,7 +79,7 @@ Konfigurieren Sie zunächst ein Repository zum Speichern der Backup-Daten.
     }'
 
 .. note::
-   Standardmäßig verbindet sich |Fess| mit OpenSearch auf Port 9200 (``SEARCH_ENGINE_HTTP_URL`` in ``bin/fess.in.sh`` bei der ZIP-Version bzw. in der Umgebungskonfigurationsdatei ``/etc/sysconfig/fess`` (RPM) oder ``/etc/default/fess`` (DEB) bei den Paketen). Passen Sie die Portnummer an, wenn Ihr OpenSearch auf einem anderen Port lauscht.
+   Standardmäßig verbindet sich |Fess| mit OpenSearch auf Port 9200 (``SEARCH_ENGINE_HTTP_URL`` in ``bin/fess.in.sh`` bei der ZIP-Version, ``-Dfess.search_engine.http_address`` in ``bin\fess.in.bat`` bei der ZIP-Version unter Windows bzw. in der Umgebungskonfigurationsdatei ``/etc/sysconfig/fess`` (RPM) oder ``/etc/default/fess`` (DEB) bei den Paketen). Passen Sie die Portnummer an, wenn Ihr OpenSearch auf einem anderen Port lauscht.
 
 **Bei AWS-S3-Repository:**
 

@@ -18,7 +18,7 @@ Prerequisites
 
 The following software is required to use |Fess| 15.11:
 
-- Java 21 or later
+- Java 21
 - OpenSearch 3.x
 
 Online Access

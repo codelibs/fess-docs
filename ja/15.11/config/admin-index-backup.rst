@@ -77,7 +77,7 @@ OpenSearch のスナップショット機能を使用して、インデックス
     }'
 
 .. note::
-   |Fess| は既定で 9200 ポートの OpenSearch に接続します（ZIP 版は ``bin/fess.in.sh`` の ``SEARCH_ENGINE_HTTP_URL`` 、RPM/DEB 版は環境設定ファイル ``/etc/sysconfig/fess`` （RPM）または ``/etc/default/fess`` （DEB））。別のポートで OpenSearch を稼働させている場合は、ポート番号を読み替えてください。
+   |Fess| は既定で 9200 ポートの OpenSearch に接続します（ZIP 版は ``bin/fess.in.sh`` の ``SEARCH_ENGINE_HTTP_URL`` 、Windows の ZIP 版は ``bin\fess.in.bat`` の ``-Dfess.search_engine.http_address`` 、RPM/DEB 版は環境設定ファイル ``/etc/sysconfig/fess`` （RPM）または ``/etc/default/fess`` （DEB））。別のポートで OpenSearch を稼働させている場合は、ポート番号を読み替えてください。
 
 **AWS S3リポジトリの場合:**
 

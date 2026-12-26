@@ -100,9 +100,13 @@ RPM / DEB 包请运行 ``/usr/share/fess/bin/fess-setup init``。命令会生成
 
 5. 在 |Fess| 一侧配置连接到 OpenSearch 的信息。
 
-   请通过环境变量 ``SEARCH_ENGINE_HTTP_URL`` 指定连接 URL（可编辑 ``bin/fess.in.sh`` 或服务的环境配置文件；默认值来自 ``fess_config.properties`` 中的 ``search_engine.http.url``）::
+   在 Linux / macOS 上，请通过环境变量 ``SEARCH_ENGINE_HTTP_URL`` 指定连接 URL（可编辑 ``bin/fess.in.sh`` 或服务的环境配置文件；默认值来自 ``fess_config.properties`` 中的 ``search_engine.http.url``）::
 
        SEARCH_ENGINE_HTTP_URL=https://opensearch:9200
+
+   Windows ZIP 版不读取此变量。请删除 ``bin\fess.in.bat`` 中以下行的 ``REM``\ （如果 Fess 已注册为 Windows 服务，请重新注册服务）::
+
+       set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.search_engine.http_address=https://opensearch:9200
 
    请通过 ``fess_config.properties`` 中的以下属性指定认证信息（zip、RPM、DEB 包中没有 ``SEARCH_ENGINE_USERNAME`` / ``SEARCH_ENGINE_PASSWORD`` 环境变量；docker-fess 镜像支持这些环境变量）::
 

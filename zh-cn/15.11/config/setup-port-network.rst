@@ -35,17 +35,17 @@ Fess Web 应用程序端口变更
 Linux 环境配置
 ~~~~~~~~~~~~~~~~~
 
-在 Linux 环境中变更端口号时，请编辑 ``bin/fess.in.sh`` 文件。
+在 Linux / macOS 环境中变更端口号时，请设置 ``bin/fess.in.sh`` 开头附近的 ``FESS_PORT``。
 
 ::
 
-    FESS_JAVA_OPTS="$FESS_JAVA_OPTS -Dfess.port=8080"
+    FESS_PORT=8080
 
 例如，要使用端口 80：
 
 ::
 
-    FESS_JAVA_OPTS="$FESS_JAVA_OPTS -Dfess.port=80"
+    FESS_PORT=80
 
 .. note::
    使用 1024 以下的端口号时，需要 root 权限或适当的权限设置（CAP_NET_BIND_SERVICE）。
@@ -60,7 +60,7 @@ Linux 环境配置
     export FESS_PORT=8080
 
 .. warning::
-   ``FESS_PORT`` 环境变量仅在 Linux 环境中可用。在 Windows 环境中，请直接编辑 ``bin\fess.in.bat`` 中的 ``-Dfess.port``\ 。
+   ``FESS_PORT`` 环境变量仅在 Linux / macOS 环境中可用。在 Windows 环境中，请直接编辑 ``bin\fess.in.bat`` 中的 ``-Dfess.port``\ 。
 
 RPM/DEB 软件包配置
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -106,7 +106,8 @@ Linux 环境：
 此配置将使您可以通过 ``http://localhost:8080/search/`` 访问。
 
 .. warning::
-   ``FESS_CONTEXT_PATH`` 环境变量仅在 Linux 环境中可用。在 Windows 环境中，请直接编辑 ``bin\fess.in.bat``\ 。
+   ``FESS_CONTEXT_PATH`` 环境变量仅在 Linux / macOS 环境中可用。在 Windows 环境中，请直接编辑 ``bin\fess.in.bat``\ 。
+   在通过 ``service.bat`` 注册的 Windows 服务中，``FESS_PARAMS`` 里的 ``-Dfess.context.path`` 优先，因此请同时编辑 ``service.bat`` 并重新注册服务。
 
 .. warning::
    变更上下文路径后，还需要正确配置静态文件的路径。
@@ -190,6 +191,14 @@ Linux 环境：
 
 对于 RPM 包，在 ``/etc/sysconfig/fess`` 中配置。对于 DEB 包，在 ``/etc/default/fess`` 中配置。
 
+在 Windows 的 ZIP 版中指定从代理排除的主机时，请在 ``bin\fess.in.bat`` 的末尾添加下面这一行。由于值中包含 ``|``，需要用引号括起来。
+
+.. code-block:: bat
+
+    set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dhttp.nonProxyHosts="localhost|*.local|192.168.*"
+
+如果将 |Fess| 作为 Windows 服务运行，修改后请执行 ``bin\service.bat remove`` 和 ``bin\service.bat install`` 重新注册服务。
+
 .. note::
    ``fess_config.properties`` 中的 ``http.proxy.*`` 设置用于爬虫的默认代理，以及 LLM 集成和插件下载。
    若要为包括 SSO 认证在内的整个 Fess 应用程序（JVM 范围的 HTTP 通信）使用代理，请设置上述环境变量。
@@ -244,7 +253,7 @@ OpenSearch 连接目标变更
 
 连接目标的 URL 通过环境变量 ``SEARCH_ENGINE_HTTP_URL`` 指定。该环境变量优先于
 ``fess_config.properties`` 中的 ``search_engine.http.url``。ZIP 版的 ``bin/fess.in.sh``
-和 RPM/DEB 版的环境配置文件默认将该环境变量设置为 ``http://localhost:9200``，因此即使修改 ``search_engine.http.url``，连接目标也不会改变。
+和 RPM/DEB 版的环境配置文件默认将该环境变量设置为 ``http://localhost:9200``，因此即使修改 ``search_engine.http.url``，连接目标也不会改变。Windows 上的 ZIP 版不读取该环境变量。
 
 设置位置因安装方式而异。
 

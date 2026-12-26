@@ -83,7 +83,7 @@ Linux-Paketversion (ZIP/RPM/DEB)
 
 **Nachteile:**
 
-- Manuelle Installation von Java und OpenSearch erforderlich
+- Java muss installiert und OpenSearch separat eingerichtet werden (beim ZIP-Paket kann unter Linux / Windows ``bin/fess-setup install opensearch`` verwendet werden)
 - Konfigurationsaufwand
 
 **Empfohlene Umgebung:** Produktionsumgebung (für die Verwaltung als Systemdienst wird RPM/DEB empfohlen), Umgebungen mit Anpassungsbedarf
@@ -100,7 +100,7 @@ Windows-Version (ZIP)
 
 **Nachteile:**
 
-- Manuelle Installation von Java und OpenSearch erforderlich
+- Java muss installiert und OpenSearch separat eingerichtet werden (beim ZIP-Paket kann unter Linux / Windows ``bin/fess-setup install opensearch`` verwendet werden)
 - Konfigurationsaufwand
 
 **Empfohlene Umgebung:** Entwicklung/Evaluierung in Windows-Umgebung, Produktionsbetrieb auf Windows Server
@@ -185,10 +185,10 @@ Verwendet OpenSearch als Suchmaschine.
 Java (außer Docker-Version)
 ----------------------------
 
-Für die ZIP/RPM/DEB-Version ist Java 21 oder höher erforderlich.
+Für die ZIP/RPM/DEB-Version ist Java 21 erforderlich.
 
 - Empfohlen: `Eclipse Temurin <https://adoptium.net/temurin>`__
-- OpenJDK 21 oder höher kann ebenfalls verwendet werden
+- OpenJDK 21 kann ebenfalls verwendet werden
 
 .. note::
 
@@ -216,7 +216,7 @@ F: Ist OpenSearch erforderlich?
 --------------------------------
 
 A: Ja, es ist erforderlich. |Fess| verwendet OpenSearch als Suchmaschine.
-Bei der Docker-Version wird es automatisch eingerichtet, bei anderen Methoden muss es manuell installiert werden.
+Bei der Docker-Version wird es automatisch eingerichtet. Beim ZIP-Paket richtet ``bin/fess-setup install opensearch`` es unter Linux und Windows ein. In anderen Fällen installieren Sie es manuell.
 
 F: Ist ein Upgrade von früheren Versionen möglich?
 ---------------------------------------------------
@@ -246,7 +246,7 @@ Diese Dokumentation bezieht sich auf folgende Versionen:
 
 - **Fess**: 15.10.0
 - **OpenSearch**: 3.10.1
-- **Java**: 21 oder höher
+- **Java**: 21
 - **Docker**: 20.10 oder höher
 - **Docker Compose**: 2.0 oder höher
 

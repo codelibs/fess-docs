@@ -37,7 +37,7 @@ Die folgende Tabelle enthält nur das, was die eigenen Seiten von Glean sagen.
 Worin sich Fess unterscheidet
 =============================
 
-- Fess ist Software, die Sie zusammen mit OpenSearch selbst installieren und betreiben. Sie läuft auf Ihren eigenen Servern oder in Ihrem eigenen Cloud-Konto, mit Docker, unter Linux (ZIP, RPM, DEB) oder unter Windows
+- Fess ist Software, die Sie zusammen mit OpenSearch selbst installieren und betreiben. Sie läuft auf Ihren eigenen Servern oder in Ihrem eigenen Cloud-Konto, mit Docker, unter Linux (ZIP, RPM, DEB) oder unter Windows (ZIP)
 - Der Quellcode ist öffentlich, und es fallen keine Lizenzkosten an. Die Kosten sind Server und Betriebsaufwand
 - Der Index liegt in dem OpenSearch, das Sie selbst betreiben. Wenn Sie einen externen LLM- oder Embedding-Dienst nutzen, werden Fragen und Dokumentinhalte an diesen Dienst gesendet
 

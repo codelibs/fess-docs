@@ -31,7 +31,7 @@ This section describes how to crawl Windows shared folders.
 
 To crawl a Windows shared folder, you need an account that has access to the target folder.
 
-This time I use Fess 13.2.0. You can get the Fess ZIP file from the `download page <https://fess.codelibs.org/ja/downloads.html>`__ . Extract the ZIP file and bin/fess.[sh|bat]execute to start.
+This time I use Fess 13.2.0. You can get the Fess ZIP file from the `download page <https://fess.codelibs.org/ja/downloads.html>`__ . Extract the ZIP file and run ``bin/fess`` (``bin\fess.bat`` on Windows) to start.
 
 Creating a crawl setting
 =============

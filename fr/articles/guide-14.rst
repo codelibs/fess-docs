@@ -34,7 +34,7 @@ Même lorsque Fess fonctionne sur un seul serveur, ses paramètres de mémoire s
      - Où le configurer
    * - Serveur Fess
      - Page de recherche, console d'administration, API, planificateur
-     - Paquet ZIP : minimum 256m, maximum 2g ; paquets RPM/DEB et image Docker : 512m
+     - Paquet ZIP : minimum 256m, maximum 2g (maximum 1g sous Windows) ; paquets RPM/DEB et image Docker : 512m
      - Variable d'environnement ``FESS_HEAP_SIZE``
    * - Robot d'exploration
      - JVM distincte lancée pour chaque tâche d'exploration
@@ -117,7 +117,7 @@ Il en va de même chaque fois qu'une autre étape de cet article modifie ``compo
 Effectuez d'abord une sauvegarde en suivant la procédure de :doc:`guide-10`.
 
 Pour le paquet RPM, modifiez ``FESS_HEAP_SIZE=512m`` dans ``/etc/sysconfig/fess`` ; pour le paquet DEB, dans ``/etc/default/fess``. Redémarrez ensuite Fess.
-Pour le paquet ZIP, exportez ``FESS_HEAP_SIZE`` dans l'environnement qui lance Fess.
+Pour le paquet ZIP, définissez ``FESS_HEAP_SIZE`` dans l'environnement qui lance Fess (``export`` sous Linux / macOS, ``set`` sous Windows). Pour un service Windows, définissez-la, puis enregistrez à nouveau le service avec ``service.bat remove`` et ``service.bat install``.
 
 Vérifiez que la modification est prise en compte à l'aide des arguments des processus en cours d'exécution.
 Avec Docker, procédez comme suit.
@@ -130,7 +130,7 @@ Avec Docker, procédez comme suit.
 
 La ligne qui suit ``-Xmx`` indique le type de processus.
 ``FessBoot`` est le serveur Fess, ``exec.Crawler`` le robot d'exploration.
-Pour les paquets RPM/DEB et ZIP, exécutez directement sur le serveur Fess la commande située à l'intérieur de ``sh -c`` ainsi que tout ce qui suit.
+Pour les paquets RPM/DEB et ZIP sous Linux, exécutez directement sur le serveur Fess la commande située à l'intérieur de ``sh -c`` ainsi que tout ce qui suit.
 
 Modifier le tas du robot d'exploration
 --------------------------------------
@@ -249,7 +249,7 @@ Dans Fess, indiquez la destination de connexion et l'emplacement des dictionnair
 Fess écrit les fichiers de dictionnaire par l'intermédiaire du plugin ``configsync`` ; le serveur Fess n'a donc pas besoin de monter ce répertoire.
 Si elle n'est pas définie, Fess ne peut pas créer ses index et ne démarre pas.
 
-Ces variables se définissent dans ``/etc/sysconfig/fess`` pour le paquet RPM, dans ``/etc/default/fess`` pour le paquet DEB et dans ``bin/fess.in.sh`` pour le paquet ZIP.
+Ces variables se définissent dans ``/etc/sysconfig/fess`` pour le paquet RPM, dans ``/etc/default/fess`` pour le paquet DEB et dans ``bin/fess.in.sh`` pour le paquet ZIP. Le paquet ZIP sous Windows utilise ``bin\fess.in.bat``, où l'URL se définit avec la ligne ``-Dfess.search_engine.http_address`` et non avec la variable d'environnement ``SEARCH_ENGINE_HTTP_URL``.
 Avec Docker, n'utilisez pas ``compose-opensearch3.yaml`` ; indiquez-les dans ``environment`` de ``fess01`` dans ``compose.yaml``.
 Dans la v15.10.0, ``fess01`` dans ``compose.yaml`` possède un ``depends_on`` qui attend ``search01`` ; une configuration qui ne définit pas ``search01`` ne démarre donc pas et échoue avec l'erreur ``service "fess01" depends on undefined service "search01"``.
 Supprimez les trois lignes allant de ``depends_on`` à ``condition: service_healthy``.

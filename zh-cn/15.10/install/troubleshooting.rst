@@ -49,6 +49,8 @@ Java 未安装，或 PATH 环境变量未正确设置。
 
    要永久设置，请添加到 ``~/.bashrc`` 或 ``/etc/profile``。
 
+   在 Windows 上，``bin\fess.bat`` 和 ``bin\service.bat`` 使用环境变量 ``JAVA_HOME``，而不是 ``PATH``。请将系统环境变量 ``JAVA_HOME`` 设置为 JDK 21 的安装位置。
+
 插件安装失败
 -------------------------------
 
@@ -123,7 +125,7 @@ Fess 无法启动
 
        $ java -version
 
-   请确认已安装 Java 21 或更高版本。
+   请确认已安装 Java 21。
 
 5. **确认内存不足**::
 
@@ -248,9 +250,13 @@ Fess 无法连接到 OpenSearch
 
 2. **确认连接 URL**
 
-   确认 ``fess.in.sh`` 或 ``fess.in.bat`` 中设置的 URL 是否正确::
+   在 Linux / macOS 上，请确认 ``bin/fess.in.sh`` 或服务的环境配置文件中设置的 URL 是否正确::
 
        SEARCH_ENGINE_HTTP_URL=http://localhost:9200
+
+   Windows ZIP 版不读取 ``SEARCH_ENGINE_HTTP_URL``。请检查 ``bin\fess.in.bat`` 中的以下行（删除行首的 ``REM`` 即可启用）::
+
+       set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.search_engine.http_address=http://localhost:9200
 
 3. **确认防火墙**::
 

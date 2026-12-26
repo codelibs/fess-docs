@@ -41,7 +41,7 @@ I will explain using Fess 12.3.1.
 
 You can get the Fess ZIP file from the `download page <https://fess.codelibs.org/ja/downloads.html>`__.
 
-Extract the ZIP file and bin/fess.[sh|bat]execute to start.
+Extract the ZIP file and run ``bin/fess`` (``bin\fess.bat`` on Windows) to start.
 
 Setting summary
 ====================

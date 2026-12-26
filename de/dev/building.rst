@@ -415,7 +415,7 @@ Build-Fehler
 
 **Fehler: Java-Version ist veraltet**
 
-Verwenden Sie Java 21 oder höher:
+Verwenden Sie Java 21:
 
 .. code-block:: bash
 

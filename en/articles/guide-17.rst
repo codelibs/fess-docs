@@ -14,7 +14,7 @@ By following the steps in this article, you will be able to:
 - Build a data store plugin based on ``fess-ds-example``, add it to Fess, and index documents with it
 - Create an Ingester that processes documents before indexing, based on ``fess-ingest-example``
 
-We assume that Java 21 or later and Maven 3 are available, and that Fess 15.10 is running (:doc:`guide-02`).
+We assume that Java 21 and Maven 3 are available, and that Fess 15.10 is running (:doc:`guide-02`).
 How to use the data store configuration screen is explained in :doc:`datastore-basics`; reading it first makes the steps easier to follow.
 
 Types of Plugins

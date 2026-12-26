@@ -30,8 +30,8 @@ In Linux-Umgebungen können Sie aus folgenden Installationsmethoden wählen:
      - Empfohlene Umgebung
      - Merkmale
    * - ZIP
-     - Entwicklungsumgebung, Umgebungen mit Anpassungsbedarf
-     - Kann in beliebiges Verzeichnis entpackt werden
+     - Umgebungen, die Fess ohne Paketmanager aus einem Verzeichnis Ihrer Wahl ausführen
+     - Kann in beliebiges Verzeichnis entpackt werden (ohne systemd-Unit)
    * - RPM
      - RHEL, CentOS, Fedora-Systeme
      - Dienstverwaltung mit systemd möglich
@@ -575,7 +575,7 @@ Die Startanleitung finden Sie unter :doc:`run`.
 
        $ java -version
 
-   Überprüfen Sie, ob Java 21 oder höher installiert ist.
+   Überprüfen Sie, ob Java 21 installiert ist.
 
 Nächste Schritte
 =====================

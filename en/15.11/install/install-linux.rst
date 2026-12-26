@@ -30,8 +30,8 @@ For Linux environments, you can choose from the following installation methods:
      - Recommended Environments
      - Features
    * - ZIP
-     - Development environments, environments requiring customization
-     - Can be extracted to any directory
+     - Environments that run Fess from a directory of your choice, without a package manager
+     - Can be extracted to any directory (no systemd unit included)
    * - RPM
      - RHEL, CentOS, Fedora systems
      - Service management via systemd possible
@@ -568,7 +568,7 @@ After the installation is complete, verify the following:
 
        $ java -version
 
-   Verify that Java 21 or later is installed.
+   Verify that Java 21 is installed.
 
 Next Steps
 ==========

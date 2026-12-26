@@ -30,7 +30,7 @@ Configuration logicielle
 --------------
 
 - **OS** : Windows 10/11, macOS 11 ou supérieur, Linux (Ubuntu 20.04 ou supérieur, etc.)
-- **Java** : JDK 21 ou supérieur
+- **Java** : JDK 21
 - **Maven** : 3.x ou supérieur
 - **Git** : 2.x ou supérieur
 - **IDE** : Eclipse, IntelliJ IDEA, VS Code, etc.
@@ -41,7 +41,7 @@ Installation des logiciels requis
 Installation de Java
 -----------------
 
-Java 21 ou supérieur est requis pour le développement de |Fess|.
+Java 21 est requis pour le développement de |Fess|.
 
 Installation d'Eclipse Temurin (recommandé)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -574,7 +574,7 @@ Erreurs de compilation
 
     [ERROR] Failed to execute goal ... requires at least Java 21
 
-Solution : Installez Java 21 ou supérieur et configurez correctement ``JAVA_HOME``.
+Solution : Installez Java 21 et configurez correctement ``JAVA_HOME``.
 
 **Erreur : Échec du téléchargement des bibliothèques dépendantes**
 

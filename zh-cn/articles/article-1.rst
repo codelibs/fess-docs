@@ -115,7 +115,7 @@ Fess 15.3.0 对应的版本是 3.3.0,因此下载此版本。
 ----
 
 启动前,需要配置 Fess 连接到 OpenSearch 集群的设置。
-关于 ZIP/TAR.GZ 软件包的配置方法,请参考安装页面的 `安装方法 <https://fess.codelibs.org/ja/15.3/install/install.html>`__\ 。
+关于 ZIP 软件包的配置方法,请参考安装页面的 `安装方法 <https://fess.codelibs.org/zh-cn/15.3/install/install.html>`__\ 。
 如果使用的是 RPM/DEB 软件包,也请参考相同的安装页面。
 
 启动

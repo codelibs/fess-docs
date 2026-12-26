@@ -17,7 +17,7 @@ Please set the JAVA_HOME environment variable in your system.
 Registering OpenSearch as a Service
 -----------------------------------
 
-From a command prompt, run ``c:\opt\fess\bin\service.bat`` as administrator.
+From a command prompt, run ``c:\opt\opensearch\bin\opensearch-service.bat`` as administrator.
 
 ::
 
@@ -31,17 +31,20 @@ For more details, refer to the `OpenSearch documentation <https://opensearch.org
 Configuration
 -------------
 
-Edit ``c:\opt\fess\bin\fess.in.bat`` and set SEARCH_ENGINE_HOME to the installation path of OpenSearch.
+Edit ``c:\opt\fess\bin\fess.in.bat`` to set the address of OpenSearch and its dictionary directory.
 
 ::
 
-    set SEARCH_ENGINE_HOME=c:/opt/opensearch
+    set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.search_engine.http_address=http://localhost:9200
+    set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.dictionary.path=c:/opt/opensearch/config/dictionary/
 
 The default port for the |Fess| search page and admin console is 8080. If you want to change it to port 80, modify the fess.port in ``c:\opt\fess\bin\fess.in.bat``.
 
 ::
 
     set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.port=80
+
+For a Windows service, also change ``-Dfess.port=8080`` in the ``FESS_PARAMS`` line of ``c:\opt\fess\bin\service.bat``, which takes precedence over ``fess.in.bat``.
 
 Registration
 ------------

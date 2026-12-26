@@ -115,7 +115,7 @@ Fess 15.3.0 に対応するバージョンは 3.3.0 ですので、このバー�
 ----
 
 起動する前に、Fess で OpenSearch クラスタへ接続するための設定をします。
-ZIP/TAR.GZ パッケージの設定方法については、インストールページの `インストール方法 <https://fess.codelibs.org/ja/15.3/install/install.html>`__\ を参照してください。
+ZIP パッケージの設定方法については、インストールページの `インストール方法 <https://fess.codelibs.org/ja/15.3/install/install.html>`__\ を参照してください。
 利用するパッケージが RPM/DEB パッケージの場合も、同様のインストールページを参照してください。
 
 起動

@@ -31,7 +31,7 @@ IDE 선택부터 소스 코드 취득, 실행, 디버그까지
 --------------
 
 - **OS**: Windows 10/11, macOS 11 이상, Linux(Ubuntu 20.04 이상 등)
-- **Java**: JDK 21 이상
+- **Java**: JDK 21
 - **Maven**: 3.x 이상
 - **Git**: 2.x 이상
 - **IDE**: Eclipse, IntelliJ IDEA, VS Code 등
@@ -42,7 +42,7 @@ IDE 선택부터 소스 코드 취득, 실행, 디버그까지
 Java 설치
 -----------------
 
-|Fess| 개발에는 Java 21 이상이 필요합니다.
+|Fess| 개발에는 Java 21이 필요합니다.
 
 Eclipse Temurin 설치(권장)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -571,7 +571,7 @@ OpenSearch 매핑을 변경한 경우 다음 명령으로
 
     [ERROR] Failed to execute goal ... requires at least Java 21
 
-해결 방법: Java 21 이상을 설치하고 ``JAVA_HOME`` 을 적절히 설정하세요.
+해결 방법: Java 21을 설치하고 ``JAVA_HOME`` 을 적절히 설정하세요.
 
 **오류: 의존 라이브러리 다운로드 실패**
 

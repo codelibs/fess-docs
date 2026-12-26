@@ -35,17 +35,17 @@ Changing Fess Web Application Port
 Configuration on Linux
 ~~~~~~~~~~~~~~~~~~~~~~
 
-To change the port number on Linux, edit ``bin/fess.in.sh``.
+To change the port number on Linux / macOS, set ``FESS_PORT`` near the top of ``bin/fess.in.sh``.
 
 ::
 
-    FESS_JAVA_OPTS="$FESS_JAVA_OPTS -Dfess.port=8080"
+    FESS_PORT=8080
 
 For example, to use port 80:
 
 ::
 
-    FESS_JAVA_OPTS="$FESS_JAVA_OPTS -Dfess.port=80"
+    FESS_PORT=80
 
 .. note::
    Using port numbers below 1024 requires root privileges or appropriate permission settings (CAP_NET_BIND_SERVICE).
@@ -60,7 +60,7 @@ You can also specify the port number using environment variables.
     export FESS_PORT=8080
 
 .. warning::
-   The ``FESS_PORT`` environment variable is only available on Linux. On Windows, edit ``-Dfess.port`` directly in ``bin\fess.in.bat``.
+   The ``FESS_PORT`` environment variable is only available on Linux / macOS. On Windows, edit ``-Dfess.port`` directly in ``bin\fess.in.bat``.
 
 For RPM/DEB Packages
 ~~~~~~~~~~~~~~~~~~~~~
@@ -106,7 +106,8 @@ On Windows, edit ``-Dfess.context.path`` directly in ``bin\fess.in.bat``.
 This configuration makes |Fess| accessible at ``http://localhost:8080/search/``.
 
 .. warning::
-   The ``FESS_CONTEXT_PATH`` environment variable is only available on Linux. On Windows, edit ``bin\fess.in.bat`` directly.
+   The ``FESS_CONTEXT_PATH`` environment variable is only available on Linux / macOS. On Windows, edit ``bin\fess.in.bat`` directly.
+   In a Windows service registered with ``service.bat``, ``-Dfess.context.path`` in ``FESS_PARAMS`` takes precedence, so edit ``service.bat`` too and register the service again.
 
 .. warning::
    When changing the context path, you must also configure static file paths appropriately.
@@ -192,6 +193,14 @@ These environment variables are converted to Java system properties (``http.prox
 
 For RPM packages, configure in ``/etc/sysconfig/fess``. For DEB packages, configure in ``/etc/default/fess``.
 
+To specify hosts to exclude from the proxy with the ZIP package on Windows, add the following line at the end of ``bin\fess.in.bat``. The value contains ``|``, so enclose it in quotation marks.
+
+.. code-block:: bat
+
+    set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dhttp.nonProxyHosts="localhost|*.local|192.168.*"
+
+If you run |Fess| as a Windows service, register it again after the change with ``bin\service.bat remove`` and ``bin\service.bat install``.
+
 .. note::
    The ``http.proxy.*`` settings in ``fess_config.properties`` are used for the crawler default proxy, as well as for LLM integration and plugin downloads.
    To use a proxy for the entire Fess application including SSO authentication (JVM-wide HTTP communication), configure the environment variables above.
@@ -249,7 +258,8 @@ variable. It takes precedence over ``search_engine.http.url`` in
 ``fess_config.properties``. The ZIP package's ``bin/fess.in.sh`` and the
 RPM/DEB packages' environment file set this variable to
 ``http://localhost:9200`` by default, so changing ``search_engine.http.url``
-does not change where |Fess| connects.
+does not change where |Fess| connects. The ZIP package on Windows does
+not read this variable.
 
 Where to set it depends on how |Fess| is installed:
 

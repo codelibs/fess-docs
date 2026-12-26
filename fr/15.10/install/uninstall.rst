@@ -31,6 +31,9 @@ Veuillez sauvegarder les données nécessaires :
 
        $ cp -r /path/to/fess/app/WEB-INF/conf /backup/
        $ cp -r /path/to/fess/app/WEB-INF/classes /backup/
+       $ cp /path/to/fess/bin/fess.in.sh /backup/
+
+   Avec le package ZIP sous Windows, copiez ``app\WEB-INF\conf``, ``app\WEB-INF\classes`` et ``bin\fess.in.bat`` (ainsi que ``bin\service.bat`` si vous l'avez modifié).
 
    Version RPM/DEB ::
 
@@ -53,6 +56,13 @@ Version ZIP ::
     $ kill <fess_pid>
     $ kill <opensearch_pid>
 
+Version ZIP (Windows) ::
+
+    C:\fess-15.10.0> bin\service.bat stop
+    C:\fess-15.10.0> bin\service.bat remove
+
+Supprimez le service Windows avant de supprimer le répertoire. Si Fess n'est pas enregistré en tant que service, appuyez sur ``Ctrl+C`` dans les consoles qui exécutent ``fess.bat`` et OpenSearch.
+
 Version RPM/DEB ::
 
     $ sudo systemctl stop fess.service
@@ -67,6 +77,11 @@ Désinstallation de la version ZIP
 
 Étape 1 : Suppression de Fess
 -----------------------------
+
+.. warning::
+
+   OpenSearch installé avec ``bin/fess-setup install opensearch`` se trouve dans ``opensearch/`` sous le répertoire de |Fess|, avec les données d'index.
+   La suppression du répertoire de |Fess| supprime également OpenSearch et ses index. Pour les conserver, ne supprimez pas ``opensearch/``.
 
 Supprimez le répertoire d'installation ::
 
@@ -386,7 +401,7 @@ Supprimer uniquement Fess en conservant OpenSearch
 Si vous utilisez également OpenSearch pour d'autres applications, vous pouvez supprimer uniquement Fess.
 
 1. Arrêter Fess
-2. Supprimer le package ou le répertoire de Fess
+2. Supprimer le package ou le répertoire de Fess (conservez ``opensearch/`` si OpenSearch y a été installé)
 3. Supprimer le répertoire de données de Fess (``/var/lib/fess``, etc.)
 4. Supprimer les index de |Fess| créés dans OpenSearch
 

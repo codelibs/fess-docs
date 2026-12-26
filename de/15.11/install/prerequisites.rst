@@ -71,8 +71,8 @@ ZIP/RPM/DEB Version
 
 - **Java 21**: `Eclipse Temurin <https://adoptium.net/temurin>`__ wird empfohlen
 
-  - OpenJDK 21 oder höher
-  - Eclipse Temurin 21 oder höher
+  - OpenJDK 21
+  - Eclipse Temurin 21
 
 - **OpenSearch 3.10.1**: Erforderlich. Mit einer älteren Version als OpenSearch 3 startet |Fess| nicht
 

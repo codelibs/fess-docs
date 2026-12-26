@@ -103,13 +103,17 @@ OpenSearch를 다운로드하고 Fess에 필요한 플러그인을 설치합니�
 
 .. note::
 
-   이 방법은 시험(평가)용입니다. 프로덕션 환경에 배포할 때는
-   Docker를 사용하거나 :doc:`RPM/DEB 패키지 <15.10/install/install-linux>`\ 로 설치하는 것을 권장합니다.
+   아래 절차는 Fess를 시험해 보기 위한 간단한 실행 방법입니다. OpenSearch는 인증 없이 동작하며 서비스로 등록하지 않습니다.
+   ZIP 패키지 자체는 프로덕션 환경에서도 사용할 수 있습니다. 프로덕션 환경을 구축할 때는
+   :doc:`Windows 설치 <15.10/install/install-windows>` 또는
+   :doc:`Linux 설치 <15.10/install/install-linux>` (Linux에서는 RPM/DEB 패키지를 권장)와
+   :doc:`보안 설정 <15.10/install/security>`\ 을 참조하세요.
 
 사전 준비
 ---------
 
 시작하기 전에 Java 21을 설치해두세요. Java 21은 `Eclipse Temurin <https://adoptium.net/temurin>`__ 을 권장합니다.
+Windows 에서는 환경 변수 ``JAVA_HOME`` 도 설정하세요. 설정하지 않으면 ``bin\fess.bat`` 가 오류로 종료됩니다.
 OpenSearch는 미리 설치할 필요가 없습니다. Step 2에서 설치합니다.
 
 .. note::

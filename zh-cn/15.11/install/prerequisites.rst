@@ -70,8 +70,8 @@ ZIP/RPM/DEB 版
 
 - **Java 21**：推荐使用 `Eclipse Temurin <https://adoptium.net/temurin>`__
 
-  - OpenJDK 21 或更高版本
-  - Eclipse Temurin 21 或更高版本
+  - OpenJDK 21
+  - Eclipse Temurin 21
 
 - **OpenSearch 3.10.1**：必需。使用早于 OpenSearch 3 的版本时 |Fess| 无法启动
 

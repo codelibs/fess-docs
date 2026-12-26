@@ -31,6 +31,9 @@
 
        $ cp -r /path/to/fess/app/WEB-INF/conf /backup/
        $ cp -r /path/to/fess/app/WEB-INF/classes /backup/
+       $ cp /path/to/fess/bin/fess.in.sh /backup/
+
+   Windows ZIP 버전에서는 ``app\WEB-INF\conf``, ``app\WEB-INF\classes``, ``bin\fess.in.bat`` 을 복사합니다(``bin\service.bat`` 를 편집한 경우에는 함께 복사합니다).
 
    RPM/DEB 버전::
 
@@ -53,6 +56,13 @@ ZIP 버전::
     $ kill <fess_pid>
     $ kill <opensearch_pid>
 
+ZIP 버전(Windows)::
+
+    C:\fess-15.11.0> bin\service.bat stop
+    C:\fess-15.11.0> bin\service.bat remove
+
+디렉터리를 삭제하기 전에 Windows 서비스를 삭제하십시오. Fess를 서비스로 등록하지 않은 경우에는 ``fess.bat`` 와 OpenSearch를 실행 중인 콘솔에서 ``Ctrl+C`` 를 누릅니다.
+
 RPM/DEB 버전::
 
     $ sudo systemctl stop fess.service
@@ -67,6 +77,11 @@ ZIP 버전 제거
 
 단계 1: Fess 삭제
 ---------------------
+
+.. warning::
+
+   ``bin/fess-setup install opensearch`` 로 설치한 OpenSearch는 인덱스 데이터와 함께 |Fess| 디렉터리 아래의 ``opensearch/`` 에 있습니다.
+   |Fess| 디렉터리를 삭제하면 OpenSearch와 그 인덱스도 삭제됩니다. 남겨 두려면 ``opensearch/`` 를 삭제하지 마십시오.
 
 설치 디렉터리를 삭제합니다::
 
@@ -385,7 +400,7 @@ Fess만 삭제하고 OpenSearch 유지
 OpenSearch를 다른 애플리케이션에서도 사용하고 있는 경우 Fess만 삭제할 수 있습니다.
 
 1. Fess 중지
-2. Fess 패키지 또는 디렉터리 삭제
+2. Fess 패키지 또는 디렉터리 삭제(그 안에 OpenSearch를 설치한 경우에는 ``opensearch/`` 를 남겨 둡니다)
 3. Fess 데이터 디렉터리 삭제(``/var/lib/fess`` 등)
 4. OpenSearch 내에 생성된 |Fess| 의 인덱스 삭제
 

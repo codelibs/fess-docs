@@ -617,11 +617,19 @@ Agregue lo siguiente a "Parámetros de Configuración" en la configuración de r
 **Excluir hosts específicos del proxy:**
 
 Los hosts a excluir del proxy no se configuran en los parámetros de configuración de rastreo, sino mediante propiedades del sistema JVM.
-Configure la variable de entorno ``FESS_NON_PROXY_HOSTS`` en ``fess.in.sh`` (Linux/Mac) o ``fess.in.bat`` (Windows).
+En Linux / macOS, configure la variable de entorno ``FESS_NON_PROXY_HOSTS``, por ejemplo en ``fess.in.sh``.
 
 ::
 
     export FESS_NON_PROXY_HOSTS="localhost|127.0.0.1|*.example.com"
+
+En Windows, añada la siguiente línea al final de ``bin\fess.in.bat``. El valor contiene ``|``, así que enciérrelo entre comillas.
+
+.. code-block:: bat
+
+    set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dhttp.nonProxyHosts="localhost|127.0.0.1|*.example.com"
+
+Si ejecuta |Fess| como servicio de Windows, vuelva a registrarlo después del cambio con ``bin\service.bat remove`` y ``bin\service.bat install``.
 
 Proxy Común a Todas las Configuraciones de Rastreo
 ---------------------------------------------------
@@ -651,6 +659,15 @@ Estas se convierten en propiedades del sistema JVM (``-Dhttp.proxyHost``, etc.):
     export FESS_PROXY_HOST=proxy.example.com
     export FESS_PROXY_PORT=8080
     export FESS_NON_PROXY_HOSTS="localhost|127.0.0.1|*.example.com"
+
+En Windows, use ``set`` en lugar de ``export``. Si las escribe en el script de inicio, añádalas antes de la parte que configura el proxy.
+
+.. code-block:: bat
+
+    set FESS_PROXY_HOST=proxy.example.com
+    set FESS_PROXY_PORT=8080
+
+Para saber cómo indicar en Windows los hosts que se excluyen del proxy, consulte "Excluir hosts específicos del proxy" más arriba.
 
 .. note::
    ``FESS_PROXY_HOST`` / ``FESS_PROXY_PORT`` se aplican tanto a HTTP como a HTTPS.

@@ -31,7 +31,7 @@ PowerShell の場合::
 
     PS C:\> java -version
 
-Java 21 以降が表示されることを確認してください。
+Java 21 が表示されることを確認してください。
 
 環境変数の設定
 ==============
@@ -55,7 +55,7 @@ Java 21 以降が表示されることを確認してください。
    1. 「スタート」メニューから「設定」を開く
    2. 「システム」→「バージョン情報」→「システムの詳細設定」をクリック
    3. 「環境変数」ボタンをクリック
-   4. 「システム環境変数」または「ユーザー環境変数」で設定
+   4. 「システム環境変数」で設定（Windows サービスはユーザー環境変数を参照できません）
 
 ステップ 1: OpenSearch のインストール
 =====================================
@@ -163,7 +163,7 @@ OpenSearch の設定
 Fess のダウンロード
 -------------------
 
-1. `ダウンロードサイト <https://fess.codelibs.org/ja/downloads.html>`__ から Windows 用の ZIP パッケージをダウンロードします。
+1. `ダウンロードサイト <https://fess.codelibs.org/ja/downloads.html>`__ から |Fess| の ZIP パッケージ（ ``fess-x.y.z.zip`` ）をダウンロードします。ZIP パッケージは Linux、macOS、Windows で共通です。
 
 2. ダウンロードした ZIP ファイルを任意のディレクトリに展開します。
 
@@ -207,7 +207,7 @@ Fess の設定
 
 .. tip::
 
-   |Fess| のヒープサイズを変更するには、``bin\fess.in.bat`` の ``FESS_MIN_MEM`` (既定: ``256m``) と ``FESS_MAX_MEM`` (既定: ``1g``) を編集するか、環境変数 ``FESS_HEAP_SIZE`` を設定します。
+   |Fess| のヒープサイズは、環境変数 ``FESS_HEAP_SIZE`` （個別に指定する場合は ``FESS_MIN_MEM`` / ``FESS_MAX_MEM`` 、既定は ``256m`` / ``1g`` ）で指定します。Windows サービスの場合は、設定してから ``bin\service.bat install`` を実行します。``fess.in.bat`` 内の既定値の編集は、``bin\fess.bat`` で起動する場合にだけ反映されます。
 
 インストールの確認
 ------------------
@@ -264,7 +264,9 @@ Windows サービスとしての登録（オプション）
 
 .. note::
 
-   - ``service.bat`` は内部で ``bin\fess.in.bat`` を読み込むため、「Fess の設定」で行った外部 OpenSearch への接続設定はサービスにも反映されます。
+   - ``service.bat`` はサービスの登録時に ``bin\fess.in.bat`` を読み込むため、「Fess の設定」で行った外部 OpenSearch への接続設定はサービスにも反映されます。登録後に変更した場合は、``remove`` してから ``install`` し直してください。
+   - ``-Dfess.port`` などの一部のオプションは、``service.bat`` の ``FESS_PARAMS`` の値が優先されます（ :doc:`run` を参照）。
+   - ``PLAYWRIGHT_NODEJS_PATH`` などの環境変数はサービスに引き継がれないため、システム環境変数に設定してください。
    - 既定のスタートアップの種類は「手動」です。システム起動時に自動的に開始するには、サービス登録前に環境変数 ``FESS_START_TYPE`` を ``auto`` に設定するか、登録後に「サービス」管理ツール (``services.msc``) でスタートアップの種類を「自動」に変更してください。
    - ``service.bat`` で登録できるのは |Fess| サービスのみです。OpenSearch をサービスとして登録する場合は、OpenSearch が提供する手順を参照してください。
 

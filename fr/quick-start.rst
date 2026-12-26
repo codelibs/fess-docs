@@ -102,13 +102,17 @@ télécharge OpenSearch et installe les plugins nécessaires à Fess.
 
 .. note::
 
-   Cette méthode est destinée à l'évaluation. Pour un déploiement en production,
-   nous recommandons d'utiliser Docker ou d'installer Fess avec les :doc:`paquets RPM/DEB <15.10/install/install-linux>`.
+   Les étapes ci-dessous constituent une mise en route simplifiée pour essayer Fess : OpenSearch fonctionne
+   sans authentification et aucun service n'est enregistré. Le package ZIP lui-même peut aussi être utilisé
+   en production. Pour un environnement de production, consultez :doc:`Installation sous Windows <15.10/install/install-windows>`
+   ou :doc:`Installation sous Linux <15.10/install/install-linux>` (sous Linux, les paquets RPM/DEB sont recommandés),
+   ainsi que :doc:`Configuration de la sécurité <15.10/install/security>`.
 
 Préparation préalable
 ---------------------
 
 Installez Java 21 avant de commencer. `Eclipse Temurin <https://adoptium.net/temurin>`__ est recommandé pour Java 21.
+Sous Windows, définissez également la variable d'environnement ``JAVA_HOME`` : sans elle, ``bin\fess.bat`` se termine par une erreur.
 Il n'est pas nécessaire d'installer OpenSearch au préalable : l'étape 2 s'en charge.
 
 .. note::

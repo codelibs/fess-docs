@@ -180,7 +180,7 @@ Wir empfehlen, die infrage kommenden Produkte und Fess unter denselben Bedingung
    * - Speicherort der Daten
      - Der Index liegt in einem selbst betriebenen OpenSearch. Wenn Sie externe Dienste für das LLM oder die Embeddings nutzen, werden Fragen und Dokumentinhalte an diese Dienste gesendet
    * - Betriebsmodell
-     - Selbst betriebene Software. Installierbar mit Docker, unter Linux (ZIP, RPM, DEB) und unter Windows. Für Kubernetes veröffentlicht CodeLibs ein `Helm-Chart <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__
+     - Selbst betriebene Software. Installierbar mit Docker, unter Linux (ZIP, RPM, DEB) und unter Windows (ZIP). Für Kubernetes veröffentlicht CodeLibs ein `Helm-Chart <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__
    * - Kosten und Support
      - Es fallen keine Lizenzkosten an. Die Kosten sind Server und Betriebsaufwand. Kommerziellen Support finden Sie unter `Kommerzieller Support <https://fess.codelibs.org/de/support-services.html>`__
    * - Anpassbarkeit

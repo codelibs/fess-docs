@@ -14,7 +14,7 @@ Si sigue los pasos de este artículo, podrá:
 - Compilar un plugin de almacén de datos a partir de ``fess-ds-example``, incorporarlo a Fess e indexar documentos con él
 - Crear, a partir de ``fess-ingest-example``, un Ingester que procese los documentos antes de indexarlos
 
-Se da por supuesto que dispone de Java 21 o posterior y Maven 3, y que Fess 15.10 está en ejecución (:doc:`guide-02`).
+Se da por supuesto que dispone de Java 21 y Maven 3, y que Fess 15.10 está en ejecución (:doc:`guide-02`).
 El uso de la pantalla de configuración de almacenes de datos se explica en :doc:`datastore-basics`; si lo lee primero, le resultará más fácil seguir los pasos.
 
 Tipos de plugins

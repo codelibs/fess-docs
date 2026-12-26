@@ -90,6 +90,8 @@ ZIP 版的情况（Windows）
     C:\> cd C:\fess-15.11.0
     C:\fess-15.11.0> bin\fess.bat
 
+如需持续运行，请使用 ``bin\service.bat`` 将其注册为 Windows 服务（请参阅 :doc:`install-windows`）。
+
 RPM/DEB 版的情况 (chkconfig)
 ----------------------------
 
@@ -351,13 +353,15 @@ ZIP 版请编辑 ``bin/fess.in.sh``，RPM 版请编辑 ``/etc/sysconfig/fess``�
    - ``FESS_MIN_MEM``、``FESS_MAX_MEM``：分别指定最小和最大堆大小（设置了 ``FESS_HEAP_SIZE`` 时将被忽略）。
    - ``FESS_DIRECT_SIZE``：直接内存的上限（``-XX:MaxDirectMemorySize``）。
    - ``FESS_DICTIONARY_PATH``：OpenSearch 的词典目录，对应其 ``configsync.config_path``。``dictionary/`` 指向该 OpenSearch 的 ``config\dictionary`` 目录，在此变量未设置且 ``opensearch\`` 中恰好有一个通过 ``bin\fess-setup`` 安装的 OpenSearch 时，``bin\fess.in.bat`` 会设置该值。
-   - ``FESS_PROXY_HOST``、``FESS_PROXY_PORT``、``FESS_NON_PROXY_HOSTS``：代理设置。
+   - ``FESS_PROXY_HOST``、``FESS_PROXY_PORT``、``FESS_NON_PROXY_HOSTS``：代理设置。如需指定多个排除主机，请参阅 :doc:`../config/setup-port-network`。
    - ``FESS_JAVA_OPTS``：``fess.in.bat`` 会将 JVM 选项追加到已设置的值之后。
    - ``PLAYWRIGHT_NODEJS_PATH``：Playwright 插件使用的 Node.js 可执行文件。
    - ``JAVA_HOME``：必需。
 
    ``FESS_PORT``、``FESS_LOG_LEVEL``、``FESS_TEMP_PATH``、``FESS_CONF_PATH``、``SEARCH_ENGINE_HTTP_URL``
-   不会被读取。这些值直接写在文件中，如需更改请直接编辑 ``bin\fess.in.bat``\ 。
+   不会被读取。如需更改端口号、日志级别、临时目录或 OpenSearch 的 URL，请直接编辑 ``bin\fess.in.bat`` 中的 ``-Dfess.port``、``-Dfess.log.level``、``-Dfess.temp.path`` 或 ``-Dfess.search_engine.http_address`` 行。
+
+   在通过 ``bin\service.bat`` 注册的 Windows 服务中，``service.bat`` 的 ``FESS_PARAMS`` 里的 ``-Dfess.port``、``-Dfess.context.path``、``-Dfess.log.level``、``-Dfess.temp.path`` 和 ``-Dfess.log.path`` 的值优先，因此请编辑 ``service.bat``。堆大小请在注册前通过 ``FESS_HEAP_SIZE`` 等环境变量设置。这些设置在注册时写入，因此更改后请执行 ``bin\service.bat remove`` 和 ``bin\service.bat install``。
 
 邮件服务器设置
 ------------------
@@ -407,6 +411,8 @@ ZIP 版的情况
 
     $ ps aux | grep opensearch
     $ kill <PID>
+
+在 Windows 上，请在运行 ``fess.bat`` 和 ``opensearch.bat`` 的控制台中按 ``Ctrl+C``。如果 |Fess| 已注册为 Windows 服务，请执行 ``bin\service.bat stop``。
 
 RPM/DEB 版的情况 (chkconfig)
 ----------------------------
@@ -497,7 +503,7 @@ Docker 版的情况
    如果端口 8080 已被使用，请更改端口号。
 
    - ZIP 版：在 ``bin/fess.in.sh`` 中更改 ``FESS_PORT``
-   - ZIP 版（Windows）：直接编辑 ``bin\fess.in.bat`` 中的 ``-Dfess.port=8080``
+   - ZIP 版（Windows）：直接编辑 ``bin\fess.in.bat`` 中的 ``-Dfess.port=8080``\ （如果是 Windows 服务，请编辑 ``bin\service.bat`` 中的 ``-Dfess.port=8080`` 并重新注册服务）
    - RPM 版：在 ``/etc/sysconfig/fess`` 中更改 ``FESS_PORT``
    - DEB 版：在 ``/etc/default/fess`` 中更改 ``FESS_PORT``
 
@@ -511,7 +517,7 @@ Docker 版的情况
 
        $ java -version
 
-   请确认已安装 Java 21 或更高版本。
+   请确认已安装 Java 21。
 
 详细的故障排除请参阅 :doc:`troubleshooting`。
 

@@ -31,7 +31,7 @@ PowerShell의 경우::
 
     PS C:\> java -version
 
-Java 21 이상이 표시되는지 확인하십시오.
+Java 21이 표시되는지 확인하십시오.
 
 환경 변수 설정
 ==============
@@ -55,7 +55,7 @@ Java 21 이상이 표시되는지 확인하십시오.
    1. "시작" 메뉴에서 "설정" 열기
    2. "시스템"→"정보"→"고급 시스템 설정" 클릭
    3. "환경 변수" 버튼 클릭
-   4. "시스템 환경 변수" 또는 "사용자 환경 변수"에서 설정
+   4. "시스템 환경 변수"에서 설정(Windows 서비스는 사용자 환경 변수를 참조할 수 없습니다)
 
 단계 1: OpenSearch 설치
 ===================================
@@ -163,7 +163,7 @@ OpenSearch 설정
 Fess 다운로드
 -----------------
 
-1. `다운로드 사이트 <https://fess.codelibs.org/ko/downloads.html>`__ 에서 Windows용 ZIP 패키지를 다운로드합니다.
+1. `다운로드 사이트 <https://fess.codelibs.org/ko/downloads.html>`__ 에서 |Fess| 의 ZIP 패키지(``fess-x.y.z.zip``)를 다운로드합니다. Linux, macOS, Windows에서 같은 패키지를 사용합니다.
 
 2. 다운로드한 ZIP 파일을 임의의 디렉터리에 압축 해제합니다.
 
@@ -207,7 +207,7 @@ Fess 설정
 
 .. tip::
 
-   |Fess| 의 힙 크기를 변경하려면 ``bin\fess.in.bat`` 의 ``FESS_MIN_MEM`` (기본값: ``256m``) 과 ``FESS_MAX_MEM`` (기본값: ``1g``) 을 편집하거나 환경 변수 ``FESS_HEAP_SIZE`` 를 설정하십시오.
+   |Fess| 의 힙 크기는 환경 변수 ``FESS_HEAP_SIZE`` 로 설정합니다(또는 ``FESS_MIN_MEM`` / ``FESS_MAX_MEM`` 을 개별적으로 지정하며, 기본값은 ``256m`` / ``1g`` 입니다). Windows 서비스의 경우에는 ``bin\service.bat install`` 을 실행하기 전에 설정하십시오. ``fess.in.bat`` 의 기본값을 편집하는 것은 ``bin\fess.bat`` 으로 시작하는 경우에만 적용됩니다.
 
 설치 확인
 ----------------
@@ -264,7 +264,9 @@ Windows 서비스로 등록(옵션)
 
 .. note::
 
-   - ``service.bat`` 는 내부에서 ``bin\fess.in.bat`` 를 읽어 들이므로 "Fess 설정"에서 수행한 외부 OpenSearch 연결 설정이 서비스에도 반영됩니다.
+   - ``service.bat`` 는 서비스를 등록할 때 ``bin\fess.in.bat`` 를 읽어 들이므로 "Fess 설정"에서 수행한 외부 OpenSearch 연결 설정이 서비스에도 반영됩니다. 등록한 후에 설정을 변경한 경우에는 서비스를 ``remove`` 한 다음 다시 ``install`` 하십시오.
+   - ``-Dfess.port`` 등 일부 옵션은 ``service.bat`` 의 ``FESS_PARAMS`` 값이 우선합니다(:doc:`run` 참조).
+   - ``PLAYWRIGHT_NODEJS_PATH`` 등의 환경 변수는 서비스에 전달되지 않으므로, 시스템 환경 변수로 설정하십시오.
    - 기본 시작 유형은 "수동"입니다. 시스템 시작 시 자동으로 시작하려면 서비스 등록 전에 환경 변수 ``FESS_START_TYPE`` 을 ``auto`` 로 설정하거나, 등록 후 "서비스" 관리 도구(``services.msc``)에서 시작 유형을 "자동"으로 변경하십시오.
    - ``service.bat`` 로 등록할 수 있는 것은 |Fess| 서비스뿐입니다. OpenSearch를 서비스로 등록하는 경우에는 OpenSearch가 제공하는 절차를 참조하십시오.
 

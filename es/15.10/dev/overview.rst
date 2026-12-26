@@ -30,7 +30,7 @@ Entorno de Desarrollo
 Entorno Recomendado
 -------------------
 
-- **JDK**: OpenJDK 21 o superior
+- **JDK**: OpenJDK 21
 - **IDE**: IntelliJ IDEA / Eclipse / VS Code
 - **Herramienta de compilación**: Maven (no se exige una versión mínima para la compilación, pero se recomienda una versión 3.x reciente compatible con Java 21)
 - **Git**: Control de versiones

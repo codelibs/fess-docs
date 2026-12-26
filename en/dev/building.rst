@@ -415,7 +415,7 @@ Build Errors
 
 **Error: Java version is old**
 
-Use Java 21 or later:
+Use Java 21:
 
 .. code-block:: bash
 

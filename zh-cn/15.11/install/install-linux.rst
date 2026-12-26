@@ -29,8 +29,8 @@
      - 推荐环境
      - 特点
    * - ZIP
-     - 开发环境、需要定制化的环境
-     - 可解压到任意目录
+     - 不使用软件包管理器、在任意目录中运行 Fess 的环境
+     - 可解压到任意目录（不附带 systemd 单元）
    * - RPM
      - RHEL、CentOS、Fedora 系
      - 可通过 systemd 进行服务管理
@@ -538,7 +538,7 @@ DEB 版用于 Debian、Ubuntu 等基于 DEB 的 Linux 发行版。
 
        $ java -version
 
-   确认已安装 Java 21 或更高版本。
+   确认已安装 Java 21。
 
 下一步
 ==========

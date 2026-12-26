@@ -37,7 +37,7 @@ The following table contains only what Glean's own pages say.
 How Fess Differs
 ================
 
-- Fess is software that you install and operate yourself, together with OpenSearch. It runs on your own servers or in your own cloud account, with Docker, on Linux (ZIP, RPM, DEB), or on Windows
+- Fess is software that you install and operate yourself, together with OpenSearch. It runs on your own servers or in your own cloud account, with Docker, on Linux (ZIP, RPM, DEB), or on Windows (ZIP)
 - The source code is public, and there are no license fees. The costs are servers and operational effort
 - The index is stored in the OpenSearch that you operate. If you use an external LLM or embedding service, questions and document content are sent to that service
 

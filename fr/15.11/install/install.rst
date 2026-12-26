@@ -83,7 +83,7 @@ Packages Linux (ZIP/RPM/DEB)
 
 **Inconvénients :**
 
-- Installation manuelle de Java et OpenSearch requise
+- Nécessite d'installer Java et de configurer OpenSearch séparément (le package ZIP peut utiliser ``bin/fess-setup install opensearch`` sous Linux / Windows)
 - Configuration nécessitant un effort
 
 **Environnement recommandé :** Environnement de production (RPM/DEB recommandé car gérable en tant que service système), environnement nécessitant une personnalisation
@@ -100,7 +100,7 @@ Version Windows (ZIP)
 
 **Inconvénients :**
 
-- Installation manuelle de Java et OpenSearch requise
+- Nécessite d'installer Java et de configurer OpenSearch séparément (le package ZIP peut utiliser ``bin/fess-setup install opensearch`` sous Linux / Windows)
 - Configuration nécessitant un effort
 
 **Environnement recommandé :** Développement/évaluation sur environnement Windows, exploitation en production sur Windows Server
@@ -185,10 +185,10 @@ OpenSearch est utilisé comme moteur de recherche.
 Java (sauf version Docker)
 --------------------------
 
-Pour les versions ZIP/RPM/DEB, Java 21 ou ultérieur est requis.
+Pour les versions ZIP/RPM/DEB, Java 21 est requis.
 
 - Recommandé : `Eclipse Temurin <https://adoptium.net/temurin>`__
-- OpenJDK 21 ou ultérieur peut également être utilisé
+- OpenJDK 21 peut également être utilisé
 
 .. note::
 
@@ -216,7 +216,7 @@ Q : OpenSearch est-il obligatoire ?
 ------------------------------------
 
 R : Oui, il est obligatoire. |Fess| utilise OpenSearch comme moteur de recherche.
-Pour la version Docker, il est configuré automatiquement, mais pour les autres méthodes, vous devez l'installer manuellement.
+Pour la version Docker, il est configuré automatiquement. Avec le package ZIP, ``bin/fess-setup install opensearch`` le met en place sous Linux et Windows. Dans les autres cas, installez-le manuellement.
 
 Q : Peut-on effectuer une mise à niveau depuis une version antérieure ?
 -----------------------------------------------------------------------
@@ -246,7 +246,7 @@ Cette documentation concerne les versions suivantes :
 
 - **Fess** : 15.11.0
 - **OpenSearch** : 3.10.1
-- **Java** : 21 ou ultérieur
+- **Java** : 21
 - **Docker** : 20.10 ou ultérieur
 - **Docker Compose** : 2.0 ou ultérieur
 

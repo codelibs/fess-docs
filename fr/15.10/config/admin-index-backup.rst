@@ -74,7 +74,7 @@ Tout d'abord, configurez un référentiel pour stocker les données de sauvegard
     }'
 
 .. note::
-   Par défaut, |Fess| se connecte à OpenSearch sur le port 9200 (``SEARCH_ENGINE_HTTP_URL`` dans ``bin/fess.in.sh`` pour la version ZIP, ou dans le fichier de configuration d'environnement ``/etc/sysconfig/fess`` (RPM) ou ``/etc/default/fess`` (DEB) pour les paquets). Adaptez le numéro de port si votre OpenSearch écoute ailleurs.
+   Par défaut, |Fess| se connecte à OpenSearch sur le port 9200 (``SEARCH_ENGINE_HTTP_URL`` dans ``bin/fess.in.sh`` pour la version ZIP, ``-Dfess.search_engine.http_address`` dans ``bin\fess.in.bat`` pour la version ZIP sous Windows, ou dans le fichier de configuration d'environnement ``/etc/sysconfig/fess`` (RPM) ou ``/etc/default/fess`` (DEB) pour les paquets). Adaptez le numéro de port si votre OpenSearch écoute ailleurs.
 
 **Pour un référentiel AWS S3 :**
 

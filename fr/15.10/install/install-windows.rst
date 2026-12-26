@@ -31,7 +31,7 @@ PowerShell ::
 
     PS C:\> java -version
 
-Vérifiez que Java 21 ou ultérieur est affiché.
+Vérifiez que Java 21 est affiché.
 
 Configuration des variables d'environnement
 ============================================
@@ -55,7 +55,7 @@ Configuration des variables d'environnement
    1. Ouvrir les « Paramètres » depuis le menu « Démarrer »
    2. Cliquer sur « Système » → « Informations système » → « Paramètres système avancés »
    3. Cliquer sur le bouton « Variables d'environnement »
-   4. Configurer dans « Variables système » ou « Variables utilisateur »
+   4. Configurer dans « Variables système » (un service Windows ne voit pas les variables utilisateur)
 
 Étape 1 : Installation d'OpenSearch
 ====================================
@@ -174,7 +174,7 @@ Ouvrez ``config\opensearch.yml`` avec un éditeur de texte et ajoutez les param�
 Téléchargement de Fess
 -----------------------
 
-1. Téléchargez le package ZIP pour Windows depuis le `site de téléchargement <https://fess.codelibs.org/fr/downloads.html>`__.
+1. Téléchargez le package ZIP de |Fess| (``fess-x.y.z.zip``) depuis le `site de téléchargement <https://fess.codelibs.org/fr/downloads.html>`__. Le même package est utilisé sous Linux, macOS et Windows.
 
 2. Décompressez le fichier ZIP téléchargé dans un répertoire arbitraire.
 
@@ -222,7 +222,7 @@ Après modification ::
 
 .. tip::
 
-   Pour modifier la taille du tas mémoire de |Fess|, éditez ``FESS_MIN_MEM`` (valeur par défaut : ``256m``) et ``FESS_MAX_MEM`` (valeur par défaut : ``1g``) dans ``bin\fess.in.bat``, ou définissez la variable d'environnement ``FESS_HEAP_SIZE``.
+   Définissez la taille du tas mémoire de |Fess| avec la variable d'environnement ``FESS_HEAP_SIZE`` (ou ``FESS_MIN_MEM`` / ``FESS_MAX_MEM`` séparément ; valeurs par défaut : ``256m`` / ``1g``). Pour un service Windows, définissez-la avant d'exécuter ``bin\service.bat install``. La modification des valeurs par défaut dans ``fess.in.bat`` ne s'applique que lorsque vous démarrez Fess avec ``bin\fess.bat``.
 
 Vérification de l'installation
 -------------------------------
@@ -279,7 +279,9 @@ Ouvrez l'invite de commandes **avec des privilèges d'administrateur** et exécu
 
 .. note::
 
-   - ``service.bat`` charge ``bin\fess.in.bat`` en interne, de sorte que les paramètres de connexion à OpenSearch externe définis dans la section « Configuration de Fess » sont également appliqués au service.
+   - ``service.bat`` charge ``bin\fess.in.bat`` au moment de l'enregistrement du service, de sorte que les paramètres de connexion à OpenSearch externe définis dans la section « Configuration de Fess » sont également appliqués au service. Si vous les modifiez après l'enregistrement, supprimez (``remove``) puis enregistrez à nouveau (``install``) le service.
+   - Pour certaines options comme ``-Dfess.port``, les valeurs de ``FESS_PARAMS`` dans ``service.bat`` sont prioritaires (voir :doc:`run`).
+   - Les variables d'environnement telles que ``PLAYWRIGHT_NODEJS_PATH`` ne sont pas transmises au service ; définissez-les donc comme variables d'environnement système.
    - Le type de démarrage par défaut est « Manuel ». Pour que le service démarre automatiquement au lancement du système, définissez la variable d'environnement ``FESS_START_TYPE`` à ``auto`` avant l'enregistrement du service, ou modifiez le type de démarrage en « Automatique » via l'outil de gestion des services (``services.msc``) après l'enregistrement.
    - ``service.bat`` ne permet d'enregistrer que le service |Fess|. Pour enregistrer OpenSearch en tant que service, consultez la procédure fournie par OpenSearch.
 

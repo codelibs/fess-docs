@@ -415,7 +415,7 @@ Errores de Construcción
 
 **Error: Versión antigua de Java**
 
-Use Java 21 o posterior:
+Use Java 21:
 
 .. code-block:: bash
 

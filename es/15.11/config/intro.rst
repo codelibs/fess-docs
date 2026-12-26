@@ -18,7 +18,7 @@ Requisitos Previos
 
 Para utilizar |Fess| 15.11, se requiere el siguiente software:
 
-- Java 21 o superior
+- Java 21
 - OpenSearch 3.x
 
 Acceso en Línea

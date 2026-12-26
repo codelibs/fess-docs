@@ -609,11 +609,19 @@ Add the following to "Configuration Parameters" in the crawl configuration on th
 **Exclude specific hosts from proxy:**
 
 Hosts to exclude from proxy are not set in the crawl configuration parameters, but via JVM system properties.
-Set the ``FESS_NON_PROXY_HOSTS`` environment variable in ``fess.in.sh`` (Linux/Mac) or ``fess.in.bat`` (Windows).
+On Linux / macOS, set the ``FESS_NON_PROXY_HOSTS`` environment variable, for example in ``fess.in.sh``.
 
 ::
 
     export FESS_NON_PROXY_HOSTS="localhost|127.0.0.1|*.example.com"
+
+On Windows, add the following line at the end of ``bin\fess.in.bat``. The value contains ``|``, so enclose it in quotation marks.
+
+.. code-block:: bat
+
+    set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dhttp.nonProxyHosts="localhost|127.0.0.1|*.example.com"
+
+If you run |Fess| as a Windows service, register it again after the change with ``bin\service.bat remove`` and ``bin\service.bat install``.
 
 Proxy common to all crawl configurations
 -----------------------------------------
@@ -641,6 +649,15 @@ in ``fess.in.sh`` (Linux/Mac) or ``fess.in.bat`` (Windows). These become JVM sys
     export FESS_PROXY_HOST=proxy.example.com
     export FESS_PROXY_PORT=8080
     export FESS_NON_PROXY_HOSTS="localhost|127.0.0.1|*.example.com"
+
+On Windows, use ``set`` instead of ``export``. If you write them in the start script, add them before the part that sets up the proxy.
+
+.. code-block:: bat
+
+    set FESS_PROXY_HOST=proxy.example.com
+    set FESS_PROXY_PORT=8080
+
+For how to specify hosts to exclude from the proxy on Windows, see "Exclude specific hosts from proxy" above.
 
 .. note::
    FESS_PROXY_HOST / FESS_PROXY_PORT apply to both HTTP and HTTPS. The shell ``http_proxy`` /

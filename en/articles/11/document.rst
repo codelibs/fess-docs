@@ -51,7 +51,7 @@ Start Fess
 
 Fess uses 12.3.2. You can get the Fess ZIP file from the Fess `download page <https://fess.codelibs.org/downloads.html>`__ .
 
-Extract the ZIP file and bin/fess.[sh|bat]execute to start Fess.
+Extract the ZIP file and run ``bin/fess`` (``bin\fess.bat`` on Windows) to start Fess.
 
 The server name of Fess is as follows.
 

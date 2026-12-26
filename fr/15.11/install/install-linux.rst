@@ -30,8 +30,8 @@ Pour les environnements Linux, vous pouvez choisir parmi les méthodes d'install
      - Environnement recommandé
      - Caractéristiques
    * - ZIP
-     - Environnement de développement, environnement nécessitant une personnalisation
-     - Peut être déployé dans un répertoire arbitraire
+     - Environnements qui exécutent Fess depuis un répertoire de votre choix, sans gestionnaire de paquets
+     - Peut être déployé dans un répertoire arbitraire (aucune unité systemd incluse)
    * - RPM
      - Systèmes RHEL, CentOS, Fedora
      - Gestion des services possible avec systemd
@@ -594,7 +594,7 @@ Une fois l'installation terminée, veuillez vérifier les éléments suivants :
 
        $ java -version
 
-   Vérifiez que Java 21 ou une version ultérieure est installé.
+   Vérifiez que Java 21 est installé.
 
 Étapes suivantes
 ================

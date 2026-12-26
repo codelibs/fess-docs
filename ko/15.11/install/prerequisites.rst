@@ -71,8 +71,8 @@ ZIP/RPM/DEB 버전
 
 - **Java 21**: `Eclipse Temurin <https://adoptium.net/temurin>`__ 권장
 
-  - OpenJDK 21 이상
-  - Eclipse Temurin 21 이상
+  - OpenJDK 21
+  - Eclipse Temurin 21
 
 - **OpenSearch 3.10.1**: 필수입니다. OpenSearch 3 이전 버전에서는 |Fess| 가 시작되지 않습니다
 

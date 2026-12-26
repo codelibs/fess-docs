@@ -83,7 +83,7 @@ Linux Package Versions (ZIP/RPM/DEB)
 
 **Disadvantages:**
 
-- Requires manual installation of Java and OpenSearch
+- Requires installing Java and setting up OpenSearch separately (the ZIP package can use ``bin/fess-setup install opensearch`` on Linux / Windows)
 - Configuration requires more effort
 
 **Recommended Environments:** Production environments (RPM/DEB, which can be managed as a system service, are recommended), environments requiring customization
@@ -100,7 +100,7 @@ Windows Version (ZIP)
 
 **Disadvantages:**
 
-- Requires manual installation of Java and OpenSearch
+- Requires installing Java and setting up OpenSearch separately (the ZIP package can use ``bin/fess-setup install opensearch`` on Linux / Windows)
 - Configuration requires more effort
 
 **Recommended Environments:** Development/evaluation on Windows, production operation on Windows Server
@@ -185,10 +185,10 @@ OpenSearch is used as the search engine.
 Java (Non-Docker Versions)
 ---------------------------
 
-For ZIP/RPM/DEB versions, Java 21 or later is required.
+For ZIP/RPM/DEB versions, Java 21 is required.
 
 - Recommended: `Eclipse Temurin <https://adoptium.net/temurin>`__
-- OpenJDK 21 or later can also be used
+- OpenJDK 21 can also be used
 
 .. note::
 
@@ -216,7 +216,7 @@ Q: Is OpenSearch required?
 ---------------------------
 
 A: Yes, it is required. |Fess| uses OpenSearch as its search engine.
-For the Docker version, it is automatically set up, but for other methods, manual installation is necessary.
+For the Docker version, it is automatically set up. With the ZIP package, ``bin/fess-setup install opensearch`` sets it up on Linux and Windows. In other cases, install it manually.
 
 Q: Can I upgrade from a previous version?
 ------------------------------------------
@@ -246,7 +246,7 @@ This document covers the following versions:
 
 - **Fess**: 15.10.0
 - **OpenSearch**: 3.10.1
-- **Java**: 21 or later
+- **Java**: 21
 - **Docker**: 20.10 or later
 - **Docker Compose**: 2.0 or later
 

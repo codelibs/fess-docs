@@ -133,6 +133,21 @@ Empfohlene Protokollebenen
      - ``DEBUG`` oder ``TRACE``
      - Temporär detaillierte Protokolle aktivieren
 
+Änderung über die Verwaltungsoberfläche
+---------------------------------------
+
+Am einfachsten ändern Sie die Protokollebene über die Verwaltungsoberfläche.
+
+1. Melden Sie sich an der Verwaltungsoberfläche an.
+2. Wählen Sie im Menü „System“ den Punkt „Allgemein“.
+3. Wählen Sie unter „Protokollebene“ die gewünschte Ebene.
+4. Klicken Sie auf die Schaltfläche „Aktualisieren“.
+
+.. note::
+   Änderungen der Protokollebene in der Verwaltungsoberfläche wirken sich nur auf die laufende Instanz aus.
+   Nach einem Neustart gilt wieder die Einstellung im Startskript.
+   Für eine dauerhafte Änderung bearbeiten Sie unter Linux / macOS ``FESS_LOG_LEVEL`` in ``fess.in.sh``, unter Windows ``-Dfess.log.level`` in ``fess.in.bat`` (für einen Windows-Dienst siehe „Konfiguration über Umgebungsvariablen“).
+
 Änderung über Konfigurationsdatei
 ----------------------------------
 
@@ -143,6 +158,8 @@ Speicherort der Konfigurationsdatei
 
 - **ZIP-Installation**: ``app/WEB-INF/classes/log4j2.xml``
 - **RPM/DEB-Pakete**: ``/usr/share/fess/app/WEB-INF/classes/log4j2.xml``
+
+Crawling, Vorschlags-Generierung, Thumbnail-Generierung und Chunk-Verarbeitung laufen als separate Prozesse, die ``app/WEB-INF/env/{crawler,suggest,thumbnail,chunk}/resources/log4j2.xml`` verwenden.
 
 Grundlegende Konfigurationsbeispiele
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -196,6 +213,8 @@ Der Standardwert ist ``warn``.
    ::
 
        set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.log.level=debug
+
+   Bei einem mit ``bin\service.bat`` registrierten Windows-Dienst hat ``-Dfess.log.level=warn`` in ``FESS_PARAMS`` von ``service.bat`` Vorrang. Bearbeiten Sie diesen Wert und registrieren Sie den Dienst erneut.
 
 Protokollrotation
 ==================

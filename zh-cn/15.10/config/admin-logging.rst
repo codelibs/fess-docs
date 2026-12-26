@@ -151,8 +151,8 @@
 
 .. note::
    管理页面的日志级别变更仅适用于正在运行的实例。
-   重启后将恢复为 ``fess.in.sh`` 中的 ``FESS_LOG_LEVEL`` 设定值。
-   要永久变更,请编辑 ``fess.in.sh`` 中的 ``FESS_LOG_LEVEL``\ 。
+   重启后将恢复为启动脚本中的设定值。
+   要永久变更,请在 Linux / macOS 上编辑 ``fess.in.sh`` 中的 ``FESS_LOG_LEVEL``,在 Windows 上编辑 ``fess.in.bat`` 中的 ``-Dfess.log.level``\ （对于 Windows 服务,请参阅“通过环境变量配置”）。
 
 通过配置文件变更
 ----------------------
@@ -164,6 +164,8 @@
 
 - **Zip安装**: ``app/WEB-INF/classes/log4j2.xml``
 - **RPM/DEB软件包**: ``/usr/share/fess/app/WEB-INF/classes/log4j2.xml``
+
+爬取、建议、缩略图生成和内容分块处理作为独立进程运行,这些进程使用 ``app/WEB-INF/env/{crawler,suggest,thumbnail,chunk}/resources/log4j2.xml``。
 
 基本配置示例
 ~~~~~~~~~~~~~~
@@ -216,6 +218,8 @@
    ::
 
        set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.log.level=debug
+
+   在通过 ``bin\service.bat`` 注册的 Windows 服务中, ``service.bat`` 的 ``FESS_PARAMS`` 里的 ``-Dfess.log.level=warn`` 优先。请编辑该值并重新注册服务。
 
 爬虫日志配置
 ====================
