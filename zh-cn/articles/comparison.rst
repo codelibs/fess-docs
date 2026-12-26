@@ -83,6 +83,7 @@ Docker 镜像内置了 4 个 SSO 插件、\ ``fess-storage-s3``\ 、\ ``fess-sto
 
 面向 15.10 发布了以下数据存储插件。
 设置方法请参阅各连接器的参考文档。
+各插件导入哪些内容、是否沿用数据源的权限，请参阅 :doc:`connectors`\ 。
 
 .. list-table::
    :header-rows: 1
@@ -240,7 +241,9 @@ Fess 是需要您自行安装和运维的软件。
 - 想了解 Fess 的结构和整体文章的阅读顺序：:doc:`guide-01`
 - 想先在本地运行起来：:doc:`guide-02`
 - 想在现有网站中嵌入搜索：:doc:`guide-03`
+- 想查看 Fess 可以爬取的所有数据源：:doc:`connectors`
 - 想搜索数据库或 SaaS 中的数据：:doc:`datastore-basics`
+- 想在无法访问互联网的网络中运行：:doc:`self-hosted-offline-search`
 - 想在搜索结果中反映文件服务器的访问权限：:doc:`file-server-search`
 - 想让生成式 AI 根据企业内部文档回答：:doc:`guide-19`
 - 想为规模扩大做准备：:doc:`guide-14`

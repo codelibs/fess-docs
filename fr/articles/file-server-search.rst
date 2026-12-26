@@ -120,6 +120,16 @@ Les utilisateurs connectés, eux, ne reçoivent pas le rôle ``guest``.
 Ainsi, même si ``{role}guest`` est conservé, les utilisateurs connectés obtiennent des résultats conformes aux ACL.
 Comme indiqué dans « Vérifier le fonctionnement », vérifiez toujours aussi sans être connecté.
 
+Vous pouvez aussi activer « Connexion requise » dans [Système] > [Général].
+Les utilisateurs non connectés ne peuvent alors plus du tout effectuer de recherche ; ``{role}guest`` n'affiche donc plus de documents aux visiteurs anonymes.
+Les utilisateurs qui ont le rôle ``guest``, comme l'utilisateur intégré ``admin``, voient toujours tous les documents qui ont ``Rguest``.
+
+.. note::
+
+   Avec Docker, les paramètres enregistrés dans [Système] > [Général], y compris « Connexion requise », sont perdus lorsque le conteneur Fess est recréé.
+   Sauvegardez-les et restaurez-les comme décrit dans :doc:`guide-15`.
+   Pour que **Connexion requise** reste activé, ajoutez ``FESS_SYSTEM_LOGIN_REQUIRED=true`` sous ``environment`` de ``fess01``.
+
 Faire correspondre les noms côté connexion
 ------------------------------------------
 
@@ -271,6 +281,8 @@ Articles à lire ensuite
 - Étapes pour rechercher ensemble dans plusieurs serveurs de fichiers et sites web internes : :doc:`guide-04`
 - Conception du filtrage des résultats par rôles et groupes : :doc:`guide-05`
 - Essayer Fess en local avec Docker : :doc:`guide-02`
+- Ce que Fess peut explorer d'autre : :doc:`connectors`
+- Faire fonctionner Fess sans accès à Internet : :doc:`self-hosted-offline-search`
 
 Références
 ==========

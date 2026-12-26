@@ -1,6 +1,13 @@
-====================================================================
-Fess Elasticsearch-basierter Suchserver erstellen ~ Rollenbasierte Suche
-====================================================================
+.. meta::
+   :robots: noindex, follow
+
+=========================================================================
+OpenSearch-basierten Suchserver mit Fess erstellen ~ Rollenbasierte Suche
+=========================================================================
+
+.. warning::
+
+   **Dieser Artikel ist veraltet.** Er wurde für Fess 15.3 geschrieben. Aktuelle Anleitungen finden Sie unter :doc:`guide-05`.
 
 Einleitung
 ========
@@ -8,7 +15,7 @@ Einleitung
 In diesem Artikel stellen wir die rollenbasierte Suchfunktion vor, eine der charakteristischen Funktionen von Fess.
 
 Dieser Artikel verwendet Fess 15.3.0 zur Erklärung.
-Informationen zur Einrichtung von Fess finden Sie in der `Einführung <https://fess.codelibs.org/ja/articles/article-1.html>`__.
+Informationen zur Einrichtung von Fess finden Sie in der :doc:`Einführung <article-1>`.
 
 Zielgruppe
 ========
@@ -53,7 +60,7 @@ Konfiguration für die Verwendung der rollenbasierten Suche
 ====================================
 
 Es wird vorausgesetzt, dass Fess 15.3.0 installiert ist.
-Falls noch nicht installiert, installieren Sie es gemäß der `Einführung <https://fess.codelibs.org/ja/articles/article-1.html>`__.
+Falls noch nicht installiert, installieren Sie es gemäß der :doc:`Einführung <article-1>`.
 
 Diesmal erklären wir die Rollensuche mit der Benutzerverwaltungsfunktion von Fess.
 
@@ -184,7 +191,7 @@ Da Suchergebnisse entsprechend den Benutzerattributen unterschieden werden könn
 Referenzmaterialien
 ========
 
--  `Fess <https://fess.codelibs.org/ja/>`__
+-  `Fess <https://fess.codelibs.org/de/>`__
 
 .. |image0| image:: ../../resources/images/de/article/3/role-1.png
 .. |image2| image:: ../../resources/images/en/article/3/logout.png

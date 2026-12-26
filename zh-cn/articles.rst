@@ -2,8 +2,87 @@
 刊登文章
 ========
 
-刊登文章列表
+请先阅读前两节中的中文页面。
+最后一节中的文章以\ **日语**\ 撰写。
+
+选型与规划
+==========
+
+- :doc:`articles/use-cases`
+
+- :doc:`articles/file-server-search`
+
+- :doc:`articles/connectors`
+
+- :doc:`articles/self-hosted-offline-search`
+
+- :doc:`articles/datastore-basics`
+
+- :doc:`articles/comparison`
+
+- :doc:`articles/self-hosted-glean-alternative`
+
+- :doc:`articles/migration-from-elastic-and-kendra`
+
+实践指南系列
 ============
+
+#. :doc:`articles/guide-01`
+
+#. :doc:`articles/guide-02`
+
+#. :doc:`articles/guide-03`
+
+#. :doc:`articles/guide-04`
+
+#. :doc:`articles/guide-05`
+
+#. :doc:`articles/guide-06`
+
+#. :doc:`articles/guide-07`
+
+#. :doc:`articles/guide-08`
+
+#. :doc:`articles/guide-09`
+
+#. :doc:`articles/guide-10`
+
+#. :doc:`articles/guide-11`
+
+#. :doc:`articles/guide-12`
+
+#. :doc:`articles/guide-13`
+
+#. :doc:`articles/guide-14`
+
+#. :doc:`articles/guide-15`
+
+#. :doc:`articles/guide-16`
+
+#. :doc:`articles/guide-17`
+
+#. :doc:`articles/guide-18`
+
+#. :doc:`articles/guide-19`
+
+#. :doc:`articles/guide-20`
+
+#. :doc:`articles/guide-21`
+
+#. :doc:`articles/guide-22`
+
+#. :doc:`articles/guide-23`
+
+日语文章
+========
+
+.. note::
+
+   本节中的所有文章均以日语撰写，这里仅翻译了标题。
+   其中许多文章是针对 Fess 的早期版本编写的。
+
+MyNavi 系列（日语）
+-------------------
 
 - `【第58回】OpenAPI对应的搜索API <https://news.mynavi.jp/techplus/article/_ossfess-58/>`__
 
@@ -121,10 +200,13 @@
 
 - `【第1回】引入全文搜索服务器Fess <https://news.mynavi.jp/itsearch/article/bizapp/3154>`__
 
+其他文章（日语）
+----------------
+
 - `「使用Fess创建基于Apache Solr的全文搜索服务器 ～ 基于角色的搜索篇」 (CodeZine) <http://codezine.jp/article/detail/5605>`__
 
 - `「使用Fess创建基于Apache Solr的全文搜索服务器 ～ 移动端篇」 (CodeZine) <http://codezine.jp/article/detail/4527>`__
 
-- `「5分钟简单构建！试用全文搜索服务器Fess」 (マイコミジャーナル) <http://journal.mycom.co.jp/articles/2009/11/20/fess/index.html>`__
+- `「5分钟简单构建！试用全文搜索服务器Fess」 (マイコミジャーナル) <https://news.mynavi.jp/techplus/article/20091120-fess/>`__
 
 - `「使用Fess创建基于Apache Solr的全文搜索服务器 ～ 导入篇」 (CodeZine) <http://codezine.jp/article/detail/4526>`__

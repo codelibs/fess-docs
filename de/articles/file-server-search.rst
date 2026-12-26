@@ -120,6 +120,16 @@ Angemeldete Benutzer erhalten die Rolle ``guest`` nicht.
 Auch wenn ``{role}guest`` stehen bleibt, erhalten angemeldete Benutzer daher Ergebnisse gemäß den ACLs.
 Prüfen Sie, wie in „Verhalten überprüfen“ beschrieben, unbedingt auch im nicht angemeldeten Zustand.
 
+Alternativ können Sie unter [System] > [Allgemein] die Option „Anmeldung erforderlich“ aktivieren.
+Nicht angemeldete Benutzer können dann überhaupt nicht suchen, sodass ``{role}guest`` anonymen Besuchern keine Dokumente mehr anzeigt.
+Benutzer mit der Rolle ``guest``, wie der integrierte Benutzer ``admin``, sehen weiterhin jedes Dokument mit ``Rguest``.
+
+.. note::
+
+   Bei Docker gehen die unter [System] > [Allgemein] gespeicherten Einstellungen, einschließlich „Anmeldung erforderlich“, verloren, wenn der Fess-Container neu erstellt wird.
+   Sichern Sie sie und stellen Sie sie wieder her, wie in :doc:`guide-15` beschrieben.
+   Damit **Anmeldung erforderlich** aktiviert bleibt, fügen Sie unter ``environment`` von ``fess01`` den Eintrag ``FESS_SYSTEM_LOGIN_REQUIRED=true`` hinzu.
+
 Namen auf der Anmeldeseite abgleichen
 -------------------------------------
 
@@ -271,6 +281,8 @@ Weiterführende Artikel
 - Schritte, um mehrere Fileserver und interne Websites gemeinsam zu durchsuchen: :doc:`guide-04`
 - Entwurf der Ergebnisfilterung mit Rollen und Gruppen: :doc:`guide-05`
 - Fess lokal mit Docker ausprobieren: :doc:`guide-02`
+- Was Fess sonst noch crawlen kann: :doc:`connectors`
+- Fess ohne Internetzugang betreiben: :doc:`self-hosted-offline-search`
 
 Referenzen
 ==========

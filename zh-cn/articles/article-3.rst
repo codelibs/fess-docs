@@ -1,6 +1,13 @@
+.. meta::
+   :robots: noindex, follow
+
 ========================================================
-使用Fess创建基于Elasticsearch的搜索服务器 ～ API 篇
+使用Fess创建基于OpenSearch的搜索服务器 ～ API 篇
 ========================================================
+
+.. warning::
+
+   **本文内容已过时。** 本文针对 Fess 15.3 编写。其示例代码调用的是 ``/api/v1/documents``\ 。自 Fess 15.7 起，搜索 API 为 ``/api/v2/search``\ ，而 ``/api/v1`` 仅由 ``fess-webapp-v1-api`` 插件提供。最新的操作步骤请参阅 :doc:`guide-11` 和 :doc:`搜索 API 参考 <../15.10/api/api-search>`\ 。
 
 前言
 ========
@@ -9,7 +16,7 @@
 通过使用 API,即使是现有的 Web 系统也可以将 Fess 作为搜索服务器使用,仅通过修改 HTML 就可以集成。
 
 本文使用 Fess 15.3.0 进行说明。
-关于 Fess 的构建方法,请参考\ `导入篇 <https://fess.codelibs.org/ja/articles/article-1.html>`__\ 。
+关于 Fess 的构建方法,请参考\ :doc:`导入篇 <article-1>`\ 。
 
 目标读者
 ========
@@ -30,7 +37,7 @@ Fess 除了通常的 HTML 搜索表现形式外,还可以通过 API 以 JSON 形
 通过使用 API,可以轻松实现构建 Fess 服务器,然后从现有系统仅查询搜索结果。
 由于搜索结果以不依赖于开发语言的格式处理,因此也易于将 Fess 集成到 Java 以外的系统中。
 
-关于 Fess 提供的 API 返回何种响应,请参考 `JSON 响应 <https://fess.codelibs.org/ja/15.3/api/api-search.html>`__\ 。
+关于 Fess 提供的 API 返回何种响应,请参考 `JSON 响应 <https://fess.codelibs.org/zh-cn/15.3/api/api-search.html>`__\ 。
 
 Fess 使用 OpenSearch 作为内部搜索引擎。
 OpenSearch 也提供 JSON API,但与 Fess 的 API 不同。
@@ -46,7 +53,7 @@ OpenSearch 也提供 JSON API,但与 Fess 的 API 不同。
 如果想使用自己的 Fess 服务器,请安装 Fess 15.3.0 或更高版本。
 
 JSON 和 CORS
------------
+------------
 
 使用 JSON 访问时需要注意同源策略。
 因此,如果输出显示在浏览器中的 HTML 的服务器与 Fess 服务器在同一域中,就可以使用 JSON,但如果不同则需要使用 CORS(跨域资源共享)。
@@ -286,7 +293,7 @@ navi 的值在调用搜索处理函数时传递,该值用于分页处理。
 这些事件也与 20 相同,调用搜索处理函数。
 
 搜索处理函数 doSearch
---------------------
+---------------------
 
 说明 3 的搜索处理函数 doSearch。
 
@@ -310,7 +317,7 @@ success 的参数会传递从 Fess 服务器返回的搜索结果对象。
 
 首先,在 10 处确认响应状态的内容。
 如果搜索请求正常处理,会设置为 0。
-Fess 的 JSON 响应详细信息请参考\ `Fess 网站 <https://fess.codelibs.org/ja/15.3/api/api-search.html>`__\ 。
+Fess 的 JSON 响应详细信息请参考\ `Fess 网站 <https://fess.codelibs.org/zh-cn/15.3/api/api-search.html>`__\ 。
 
 如果搜索请求正常处理但搜索结果未命中,在 11 的条件语句内清空 subheader 区域的内容,在 result 区域显示未命中搜索结果的消息。
 
@@ -355,12 +362,12 @@ Fess 的 JSON 响应详细信息请参考\ `Fess 网站 <https://fess.codelibs.o
 通过使用 JSON API,不仅限于基于浏览器的应用程序,还可以构建从其他应用程序调用并使用 Fess 的系统。
 
 此外,本文的示例代码展示了传统的 API 端点格式,但在 Fess 15.3 中推荐使用 ``/api/v1/documents`` 端点。
-详情请参考 `API 规格 <https://fess.codelibs.org/ja/15.3/api/api-search.html>`__\ 。
+详情请参考 `API 规格 <https://fess.codelibs.org/zh-cn/15.3/api/api-search.html>`__\ 。
 
 参考资料
 ========
 
--  `Fess <https://fess.codelibs.org/ja/>`__
+-  `Fess <https://fess.codelibs.org/zh-cn/>`__
 
 -  `jQuery <http://jquery.com/>`__
 

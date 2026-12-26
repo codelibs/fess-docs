@@ -1,6 +1,13 @@
-=====================================================================
-Construire un serveur de recherche basé sur Elasticsearch avec Fess ~ FSS
-=====================================================================
+.. meta::
+   :robots: noindex, follow
+
+========================================================================
+Construire un serveur de recherche basé sur OpenSearch avec Fess ~ FSS
+========================================================================
+
+.. warning::
+
+   **Cet article est obsolète.** Il a été rédigé pour une version antérieure de Fess. FSS appelle ``/api/v1``, qui depuis Fess 15.7 n'est fournie que par le plugin ``fess-webapp-v1-api``. Pour les instructions actuelles, consultez :doc:`guide-03`.
 
 Introduction
 ============
@@ -27,7 +34,7 @@ FSS JS
 
 FSS JS est un fichier JavaScript qui affiche les résultats de recherche de Fess. En plaçant ce fichier JavaScript sur votre site Web, vous pourrez afficher les résultats de recherche.
 FSS JS peut être obtenu en le générant avec le FSS JS Generator disponible à l'adresse ``https://fss-generator.codelibs.org/``.
-FSS JS est compatible avec Fess version 11.3 et supérieure. Veuillez donc installer Fess 11.3 ou une version ultérieure lors de la mise en place de Fess. Pour la méthode de mise en place de Fess, veuillez consulter le \ `guide d'introduction <https://fess.codelibs.org/ja/articles/article-1.html>`__\ .
+FSS JS est compatible avec Fess version 11.3 et supérieure. Veuillez donc installer Fess 11.3 ou une version ultérieure lors de la mise en place de Fess. Pour la méthode de mise en place de Fess, veuillez consulter le \ :doc:`guide d'introduction <article-1>`\ .
 
 
 Le FSS JS Generator vous permet de spécifier les couleurs du formulaire de recherche et la police des caractères.
@@ -104,11 +111,11 @@ Conclusion
 
 Nous avons présenté comment intégrer les résultats de recherche de Fess dans un site en plaçant simplement une balise JavaScript.
 Grâce à FSS, la migration depuis GSS peut également être réalisée en remplaçant simplement les balises JavaScript existantes.
-FSS JS offre également d'autres méthodes d'affichage et des fonctionnalités d'intégration des journaux de recherche avec Google Analytics. Pour les autres méthodes de configuration, veuillez consulter le `[manuel] de FSS <https://fss-generator.codelibs.org/ja/docs/manual>`__.
+FSS JS offre également d'autres méthodes d'affichage et des fonctionnalités d'intégration des journaux de recherche avec Google Analytics. Pour les autres méthodes de configuration, veuillez consulter le `[manuel] de FSS <https://fss-generator.codelibs.org/docs/manual>`__.
 
 Références
 ==========
-- `Fess Site Search <https://fss-generator.codelibs.org/ja/>`__
+- `Fess Site Search <https://fss-generator.codelibs.org/>`__
 
 .. |image0| image:: ../../resources/images/ja/article/5/FSS-JS-Generator1.png
 .. |image1| image:: ../../resources/images/ja/article/5/FSS-JS-Generator2.png

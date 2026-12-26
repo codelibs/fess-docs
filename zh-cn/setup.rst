@@ -1,28 +1,22 @@
-================
-安装步骤
-================
+============================================
+在 Windows 上使用 Docker Desktop 试用 Fess
+============================================
 
-安装方法
-================
+关于本页面
+==========
 
-Fess 提供 ZIP 归档、RPM/DEB 包、Docker 镜像的分发包。
-使用 Docker 可以在 Windows 和 Mac 等环境中轻松设置 Fess。
+本页面介绍在 **Windows 上使用 Docker Desktop** 试用 |Fess| 的步骤，内容从安装 Docker Desktop 开始，到首次登录为止。
+这是用于评估的配置，不适用于生产环境或负载测试。
 
-.. note::
+其他平台、其他安装包以及生产环境，请参阅安装指南：
 
-   本页面说明在 **Windows 上使用 Docker 的安装步骤**\ 。Linux 或 macOS 用户也可以按照类似步骤进行安装，但 Docker Desktop 的安装方式因平台而异。
-   详情请参考 `Docker <https://docs.docker.com/get-docker/>`_ 的文档。
+- :doc:`安装指南 <15.10/install/index>` — 所有安装方法概述
+- :doc:`Docker <15.10/install/install-docker>` — Docker 和 Docker Compose 的详细说明
+- :doc:`Linux <15.10/install/install-linux>` — ZIP、RPM 和 DEB 包
+- :doc:`Windows <15.10/install/install-windows>` — 不使用 Docker 的 ZIP 包
+- :doc:`系统要求 <15.10/install/prerequisites>`
 
-构建运营环境时，请务必参考 :doc:`15.10/install/index`。
-有关系统要求，请参阅 :doc:`15.10/install/prerequisites`。
-
-.. warning::
-
-   **生产环境的重要注意事项**
-
-   本页面介绍的是用于试用 Fess 的安装步骤。在生产环境或负载验证等情况下，
-   请参考 :doc:`15.10/install/install-docker` 或
-   :doc:`15.10/install/index`，构建专用的 OpenSearch 服务器。
+试用 |Fess| 时，请为 Docker 分配至少 4 GB 内存，并确保至少有 10 GB 可用磁盘空间。
 
 设置流程概述
 ------------
@@ -74,8 +68,17 @@ Fess 提供 ZIP 归档、RPM/DEB 包、Docker 镜像的分发包。
 设置
 ====
 
-为了能够将 OpenSearch 作为 Docker 容器运行，需要在操作系统端调整"vm.max_map_count"的值。
-根据使用的环境设置方法有所不同，各自的设置方法请参考"` Set vm.max_map_count to at least 262144 <https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html#_set_vm_max_map_count_to_at_least_262144>`_ "。
+OpenSearch 要求内核参数 ``vm.max_map_count`` 的值为 262144 或更高。
+使用 Docker Desktop 的 WSL 2 后端时，请打开命令提示符，在 ``docker-desktop`` 发行版中设置该值：
+
+.. code-block:: bat
+
+    wsl -d docker-desktop
+    sysctl -w vm.max_map_count=262144
+    exit
+
+如果在重启 Windows 或 Docker Desktop 之后 OpenSearch 无法启动，请再次检查该值。
+Linux 及其他环境请参阅 OpenSearch 文档中的 `Configure important host settings <https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/#configure-important-host-settings>`__\ 。
 
 设置 Fess
 ==================
@@ -128,19 +131,19 @@ Fess 提供 ZIP 归档、RPM/DEB 包、Docker 镜像的分发包。
    启动完成后，在浏览器中访问以下 URL 确认运行状态：
 
    - **搜索页面：** http://localhost:8080/
-   - **管理界面：** http://localhost:8080/admin/
+   - **管理控制台：** http://localhost:8080/admin/
 
 默认管理员账户的用户名/密码为 admin/admin。
 
 .. warning::
 
-   **关于安全的重要注意事项**
+   首次登录时，|Fess| 会要求您设置新的管理员密码（8 个字符以上）。
 
-   请务必更改默认密码。
-   特别是在生产环境中，强烈建议在首次登录后立即更改密码。
+用户、角色和组由 |Fess| 自身管理，位于管理控制台左侧菜单的 **用户** 下。
+默认情况下，拥有 ``admin`` 角色的用户为管理员（由 ``authentication.admin.roles`` 设置决定）。
 
-管理员账户由应用服务器管理。
-在 Fess 的管理界面中，将在应用服务器上通过 fess 角色认证的用户判断为管理员。
+在爬取内容之前，搜索页面中没有任何可以搜到的内容。
+要爬取第一个网站并进行搜索，请继续阅读快速构建指南中的 :doc:`爬取配置与搜索 <quick-start>`\ 。
 
 其他
 ======
@@ -172,17 +175,19 @@ Fess 提供 ZIP 归档、RPM/DEB 包、Docker 镜像的分发包。
 更改管理员密码
 ----------------------
 
-可以在管理界面的用户编辑页面更改密码。
+首次登录后如需再次更改密码，请按以下步骤操作：
 
 1. 访问 http://localhost:8080/admin/ 并登录。
-2. 从右上角菜单选择"用户"。
-3. 打开管理员用户（admin）的编辑页面，更改密码。
+2. 在左侧菜单中选择 **用户** → **用户**\ 。
+3. 点击 ``admin`` 用户，然后点击 **编辑**\ 。
+4. 在 **密码** 和 **密码 (确认)** 中输入新密码，然后点击 **更新**\ 。
 
 下一步
 ======
 
 Fess 设置完成后，请参考以下文档进一步使用 Fess：
 
+- :doc:`quick-start` — 爬取第一个网站，然后尝试您自己的数据
 - :doc:`15.10/install/run` — Fess 启动·停止·配置详情
 - :doc:`15.10/admin/index` — 管理员指南（爬虫设置、用户管理等）
 - :doc:`15.10/user/index` — 用户指南（如何搜索）

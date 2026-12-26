@@ -1,6 +1,13 @@
-========================================================
-Servidor de Búsqueda Basado en Elasticsearch con Fess ~ Edición de API
-========================================================
+.. meta::
+   :robots: noindex, follow
+
+===================================================================
+Servidor de Búsqueda Basado en OpenSearch con Fess ~ Edición de API
+===================================================================
+
+.. warning::
+
+   **Este artículo está desactualizado.** Se escribió para Fess 15.3. Su código de ejemplo llama a ``/api/v1/documents``. Desde Fess 15.7, la API de búsqueda es ``/api/v2/search``, y ``/api/v1`` solo lo proporciona el plugin ``fess-webapp-v1-api``. Para las instrucciones actuales, consulte :doc:`guide-11` y la :doc:`referencia de la API de búsqueda <../15.10/api/api-search>`.
 
 Introducción
 ========
@@ -8,7 +15,7 @@ Introducción
 Este artículo presenta cómo utilizar la API proporcionada por Fess para realizar búsquedas y mostrar resultados en el lado del cliente (navegador). Al utilizar la API, es posible integrar Fess como servidor de búsqueda en sistemas web existentes modificando solo el HTML.
 
 Este artículo utiliza Fess 15.3.0 para la explicación.
-Para el método de construcción de Fess, consulte la `edición de introducción <https://fess.codelibs.org/ja/articles/article-1.html>`__.
+Para el método de construcción de Fess, consulte la :doc:`edición de introducción <article-1>`.
 
 Lectores Objetivo
 ========
@@ -28,7 +35,7 @@ JSON API
 Fess puede responder a resultados de búsqueda en JSON además de la expresión de búsqueda HTML normal. Al utilizar la API, es fácil consultar solo los resultados de búsqueda desde sistemas existentes después de construir un servidor Fess.
 Dado que los resultados de búsqueda se pueden manejar en un formato independiente del lenguaje de desarrollo, creo que es fácil integrar Fess en sistemas distintos de Java.
 
-Para conocer qué tipo de respuestas devuelve la API proporcionada por Fess, consulte `Respuesta JSON <https://fess.codelibs.org/ja/15.3/api/api-search.html>`__.
+Para conocer qué tipo de respuestas devuelve la API proporcionada por Fess, consulte `Respuesta JSON <https://fess.codelibs.org/es/15.3/api/api-search.html>`__.
 
 Fess utiliza OpenSearch como motor de búsqueda interno.
 OpenSearch también proporciona una API basada en JSON, pero la API de Fess es diferente.
@@ -307,7 +314,7 @@ El argumento de success recibe el objeto de resultados de búsqueda devuelto por
 
 Primero, en 10 se verifica el contenido del estado de la respuesta.
 Si la solicitud de búsqueda se procesó normalmente, se establece 0.
-Para detalles sobre la respuesta JSON de Fess, consulte el `sitio de Fess <https://fess.codelibs.org/ja/15.3/api/api-search.html>`__.
+Para detalles sobre la respuesta JSON de Fess, consulte el `sitio de Fess <https://fess.codelibs.org/es/15.3/api/api-search.html>`__.
 
 Si la solicitud de búsqueda se procesó normalmente pero no hubo coincidencias en los resultados de búsqueda, dentro de la declaración condicional de 11 se vacía el contenido del área subheader y se muestra un mensaje en el área result indicando que no hubo coincidencias en los resultados de búsqueda.
 
@@ -352,12 +359,12 @@ Hemos construido un sitio de búsqueda de cliente basado en jQuery utilizando la
 Al utilizar la JSON API, no solo es posible construir aplicaciones basadas en navegador, sino también sistemas que utilizan Fess llamándolo desde otras aplicaciones.
 
 Cabe señalar que aunque el código de ejemplo de este artículo muestra el formato de endpoint de API tradicional, en Fess 15.3 se recomienda el uso del endpoint ``/api/v1/documents``.
-Para obtener detalles, consulte las `especificaciones de API <https://fess.codelibs.org/ja/15.3/api/api-search.html>`__.
+Para obtener detalles, consulte las `especificaciones de API <https://fess.codelibs.org/es/15.3/api/api-search.html>`__.
 
 Material de Referencia
 ========
 
--  `Fess <https://fess.codelibs.org/ja/>`__
+-  `Fess <https://fess.codelibs.org/es/>`__
 
 -  `jQuery <http://jquery.com/>`__
 

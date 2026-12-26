@@ -1,28 +1,22 @@
-================
-설치 절차
-================
+==============================================
+Windows의 Docker Desktop에서 Fess 시험해 보기
+==============================================
 
-설치 방법
-================
+이 페이지에 대하여
+==================
 
-Fess에서는 ZIP 아카이브, RPM/DEB 패키지, Docker 이미지 배포물을 제공합니다.
-Docker를 이용하면 Windows나 Mac 등에서도 Fess를 간단히 설정할 수 있습니다.
+이 페이지에서는 **Windows의 Docker Desktop**\ 에서 |Fess|\ 를 시험해 보는 방법을, Docker Desktop 설치부터 첫 로그인까지 설명합니다.
+평가용 구성이며, 프로덕션 환경에서의 사용이나 부하 테스트를 위한 것이 아닙니다.
 
-.. note::
+다른 플랫폼, 다른 패키지, 프로덕션 환경에 대해서는 설치 가이드를 참조하세요:
 
-   이 페이지는 **Windows에서 Docker를 사용한 설치 절차**\ 를 설명합니다. Linux나 macOS 사용자도 비슷한 절차로 설치할 수 있지만, Docker Desktop 설치 방법은 플랫폼에 따라 다릅니다.
-   자세한 내용은 `Docker <https://docs.docker.com/get-docker/>`_ 문서를 참조하세요.
+- :doc:`설치 가이드 <15.10/install/index>` — 모든 설치 방법 개요
+- :doc:`Docker <15.10/install/install-docker>` — Docker 및 Docker Compose 상세
+- :doc:`Linux <15.10/install/install-linux>` — ZIP, RPM, DEB 패키지
+- :doc:`Windows <15.10/install/install-windows>` — Docker를 사용하지 않는 ZIP 패키지
+- :doc:`시스템 요구 사항 <15.10/install/prerequisites>`
 
-운용 환경을 구축하는 경우 반드시 :doc:`15.10/install/index` 를 참조하세요.
-시스템 요구 사항은 :doc:`15.10/install/prerequisites` 를 확인하세요.
-
-.. warning::
-
-   **프로덕션 환경에서의 중요한 주의사항**
-
-   이 페이지는 Fess를 시험해 보기 위한 설치 절차를 설명합니다. 프로덕션 환경이나 부하 검증 등에서는
-   :doc:`15.10/install/install-docker` 또는 :doc:`15.10/install/index` 를 참조하여
-   전용 OpenSearch 서버를 구축하세요.
+|Fess|\ 를 시험해 보려면 Docker에 최소 4 GB의 메모리를 할당하고, 10 GB 이상의 여유 디스크 공간을 확보하세요.
 
 설정 개요
 ----------
@@ -74,8 +68,17 @@ Docker Desktop 시작 후 이용 약관이 표시되므로 "I accept the terms"�
 설정
 ====
 
-OpenSearch가 Docker 컨테이너로 실행될 수 있도록 OS 측에서 "vm.max_map_count" 값을 조정합니다.
-이용하는 환경에 따라 설정 방법이 다르므로 각 설정 방법은 "`Set vm.max_map_count to at least 262144 <https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html#_set_vm_max_map_count_to_at_least_262144>`_ "를 참조하세요.
+OpenSearch를 실행하려면 커널 설정 ``vm.max_map_count``\ 가 262144 이상이어야 합니다.
+Docker Desktop의 WSL 2 백엔드를 사용하는 경우에는 명령 프롬프트를 열고 ``docker-desktop`` 배포판에서 값을 설정합니다:
+
+.. code-block:: bat
+
+    wsl -d docker-desktop
+    sysctl -w vm.max_map_count=262144
+    exit
+
+Windows나 Docker Desktop을 다시 시작한 후 OpenSearch가 시작되지 않으면 이 값을 다시 확인하세요.
+Linux 및 기타 환경에 대해서는 OpenSearch 문서의 `Configure important host settings <https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/#configure-important-host-settings>`__\ 를 참조하세요.
 
 Fess 설정
 ==================
@@ -121,26 +124,26 @@ Fess를 docker compose 명령으로 시작합니다.
 
 
 동작 확인
-========
+=========
 
 .. note::
 
    시작이 완료되면 브라우저에서 다음 URL에 접속하여 동작을 확인하세요:
 
    - **검색 화면:** http://localhost:8080/
-   - **관리 UI:** http://localhost:8080/admin/
+   - **관리 화면:** http://localhost:8080/admin/
 
 기본 관리자 계정의 사용자명/비밀번호는 admin/admin입니다.
 
 .. warning::
 
-   **보안에 관한 중요한 주의**
+   처음 로그인하면 |Fess|\ 가 새 관리자 비밀번호(8자 이상)를 설정하도록 요구합니다.
 
-   기본 비밀번호는 반드시 변경하세요.
-   특히 프로덕션 환경에서는 첫 로그인 후 즉시 비밀번호를 변경할 것을 강력히 권장합니다.
+사용자, 역할, 그룹은 |Fess| 자체에서 관리하며, 관리 화면 왼쪽 메뉴의 **사용자**\ 에서 다룹니다.
+기본적으로 ``admin`` 역할을 가진 사용자가 관리자입니다(``authentication.admin.roles`` 설정).
 
-관리자 계정은 애플리케이션 서버에 의해 관리됩니다.
-Fess의 관리 UI에서는 애플리케이션 서버에서 fess 역할로 인증된 사용자를 관리자로 판단합니다.
+무언가를 크롤하기 전까지는 검색 화면에서 검색되는 것이 없습니다.
+첫 번째 웹사이트를 크롤하고 검색해 보려면, 빠른 구축 가이드의 :doc:`크롤 설정과 검색 <quick-start>`\ 으로 이어서 진행하세요.
 
 기타
 ======
@@ -172,17 +175,19 @@ Fess 정지는 Fess를 시작한 폴더에서 다음 명령을 실행합니다:
 관리자 비밀번호 변경
 ----------------------
 
-관리 UI의 사용자 편집 화면에서 비밀번호를 변경할 수 있습니다.
+첫 로그인 이후에 비밀번호를 다시 변경하려면 다음과 같이 합니다:
 
 1. http://localhost:8080/admin/ 에 접속하여 로그인합니다.
-2. 우측 상단 메뉴에서 "사용자"를 선택합니다.
-3. 관리자 사용자(admin)의 편집 화면을 열어 비밀번호를 변경합니다.
+2. 왼쪽 메뉴에서 **사용자** → **사용자**\ 를 선택합니다.
+3. ``admin`` 사용자를 클릭한 다음 **편집**\ 을 클릭합니다.
+4. **비밀번호**\ 와 **비밀번호(확인)**\ 에 새 비밀번호를 입력하고 **갱신**\ 을 클릭합니다.
 
 다음 단계
 =========
 
 Fess 설정이 완료되었으면 다음 문서를 참조하여 Fess를 활용하세요:
 
+- :doc:`quick-start` — 첫 번째 사이트를 크롤한 다음, 직접 보유한 데이터로 시험해 보기
 - :doc:`15.10/install/run` — Fess 시작·정지·설정 상세
 - :doc:`15.10/admin/index` — 관리자 가이드 (크롤 설정, 사용자 관리 등)
 - :doc:`15.10/user/index` — 사용자 가이드 (검색 사용법)

@@ -120,6 +120,16 @@ Por su parte, a los usuarios que han iniciado sesión no se les asigna el rol ``
 Por eso, aunque ``{role}guest`` siga presente, los usuarios con sesión iniciada obtienen resultados conformes a las ACL.
 Como se indica en "Comprobar el funcionamiento", compruébelo siempre también sin haber iniciado sesión.
 
+Como alternativa, puede activar "Requiere inicio de sesión" en [Sistema] > [General].
+En ese caso, los usuarios que no han iniciado sesión no pueden buscar en absoluto, por lo que ``{role}guest`` deja de mostrar documentos a los visitantes anónimos.
+Los usuarios que tienen el rol ``guest``, como el usuario integrado ``admin``, siguen viendo todos los documentos que tienen ``Rguest``.
+
+.. note::
+
+   Con Docker, la configuración guardada en [Sistema] > [General], incluido "Requiere inicio de sesión", se pierde al volver a crear el contenedor de Fess.
+   Haga una copia de seguridad y restáurela como se describe en :doc:`guide-15`.
+   Para mantener activado **Requiere inicio de sesión**, añada ``FESS_SYSTEM_LOGIN_REQUIRED=true`` en ``environment`` de ``fess01``.
+
 Hacer coincidir los nombres del lado del inicio de sesión
 ---------------------------------------------------------
 
@@ -271,6 +281,8 @@ Artículos recomendados
 - Pasos para buscar a la vez en varios servidores de archivos y sitios web internos: :doc:`guide-04`
 - Diseño del filtrado de resultados con roles y grupos: :doc:`guide-05`
 - Probar Fess en local con Docker: :doc:`guide-02`
+- Qué más puede rastrear Fess: :doc:`connectors`
+- Ejecutar Fess sin acceso a Internet: :doc:`self-hosted-offline-search`
 
 Referencias
 ===========
