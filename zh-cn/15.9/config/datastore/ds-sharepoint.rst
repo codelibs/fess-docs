@@ -299,7 +299,6 @@ Edition）通过其 REST/OData API（2013 版本还包括 XML/Atom API）获取�
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 可用字段
 ~~~~~~~~
@@ -364,10 +363,6 @@ Edition）通过其 REST/OData API（2013 版本还包括 XML/Atom API）获取�
      - 由 ``mimetype`` 派生
      - 由 ``mimetype`` 派生
      - 由 ``mimetype`` 派生
-   * - ``role``
-     - 权限列表，仅在非空时设置
-     - 权限列表，仅在非空时设置
-     - 权限列表，仅在非空时设置
    * - ``list_name``
      - 有
      - **无**
@@ -500,6 +495,9 @@ OAuth（ACS）
 权限
 ====
 
+获取到的权限由插件直接设置到文档上。脚本中无法引用 ``role``\ ，因此请不要在脚本中指定
+``role=role``\ （否则脚本求值会失败，文档不会被索引）。
+
 设置 ``role.skip=true`` （默认 ``false``）会完全跳过逐项权限的获取：不会调用
 ``GetListItemRole``，也不会为该项目设置 ``role`` 键，文档最终只会带有数据设置本身的
 静态权限设置，以及（如果配置了的话）``default_permissions`` —— 完全不会带有任何
@@ -522,6 +520,12 @@ OAuth（ACS）
 项目完全没有返回任何角色（``role.skip=true`` 和「SharePoint 未返回任何内容」这两种情况
 都属于此类）也同样会应用。最终的角色列表是数据设置的静态权限设置、SharePoint 派生的角色
 （除非被跳过）以及 ``default_permissions`` 三者的并集，并经过去重。
+
+.. warning::
+
+   请从数据存储配置的“权限”字段中删除 ``{role}guest``\ 。管理界面会预先填入该值，
+   而它是授予匿名（未登录）搜索用户的角色。如果保留，它会与从SharePoint获取的权限一起添加到每个文档的角色中，
+   使SharePoint的内容无需登录即可搜索。如果未获得SharePoint权限的文档需要可见对象，请设置 ``default_permissions``\ 。
 
 子站点和托管路径
 ================
@@ -718,7 +722,6 @@ worker 完成了一个文档处理，而之前的文档仍在移交中，它就�
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 限制事项
 ========
