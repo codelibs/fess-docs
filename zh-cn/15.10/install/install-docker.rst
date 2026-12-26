@@ -473,8 +473,8 @@ Ollama 会直接使用 ``rag.llm.name`` 的默认值 (``ollama``)，因此无需
      - 用途
    * - ``compose-dashboards3.yaml``
      - 添加 OpenSearch Dashboards（端口 5601，用于数据可视化）
-   * - ``compose-minio.yaml``
-     - 添加 MinIO（对象存储），并将其用作 |Fess| 存储功能的保存位置
+   * - ``compose-shelfgate.yaml``
+     - 添加 `shelfgate <https://github.com/codelibs/shelfgate>`__ （对象存储），并将其用作 |Fess| 存储功能的保存位置。启动前请将环境变量 ``SHELFGATE_SECRET_KEY`` 设置为至少 8 个字符的密钥。 ``v15.10.0`` 标签中不包含该文件，请将 `main 分支中的文件 <https://github.com/codelibs/docker-fess/blob/main/compose/compose-shelfgate.yaml>`__ 放到与 ``compose.yaml`` 相同的目录
    * - ``vanilla/``
      - 与不含 CodeLibs 插件的原生 OpenSearch 组合使用的构成（ ``SEARCH_ENGINE_TYPE=vanilla`` ，需要 |Fess| 15.9 及更高版本的镜像，更早的镜像请使用 ``cloud`` ）。词典管理等部分功能不可用（请参阅 :doc:`../config/search-engine-type` ）
    * - ``snapshot/``

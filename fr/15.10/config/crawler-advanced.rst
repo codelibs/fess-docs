@@ -1131,7 +1131,7 @@ Crawler S3
    **Système > Plugin** de l'écran d'administration ou avec
    ``bin/fess-setup install plugin fess-storage-s3``.
 
-Configuration pour crawler S3 et le stockage compatible S3 (comme MinIO).
+Configuration pour crawler S3 et le stockage compatible S3 (comme shelfgate).
 Ajoutez ce qui suit aux « Paramètres de configuration » dans les paramètres de crawl de fichiers.
 
 .. list-table::

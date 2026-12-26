@@ -5,7 +5,7 @@
 概要
 ====
 
-ストレージページでは、Amazon S3、Google Cloud Storage、S3互換ストレージ（MinIO等）のファイル管理ができます。
+ストレージページでは、Amazon S3、Google Cloud Storage、S3互換ストレージ（shelfgate等）のファイル管理ができます。
 
 管理方法
 ======
@@ -50,12 +50,16 @@ GCSの設定
    同梱されていないため、管理画面の「システム > プラグイン」ページ、または
    ``bin/fess-setup install plugin fess-storage-gcs`` で導入してください。
 
-MinIO（S3互換）の設定
-~~~~~~~~~~~~~~~~~~
+S3互換ストレージの設定
+~~~~~~~~~~~~~~~~~~~~~~
 
-- エンドポイント: MinIOサーバのエンドポイントURL
-- アクセスキー: MinIOアクセスキー
-- シークレットキー: MinIOシークレットキー
+- エンドポイント: ストレージサーバのエンドポイントURL（例: ``http://shelfgate01:9000`` ）
+- アクセスキー: ストレージサーバのアクセスキー
+- シークレットキー: ストレージサーバのシークレットキー
+
+`shelfgate <https://github.com/codelibs/shelfgate>`__ は、オブジェクトを通常のファイルとして保存する S3 互換ストレージサーバです。
+Docker では、 ``compose-shelfgate.yaml`` を使うと、これらの項目が設定された状態で |Fess| と
+一緒に起動できます。詳細は :doc:`../install/install-docker` を参照してください。
 
 
 表示方法

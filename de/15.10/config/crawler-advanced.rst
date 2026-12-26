@@ -1129,7 +1129,7 @@ S3-Crawler
    Seite **System > Plugin** in der Administrationsoberfläche oder mit
    ``bin/fess-setup install plugin fess-storage-s3``.
 
-Konfiguration für das Crawlen von S3 und S3-kompatiblem Speicher (wie MinIO).
+Konfiguration für das Crawlen von S3 und S3-kompatiblem Speicher (wie shelfgate).
 Fügen Sie Folgendes zu „Konfigurationsparameter" in den Datei-Crawl-Einstellungen hinzu.
 
 .. list-table::

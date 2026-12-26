@@ -472,8 +472,8 @@ Docker 환경에서 설정을 반영시키려면 다음 방법이 있습니다.
      - 용도
    * - ``compose-dashboards3.yaml``
      - OpenSearch Dashboards를 추가(포트 5601, 데이터 시각화용)
-   * - ``compose-minio.yaml``
-     - MinIO(오브젝트 스토리지)를 추가하여 |Fess|\ 의 스토리지 기능의 저장 위치로 이용
+   * - ``compose-shelfgate.yaml``
+     - `shelfgate <https://github.com/codelibs/shelfgate>`__ (오브젝트 스토리지)를 추가하여 |Fess|\ 의 스토리지 기능의 저장 위치로 이용. 시작하기 전에 환경 변수 ``SHELFGATE_SECRET_KEY`` 에 8자 이상의 비밀 키를 설정합니다
    * - ``vanilla/``
      - CodeLibs 플러그인을 포함하지 않는 순정 OpenSearch와 조합하는 구성(``SEARCH_ENGINE_TYPE=vanilla``. |Fess| 15.9 이상의 이미지에서 지정할 수 있으며, 그보다 이전 이미지에서는 ``cloud`` 를 지정합니다). 사전 관리 등 일부 기능은 이용할 수 없습니다( :doc:`../config/search-engine-type` 참조)
    * - ``snapshot/``

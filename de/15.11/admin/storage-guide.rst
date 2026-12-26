@@ -5,7 +5,7 @@ Speicher
 Übersicht
 =========
 
-Auf der Speicherseite können Sie Dateien auf Amazon S3, Google Cloud Storage oder S3-kompatiblem Speicher (wie MinIO) verwalten.
+Auf der Speicherseite können Sie Dateien auf Amazon S3, Google Cloud Storage oder S3-kompatiblem Speicher (wie shelfgate) verwalten.
 
 Verwaltung
 ==========
@@ -51,12 +51,17 @@ GCS-Einstellungen
    nicht Teil der Distribution ist. Installieren Sie es über die Seite **System > Plugin** in
    der Verwaltungsoberfläche oder mit ``bin/fess-setup install plugin fess-storage-gcs``.
 
-Einstellungen für MinIO (S3-kompatibel)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Einstellungen für S3-kompatiblen Speicher
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- Endpunkt: MinIO-Server-Endpunkt-URL
-- Zugriffsschlüssel: MinIO-Zugriffsschlüssel
-- Geheimer Schlüssel: MinIO-Geheimschlüssel
+- Endpunkt: Endpunkt-URL des Speicherservers (z. B. ``http://shelfgate01:9000``)
+- Zugriffsschlüssel: Zugriffsschlüssel des Speicherservers
+- Geheimer Schlüssel: Geheimer Schlüssel des Speicherservers
+
+`shelfgate <https://github.com/codelibs/shelfgate>`__ ist ein S3-kompatibler
+Speicherserver, der Objekte als gewöhnliche Dateien ablegt. Mit Docker startet
+``compose-shelfgate.yaml`` ihn zusammen mit |Fess|; diese Einstellungen sind dann bereits
+gesetzt. Siehe :doc:`../install/install-docker`.
 
 
 Anzeige

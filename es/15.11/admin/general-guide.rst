@@ -674,7 +674,7 @@ Especifique la URL del punto final del servidor de almacenamiento.
 
 - S3: Utiliza el punto final predeterminado de AWS si está vacío
 - GCS: Utiliza el punto final predeterminado de Google Cloud si está vacío
-- MinIO, etc.: La URL del punto final del servidor MinIO
+- Almacenamiento compatible con S3 (como shelfgate): La URL del punto final del servidor de almacenamiento
 
 Clave de acceso
 :::::::::::::::

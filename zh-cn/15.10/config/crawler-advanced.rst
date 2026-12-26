@@ -1126,7 +1126,7 @@ S3 爬虫
    Amazon S3 与 S3 兼容存储的支持由 ``fess-storage-s3`` 插件提供，该插件不随发行包分发。请从
    管理界面的「系统 > 插件」页面安装，或执行 ``bin/fess-setup install plugin fess-storage-s3`` 。
 
-用于爬取 Amazon S3 和 S3 兼容存储（MinIO 等）的配置。
+用于爬取 Amazon S3 和 S3 兼容存储（shelfgate 等）的配置。
 
 .. list-table::
    :header-rows: 1

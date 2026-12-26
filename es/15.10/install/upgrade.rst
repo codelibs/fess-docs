@@ -1241,7 +1241,7 @@ el fallo como un error con el nombre del plugin que hay que instalar, donde ante
 mostraba una lista de archivos vacía.
 
 Si no utiliza Google Cloud Storage, no hay nada que hacer. Amazon S3 y el almacenamiento
-compatible con S3, como MinIO, han pasado a un plugin de la misma manera; consulte la sección
+compatible con S3 han pasado a un plugin de la misma manera; consulte la sección
 siguiente.
 
 Amazon S3 pasa a un plugin
@@ -1264,7 +1264,7 @@ funciona hasta que se instala el plugin, aunque nunca haya indicado ``s3`` expl�
 valores ``storage.*`` se conservan, porque están en ``WEB-INF/conf/system.properties``, y un
 ``crawler.file.protocols`` existente tampoco se sustituye en la actualización.
 
-Si no utiliza Amazon S3 ni almacenamiento compatible con S3 como MinIO, no hay nada que hacer.
+Si no utiliza Amazon S3 ni almacenamiento compatible con S3, no hay nada que hacer.
 
 La autenticación SSO pasa a plugins
 -----------------------------------

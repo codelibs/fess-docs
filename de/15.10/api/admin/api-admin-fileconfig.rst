@@ -394,7 +394,7 @@ Für ``paths`` können folgende Protokolle verwendet werden (die unterstützten 
      - ``smb1://server/share/path``
    * - FTP
      - ``ftp://server/path``
-   * - Amazon S3 / S3-kompatibler Objektspeicher (z. B. MinIO)
+   * - Amazon S3 / S3-kompatibler Objektspeicher (z. B. shelfgate)
      - ``s3://bucket/path``
    * - Google Cloud Storage
      - ``gcs://bucket/path``

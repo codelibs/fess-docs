@@ -682,7 +682,7 @@ Geben Sie die Endpunkt-URL des Speicherservers an.
 
 - S3: Verwendet den AWS-Standard-Endpunkt, wenn leer
 - GCS: Verwendet den Google Cloud-Standard-Endpunkt, wenn leer
-- MinIO usw.: Die Endpunkt-URL des MinIO-Servers
+- S3-kompatibler Speicher (wie shelfgate): Die Endpunkt-URL des Speicherservers
 
 Zugriffsschlüssel
 :::::::::::::::::

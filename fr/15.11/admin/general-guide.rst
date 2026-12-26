@@ -674,7 +674,7 @@ Spécifie l'URL du point de terminaison du serveur de stockage.
 
 - S3 : Utilise le point de terminaison AWS par défaut si vide
 - GCS : Utilise le point de terminaison Google Cloud par défaut si vide
-- MinIO, etc. : L'URL du point de terminaison du serveur MinIO
+- Stockage compatible S3 (comme shelfgate) : L'URL du point de terminaison du serveur de stockage
 
 Clé d'accès
 :::::::::::

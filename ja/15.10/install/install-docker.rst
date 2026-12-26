@@ -473,8 +473,8 @@ Docker 環境で設定を反映させるには、以下の方法があります�
      - 用途
    * - ``compose-dashboards3.yaml``
      - OpenSearch Dashboards を追加（ポート 5601、データ可視化用）
-   * - ``compose-minio.yaml``
-     - MinIO（オブジェクトストレージ）を追加し、|Fess| のストレージ機能の保存先として利用
+   * - ``compose-shelfgate.yaml``
+     - `shelfgate <https://github.com/codelibs/shelfgate>`__ （オブジェクトストレージ）を追加し、|Fess| のストレージ機能の保存先として利用。起動前に環境変数 ``SHELFGATE_SECRET_KEY`` に 8 文字以上のシークレットキーを設定します。 ``v15.10.0`` タグには含まれないため、 `main ブランチのファイル <https://github.com/codelibs/docker-fess/blob/main/compose/compose-shelfgate.yaml>`__ を ``compose.yaml`` と同じディレクトリに置いてください
    * - ``vanilla/``
      - CodeLibs のプラグインを含まない素の OpenSearch と組み合わせる構成（ ``SEARCH_ENGINE_TYPE=vanilla`` 。|Fess| 15.9 以降のイメージで指定でき、それより前のイメージでは ``cloud`` を指定します）。辞書管理などの一部機能は利用できません（ :doc:`../config/search-engine-type` を参照）
    * - ``snapshot/``

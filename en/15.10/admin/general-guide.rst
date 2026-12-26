@@ -652,7 +652,7 @@ Specifies the endpoint URL of the storage server.
 
 - S3: Uses AWS default endpoint if left blank
 - GCS: Uses Google Cloud default endpoint if left blank
-- MinIO, etc.: The endpoint URL of the MinIO server
+- S3-compatible storage (such as shelfgate): The endpoint URL of the storage server
 
 Access Key
 ::::::::::

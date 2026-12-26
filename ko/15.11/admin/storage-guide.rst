@@ -5,7 +5,7 @@
 개요
 ====
 
-스토리지 페이지에서는 Amazon S3, Google Cloud Storage, S3 호환 스토리지(MinIO 등)의 파일을 관리할 수 있습니다.
+스토리지 페이지에서는 Amazon S3, Google Cloud Storage, S3 호환 스토리지(shelfgate 등)의 파일을 관리할 수 있습니다.
 
 관리 방법
 =========
@@ -50,12 +50,17 @@ GCS 설정
    포함되어 있지 않으므로 관리 화면의 "시스템 > 플러그인" 페이지 또는
    ``bin/fess-setup install plugin fess-storage-gcs`` 로 설치하십시오.
 
-MinIO(S3 호환) 설정
-~~~~~~~~~~~~~~~~~~~
+S3 호환 스토리지 설정
+~~~~~~~~~~~~~~~~~~~~~
 
-- 엔드포인트: MinIO 서버의 엔드포인트 URL
-- 액세스 키: MinIO 액세스 키
-- 비밀 키: MinIO 비밀 키
+- 엔드포인트: 스토리지 서버의 엔드포인트 URL(예: ``http://shelfgate01:9000`` )
+- 액세스 키: 스토리지 서버의 액세스 키
+- 비밀 키: 스토리지 서버의 비밀 키
+
+`shelfgate <https://github.com/codelibs/shelfgate>`__ 는 오브젝트를 일반 파일로 저장하는
+S3 호환 스토리지 서버입니다. Docker에서는 ``compose-shelfgate.yaml`` 을 사용하면 이 항목들이
+설정된 상태로 |Fess|\ 와 함께 시작할 수 있습니다. 자세한 내용은
+:doc:`../install/install-docker` 를 참조하십시오.
 
 표시 방법
 ---------

@@ -1131,7 +1131,7 @@ Rastreador S3
    **Sistema > Plugin** de la pantalla de administración o con
    ``bin/fess-setup install plugin fess-storage-s3``.
 
-Configuración para rastrear Amazon S3 y almacenamiento compatible con S3 (MinIO, etc.).
+Configuración para rastrear Amazon S3 y almacenamiento compatible con S3 (shelfgate, etc.).
 Escriba lo siguiente en "Parámetros de configuración" de la configuración de rastreo de archivos.
 
 .. list-table::
