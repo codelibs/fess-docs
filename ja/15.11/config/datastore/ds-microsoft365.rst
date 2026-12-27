@@ -317,7 +317,7 @@ OneNote
 利用可能なフィールド:
 
 - ``notebook.name`` - ノートブック名
-- ``notebook.contents`` - セクションとページの統合コンテンツ
+- ``notebook.contents`` - セクションとページの統合コンテンツ（セクション グループ内のものを含む）
 - ``notebook.size`` - コンテンツサイズ（文字数）
 - ``notebook.created`` - 作成日時
 - ``notebook.last_modified`` - 最終更新日時

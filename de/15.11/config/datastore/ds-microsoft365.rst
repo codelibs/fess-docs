@@ -316,7 +316,7 @@ OneNote
 Verfügbare Felder:
 
 - ``notebook.name`` - Notizbuchname
-- ``notebook.contents`` - Integrierter Inhalt von Abschnitten und Seiten
+- ``notebook.contents`` - Integrierter Inhalt von Abschnitten und Seiten, einschließlich derer in Abschnittsgruppen
 - ``notebook.size`` - Inhaltsgröße (Zeichenanzahl)
 - ``notebook.created`` - Erstellungsdatum
 - ``notebook.last_modified`` - Letztes Änderungsdatum

@@ -317,7 +317,7 @@ OneNote
 Champs disponibles :
 
 - ``notebook.name`` - Nom du carnet
-- ``notebook.contents`` - Contenu intégré des sections et pages
+- ``notebook.contents`` - Contenu intégré des sections et pages, y compris celles des groupes de sections
 - ``notebook.size`` - Taille du contenu (nombre de caractères)
 - ``notebook.created`` - Date de création
 - ``notebook.last_modified`` - Date de dernière modification

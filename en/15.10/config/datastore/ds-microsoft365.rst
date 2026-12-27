@@ -307,7 +307,7 @@ OneNote
 Available fields:
 
 - ``notebook.name`` - Notebook name
-- ``notebook.contents`` - Integrated content of sections and pages
+- ``notebook.contents`` - Integrated content of sections and pages. Pages inside section groups are not indexed
 - ``notebook.size`` - Content size (character count)
 - ``notebook.created`` - Creation date and time
 - ``notebook.last_modified`` - Last modified date and time
