@@ -200,6 +200,9 @@ Lista de Parámetros
    * - ``incremental``
      - No
      - Si se rastrea mediante el feed de cambios de Drive en lugar de listarlo todo. Predeterminado: ``false``. Se lee directamente del campo de parámetros de la configuración del almacén de datos, antes de que comience el rastreo. Consulte `Rastreo Incremental`_.
+   * - ``full_walk_interval_hours``
+     - No
+     - En el rastreo incremental, se vuelve a listar todo cuando han pasado estas horas desde que empezó el último recorrido completo (plugin 15.10.1 o posterior). ``0`` lo desactiva. Predeterminado: ``23``
 
 Parámetros Avanzados
 ~~~~~~~~~~~~~~~~~~~~
@@ -260,7 +263,7 @@ Parámetros Avanzados
 .. note::
 
    Cuando el rastreo incremental está habilitado, el conector reescribe
-   ``start_page_tokens`` y ``crawl_signature`` en el campo de parámetros de la
+   ``start_page_tokens``, ``crawl_signature`` y ``last_full_walk`` en el campo de parámetros de la
    configuración del almacén de datos. Son valores gestionados por el conector y aparecen
    junto a los parámetros que usted define; no los modifique. Editarlos o eliminarlos hace
    que la siguiente ejecución rastree por completo cada ámbito.
@@ -328,16 +331,15 @@ queda anclado para la siguiente ejecución.
    una ejecución incremental solo toca los documentos que han cambiado, por lo que esa
    eliminación borraría el resto del índice.
 
-   Una ejecución incremental no elimina los documentos que han desaparecido de Drive.
-   Los que tienen fecha de expiración (ajuste «Eliminar documentos anteriores» de
-   General, tres días) se eliminan cuando vence. Para eliminar los que no la tienen
-   (ajuste en ``-1``), ejecute la misma configuración una vez con ``incremental=false``.
-   Una configuración aparte no sirve para esto, porque solo se eliminan documentos de
-   la configuración que se está rastreando.
+   Una ejecución incremental no elimina los documentos de los archivos que desaparecieron de Drive sin que el feed de cambios lo notificara. Desde el plugin 15.10.1, los documentos de una configuración incremental no tienen fecha de expiración, por lo que el ajuste «Eliminar documentos anteriores» de General tampoco los elimina.
 
-   En |Fess| 15.10.0 también expiran los documentos de los archivos sin cambios: una ejecución incremental solo escribe los archivos modificados, por lo que los demás se eliminan cuando vence su expiración (unos tres días). Para evitarlo, añada a los parámetros de esta configuración de almacén de datos un ``time_to_live`` grande (en minutos; ``5256000`` son diez años), ejecútela una vez con ``incremental=false``, que vuelve a indexar todos los archivos con la nueva expiración, y ponga de nuevo ``incremental`` en ``true``.
+   Para eliminarlos, ejecute la misma configuración de almacén de datos una vez con ``incremental=false`` (quite la línea ``delete_old_docs=false`` si la hay). Cuando la ejecución se completa, elimina los documentos sin fecha de expiración que no ha escrito. Después vuelva a poner ``incremental=true`` y borre la línea ``last_full_walk``: la ejecución con ``incremental=false`` asigna a los documentos una fecha de expiración, por lo que la siguiente ejecución tiene que volver a indexarlo todo. Si la ejecución falla o se detiene, no se elimina nada. Si no puede listar los archivos de una unidad o de un usuario, también se eliminan los documentos a los que no llegó, así que revise el registro (el siguiente recorrido completo vuelve a indexarlos). Una configuración aparte no sirve para esto, porque solo se eliminan documentos de la configuración que se está rastreando.
 
-   Los documentos que desaparecieron de Drive sin que el feed de cambios lo notificara permanecen entonces el mismo tiempo. Para eliminarlos, ejecute la configuración una vez con ``incremental=false`` y ``keep_expires_docs=false``. En 15.10.0, una ejecución así elimina también los documentos que no leyó si falla, así que repítala hasta que tenga éxito.
+   Con el plugin 15.10.0, los documentos de los archivos sin cambios se eliminan cuando vence su expiración (unos tres días). Esto está corregido en 15.10.1, así que actualice el plugin. El primer rastreo incremental tras la actualización vuelve a indexar todos los archivos, por lo que puede quitar el ``time_to_live`` que añadió como solución provisional. Los documentos de los archivos que desaparecieron de Drive mientras usaba esa solución conservan la expiración larga; para eliminarlos, añada ``keep_expires_docs=false`` a la ejecución con ``incremental=false`` descrita arriba. Además, si «Eliminar documentos anteriores» está en ``-1`` y rastreaba con ``incremental=true`` y ``crawl_target=users`` (o ``both`` con archivos en unidades compartidas de otra organización), los documentos de unidades compartidas escritos por 15.10.0 permanecen: ejecute una vez los pasos anteriores después de actualizar.
+
+El feed de cambios de un usuario no incluye elementos de unidades compartidas, igual que su listado completo. Los cambios de las unidades compartidas de su dominio se leen del feed de cambios de cada unidad (``shared_drives`` y ``both``). ``legacy`` lee los elementos de unidades compartidas de su propio feed de cambios.
+
+Un cambio en los permisos de una unidad compartida o de una carpeta no se notifica para los archivos que los heredan. Por ello, se vuelve a listar todo cuando el último recorrido completo empezó hace al menos ``full_walk_interval_hours`` horas (``23`` de forma predeterminada), de modo que con una programación diaria se lista todo en cada ejecución. Un cambio de permisos así tarda como máximo ese tiempo en reflejarse en los resultados de búsqueda.
 
 Los tokens solo se guardan cuando el rastreo ha finalizado y los hilos de trabajo han
 terminado. Un rastreo detenido deja los tokens intactos y la siguiente ejecución vuelve a
@@ -687,10 +689,7 @@ Limitaciones
   ``crawl_target=users`` o ``both``, revocar el acceso de un usuario a un documento lo
   elimina del índice aunque otro usuario todavía pueda leerlo. Vuelve con el siguiente
   cambio de ese archivo, o en el siguiente rastreo completo.
-- Cuando un ámbito recae en un rastreo completo durante una ejecución incremental, la
-  de Drive mientras un ámbito no estaba anclado permanecen en el índice hasta que
-  vence su expiración. Para eliminar los documentos sin expiración, ejecute una vez
-  esta configuración con ``incremental=false``.
+- El feed de cambios no notifica un archivo eliminado de Drive mientras su ámbito no tenía guardada una posición inicial (incluido el tiempo en que se ejecutaba un recorrido completo), por lo que su documento permanece en el índice. Para eliminarlo, ejecute una vez con ``incremental=false`` como se describe en `Rastreo Incremental`_.
 - La propagación de un borrado presupone que la URL indexada contiene el ID del archivo de
   Drive, lo cual se cumple para ``webViewLink`` y para la URL de reserva. Un script de
   rastreo que reescriba ``url`` a un valor sin el ID del archivo impide que se propaguen los

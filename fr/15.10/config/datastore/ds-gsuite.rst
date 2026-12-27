@@ -200,6 +200,9 @@ Liste des paramètres
    * - ``incremental``
      - Non
      - Indique s'il faut crawler via le flux de modifications de Drive au lieu de tout lister. Par défaut : ``false``. La valeur est lue directement dans le champ de paramètres de la configuration du data store, avant le démarrage du crawl. Voir `Crawl incrémentiel`_.
+   * - ``full_walk_interval_hours``
+     - Non
+     - Lors d'un crawl incrémentiel, tout est de nouveau listé lorsque ce nombre d'heures s'est écoulé depuis le début du dernier parcours complet (plugin 15.10.1 ou ultérieur). ``0`` le désactive. Par défaut : ``23``
 
 Paramètres avancés
 ~~~~~~~~~~~~~~~~~~
@@ -260,7 +263,7 @@ Paramètres avancés
 .. note::
 
    Lorsque le crawl incrémentiel est activé, le connecteur réécrit ``start_page_tokens`` et
-   ``crawl_signature`` dans le champ de paramètres de la configuration du data store. Ces
+   ``crawl_signature`` ainsi que ``last_full_walk`` dans le champ de paramètres de la configuration du data store. Ces
    valeurs sont gérées par le connecteur et apparaissent à côté des paramètres que vous
    définissez ; ne les modifiez pas. Les modifier ou les supprimer amène l'exécution
    suivante à crawler intégralement chaque portée.
@@ -328,16 +331,15 @@ de modifications est ancré pour l'exécution suivante.
    exécution incrémentielle ne touche que les documents modifiés, si bien que cette
    suppression effacerait le reste de l'index.
 
-   Une exécution incrémentale ne supprime pas les documents disparus de Drive. Ceux
-   qui ont une date d'expiration (paramètre « Supprimer les anciens documents » de
-   Général, trois jours) sont supprimés une fois celle-ci passée. Pour supprimer ceux
-   qui n'en ont pas (paramètre à ``-1``), exécutez la même configuration une fois avec
-   ``incremental=false``. Une configuration distincte ne convient pas, car seuls les
-   documents de la configuration en cours de crawl sont supprimés.
+   Une exécution incrémentielle ne supprime pas les documents des fichiers disparus de Drive sans que le flux de modifications le signale. Depuis le plugin 15.10.1, les documents d'une configuration incrémentielle n'ont pas de date d'expiration : le paramètre « Supprimer les anciens documents » de Général ne les supprime donc pas non plus.
 
-   Avec |Fess| 15.10.0, les documents des fichiers inchangés expirent aussi : une exécution incrémentale n'écrit que les fichiers modifiés, les autres sont donc supprimés une fois leur expiration passée (environ trois jours). Pour l'éviter, ajoutez aux paramètres de cette configuration data store un ``time_to_live`` élevé (en minutes ; ``5256000`` correspond à dix ans), exécutez-la une fois avec ``incremental=false``, ce qui réindexe tous les fichiers avec la nouvelle expiration, puis remettez ``incremental`` à ``true``.
+   Pour les supprimer, exécutez une fois la même configuration data store avec ``incremental=false`` (retirez la ligne ``delete_old_docs=false`` s'il y en a une). Lorsque l'exécution se termine, elle supprime les documents sans date d'expiration qu'elle n'a pas écrits. Remettez ensuite ``incremental=true`` et supprimez la ligne ``last_full_walk`` : l'exécution avec ``incremental=false`` donne une date d'expiration aux documents, l'exécution suivante doit donc tout réindexer. Si l'exécution échoue ou est arrêtée, rien n'est supprimé. Si elle ne peut pas lister les fichiers d'un Drive ou d'un utilisateur, les documents qu'elle n'a pas atteints sont aussi supprimés : vérifiez le journal (le prochain parcours complet les réindexe). Une configuration distincte ne convient pas, car seuls les documents de la configuration en cours de crawl sont supprimés.
 
-   Les documents disparus de Drive sans que le flux de changements le signale restent alors aussi longtemps. Pour les supprimer, exécutez une fois la configuration avec ``incremental=false`` et ``keep_expires_docs=false``. En 15.10.0, une telle exécution supprime aussi les documents non lus si elle échoue : relancez-la jusqu'à ce qu'elle réussisse.
+   Avec le plugin 15.10.0, les documents des fichiers inchangés sont supprimés une fois leur expiration passée (environ trois jours). Ce problème est corrigé dans la version 15.10.1 : mettez à jour le plugin. Le premier crawl incrémentiel après la mise à jour réindexe tous les fichiers ; le ``time_to_live`` ajouté comme solution de contournement peut donc être retiré. Les documents des fichiers disparus de Drive pendant que vous utilisiez ce contournement conservent la longue expiration ; pour les supprimer, ajoutez ``keep_expires_docs=false`` à l'exécution avec ``incremental=false`` ci-dessus. De plus, si « Supprimer les anciens documents » vaut ``-1`` et que vous crawliez avec ``incremental=true`` et ``crawl_target=users`` (ou ``both`` avec des fichiers dans des Drive partagés d'une autre organisation), les documents de Drive partagés écrits par la version 15.10.0 restent : exécutez une fois les étapes ci-dessus après la mise à jour.
+
+Le flux de modifications d'un utilisateur n'inclut pas les éléments des Drive partagés, tout comme son listage complet. Les modifications des Drive partagés de votre domaine sont lues dans le flux de modifications de chaque Drive (``shared_drives`` et ``both``). ``legacy`` lit les éléments des Drive partagés dans son propre flux de modifications.
+
+Une modification des autorisations d'un Drive partagé ou d'un dossier n'est pas signalée pour les fichiers qui en héritent. Tout est donc de nouveau listé lorsque le dernier parcours complet a commencé il y a au moins ``full_walk_interval_hours`` heures (``23`` par défaut) ; avec une planification quotidienne, tout est listé à chaque exécution. Un tel changement d'autorisations met au plus ce délai à se refléter dans les résultats de recherche.
 
 Les jetons ne sont enregistrés que si le crawl s'est terminé et que les threads de
 traitement se sont achevés. Un crawl interrompu laisse les jetons intacts, et l'exécution
@@ -849,7 +851,7 @@ Cas de nombreux fichiers
 **Solution** :
 
 1. Activez ``incremental=true`` afin que seules les modifications depuis l'exécution
-   précédente soient crawlées
+   précédente soient crawlées (par défaut, tout est tout de même de nouveau listé toutes les 23 heures ; voir ``full_walk_interval_hours``)
 2. Répartissez les Drive partagés et les utilisateurs dans des configurations de data store
    distinctes plutôt que d'utiliser ``crawl_target=both``
 3. Restreignez la portée avec ``query``, ``user_query`` ou ``supported_mimetypes``
@@ -932,10 +934,7 @@ Limitations
   Avec ``crawl_target=users`` ou ``both``, révoquer l'accès d'un utilisateur retire le
   document de l'index alors même qu'un autre utilisateur peut encore le lire. Il revient à
   la modification suivante de ce fichier, ou au prochain crawl complet.
-- Lorsqu'une portée retombe sur un crawl complet pendant une exécution incrémentielle, la
-  pendant qu'une portée n'était pas ancrée restent donc dans l'index jusqu'à leur
-  expiration. Pour supprimer les documents sans expiration, exécutez une fois cette
-  configuration avec ``incremental=false``.
+- Un fichier supprimé de Drive alors qu'aucune position de départ n'était enregistrée pour sa portée (y compris pendant un parcours complet) n'est pas signalé par le flux de modifications : son document reste dans l'index. Pour le supprimer, exécutez une fois avec ``incremental=false`` comme décrit dans `Crawl incrémentiel`_.
 - La propagation d'une suppression suppose que l'URL indexée contient l'ID du fichier Drive,
   ce qui est le cas de ``webViewLink`` et de l'URL de repli. Un script de crawl qui réécrit
   ``url`` en une valeur ne contenant pas l'ID du fichier empêche la propagation des

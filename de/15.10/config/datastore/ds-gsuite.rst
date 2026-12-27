@@ -200,6 +200,9 @@ Parameterliste
    * - ``incremental``
      - Nein
      - Ob über den Änderungs-Feed von Drive gecrawlt wird, statt alles aufzulisten. Standard: ``false``. Der Wert wird vor dem Start des Crawls direkt aus dem Parameterfeld der Datenspeicher-Konfiguration gelesen. Siehe `Inkrementelles Crawling`_.
+   * - ``full_walk_interval_hours``
+     - Nein
+     - Beim inkrementellen Crawling wird alles erneut aufgelistet, sobald seit Beginn des letzten vollständigen Durchlaufs so viele Stunden vergangen sind (ab Plugin 15.10.1). ``0`` schaltet dies ab. Standard: ``23``
 
 Erweiterte Parameter
 ~~~~~~~~~~~~~~~~~~~~
@@ -260,7 +263,7 @@ Erweiterte Parameter
 .. note::
 
    Bei aktiviertem inkrementellem Crawling schreibt der Konnektor ``start_page_tokens`` und
-   ``crawl_signature`` in das Parameterfeld der Datenspeicher-Konfiguration zurück. Diese
+   ``crawl_signature`` sowie ``last_full_walk`` in das Parameterfeld der Datenspeicher-Konfiguration zurück. Diese
    Werte werden vom Konnektor verwaltet und erscheinen neben den von Ihnen gesetzten
    Parametern; lassen Sie sie unverändert. Werden sie bearbeitet oder gelöscht, crawlt der
    nächste Lauf jeden Bereich vollständig.
@@ -328,16 +331,15 @@ sein Änderungs-Feed wird für den nächsten Lauf verankert.
    vollständigen Crawl voraus. Ein inkrementeller Lauf berührt nur die geänderten
    Dokumente, sodass dieser Vorgang den Rest des Index löschen würde.
 
-   Ein inkrementeller Lauf löscht keine Dokumente, die aus Drive verschwunden sind.
-   Dokumente mit Ablaufdatum (Einstellung „Alte Dokumente löschen“ unter „Allgemein“,
-   drei Tage) werden entfernt, sobald es verstrichen ist. Um Dokumente ohne
-   Ablaufdatum zu entfernen (Einstellung ``-1``), führen Sie dieselbe Konfiguration
-   einmal mit ``incremental=false`` aus. Eine separate Konfiguration eignet sich dafür
-   nicht, weil nur Dokumente der gerade gecrawlten Konfiguration gelöscht werden.
+   Ein inkrementeller Lauf löscht keine Dokumente von Dateien, die aus Drive verschwunden sind, ohne dass der Änderungs-Feed dies gemeldet hat. Seit Plugin 15.10.1 haben die Dokumente einer inkrementellen Konfiguration kein Ablaufdatum, sodass auch die Einstellung „Alte Dokumente löschen“ unter „Allgemein“ sie nicht entfernt.
 
-   In |Fess| 15.10.0 laufen auch die Dokumente unveränderter Dateien ab: Ein inkrementeller Lauf schreibt nur die geänderten Dateien, die übrigen werden daher entfernt, sobald ihr Ablaufdatum verstrichen ist (nach etwa drei Tagen). Um das zu vermeiden, fügen Sie den Parametern dieser Datenspeicher-Konfiguration ein großes ``time_to_live`` hinzu (in Minuten; ``5256000`` sind zehn Jahre), führen Sie sie einmal mit ``incremental=false`` aus, wodurch alle Dateien mit dem neuen Ablaufdatum neu indexiert werden, und setzen Sie ``incremental`` anschließend wieder auf ``true``.
+   Um sie zu entfernen, führen Sie dieselbe Datenspeicher-Konfiguration einmal mit ``incremental=false`` aus (entfernen Sie eine eventuell vorhandene Zeile ``delete_old_docs=false``). Wird der Lauf abgeschlossen, löscht er die Dokumente ohne Ablaufdatum, die er nicht geschrieben hat. Setzen Sie danach wieder ``incremental=true`` und löschen Sie die Zeile ``last_full_walk``: Der Lauf mit ``incremental=false`` versieht die Dokumente mit einem Ablaufdatum, daher muss der nächste Lauf alles neu indexieren. Schlägt der Lauf fehl oder wird er abgebrochen, wird nichts gelöscht. Kann er die Dateien einer Ablage oder eines Benutzers nicht auflisten, werden auch die nicht erreichten Dokumente gelöscht; prüfen Sie daher das Protokoll (der nächste vollständige Durchlauf indexiert sie wieder). Eine separate Konfiguration eignet sich dafür nicht, weil nur Dokumente der gerade gecrawlten Konfiguration gelöscht werden.
 
-   Dokumente, die aus Drive verschwunden sind, ohne dass der Änderungs-Feed dies gemeldet hat, bleiben dann ebenso lange. Um sie zu entfernen, führen Sie die Konfiguration einmal mit ``incremental=false`` und ``keep_expires_docs=false`` aus. In 15.10.0 löscht ein solcher Lauf auch dann die nicht gelesenen Dokumente, wenn er fehlschlägt; führen Sie ihn daher aus, bis er erfolgreich ist.
+   Mit Plugin 15.10.0 werden die Dokumente unveränderter Dateien entfernt, sobald ihr Ablaufdatum verstrichen ist (nach etwa drei Tagen). Dies ist in 15.10.1 behoben; aktualisieren Sie daher das Plugin. Der erste inkrementelle Crawl nach der Aktualisierung indexiert alle Dateien neu, sodass ein als Behelfslösung hinzugefügtes ``time_to_live`` entfernt werden kann. Dokumente von Dateien, die während der Behelfslösung aus Drive verschwunden sind, behalten das lange Ablaufdatum; um sie zu entfernen, ergänzen Sie beim obigen Lauf mit ``incremental=false`` zusätzlich ``keep_expires_docs=false``. Steht außerdem „Alte Dokumente löschen“ auf ``-1`` und haben Sie mit ``incremental=true`` und ``crawl_target=users`` (oder ``both`` mit Dateien in freigegebenen Ablagen einer anderen Organisation) gecrawlt, bleiben die von 15.10.0 geschriebenen Dokumente aus freigegebenen Ablagen erhalten: Führen Sie nach der Aktualisierung die obigen Schritte einmal aus.
+
+Der Änderungs-Feed eines Benutzers enthält, wie dessen vollständige Auflistung, keine Elemente aus freigegebenen Ablagen. Änderungen in den freigegebenen Ablagen Ihrer Domain werden aus dem Änderungs-Feed jeder Ablage gelesen (``shared_drives`` und ``both``). ``legacy`` liest Elemente aus freigegebenen Ablagen aus seinem eigenen Änderungs-Feed.
+
+Eine Änderung der Berechtigungen einer freigegebenen Ablage oder eines Ordners wird nicht für die Dateien gemeldet, die sie erben. Deshalb wird alles erneut aufgelistet, wenn der letzte vollständige Durchlauf vor mindestens ``full_walk_interval_hours`` Stunden (Standard ``23``) begonnen hat; bei einem täglichen Zeitplan also bei jedem Lauf. Bis eine solche Berechtigungsänderung in den Suchergebnissen wirkt, kann es so lange dauern.
 
 Die Tokens werden nur gespeichert, wenn der Crawl abgeschlossen wurde und die
 Worker-Threads beendet sind. Ein abgebrochener Crawl lässt die Tokens unverändert, und der
@@ -853,7 +855,7 @@ Bei großen Dateimengen
 **Lösung**:
 
 1. Aktivieren Sie ``incremental=true``, damit nur die Änderungen seit dem letzten Lauf
-   gecrawlt werden
+   gecrawlt werden (standardmäßig wird dennoch alle 23 Stunden alles erneut aufgelistet; siehe ``full_walk_interval_hours``)
 2. Teilen Sie freigegebene Ablagen und Benutzer auf getrennte Datenspeicher-Konfigurationen
    auf, statt ``crawl_target=both`` zu verwenden
 3. Grenzen Sie den Umfang mit ``query``, ``user_query`` oder ``supported_mimetypes`` ein
@@ -937,11 +939,7 @@ Einschränkungen
   Benutzers dazu, dass das Dokument aus dem Index entfernt wird, obwohl ein anderer
   Benutzer es weiterhin lesen kann. Es kehrt bei der nächsten Änderung dieser Datei oder
   beim nächsten vollständigen Crawl zurück.
-- Fällt ein Bereich während eines inkrementellen Laufs auf einen vollständigen Crawl
-  zurück, bleibt das Entfernen veralteter Dokumente weiterhin unterdrückt. Dokumente, die
-  aus Drive gelöscht wurden, während ein Bereich nicht verankert war, bleiben daher im
-  Index, bis ihr Ablaufdatum verstrichen ist. Um Dokumente ohne Ablaufdatum zu
-  entfernen, führen Sie diese Konfiguration einmal mit ``incremental=false`` aus.
+- Eine Datei, die aus Drive gelöscht wurde, während für ihren Bereich keine Startposition gespeichert war (auch während eines laufenden vollständigen Durchlaufs), wird vom Änderungs-Feed nicht gemeldet, sodass ihr Dokument im Index bleibt. Um es zu entfernen, führen Sie einmal einen Lauf mit ``incremental=false`` aus, wie unter `Inkrementelles Crawling`_ beschrieben.
 - Das Weitergeben einer Löschung setzt voraus, dass die indizierte URL die Drive-Datei-ID
   enthält, was für ``webViewLink`` und für die Ersatz-URL gilt. Bei einem Crawl-Skript, das
   ``url`` auf einen Wert ohne die Datei-ID umschreibt, werden Löschungen nicht weitergegeben.

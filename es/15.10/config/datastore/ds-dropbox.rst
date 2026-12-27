@@ -28,7 +28,7 @@ Instalación del Plugin
 
 Instale desde la consola de administración en "Sistema" -> "Plugins":
 
-1. Descargue ``fess-ds-dropbox-X.X.X.jar`` de Maven Central
+1. Descargue ``fess-ds-dropbox-X.X.X.jar`` del `repositorio de CodeLibs <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-dropbox/>`__ (a partir de la versión 15.8.0 ya no está en Maven Central)
 2. Cargue e instale desde la pantalla de administración de plugins
 3. Reinicie |Fess|
 
@@ -75,10 +75,13 @@ Lista de Parámetros
      - Descripción
    * - ``access_token``
      - Sí
-     - Token de acceso de Dropbox (generado en App Console)
+     - Token de acceso de Dropbox (generado en App Console). Expira al cabo de unas horas; una vez expirado, configure un token nuevo antes de rastrear
    * - ``basic_plan``
      - No
      - ``true`` para cuenta individual, ``false`` para cuenta de equipo (predeterminado: ``false``)
+   * - ``use_team_folder_members``
+     - No
+     - Plugin 15.10.1 o posterior. Los archivos de una carpeta de equipo reciben solo los roles de los miembros de esa carpeta, directamente o a través de un grupo. Con ``false`` reciben los roles de todos los miembros del equipo (predeterminado: ``true``). Véase "Miembros de las carpetas de equipo"
    * - ``proxy_host``
      - No
      - Nombre de host del proxy HTTP a través del cual se conecta a Dropbox. Si no se define, se accede a Dropbox directamente. Los ajustes de proxy de la JVM (como ``-Dhttps.proxyHost``) no se usan porque el SDK de Dropbox los ignora, así que defina este parámetro en entornos que solo salen al exterior a través de un proxy. Se aplica a los almacenes de datos Dropbox y Dropbox Paper. No hay un parámetro para la autenticación del proxy
@@ -263,6 +266,7 @@ En la pestaña "Permissions", seleccione los permisos requeridos:
 **Permisos adicionales requeridos para cuentas de equipo** (``basic_plan=false``):
 
 - ``members.read`` - Lectura de la lista de miembros del equipo
+- ``groups.read`` - Lectura de los miembros de los grupos (carpetas de equipo que tienen un grupo entre sus miembros)
 - Permisos de acceso a datos de equipo y espacios de equipo (necesarios para rastrear archivos por miembro y carpetas de equipo)
 
 .. note::
@@ -277,6 +281,8 @@ En la pestaña "Settings":
 1. Desplácese hasta la sección "Generated access token"
 2. Haga clic en el botón "Generate"
 3. Copie el token generado (este token se muestra solo una vez)
+
+Un token generado en App Console es de corta duración y expira al cabo de unas horas. El plugin 15.10.x solo lee ``access_token``, por lo que, una vez expirado el token, genere y configure uno nuevo antes del siguiente rastreo. Los tokens emitidos anteriormente como de larga duración siguen funcionando.
 
 .. warning::
    Guarde el token de acceso de forma segura. Con este token,
@@ -333,6 +339,7 @@ Script:
     filename=file.name
     content_length=file.size
     last_modified=file.client_modified
+    role=file.roles
 
 Rastrear Documentos de Dropbox Paper
 --------------------------------------
@@ -353,6 +360,7 @@ Script:
     url=paper.url
     mimetype=paper.mimetype
     filetype=paper.filetype
+    role=paper.roles
 
 Rastrear con Permisos
 ----------------------
@@ -418,6 +426,7 @@ Script:
     mimetype=file.mimetype
     filename=file.name
     last_modified=file.client_modified
+    role=file.roles
 
 Solución de Problemas
 ======================
@@ -430,7 +439,7 @@ Errores de Autenticación
 **Verifique**:
 
 1. Verifique que el token de acceso se haya copiado correctamente
-2. Verifique que el token no haya expirado (use token de larga duración)
+2. Verifique que el token no haya expirado (un token generado en App Console expira al cabo de unas horas; configure uno nuevo)
 3. Verifique que los permisos requeridos estén otorgados en Dropbox App Console
 4. Verifique que la aplicación no esté desactivada
 
@@ -519,10 +528,23 @@ Script:
 
 En una cuenta de equipo (``basic_plan=false``), ``file.roles`` y ``paper.roles`` contienen el rol
 correspondiente a la dirección de correo del miembro del equipo del que se obtuvo el archivo
-(para los archivos de carpetas de equipo, todos los miembros del equipo) y los valores de
+(para los archivos de carpetas de equipo, de forma predeterminada, los miembros de la carpeta) y los valores de
 ``default_permissions``. Con ``basic_plan=true`` contienen solo los valores de
 ``default_permissions`` y, si no se define ninguno, los documentos no aparecen en los resultados
-de nadie. La configuración de uso compartido de Dropbox no se refleja.
+de nadie. Aparte de los miembros de las carpetas de equipo, la configuración de uso compartido de Dropbox no se refleja.
+
+Miembros de las carpetas de equipo
+----------------------------------
+
+De forma predeterminada, los archivos de una carpeta de equipo reciben solo los roles de quienes son miembros de esa carpeta, directamente o a través de un grupo. Con ``use_team_folder_members=false``, reciben los roles de todos los miembros del equipo (solo ``DropboxDataStore`` con una cuenta de equipo).
+
+- Requiere el plugin 15.10.1 o posterior. Con 15.10.0, todos los miembros del equipo pueden encontrar los archivos de las carpetas de equipo.
+- Para listar los miembros de una carpeta y de un grupo se requieren los permisos ``sharing.read`` y ``groups.read``. Sin ellos, el rastreo falla. Un token no recibe un permiso añadido a la aplicación después de su emisión, así que obtenga uno nuevo.
+- Los scripts necesitan ``role=file.roles``. Sin ello, ni los roles de los miembros ni ``default_permissions`` llegan a los documentos.
+- Una carpeta de equipo cuyos miembros no se pueden listar no se indexa y el rastreo falla. Los documentos de rastreos anteriores permanecen hasta que expiran. Sin embargo, si no tienen fecha de expiración («Eliminar documentos anteriores» de General está en ``-1``) o con ``keep_expires_docs=false``, |Fess| 15.10 los elimina aunque el rastreo falle.
+- Si ningún miembro del equipo es miembro de la propia carpeta de equipo (por ejemplo, cuando los miembros se añaden solo a carpetas situadas dentro de ella), sus archivos no reciben ningún rol de miembro y solo se pueden encontrar mediante ``default_permissions``. Se registra una advertencia.
+- Los miembros se toman de la propia carpeta de equipo. Los miembros de una carpeta interior no se usan, por lo que un miembro añadido solo a ella no obtiene ningún rol en los documentos de la carpeta de equipo. Una carpeta interior con miembros propios recibe los miembros de la carpeta de equipo.
+- Tras actualizar desde 15.10.0, los documentos cuyos roles cambiaron no sustituyen a los antiguos, por lo que los documentos que todos los miembros del equipo pueden encontrar permanecen hasta que expiran (unos tres días con la configuración predeterminada). Elimínelos si no deben encontrarse hasta entonces.
 
 Información de Referencia
 ==========================

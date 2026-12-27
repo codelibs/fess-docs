@@ -28,7 +28,7 @@ Installation du plugin
 
 Installez depuis l'interface d'administration sous « Système » → « Plugins » :
 
-1. Téléchargez ``fess-ds-dropbox-X.X.X.jar`` depuis Maven Central
+1. Téléchargez ``fess-ds-dropbox-X.X.X.jar`` depuis le `dépôt CodeLibs <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-dropbox/>`__ (à partir de la 15.8.0, il n'est plus sur Maven Central)
 2. Uploadez et installez depuis l'interface de gestion des plugins
 3. Redémarrez |Fess|
 
@@ -75,10 +75,13 @@ Liste des paramètres
      - Description
    * - ``access_token``
      - Oui
-     - Token d'accès Dropbox (généré dans App Console)
+     - Token d'accès Dropbox (généré dans App Console). Il expire au bout de quelques heures ; une fois expiré, définissez un nouveau jeton avant une exploration
    * - ``basic_plan``
      - Non
      - ``true`` pour les comptes individuels, ``false`` pour les comptes d'équipe (défaut : ``false``)
+   * - ``use_team_folder_members``
+     - Non
+     - Plugin 15.10.1 ou ultérieur. Les fichiers d'un dossier d'équipe reçoivent uniquement les rôles des membres de ce dossier, directement ou via un groupe. Avec ``false``, ils reçoivent les rôles de tous les membres de l'équipe (défaut : ``true``). Voir « Membres des dossiers d'équipe »
    * - ``proxy_host``
      - Non
      - Nom d'hôte du proxy HTTP par lequel passer pour se connecter à Dropbox. S'il n'est pas défini, Dropbox est accédé directement. Les paramètres de proxy de la JVM (comme ``-Dhttps.proxyHost``) ne sont pas utilisés car le SDK Dropbox les ignore ; définissez donc ce paramètre dans un environnement qui n'accède à l'extérieur que par un proxy. Il s'applique aux magasins de données Dropbox et Dropbox Paper. Il n'existe pas de paramètre pour l'authentification auprès du proxy
@@ -261,6 +264,7 @@ Dans l'onglet « Permissions », sélectionnez les permissions nécessaires :
 **Permissions supplémentaires requises pour les comptes d'équipe** (``basic_plan=false``) :
 
 - ``members.read`` - Lecture de la liste des membres de l'équipe
+- ``groups.read`` - Lecture des membres des groupes (dossiers d'équipe dont un groupe fait partie des membres)
 - Permissions d'accès aux données d'équipe / espaces d'équipe (nécessaires pour explorer les fichiers par membre et les dossiers d'équipe)
 
 .. note::
@@ -275,6 +279,8 @@ Dans l'onglet « Settings » :
 1. Faites défiler jusqu'à la section « Generated access token »
 2. Cliquez sur le bouton « Generate »
 3. Copiez le token généré (ce token ne s'affiche qu'une seule fois)
+
+Un jeton généré dans l'App Console est de courte durée et expire au bout de quelques heures. Le plugin 15.10.x lit uniquement ``access_token`` : une fois le jeton expiré, générez-en un nouveau et définissez-le avant l'exploration suivante. Les jetons émis auparavant comme jetons de longue durée continuent de fonctionner.
 
 .. warning::
    Conservez le token d'accès en sécurité. Ce token permet d'accéder à votre compte Dropbox.
@@ -330,6 +336,7 @@ Script :
     filename=file.name
     content_length=file.size
     last_modified=file.client_modified
+    role=file.roles
 
 Explorer les documents Dropbox Paper
 --------------------------------------
@@ -350,6 +357,7 @@ Script :
     url=paper.url
     mimetype=paper.mimetype
     filetype=paper.filetype
+    role=paper.roles
 
 Exploration avec permissions
 ------------------------------
@@ -415,6 +423,7 @@ Script :
     mimetype=file.mimetype
     filename=file.name
     last_modified=file.client_modified
+    role=file.roles
 
 Dépannage
 ==========
@@ -427,7 +436,7 @@ Erreur d'authentification
 **Points à vérifier** :
 
 1. Vérifiez que le token d'accès est correctement copié
-2. Vérifiez que le token n'a pas expiré (utilisez un token longue durée)
+2. Vérifiez que le token n'a pas expiré (un token généré dans l'App Console expire au bout de quelques heures ; définissez-en un nouveau)
 3. Vérifiez que les permissions nécessaires sont accordées dans Dropbox App Console
 4. Vérifiez que l'application n'est pas désactivée
 
@@ -515,10 +524,24 @@ Script :
 
 Pour un compte d'équipe (``basic_plan=false``), ``file.roles`` et ``paper.roles`` contiennent le
 rôle correspondant à l'adresse e-mail du membre de l'équipe auprès duquel le fichier a été
-récupéré (pour les fichiers des dossiers d'équipe, tous les membres de l'équipe) ainsi que
+récupéré (pour les fichiers des dossiers d'équipe, par défaut, les membres du dossier) ainsi que
 les valeurs de ``default_permissions``. Avec ``basic_plan=true``, ils ne contiennent que les
 valeurs de ``default_permissions`` et, si aucune n'est définie, les documents n'apparaissent dans
-les résultats de personne. Les paramètres de partage Dropbox ne sont pas reflétés.
+les résultats de personne. Hormis les membres des dossiers d'équipe, les paramètres de partage
+Dropbox ne sont pas reflétés.
+
+Membres des dossiers d'équipe
+-----------------------------
+
+Par défaut, les fichiers d'un dossier d'équipe reçoivent uniquement les rôles des membres de ce dossier, directement ou via un groupe. Avec ``use_team_folder_members=false``, ils reçoivent les rôles de tous les membres de l'équipe (``DropboxDataStore`` avec un compte d'équipe uniquement).
+
+- Le plugin 15.10.1 ou ultérieur est nécessaire. Avec la version 15.10.0, tous les membres de l'équipe peuvent trouver les fichiers des dossiers d'équipe.
+- Les permissions ``sharing.read`` et ``groups.read`` sont nécessaires pour lister les membres d'un dossier et d'un groupe. Sans elles, l'exploration échoue. Un jeton ne reçoit pas une permission ajoutée à l'application après son émission : obtenez-en un nouveau.
+- Les scripts doivent contenir ``role=file.roles``. Sans cette ligne, ni les rôles des membres ni ``default_permissions`` n'atteignent les documents.
+- Un dossier d'équipe dont les membres ne peuvent pas être listés n'est pas indexé et l'exploration échoue. Les documents des explorations précédentes restent jusqu'à leur expiration. Toutefois, s'ils n'ont pas de date d'expiration (« Supprimer les anciens documents » de Général vaut ``-1``) ou avec ``keep_expires_docs=false``, |Fess| 15.10 les supprime même si l'exploration échoue.
+- Si aucun membre de l'équipe n'est membre du dossier d'équipe lui-même (par exemple lorsque les membres ne sont ajoutés qu'à des dossiers qu'il contient), ses fichiers ne reçoivent aucun rôle de membre et ne peuvent être trouvés que via ``default_permissions``. Un avertissement est journalisé.
+- Les membres sont ceux du dossier d'équipe lui-même. Les membres d'un dossier intérieur ne sont pas utilisés : un membre ajouté uniquement à un tel dossier n'obtient aucun rôle sur les documents du dossier d'équipe. Un dossier intérieur qui a ses propres membres reçoit les membres du dossier d'équipe.
+- Après la mise à jour depuis la version 15.10.0, les documents dont les rôles ont changé ne remplacent pas les anciens : les documents que tous les membres de l'équipe peuvent trouver restent jusqu'à leur expiration (environ trois jours avec les paramètres par défaut). Supprimez-les s'ils ne doivent pas être trouvés d'ici là.
 
 Informations de référence
 ==========================

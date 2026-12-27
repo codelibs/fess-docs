@@ -28,7 +28,7 @@ Plugin-Installation
 
 Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugins":
 
-1. Laden Sie ``fess-ds-dropbox-X.X.X.jar`` von Maven Central herunter
+1. Laden Sie ``fess-ds-dropbox-X.X.X.jar`` aus dem `CodeLibs-Repository <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-dropbox/>`__ herunter (ab Version 15.8.0 nicht mehr auf Maven Central verfügbar)
 2. Laden Sie es über die Plugin-Verwaltungsoberfläche hoch und installieren Sie es
 3. Starten Sie |Fess| neu
 
@@ -75,10 +75,13 @@ Parameterliste
      - Beschreibung
    * - ``access_token``
      - Ja
-     - Zugriffstoken von Dropbox (in der App Console generiert)
+     - Zugriffstoken von Dropbox (in der App Console generiert). Es läuft nach wenigen Stunden ab; setzen Sie nach Ablauf vor einem Crawl ein neues Token
    * - ``basic_plan``
      - Nein
      - Bei Einzelkonto auf ``true``, bei Teamkonto auf ``false`` setzen (Standard: ``false``)
+   * - ``use_team_folder_members``
+     - Nein
+     - Ab Plugin 15.10.1. Die Dateien eines Teamordners erhalten nur die Rollen der Mitglieder dieses Ordners, direkt oder über eine Gruppe. Mit ``false`` erhalten sie die Rollen aller Teammitglieder (Standard: ``true``). Siehe „Mitglieder von Teamordnern“
    * - ``proxy_host``
      - Nein
      - Hostname des HTTP-Proxys, über den die Verbindung zu Dropbox hergestellt wird. Ist er nicht gesetzt, wird direkt auf Dropbox zugegriffen. Die Proxy-Einstellungen der JVM (etwa ``-Dhttps.proxyHost``) werden nicht verwendet, da das Dropbox-SDK sie ignoriert; setzen Sie diesen Parameter daher in Umgebungen, die nur über einen Proxy nach außen gelangen. Er gilt für die Datenspeicher Dropbox und Dropbox Paper. Für die Proxy-Authentifizierung gibt es keinen Parameter
@@ -261,6 +264,7 @@ Wählen Sie im Tab "Permissions" die erforderlichen Berechtigungen aus:
 **Zusätzlich erforderliche Berechtigungen für Teamkonten** (``basic_plan=false``):
 
 - ``members.read`` - Lesen der Teammitgliederliste
+- ``groups.read`` - Lesen der Gruppenmitglieder (Teamordner, zu deren Mitgliedern eine Gruppe gehört)
 - Zugriffsberechtigungen für Teamdaten/Teamspaces (erforderlich für das Crawling von Dateien einzelner Mitglieder und Teamordnern)
 
 .. note::
@@ -275,6 +279,8 @@ Im Tab "Settings":
 1. Scrollen Sie zum Abschnitt "Generated access token"
 2. Klicken Sie auf die Schaltfläche "Generate"
 3. Kopieren Sie das generierte Token (dieses Token wird nur einmal angezeigt)
+
+Ein in der App Console generiertes Token ist kurzlebig und läuft nach wenigen Stunden ab. Plugin 15.10.x liest nur ``access_token``; generieren und setzen Sie daher nach Ablauf des Tokens vor dem nächsten Crawl ein neues. Früher als langlebig ausgestellte Tokens funktionieren weiterhin.
 
 .. warning::
    Bewahren Sie das Zugriffstoken sicher auf. Mit diesem Token kann auf das Dropbox-Konto zugegriffen werden.
@@ -330,6 +336,7 @@ Skript:
     filename=file.name
     content_length=file.size
     last_modified=file.client_modified
+    role=file.roles
 
 Dropbox Paper-Dokumente crawlen
 --------------------------------
@@ -350,6 +357,7 @@ Skript:
     url=paper.url
     mimetype=paper.mimetype
     filetype=paper.filetype
+    role=paper.roles
 
 Crawlen mit Berechtigungen
 --------------------------
@@ -415,6 +423,7 @@ Skript:
     mimetype=file.mimetype
     filename=file.name
     last_modified=file.client_modified
+    role=file.roles
 
 Fehlerbehebung
 ==============
@@ -427,7 +436,7 @@ Authentifizierungsfehler
 **Zu überprüfen**:
 
 1. Überprüfen Sie, ob das Zugriffstoken korrekt kopiert wurde
-2. Überprüfen Sie, ob das Token nicht abgelaufen ist (verwenden Sie ein langfristiges Token)
+2. Überprüfen Sie, ob das Token nicht abgelaufen ist (ein in der App Console generiertes Token läuft nach wenigen Stunden ab; setzen Sie ein neues)
 3. Überprüfen Sie, ob die erforderlichen Berechtigungen in der Dropbox App Console erteilt wurden
 4. Überprüfen Sie, ob die App nicht deaktiviert wurde
 
@@ -515,10 +524,23 @@ Skript:
 
 Bei einem Team-Konto (``basic_plan=false``) enthalten ``file.roles`` und ``paper.roles`` die Rolle
 zur E-Mail-Adresse des Teammitglieds, bei dem die Datei abgerufen wurde (bei Dateien in
-Teamordnern alle Teammitglieder), sowie die Werte von ``default_permissions``. Mit
+Teamordnern standardmäßig die Ordnermitglieder), sowie die Werte von ``default_permissions``. Mit
 ``basic_plan=true`` enthalten sie nur die Werte von ``default_permissions``; ist keiner gesetzt,
-erscheinen die Dokumente in den Suchergebnissen von niemandem. Die Dropbox-Freigabeeinstellungen
-werden nicht übernommen.
+erscheinen die Dokumente in den Suchergebnissen von niemandem. Abgesehen von den Mitgliedern der
+Teamordner werden die Dropbox-Freigabeeinstellungen nicht übernommen.
+
+Mitglieder von Teamordnern
+--------------------------
+
+Standardmäßig erhalten die Dateien eines Teamordners nur die Rollen derjenigen, die direkt oder über eine Gruppe Mitglied dieses Ordners sind. Mit ``use_team_folder_members=false`` erhalten sie die Rollen aller Teammitglieder (nur ``DropboxDataStore`` mit Teamkonto).
+
+- Dies erfordert Plugin 15.10.1 oder höher. Mit 15.10.0 kann jedes Teammitglied die Dateien der Teamordner finden.
+- Zum Auflisten der Mitglieder eines Ordners und einer Gruppe sind die Berechtigungen ``sharing.read`` und ``groups.read`` erforderlich. Ohne sie schlägt der Crawl fehl. Ein Token erhält keine Berechtigung, die der App erst nach seiner Ausstellung hinzugefügt wurde; beziehen Sie daher ein neues.
+- Die Skripte benötigen ``role=file.roles``. Ohne diese Zeile gelangen weder die Mitgliederrollen noch ``default_permissions`` in die Dokumente.
+- Ein Teamordner, dessen Mitglieder nicht aufgelistet werden können, wird nicht indexiert, und der Crawl schlägt fehl. Die Dokumente früherer Crawls bleiben bis zu ihrem Ablauf erhalten. Haben sie jedoch kein Ablaufdatum („Alte Dokumente löschen“ unter „Allgemein“ ist ``-1``) oder ist ``keep_expires_docs=false`` gesetzt, löscht |Fess| 15.10 sie, obwohl der Crawl fehlschlägt.
+- Ist kein Teammitglied Mitglied des Teamordners selbst (zum Beispiel, wenn Mitglieder nur zu Unterordnern hinzugefügt wurden), erhalten seine Dateien keine Mitgliederrolle und sind nur über ``default_permissions`` auffindbar. Es wird eine Warnung protokolliert.
+- Die Mitglieder werden vom Teamordner selbst übernommen. Die Mitglieder eines Unterordners werden nicht verwendet, sodass ein nur dort hinzugefügtes Mitglied keine Rolle für die Dokumente des Teamordners erhält. Ein Unterordner mit eigenen Mitgliedern erhält die Mitglieder des Teamordners.
+- Nach der Aktualisierung von 15.10.0 ersetzen Dokumente mit geänderten Rollen die alten nicht, sodass die für alle Teammitglieder auffindbaren Dokumente bis zu ihrem Ablauf bleiben (mit den Standardeinstellungen etwa drei Tage). Löschen Sie sie, wenn sie bis dahin nicht gefunden werden dürfen.
 
 Weiterführende Informationen
 ============================
