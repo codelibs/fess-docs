@@ -117,21 +117,45 @@ OpenSearch의 스냅샷 기능을 사용하여 인덱스를 백업합니다.
 
 OpenSearch를 중지한 후 데이터 디렉터리를 백업합니다.
 
-::
+RPM/DEB 버전::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch/data
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch
+    $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
+
+세 번째 명령은 아카이브를 확인합니다. ``var/lib/opensearch/nodes/`` 로 시작하는 경로가 출력되지 않으면 아카이브를 다시 만드십시오.
+
+패키지 버전의 OpenSearch는 데이터를 ``/var/lib/opensearch`` 바로 아래에 저장하므로, 이 가이드가 이전에 안내한 명령(``/var/lib/opensearch/data``)으로 만든 아카이브에는 인덱스 데이터가 들어 있지 않습니다. ``path.data`` 가 다른 경우에는 해당 경로로 바꾸십시오. ``configsync.config_path`` 가 ``/var/lib/opensearch`` 밖에 있는 경우에는 해당 디렉터리도 명령에 추가하십시오.
 
 Docker 버전 백업
 ---------------------
 
-Docker 볼륨을 백업합니다::
+OpenSearch의 데이터는 Docker 볼륨에 저장됩니다. ``compose-opensearch3.yaml`` 에는
+인덱스 데이터용 ``search01_data`` 와 사전 파일용 ``search01_dictionary`` 의
+2개 볼륨이 정의되어 있습니다.
+
+.. note::
+
+   실제 볼륨 이름에는 Compose 프로젝트 이름(기본값은 Compose 파일을 배치한
+   디렉터리 이름)이 접두사로 부여됩니다. 정확한 이름은 다음 명령으로 확인하십시오::
+
+       $ docker volume ls
+
+컨테이너를 중지한 후 볼륨을 백업합니다. ``docker run`` 의 ``-v`` 에는
+접두사를 포함한 실제 볼륨 이름을 지정합니다::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml stop
-    $ docker run --rm -v fess-es-data:/data -v $(pwd):/backup ubuntu tar czf /backup/fess-es-data-backup.tar.gz /data
-    $ docker run --rm -v fess-data:/data -v $(pwd):/backup ubuntu tar czf /backup/fess-data-backup.tar.gz /data
+    $ PROJECT=$(basename "$(pwd)")
+    $ docker run --rm -v ${PROJECT}_search01_data:/data -v $(pwd):/backup ubuntu tar czf /backup/search01-data-backup.tar.gz /data
+    $ docker run --rm -v ${PROJECT}_search01_dictionary:/data -v $(pwd):/backup ubuntu tar czf /backup/search01-dictionary-backup.tar.gz /data
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml start
+
+.. warning::
+
+   ``-v`` 에 접두사 없이 ``search01_data`` 를 지정하면 Docker는 기존 볼륨을 참조하지 않고
+   같은 이름의 빈 볼륨을 새로 생성합니다. 명령은 오류 없이 실행되고 내용이 빈 아카이브가
+   생성되므로, 마치 백업이 정상적으로 취득된 것처럼 보일 수 있습니다.
 
 단계 2: 현재 버전 중지
 ================================
@@ -304,15 +328,41 @@ RPM/DEB 버전의 경우::
 단계 3: 데이터 복원
 ----------------------
 
-스냅샷에서 복원::
+스냅샷에서 복원합니다. OpenSearch 는 실행 중이어야 하고 |Fess| 는 중지되어 있어야 합니다.
 
-    $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true"
+1. OpenSearch 를 시작합니다::
 
-또는 백업에서 디렉터리 복원::
+       $ sudo systemctl start opensearch.service
+
+   ZIP 버전에서는 OpenSearch 디렉터리의 ``bin/opensearch -d`` (Windows에서는 ``bin\opensearch.bat`` )로 시작합니다.
+
+2. 스냅샷은 존재하는 인덱스 위에 복원할 수 없으므로, 업그레이드 후에(예를 들어 재인덱싱으로)
+   생성된 것과 OpenSearch 플러그인이 생성하는 ``configsync`` 인덱스를 포함하여 |Fess| 의 인덱스를
+   모두 먼저 삭제합니다. 스냅샷에 포함된 인덱스만 삭제하면 재인덱싱으로 만들어진 인덱스가 남아
+   ``fess.search`` 가 두 개의 인덱스를 가리키게 되어 이전 버전의 |Fess| 가 시작되지 않습니다::
+
+       $ curl "http://localhost:9200/_cat/indices/fess*,configsync?h=index"
+       $ curl -X DELETE "http://localhost:9200/<index name>"
+
+   두 번째 명령은 첫 번째 명령이 표시한 인덱스마다 실행합니다.
+
+3. 복원할 인덱스를 지정하여 스냅샷을 복원합니다::
+
+       $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" \
+           -H 'Content-Type: application/json' \
+           -d '{"indices":"fess*,.fess*,configsync,.configsync*","include_global_state":false}'
+
+   단계 1의 방법으로 만든 스냅샷에는 ``.plugins-ml-config`` 나 ``.opensearch-sap-log-types-config`` 등 OpenSearch 플러그인의 시스템 인덱스를 포함하여 클러스터의 모든 인덱스가 들어 있습니다. 이러한 인덱스는 실행 중인 클러스터에서 열려 있으므로, ``indices`` 설정 없이 복원하면 ``cannot restore index [<index>] because an open index with same name already exists`` 로 거부됩니다. ``indices`` 를 지정하면 |Fess|\ 의 인덱스와 ``configsync`` 인덱스만 복원됩니다.
+
+또는 백업에서 디렉터리를 복원합니다(단계 1에서 생성한 아카이브의 이름을 지정합니다). 먼저 아카이브를 확인하고, 다음 명령에서 ``var/lib/opensearch/nodes/`` 로 시작하는 경로가 출력되는 경우에만 계속하십시오(경로가 다르면 바꾸십시오)::
+
+    $ sudo gzip -t /backup/opensearch-data-<YYYYMMDD>.tar.gz && sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
+
+그런 다음 복원합니다::
 
     $ sudo systemctl stop opensearch
-    $ sudo rm -rf /var/lib/opensearch/data/*
-    $ sudo tar xzf /backup/opensearch-data-backup.tar.gz -C /
+    $ sudo find /var/lib/opensearch -mindepth 1 -delete
+    $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
 
 단계 4: 서비스 시작 및 확인
