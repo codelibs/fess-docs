@@ -11,6 +11,10 @@ Se autentica como una integración interna de Notion e indexa todo lo que se ha 
 
 Esta funcionalidad requiere el plugin ``fess-ds-notion``.
 
+.. note::
+
+   Este plugin es nuevo y tiene carácter experimental (Experimental). Los parámetros y el comportamiento pueden cambiar en el futuro. Envíe los informes de problemas y las solicitudes de funciones a `GitHub Issues <https://github.com/codelibs/fess-ds-notion/issues>`__ del repositorio.
+
 Contenido Soportado
 ===================
 
@@ -236,7 +240,8 @@ Manejo de Errores
 - Cualquier otro fallo se trata por documento: un ``404`` o ``403`` en una página, base de datos, hilo de comentarios o bloque, o agotar ``max_retry_count`` en una solicitud, se registra y se omite, y el rastreo continúa.
 - Cada fallo por documento se registra en "Información del sistema" -> "URL de fallo" con la URL de ese documento (la URL de Notion de una página, ``<URL de la página>#<ID del bloque>`` en un adjunto).
   La URL de descarga firmada de un adjunto nunca se anota ni se escribe en el registro.
-- Con ``keep_expires_docs=false`` en los parámetros, los documentos del almacén de datos que no se reindexaron en un rastreo se eliminan al final de este, incluido un rastreo que se aborta.
+- Con ``keep_expires_docs=false`` en los parámetros, los documentos del almacén de datos que no se reindexaron en un rastreo se eliminan al final de este.
+  Un rastreo que termina con error, por ejemplo uno abortado, no elimina nada.
   De forma predeterminada, los documentos llevan una fecha de expiración y permanecen en el índice hasta que esta pasa.
 
 Ejemplos de Uso

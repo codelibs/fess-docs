@@ -281,14 +281,26 @@ Methode zum Abrufen nur der aktualisierten Datensätze:
 
 .. warning::
    Die Query auf diese Weise einzuschränken macht aus dem Crawling noch kein
-   inkrementelles Crawling. Wenn ein Crawl endet, löscht |Fess| die Dokumente dieser
-   Datenspeicher-Konfiguration, die nicht Teil des soeben gelaufenen Crawls waren - eine
-   gefilterte Query lässt also nur die passenden Zeilen im Index zurück.
+   inkrementelles Crawling. Standardmäßig erhält jedes Dokument ein Ablaufdatum aus
+   der Einstellung „Alte Dokumente löschen“ unter „Allgemein“ (drei Tage). Eine Zeile,
+   die die Query nicht mehr liefert, wird am Ende des Crawls nicht entfernt: Sie
+   bleibt durchsuchbar, bis das Ablaufdatum verstrichen ist, und wird dann vom Doc
+   Purger gelöscht. Eine Query, die nur geänderte Zeilen liefert, entfernt die
+   unveränderten Zeilen daher nach dieser Zeit aus dem Index.
 
-   Fügen Sie ``delete_old_docs=false`` zu den Datenspeicher-Parametern hinzu, um die von
-   früheren Crawls indexierten Dokumente zu behalten. Aus der Datenbank gelöschte Zeilen
-   werden dann allerdings auch nicht mehr aus dem Index entfernt; führen Sie deshalb
-   regelmäßig ein vollständiges Crawling durch.
+   Ein Dokument ohne Ablaufdatum („Alte Dokumente löschen“ auf ``-1``) wird
+   gelöscht, wenn ein Crawl abgeschlossen wird, ohne es indexiert zu haben. Mit
+   ``keep_expires_docs=false`` in den Datenspeicher-Parametern wird dann jedes
+   Dokument gelöscht, das der Crawl nicht indexiert hat.
+
+   Um die Dokumente früherer Crawls zu behalten, setzen Sie „Alte Dokumente
+   löschen“ auf ``-1`` (das gilt für alle Crawls) und fügen Sie
+   ``delete_old_docs=false`` zu den Datenspeicher-Parametern hinzu.
+   ``delete_old_docs=false`` allein verhindert nicht, dass Dokumente ablaufen, und
+   ein bereits vorhandenes Ablaufdatum bleibt bestehen, bis das Dokument erneut
+   indexiert wird. Mit diesen Einstellungen bleiben aus der Datenbank gelöschte
+   Zeilen im Index; um sie zu entfernen, führen Sie ein Crawling mit der
+   vollständigen Query und ohne ``delete_old_docs=false`` aus.
 
 URL-Generierung
 ---------------

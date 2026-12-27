@@ -114,8 +114,14 @@ Microsoft 365コネクタは、Microsoft 365サービス（OneDrive、OneNote、
      - はい
      - アプリ登録のクライアントID
    * - ``client_secret``
-     - はい
+     - はい（ ``username`` と ``password`` を指定する場合は不要）
      - アプリ登録のクライアントシークレット
+   * - ``username``
+     - いいえ
+     - 委任認証のユーザー名。 ``OneNoteDataStore`` で必須（後述の「データストア別の必要な権限」を参照）
+   * - ``password``
+     - いいえ
+     - 委任認証のパスワード。 ``username`` と必ず一緒に指定
    * - ``number_of_threads``
      - いいえ
      - 並列処理スレッド数（デフォルト: 1）
@@ -170,7 +176,7 @@ https://portal.azure.com でAzure Active Directoryを開く:
 
 1. 「アクセス許可の追加」をクリック
 2. 「Microsoft Graph」を選択
-3. 「アプリケーションの許可」を選択
+3. 「アプリケーションの許可」を選択（OneNoteは「委任されたアクセス許可」。後述のOneNoteDataStoreを参照）
 4. 必要な権限を追加（下記参照）
 5. 「管理者の同意を与えます」をクリック
 
@@ -192,6 +198,10 @@ OneDriveDataStore
 
 OneNoteDataStore
 ----------------
+
+.. note::
+
+   Microsoftは2025年3月31日にMicrosoft GraphのOneNote APIのアプリ専用アクセスを廃止したため、 ``OneNoteDataStore`` はユーザーとしてサインインする必要があります。OneNote用のデータストア設定のパラメーターにだけ ``username`` と ``password`` を指定してください（そこでは ``client_secret`` は不要です）。片方だけの指定はエラーになります。アプリ登録で「パブリック クライアント フローを許可する」を有効にし、以下の権限を **委任されたアクセス許可** として付与して管理者の同意を与えてください。このアカウントは、多要素認証や、このサインインをブロックする条件付きアクセス ポリシーの対象にできません（Microsoftが非推奨としているリソース所有者パスワード資格情報フローを使います）。クロールできるのはこのアカウントが閲覧できる範囲だけです。読み取れるサイトのノートブック、メンバーになっているグループのノートブック、個人のノートブックは所有者がこのアカウントに共有したものに限られます。
 
 必須権限:
 
@@ -496,6 +506,8 @@ OneNote
 
 ::
 
+    username=crawler@contoso.onmicrosoft.com
+    password=your_password
     site_note_crawler=true
     user_note_crawler=true
     group_note_crawler=true

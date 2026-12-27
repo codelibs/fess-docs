@@ -124,9 +124,6 @@ Parameterliste
    * - ``max_cached_content_size``
      - Nein
      - Maximale im Speicher gecachte Inhaltsgröße in Bytes. Inhalte, die diesen Wert überschreiten, werden in eine temporäre Datei geschrieben (Standard: ``1048576``)
-   * - ``readInterval``
-     - Nein
-     - Wartezeit in Millisekunden zwischen der Verarbeitung einzelner Datensätze (Standard: ``0``)
 
 Skript-Einstellungen
 --------------------
@@ -510,9 +507,8 @@ API-Ratenbegrenzungsfehler
 
 **Lösung**:
 
-1. ``readInterval`` setzen, um die Verarbeitungspause zwischen Dateien zu verlängern
-2. ``number_of_threads`` verringern, um die Anzahl gleichzeitiger Anfragen zu reduzieren
-3. Datenspeicher in mehrere aufteilen (z.B. nach Ordner) und die Ausführungszeiten versetzt planen
+1. ``number_of_threads`` verringern, um die Anzahl gleichzeitiger Anfragen zu reduzieren
+2. Datenspeicher in mehrere aufteilen (z.B. nach Ordner) und die Ausführungszeiten versetzt planen
 
 .. note::
    ``basic_plan`` ist ein Parameter zur Auswahl des Kontotyps (Team/Einzelkonto) und hat keinen Einfluss auf die Ratenbegrenzung. Setzen Sie ihn passend zu Ihrem Konto.

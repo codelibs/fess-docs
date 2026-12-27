@@ -11,6 +11,10 @@ Notionの内部インテグレーションとして認証し、そのインテ�
 
 この機能には ``fess-ds-notion`` プラグインが必要です。
 
+.. note::
+
+   このプラグインは新しく、実験的（Experimental）な位置づけです。今後、パラメーターや動作が変わる可能性があります。問題の報告や機能の要望は、リポジトリの `GitHub Issues <https://github.com/codelibs/fess-ds-notion/issues>`__ にお寄せください。
+
 対応コンテンツ
 ==============
 

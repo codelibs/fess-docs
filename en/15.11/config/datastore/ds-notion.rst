@@ -11,6 +11,10 @@ It authenticates as a Notion internal integration and indexes everything that th
 
 This feature requires the ``fess-ds-notion`` plugin.
 
+.. note::
+
+   This plugin is new and is positioned as experimental. Parameters and behavior may change in the future. Please send bug reports and feature requests to the repository's `GitHub Issues <https://github.com/codelibs/fess-ds-notion/issues>`__.
+
 Supported Content
 =================
 
@@ -236,7 +240,8 @@ Error Handling
 - Any other failure is handled per document: a ``404`` or ``403`` for one page, database, comment thread or block, or running out of ``max_retry_count`` on one request, is logged and skipped, and the crawl continues.
 - Every per-document failure is recorded under "System Info" -> "Failure URL" with the URL of that document (the Notion URL of a page, ``<page URL>#<block ID>`` for an attachment).
   The signed download URL of an attachment is never recorded or logged.
-- With ``keep_expires_docs=false`` in the parameters, documents of the data store that were not re-indexed in a crawl are deleted at the end of it, and that includes a crawl that aborts.
+- With ``keep_expires_docs=false`` in the parameters, documents of the data store that were not re-indexed in a crawl are deleted at the end of it.
+  A crawl which ends in failure, such as an aborted one, deletes nothing.
   By default the documents carry an expiration and stay in the index until it passes.
 
 Usage Examples

@@ -12,6 +12,10 @@ Each indexed document is restricted to the members of its Backlog project (see "
 
 This feature requires the ``fess-ds-backlog`` plugin.
 
+.. note::
+
+   This plugin is new and is positioned as experimental. Parameters and behavior may change in the future. Please send bug reports and feature requests to the repository's `GitHub Issues <https://github.com/codelibs/fess-ds-backlog/issues>`__.
+
 Supported Content
 =================
 
@@ -380,7 +384,8 @@ Error Handling
 - A failed item does not fail the crawl job. Check "System Info" -> "Failure URL" and the crawler log after a crawl.
 - With ``keep_expires_docs=false``, content under a failure is not re-indexed and is therefore deleted at the end of that crawl:
   everything under a failed listing, a skipped project or a feature skipped on a 403 disappears from the index until a later crawl completes without that failure.
-  The same applies to a crawl that aborts. By default, such content stays searchable until it expires.
+  A crawl which ends in failure, such as an aborted one, deletes nothing.
+  By default, such content stays searchable until it expires.
 
 Troubleshooting
 ===============

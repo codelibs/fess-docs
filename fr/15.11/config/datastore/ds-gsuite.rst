@@ -328,8 +328,15 @@ de modifications est ancré pour l'exécution suivante.
    exécution incrémentale ne touche que les documents modifiés, si bien que cette
    suppression effacerait le reste de l'index.
 
-   Pour supprimer les documents disparus de Drive, planifiez une configuration de magasin de données
-   distincte avec ``incremental=false``.
+   Les documents d'une configuration incrémentale n'ont pas de date d'expiration :
+   ceux des fichiers disparus de Drive sans que le flux de changements le signale,
+   ainsi que ceux des Drive partagés et des utilisateurs qui ne sont plus explorés,
+   restent donc dans l'index. Pour les supprimer, exécutez la même configuration une
+   fois avec ``incremental=false``. Une configuration distincte ne convient pas, car
+   seuls les documents de la configuration en cours d'exploration sont supprimés.
+   Lorsque vous repassez ``incremental`` à ``true``, supprimez la ligne
+   ``last_full_walk`` que le plugin a ajoutée aux paramètres, afin que l'exécution
+   suivante parcoure de nouveau tout.
 
 Les jetons ne sont enregistrés que si l'exploration s'est terminée et que les threads de
 traitement se sont achevés. Une exploration interrompue laisse les jetons intacts, et l'exécution
@@ -961,9 +968,9 @@ Limitations
   document de l'index alors même qu'un autre utilisateur peut encore le lire. Il revient à
   la modification suivante de ce fichier, ou à la prochaine exploration complète.
 - Lorsqu'une portée retombe sur une exploration complète pendant une exécution incrémentale, la
-  suppression des documents obsolètes reste désactivée : les documents supprimés de Drive
-  pendant qu'une portée n'était pas ancrée restent donc dans l'index. Le remède est une
-  configuration distincte avec ``incremental=false``, dont l'exploration complète les élimine.
+  pendant qu'une portée n'était pas ancrée restent donc dans l'index. Le remède est
+  d'exécuter une fois cette configuration avec ``incremental=false``, comme décrit
+  dans les réglages de l'exploration incrémentale.
 - La propagation d'une suppression suppose que l'URL indexée contient l'ID du fichier Drive,
   ce qui est le cas de ``webViewLink`` et de l'URL de repli. Un script d'exploration qui réécrit
   ``url`` en une valeur ne contenant pas l'ID du fichier empêche la propagation des

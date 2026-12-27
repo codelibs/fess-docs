@@ -160,11 +160,11 @@ Les paramètres suivants permettent de contrôler finement le comportement d'ana
    * - ``escape_disabled``
      - Désactive le traitement des échappements (par défaut : identique à la valeur résolue de ``quote_disabled``). Une valeur spécifiée explicitement est prioritaire.
    * - ``delete_old_docs``
-     - Détermine si, une fois l'exploration terminée, les documents appartenant à cette configuration de magasin de données et n'ayant pas été réenregistrés durant la session d'exploration en cours doivent être supprimés de l'index (par défaut : true). Si vous injectez plusieurs fichiers CSV dans la même configuration de magasin de données à des moments différents, spécifiez ``false`` — sinon les documents enregistrés par les fichiers précédents seront supprimés (voir la section de dépannage ci-dessous pour plus de détails).
+     - Détermine si, à la fin de l'exploration, les documents de cette configuration de magasin de données que l'exploration en cours n'a pas enregistrés sont supprimés (par défaut : ``true``). Avec les paramètres par défaut, rien n'est supprimé, car les documents portent une date d'expiration (voir ``keep_expires_docs``). Avant d'injecter des fichiers CSV différents dans la même configuration à des moments différents, consultez la section de dépannage ci-dessous.
    * - ``keep_expires_docs``
-     - Lors de la suppression via ``delete_old_docs``, détermine si les documents dont la date d'expiration (la valeur « expires » définie par exemple via ``time_to_live``) n'est pas encore atteinte doivent être exclus de la suppression (par défaut : true). Avec ``false``, les documents non réenregistrés sont supprimés même s'ils sont encore dans leur période de validité.
+     - Détermine si ``delete_old_docs`` conserve les documents qui ont une date d'expiration (par défaut : ``true``). Avec ``true``, seuls les documents sans expiration sont supprimés ; les autres sont supprimés par le Doc Purger une fois leur expiration passée. Avec ``false``, tous les documents que l'exploration en cours n'a pas enregistrés sont supprimés.
    * - ``time_to_live``
-     - Nombre de minutes après l'enregistrement au bout desquelles la date d'expiration d'un document doit être définie (en minutes ; par défaut : non défini, c'est-à-dire pas d'expiration).
+     - Expiration des documents, en minutes à partir du moment de l'exploration (par défaut : non défini). Lorsqu'elle n'est pas définie, le paramètre « Supprimer les anciens documents » de Général s'applique (trois jours par défaut ; ``-1`` signifie sans expiration).
    * - ``skip_lines``
      - Nombre de lignes à ignorer en début de fichier (par défaut : 0)
    * - ``ignore_line_patterns``
@@ -260,9 +260,9 @@ sans aucun paramètre.
    guillemet (y compris les lignes suivantes) est lu comme une seule valeur de champ, et aucun
    document n'est généré pour les lignes restantes. Comme les versions précédentes analysaient
    chaque ligne indépendamment, ce comportement peut n'apparaître qu'après une mise à niveau.
-   ``delete_old_docs`` (décrit ci-dessus) étant activé par défaut, cela peut entraîner la
-   suppression non seulement des documents qui n'ont pas pu être générés, mais aussi de documents
-   déjà enregistrés lors d'une exploration précédente.
+   Les documents des lignes restantes ne sont pas non plus réenregistrés : ceux d'une
+   exploration précédente disparaissent donc lorsque leur expiration est passée, ou à la
+   fin de l'exploration s'ils n'en ont pas ou si ``keep_expires_docs=false`` est défini.
    Avant la mise à niveau, vérifiez que vos fichiers CSV ne contiennent pas de guillemets non
    fermés, ou envisagez de spécifier ``quote_disabled=true`` pour revenir à la méthode d'analyse
    précédente.
@@ -600,17 +600,21 @@ documents enregistrés à partir du premier fichier CSV.
 
 **Cause** :
 
-Une fois une exploration terminée, |Fess| supprime de l'index les documents appartenant à cette
-configuration de magasin de données qui n'ont pas été réenregistrés pendant la session en cours
-(``delete_old_docs``, par défaut : true). Si vous injectez plusieurs fichiers CSV dans la même
-configuration de magasin de données à des moments différents, alors au moment de l'exploration du fichier le plus
-récent, le contenu enregistré par le fichier précédent est considéré comme « non réenregistré
-pendant la session en cours » et est supprimé.
+L'exploration du second fichier n'enregistre pas de nouveau les documents du
+premier. Avec les paramètres par défaut, ils portent une date d'expiration
+(« Supprimer les anciens documents » de Général, trois jours) et disparaissent une
+fois celle-ci passée et le Doc Purger passé. S'ils n'en ont pas (« Supprimer les
+anciens documents » réglé sur ``-1``), ou si ``keep_expires_docs=false`` est
+spécifié, ``delete_old_docs`` (par défaut : ``true``) les supprime à la fin de la
+seconde exploration.
 
 **Solution** :
 
-Si vous injectez plusieurs fichiers CSV dans la même configuration de magasin de données à des moments
-différents et souhaitez que leur contenu s'accumule, spécifiez ce qui suit.
+Le plus simple est de laisser tous les fichiers en place et de les explorer tous à
+chaque fois. Si vous injectez des fichiers différents dans la même configuration de
+magasin de données à des moments différents et souhaitez que leur contenu
+s'accumule, réglez « Supprimer les anciens documents » de Général sur ``-1`` (ce
+réglage s'applique à toutes les explorations) et spécifiez ce qui suit.
 
 ::
 
@@ -618,7 +622,10 @@ différents et souhaitez que leur contenu s'accumule, spécifiez ce qui suit.
 
 .. note::
 
-   Avec les paramètres par défaut, les documents d'un magasin de données portent une date d'expiration (le paramètre « Supprimer les anciens documents » de Général), et ``keep_expires_docs`` (par défaut : true) conserve les documents qui en ont une. ``delete_old_docs`` ne supprime donc rien par défaut, et un document dont la ligne a été retirée du fichier CSV reste dans l'index jusqu'à ce que son expiration soit passée et que le Doc Purger le supprime. Le symptôme décrit ci-dessus apparaît lorsque ``keep_expires_docs=false`` est spécifié ou que « Supprimer les anciens documents » est désactivé.
+   ``delete_old_docs=false`` empêche seulement la suppression à la fin d'une
+   exploration. Il n'empêche pas les documents d'expirer, et un document garde
+   l'expiration qu'il a déjà jusqu'à ce qu'il soit de nouveau enregistré. Avec ces
+   réglages, le document d'une ligne retirée du fichier CSV reste dans l'index.
 
 Fichiers CSV volumineux
 ------------------------

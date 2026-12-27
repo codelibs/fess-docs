@@ -12,6 +12,10 @@ Backlog连接器提供从Backlog空间获取问题、Wiki页面、文档和文�
 
 此功能需要 ``fess-ds-backlog`` 插件。
 
+.. note::
+
+   该插件是新插件，定位为实验性（Experimental）。今后参数和行为可能会发生变化。问题报告和功能需求请提交到该仓库的 `GitHub Issues <https://github.com/codelibs/fess-ds-backlog/issues>`__ 。
+
 支持的内容
 ==========
 

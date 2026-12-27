@@ -328,8 +328,16 @@ queda anclado para la siguiente ejecución.
    una ejecución incremental solo toca los documentos que han cambiado, por lo que esa
    eliminación borraría el resto del índice.
 
-   Para eliminar los documentos que han desaparecido de Drive, programe una configuración de
-   almacén de datos aparte con ``incremental=false``.
+   Una ejecución incremental no elimina los documentos que han desaparecido de Drive.
+   Los que tienen fecha de expiración (ajuste «Eliminar documentos anteriores» de
+   General, tres días) se eliminan cuando vence. Para eliminar los que no la tienen
+   (ajuste en ``-1``), ejecute la misma configuración una vez con ``incremental=false``.
+   Una configuración aparte no sirve para esto, porque solo se eliminan documentos de
+   la configuración que se está rastreando.
+
+   En |Fess| 15.10.0 también expiran los documentos de los archivos sin cambios: una ejecución incremental solo escribe los archivos modificados, por lo que los demás se eliminan cuando vence su expiración (unos tres días). Para evitarlo, añada a los parámetros de esta configuración de almacén de datos un ``time_to_live`` grande (en minutos; ``5256000`` son diez años), ejecútela una vez con ``incremental=false``, que vuelve a indexar todos los archivos con la nueva expiración, y ponga de nuevo ``incremental`` en ``true``.
+
+   Los documentos que desaparecieron de Drive sin que el feed de cambios lo notificara permanecen entonces el mismo tiempo. Para eliminarlos, ejecute la configuración una vez con ``incremental=false`` y ``keep_expires_docs=false``. En 15.10.0, una ejecución así elimina también los documentos que no leyó si falla, así que repítala hasta que tenga éxito.
 
 Los tokens solo se guardan cuando el rastreo ha finalizado y los hilos de trabajo han
 terminado. Un rastreo detenido deja los tokens intactos y la siguiente ejecución vuelve a
@@ -680,9 +688,9 @@ Limitaciones
   elimina del índice aunque otro usuario todavía pueda leerlo. Vuelve con el siguiente
   cambio de ese archivo, o en el siguiente rastreo completo.
 - Cuando un ámbito recae en un rastreo completo durante una ejecución incremental, la
-  eliminación de documentos obsoletos sigue desactivada, por lo que los documentos borrados
-  de Drive mientras un ámbito no estaba anclado permanecen en el índice. El remedio es una
-  configuración aparte con ``incremental=false``, cuyo rastreo completo los elimina.
+  de Drive mientras un ámbito no estaba anclado permanecen en el índice hasta que
+  vence su expiración. Para eliminar los documentos sin expiración, ejecute una vez
+  esta configuración con ``incremental=false``.
 - La propagación de un borrado presupone que la URL indexada contiene el ID del archivo de
   Drive, lo cual se cumple para ``webViewLink`` y para la URL de reserva. Un script de
   rastreo que reescriba ``url`` a un valor sin el ID del archivo impide que se propaguen los

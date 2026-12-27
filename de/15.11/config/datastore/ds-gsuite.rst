@@ -328,8 +328,15 @@ sein Änderungs-Feed wird für den nächsten Lauf verankert.
    vollständigen Crawl voraus. Ein inkrementeller Lauf berührt nur die geänderten
    Dokumente, sodass dieser Vorgang den Rest des Index löschen würde.
 
-   Um Dokumente zu entfernen, die aus Drive verschwunden sind, planen Sie eine separate
-   Datenspeicher-Konfiguration mit ``incremental=false``.
+   Die Dokumente einer inkrementellen Konfiguration haben kein Ablaufdatum. Die
+   Dokumente von Dateien, die aus Drive verschwunden sind, ohne dass der
+   Änderungs-Feed dies gemeldet hat, sowie die von geteilten Ablagen und Benutzern,
+   die nicht mehr gecrawlt werden, bleiben daher im Index. Um sie zu entfernen, führen
+   Sie dieselbe Konfiguration einmal mit ``incremental=false`` aus. Eine separate
+   Konfiguration eignet sich dafür nicht, weil nur Dokumente der gerade gecrawlten
+   Konfiguration gelöscht werden. Wenn Sie ``incremental`` wieder auf ``true`` setzen,
+   löschen Sie die Zeile ``last_full_walk``, die das Plugin den Parametern hinzugefügt
+   hat, damit der nächste Lauf wieder alles durchläuft.
 
 Die Tokens werden nur gespeichert, wenn der Crawl abgeschlossen wurde und die
 Worker-Threads beendet sind. Ein abgebrochener Crawl lässt die Tokens unverändert, und der
@@ -969,8 +976,8 @@ Einschränkungen
 - Fällt ein Bereich während eines inkrementellen Laufs auf einen vollständigen Crawl
   zurück, bleibt das Entfernen veralteter Dokumente weiterhin unterdrückt. Dokumente, die
   aus Drive gelöscht wurden, während ein Bereich nicht verankert war, bleiben daher im
-  Index. Abhilfe schafft eine separate Konfiguration mit ``incremental=false``, deren
-  vollständiger Crawl sie entfernt.
+  Index. Abhilfe schafft es, diese Konfiguration einmal mit ``incremental=false``
+  auszuführen, wie bei den Einstellungen zum inkrementellen Crawl beschrieben.
 - Das Weitergeben einer Löschung setzt voraus, dass die indizierte URL die Drive-Datei-ID
   enthält, was für ``webViewLink`` und für die Ersatz-URL gilt. Bei einem Crawl-Skript, das
   ``url`` auf einen Wert ohne die Datei-ID umschreibt, werden Löschungen nicht weitergegeben.

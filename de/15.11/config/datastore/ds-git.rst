@@ -130,7 +130,7 @@ Parameterliste
      - Schwellenwert in Bytes für den Wechsel zwischen Speicher- und Festplattenpufferung (Standard: ``1000000``)
    * - ``readInterval``
      - Nein
-     - Verarbeitungsintervall zwischen den einzelnen Dateien (in Millisekunden, Standard: ``0``)
+     - Wartezeit in Millisekunden nach einer Datei, deren Verarbeitung mit einem unerwarteten Fehler fehlgeschlagen ist. Zwischen normal verarbeiteten Dateien wird nicht gewartet (Standard: ``0``)
 
 Skript-Einstellungen
 --------------------

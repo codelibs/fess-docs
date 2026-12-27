@@ -283,15 +283,27 @@ Método para obtener solo registros actualizados:
     sql=SELECT * FROM articles WHERE id > 10000
 
 .. warning::
-   Restringir la consulta de esta manera no convierte el rastreo en incremental. Cuando
-   un rastreo termina, |Fess| elimina los documentos de esta configuración del almacén
-   de datos que no formaron parte del rastreo que acaba de ejecutarse, de modo que una
-   consulta filtrada deja en el índice únicamente las filas coincidentes.
+   Restringir la consulta de esta manera no convierte el rastreo en incremental.
+   De forma predeterminada, cada documento recibe una fecha de expiración según el
+   ajuste «Eliminar documentos anteriores» de General (tres días). Una fila que la
+   consulta ya no devuelve no se elimina al terminar el rastreo: sigue siendo
+   localizable hasta que vence su expiración y entonces el Doc Purger la elimina.
+   Por tanto, una consulta que solo devuelve las filas actualizadas hace que las
+   filas sin cambios desaparezcan del índice pasado ese tiempo.
 
-   Añada ``delete_old_docs=false`` a los parámetros del almacén de datos para conservar
-   los documentos indexados por rastreos anteriores. Las filas eliminadas de la base de
-   datos dejan entonces de eliminarse también del índice, así que ejecute periódicamente
-   un rastreo completo.
+   Un documento sin expiración («Eliminar documentos anteriores» en ``-1``) se
+   elimina cuando un rastreo finaliza sin haberlo indexado. Con
+   ``keep_expires_docs=false`` en los parámetros del almacén de datos, se eliminan
+   entonces todos los documentos que el rastreo no ha indexado.
+
+   Para conservar los documentos de rastreos anteriores, ponga «Eliminar
+   documentos anteriores» en ``-1`` (se aplica a todos los rastreos) y añada
+   ``delete_old_docs=false`` a los parámetros del almacén de datos.
+   ``delete_old_docs=false`` por sí solo no impide que los documentos expiren, y un
+   documento conserva la expiración que ya tiene hasta que se vuelve a indexar. Con
+   estos ajustes, las filas eliminadas de la base de datos permanecen en el índice;
+   para quitarlas, ejecute un rastreo con la consulta completa y sin
+   ``delete_old_docs=false``.
 
 Generación de URLs
 -------------------

@@ -12,6 +12,10 @@ Each indexed document is restricted to the members of its Backlog project (see "
 
 This feature requires the ``fess-ds-backlog`` plugin.
 
+.. note::
+
+   This plugin is new and is positioned as experimental. Parameters and behavior may change in the future. Please send bug reports and feature requests to the repository's `GitHub Issues <https://github.com/codelibs/fess-ds-backlog/issues>`__.
+
 Supported Content
 =================
 

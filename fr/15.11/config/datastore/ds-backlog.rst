@@ -12,6 +12,10 @@ Chaque document indexé est limité aux membres de son projet Backlog (voir « A
 
 Cette fonctionnalité nécessite le plugin ``fess-ds-backlog``.
 
+.. note::
+
+   Ce plugin est récent et considéré comme expérimental (Experimental). Ses paramètres et son comportement pourront changer. Signalez les problèmes et proposez des fonctionnalités dans les `GitHub Issues <https://github.com/codelibs/fess-ds-backlog/issues>`__ du dépôt.
+
 Contenu pris en charge
 ======================
 
@@ -380,7 +384,7 @@ Gestion des erreurs
 - Un élément en échec ne fait pas échouer la tâche d'exploration. Après une exploration, consultez « Informations système » → « URL d'échec » et le journal du robot d'exploration.
 - Avec ``keep_expires_docs=false``, le contenu situé sous un échec n'est pas réindexé et est donc supprimé à la fin de cette exploration :
   tout ce qui se trouve sous un listage en échec, un projet ignoré ou une fonctionnalité ignorée sur un 403 disparaît de l'index jusqu'à ce qu'une exploration ultérieure se termine sans cet échec.
-  Il en va de même pour une exploration interrompue. Par défaut, ce contenu reste consultable jusqu'à son expiration.
+  Une exploration qui se termine en échec, par exemple interrompue, ne supprime rien. Par défaut, ce contenu reste consultable jusqu'à son expiration.
 
 Dépannage
 =========

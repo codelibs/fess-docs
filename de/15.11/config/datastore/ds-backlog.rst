@@ -12,6 +12,10 @@ Jedes indexierte Dokument ist auf die Mitglieder des zugehörigen Backlog-Projek
 
 Für diese Funktion ist das Plugin ``fess-ds-backlog`` erforderlich.
 
+.. note::
+
+   Dieses Plugin ist neu und als experimentell (Experimental) eingestuft. Parameter und Verhalten können sich künftig ändern. Bitte senden Sie Problemberichte und Funktionswünsche an die `GitHub Issues <https://github.com/codelibs/fess-ds-backlog/issues>`__ des Repositories.
+
 Unterstützte Inhalte
 ====================
 
@@ -380,7 +384,8 @@ Fehlerbehandlung
 - Ein fehlgeschlagenes Element lässt den Crawl-Job nicht fehlschlagen. Prüfen Sie nach einem Crawl „Systeminformationen“ -> „Fehler-URL“ und das Crawler-Protokoll.
 - Mit ``keep_expires_docs=false`` werden Inhalte unter einem Fehler nicht erneut indexiert und deshalb am Ende dieses Crawls gelöscht:
   alles unter einer fehlgeschlagenen Auflistung, einem übersprungenen Projekt oder einer bei einem 403 übersprungenen Funktion verschwindet aus dem Index, bis ein späterer Crawl ohne diesen Fehler abgeschlossen wird.
-  Dasselbe gilt für einen abgebrochenen Crawl. Standardmäßig bleiben solche Inhalte bis zu ihrem Ablauf durchsuchbar.
+  Ein Crawl, der mit einem Fehler endet, etwa ein abgebrochener, löscht nichts.
+  Standardmäßig bleiben solche Inhalte bis zu ihrem Ablauf durchsuchbar.
 
 Fehlerbehebung
 ==============

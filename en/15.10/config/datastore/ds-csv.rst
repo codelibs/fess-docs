@@ -159,11 +159,11 @@ The following parameters provide fine-grained control over CSV parsing and index
    * - ``escape_disabled``
      - Whether to disable escape processing (default: same as the resolved value of ``quote_disabled``). An explicitly specified value takes precedence.
    * - ``delete_old_docs``
-     - Whether to delete, after the crawl completes, documents that belong to this data store config and were not re-registered during the current crawl session (default: true). If you feed multiple CSV files into the same data store config at different times, set this to ``false`` -- otherwise documents registered by the earlier files will be deleted (see the troubleshooting section below for details).
+     - Whether to delete, when the crawl ends, documents of this data store config which the current crawl did not register (default: ``true``). With the default settings it deletes nothing, because the documents carry an expiration (see ``keep_expires_docs``). Before you feed different CSV files into one data store config at different times, see the troubleshooting section below.
    * - ``keep_expires_docs``
-     - When deleting documents via ``delete_old_docs``, whether to exclude documents whose expiration (the "expires" value set via e.g. ``time_to_live``) has not yet arrived (default: true). Set to ``false`` to delete unregistered documents even within their expiration period.
+     - Whether ``delete_old_docs`` leaves the documents which have an expiration (default: ``true``). With ``true``, only documents without an expiration are deleted; the others are removed by the Doc Purger after their expiration passes. With ``false``, every document which the current crawl did not register is deleted.
    * - ``time_to_live``
-     - How many minutes after registration a document's expiration should be set (in minutes; default: unset, meaning no expiration).
+     - Expiration of the documents, in minutes from the time of the crawl (default: not set). When it is not set, the "Delete old documents" setting of General applies (three days by default; ``-1`` means no expiration).
    * - ``skip_lines``
      - Number of leading lines to skip (default: 0)
    * - ``ignore_line_patterns``
@@ -260,9 +260,9 @@ parameters.
    no documents are generated from the remaining rows. Because previous
    versions parsed each line independently, this behavior can surface for the
    first time only after upgrading.
-   Since ``delete_old_docs`` (described above) is enabled by default, this
-   can delete not only the documents that failed to be generated, but also
-   documents that were already registered by a previous crawl.
+   The documents of the remaining rows are not registered again either, so those
+   of an earlier crawl disappear when their expiration passes, or when the crawl
+   ends if they have none or ``keep_expires_docs=false`` is set.
    Before upgrading, check your CSV files for unmatched quotes, or consider
    setting ``quote_disabled=true`` to revert to the previous parsing method.
 
@@ -597,17 +597,19 @@ first CSV file to disappear from search results.
 
 **Cause**:
 
-After a crawl completes, |Fess| deletes from the index any documents that belong
-to that data store config and were not re-registered during the current session
-(``delete_old_docs``, default: true). If you feed multiple CSV files into the same
-data store config at different times, then at the time the later file is crawled,
-the content registered by the earlier file is treated as "not re-registered during
-the current session" and is deleted.
+The crawl of the second file does not register the documents of the first one
+again. With the default settings, they carry an expiration ("Delete old
+documents" of General, three days) and disappear once it has passed and the Doc
+Purger has removed them. If they have no expiration ("Delete old documents" set
+to ``-1``), or ``keep_expires_docs=false`` is specified, ``delete_old_docs``
+(default: ``true``) deletes them when the second crawl ends.
 
 **Solution**:
 
-If you feed multiple CSV files into the same data store config at different times
-and want their content to accumulate, specify the following.
+The simplest way is to keep all the files in place and crawl all of them every
+time. If you feed different files into the same data store config at different
+times and want their content to accumulate, set "Delete old documents" of General
+to ``-1`` (it applies to all crawls) and specify the following.
 
 ::
 
@@ -615,7 +617,10 @@ and want their content to accumulate, specify the following.
 
 .. note::
 
-   With the default settings, the documents of a data store carry an expiration (the "Delete old documents" setting of General), and ``keep_expires_docs`` (default: true) keeps the documents that have one. ``delete_old_docs`` therefore deletes nothing by default, and a document whose row was removed from the CSV file stays in the index until its expiration has passed and the Doc Purger removes it. The symptom above appears when ``keep_expires_docs=false`` is specified or when "Delete old documents" is disabled.
+   ``delete_old_docs=false`` only stops the deletion at the end of a crawl. It
+   does not stop documents from expiring, and a document keeps the expiration it
+   already has until it is registered again. With these settings, the document of
+   a row removed from a CSV file stays in the index.
 
 Large CSV Files
 ---------------

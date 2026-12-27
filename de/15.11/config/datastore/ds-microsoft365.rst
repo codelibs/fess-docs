@@ -113,8 +113,14 @@ Gemeinsame Parameterliste
      - Ja
      - Client-ID der App-Registrierung
    * - ``client_secret``
-     - Ja
+     - Ja (nicht nötig, wenn ``username`` und ``password`` gesetzt sind)
      - Client-Secret der App-Registrierung
+   * - ``username``
+     - Nein
+     - Benutzername für die delegierte Authentifizierung. Für ``OneNoteDataStore`` erforderlich (siehe unten „Erforderliche Berechtigungen nach Datenspeicher“)
+   * - ``password``
+     - Nein
+     - Passwort für die delegierte Authentifizierung. Immer zusammen mit ``username`` angeben
    * - ``number_of_threads``
      - Nein
      - Anzahl paralleler Verarbeitungs-Threads (Standard: 1)
@@ -169,7 +175,7 @@ Unter „API-Berechtigungen“:
 
 1. Klicken Sie auf „Berechtigung hinzufügen“
 2. Wählen Sie „Microsoft Graph“
-3. Wählen Sie „Anwendungsberechtigungen“
+3. Wählen Sie „Anwendungsberechtigungen“ (für OneNote „Delegierte Berechtigungen“; siehe unten OneNoteDataStore)
 4. Fügen Sie die erforderlichen Berechtigungen hinzu (siehe unten)
 5. Klicken Sie auf „Administratoreinwilligung erteilen“
 
@@ -191,6 +197,10 @@ Bedingte Berechtigungen:
 
 OneNoteDataStore
 ----------------
+
+.. note::
+
+   Microsoft hat den App-only-Zugriff auf die OneNote-API von Microsoft Graph am 31. März 2025 eingestellt, daher muss sich ``OneNoteDataStore`` als Benutzer anmelden. Setzen Sie ``username`` und ``password`` nur in den Parametern der Datenspeicher-Konfiguration für OneNote; ``client_secret`` ist dort nicht nötig. Nur einen der beiden Werte anzugeben ist ein Fehler. Aktivieren Sie in der App-Registrierung „Öffentliche Clientflows zulassen“ und erteilen Sie die folgenden Berechtigungen als **delegierte** Berechtigungen mit Administratoreinwilligung. Für das Konto darf weder eine mehrstufige Authentifizierung noch eine Richtlinie für bedingten Zugriff gelten, die diese Anmeldung blockiert (verwendet wird der von Microsoft als veraltet eingestufte Flow mit Kennwort des Ressourcenbesitzers). Der Crawl erreicht nur, was dieses Konto sehen kann: Notizbücher der Sites, die es lesen kann, Notizbücher der Gruppen, in denen es Mitglied ist, und persönliche Notizbücher nur, wenn deren Besitzer sie für das Konto freigegeben haben.
 
 Erforderliche Berechtigungen:
 
@@ -495,6 +505,8 @@ OneNote
 
 ::
 
+    username=crawler@contoso.onmicrosoft.com
+    password=your_password
     site_note_crawler=true
     user_note_crawler=true
     group_note_crawler=true

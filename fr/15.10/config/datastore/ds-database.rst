@@ -283,16 +283,27 @@ Méthode pour récupérer uniquement les enregistrements mis à jour :
     sql=SELECT * FROM articles WHERE id > 10000
 
 .. warning::
-   Restreindre la requête de cette manière ne transforme pas le crawl en crawl
-   incrémental. À la fin d'un crawl, |Fess| supprime les documents de cette
-   configuration du DataStore qui ne faisaient pas partie du crawl qui vient de
-   s'exécuter : une requête filtrée ne laisse donc dans l'index que les lignes
-   correspondantes.
+   Restreindre la requête de cette manière ne transforme pas le crawl en
+   crawl incrémental. Par défaut, chaque document reçoit une date
+   d'expiration issue du paramètre « Supprimer les anciens documents » de Général
+   (trois jours). Une ligne que la requête ne renvoie plus n'est pas supprimée à la
+   fin du crawl : elle reste consultable jusqu'à son expiration, puis le Doc
+   Purger la supprime. Une requête qui ne renvoie que les lignes modifiées fait donc
+   disparaître de l'index les lignes inchangées après ce délai.
 
-   Ajoutez ``delete_old_docs=false`` aux paramètres du DataStore pour conserver les
-   documents indexés par les crawls précédents. Les lignes supprimées de la base de
-   données ne sont alors plus retirées de l'index non plus : exécutez donc
-   périodiquement un crawl complet.
+   Un document sans date d'expiration (« Supprimer les anciens documents » réglé
+   sur ``-1``) est supprimé lorsqu'un crawl se termine sans l'avoir indexé.
+   Avec ``keep_expires_docs=false`` dans les paramètres du data store, tous
+   les documents que le crawl n'a pas indexés sont alors supprimés.
+
+   Pour conserver les documents des crawls précédents, réglez « Supprimer
+   les anciens documents » sur ``-1`` (ce réglage s'applique à tous les
+   crawls) et ajoutez ``delete_old_docs=false`` aux paramètres du data
+   store. ``delete_old_docs=false`` seul n'empêche pas les documents d'expirer, et
+   un document garde l'expiration qu'il a déjà jusqu'à ce qu'il soit de nouveau
+   indexé. Avec ces réglages, les lignes supprimées de la base de données restent
+   dans l'index ; pour les retirer, lancez un crawl avec la requête complète
+   et sans ``delete_old_docs=false``.
 
 Génération d'URL
 ----------------

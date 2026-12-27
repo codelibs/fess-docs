@@ -328,8 +328,16 @@ sein Änderungs-Feed wird für den nächsten Lauf verankert.
    vollständigen Crawl voraus. Ein inkrementeller Lauf berührt nur die geänderten
    Dokumente, sodass dieser Vorgang den Rest des Index löschen würde.
 
-   Um Dokumente zu entfernen, die aus Drive verschwunden sind, planen Sie eine separate
-   Datenspeicher-Konfiguration mit ``incremental=false``.
+   Ein inkrementeller Lauf löscht keine Dokumente, die aus Drive verschwunden sind.
+   Dokumente mit Ablaufdatum (Einstellung „Alte Dokumente löschen“ unter „Allgemein“,
+   drei Tage) werden entfernt, sobald es verstrichen ist. Um Dokumente ohne
+   Ablaufdatum zu entfernen (Einstellung ``-1``), führen Sie dieselbe Konfiguration
+   einmal mit ``incremental=false`` aus. Eine separate Konfiguration eignet sich dafür
+   nicht, weil nur Dokumente der gerade gecrawlten Konfiguration gelöscht werden.
+
+   In |Fess| 15.10.0 laufen auch die Dokumente unveränderter Dateien ab: Ein inkrementeller Lauf schreibt nur die geänderten Dateien, die übrigen werden daher entfernt, sobald ihr Ablaufdatum verstrichen ist (nach etwa drei Tagen). Um das zu vermeiden, fügen Sie den Parametern dieser Datenspeicher-Konfiguration ein großes ``time_to_live`` hinzu (in Minuten; ``5256000`` sind zehn Jahre), führen Sie sie einmal mit ``incremental=false`` aus, wodurch alle Dateien mit dem neuen Ablaufdatum neu indexiert werden, und setzen Sie ``incremental`` anschließend wieder auf ``true``.
+
+   Dokumente, die aus Drive verschwunden sind, ohne dass der Änderungs-Feed dies gemeldet hat, bleiben dann ebenso lange. Um sie zu entfernen, führen Sie die Konfiguration einmal mit ``incremental=false`` und ``keep_expires_docs=false`` aus. In 15.10.0 löscht ein solcher Lauf auch dann die nicht gelesenen Dokumente, wenn er fehlschlägt; führen Sie ihn daher aus, bis er erfolgreich ist.
 
 Die Tokens werden nur gespeichert, wenn der Crawl abgeschlossen wurde und die
 Worker-Threads beendet sind. Ein abgebrochener Crawl lässt die Tokens unverändert, und der
@@ -932,8 +940,8 @@ Einschränkungen
 - Fällt ein Bereich während eines inkrementellen Laufs auf einen vollständigen Crawl
   zurück, bleibt das Entfernen veralteter Dokumente weiterhin unterdrückt. Dokumente, die
   aus Drive gelöscht wurden, während ein Bereich nicht verankert war, bleiben daher im
-  Index. Abhilfe schafft eine separate Konfiguration mit ``incremental=false``, deren
-  vollständiger Crawl sie entfernt.
+  Index, bis ihr Ablaufdatum verstrichen ist. Um Dokumente ohne Ablaufdatum zu
+  entfernen, führen Sie diese Konfiguration einmal mit ``incremental=false`` aus.
 - Das Weitergeben einer Löschung setzt voraus, dass die indizierte URL die Drive-Datei-ID
   enthält, was für ``webViewLink`` und für die Ersatz-URL gilt. Bei einem Crawl-Skript, das
   ``url`` auf einen Wert ohne die Datei-ID umschreibt, werden Löschungen nicht weitergegeben.

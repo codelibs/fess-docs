@@ -114,8 +114,14 @@ Liste des paramètres communs
      - Oui
      - ID client de l'enregistrement d'application
    * - ``client_secret``
-     - Oui
+     - Oui (inutile lorsque ``username`` et ``password`` sont définis)
      - Secret client de l'enregistrement d'application
+   * - ``username``
+     - Non
+     - Nom d'utilisateur pour l'authentification déléguée. Obligatoire pour ``OneNoteDataStore`` (voir « Permissions requises par magasin de données » ci-dessous)
+   * - ``password``
+     - Non
+     - Mot de passe pour l'authentification déléguée. Toujours à définir avec ``username``
    * - ``number_of_threads``
      - Non
      - Nombre de threads de traitement parallèle (par défaut : 1)
@@ -170,7 +176,7 @@ Dans « Autorisations des API » :
 
 1. Cliquez sur « Ajouter une autorisation »
 2. Sélectionnez « Microsoft Graph »
-3. Sélectionnez « Autorisations d'application »
+3. Sélectionnez « Autorisations d'application » (pour OneNote, « Autorisations déléguées » ; voir OneNoteDataStore ci-dessous)
 4. Ajoutez les permissions nécessaires (voir ci-dessous)
 5. Cliquez sur « Accorder un consentement d'administrateur »
 
@@ -192,6 +198,10 @@ Permissions conditionnelles :
 
 OneNoteDataStore
 ----------------
+
+.. note::
+
+   Microsoft a supprimé le 31 mars 2025 l'accès en application seule à l'API OneNote de Microsoft Graph : ``OneNoteDataStore`` doit donc se connecter en tant qu'utilisateur. Définissez ``username`` et ``password`` uniquement dans les paramètres de la configuration de magasin de données OneNote ; ``client_secret`` n'y est pas nécessaire. N'en définir qu'un des deux est une erreur. Dans l'inscription de l'application, activez « Autoriser les flux clients publics » et accordez les permissions ci-dessous en tant que permissions **déléguées**, avec le consentement administrateur. Le compte ne doit pas être soumis à l'authentification multifacteur ni à une stratégie d'accès conditionnel bloquant cette connexion (il s'agit du flux par mot de passe du propriétaire de la ressource, que Microsoft a déprécié). L'exploration n'atteint que ce que ce compte peut voir : les blocs-notes des sites qu'il peut lire, ceux des groupes dont il est membre, et les blocs-notes personnels uniquement lorsque leur propriétaire les a partagés avec ce compte.
 
 Permissions requises :
 
@@ -496,6 +506,8 @@ OneNote
 
 ::
 
+    username=crawler@contoso.onmicrosoft.com
+    password=your_password
     site_note_crawler=true
     user_note_crawler=true
     group_note_crawler=true

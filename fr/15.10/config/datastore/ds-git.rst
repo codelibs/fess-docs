@@ -131,7 +131,7 @@ Liste des paramètres
      - Seuil en octets pour le basculement entre la mise en mémoire tampon et le disque (par défaut : ``1000000``)
    * - ``readInterval``
      - Non
-     - Intervalle de traitement entre chaque fichier (en millisecondes, par défaut : ``0``)
+     - Temps d'attente en millisecondes après un fichier dont le traitement a échoué sur une erreur inattendue. Aucune attente entre les fichiers traités normalement (par défaut : ``0``)
 
 Configuration du script
 --------------

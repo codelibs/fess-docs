@@ -114,8 +114,14 @@ Microsoft 365连接器提供从Microsoft 365服务（OneDrive、OneNote、Teams�
      - 是
      - 应用注册的客户端ID
    * - ``client_secret``
-     - 是
+     - 是（指定 ``username`` 和 ``password`` 时不需要）
      - 应用注册的客户端密钥
+   * - ``username``
+     - 否
+     - 委托身份验证的用户名。 ``OneNoteDataStore`` 必需（参见下文的“各数据存储所需权限”）
+   * - ``password``
+     - 否
+     - 委托身份验证的密码。必须与 ``username`` 一起指定
    * - ``number_of_threads``
      - 否
      - 并行处理线程数（默认：1）
@@ -170,7 +176,7 @@ Azure AD应用程序注册
 
 1. 点击“添加权限”
 2. 选择“Microsoft Graph”
-3. 选择“应用程序权限”
+3. 选择“应用程序权限”（OneNote选择“委托的权限”；参见下文的OneNoteDataStore）
 4. 添加所需权限（参见下文）
 5. 点击“授予管理员同意”
 
@@ -192,6 +198,10 @@ OneDriveDataStore
 
 OneNoteDataStore
 ----------------
+
+.. note::
+
+   Microsoft已于2025年3月31日停用对Microsoft Graph OneNote API的仅应用访问，因此 ``OneNoteDataStore`` 必须以用户身份登录。请仅在OneNote的数据存储配置参数中指定 ``username`` 和 ``password`` （该配置不需要 ``client_secret`` ）。只指定其中一个会报错。请在应用注册中启用“允许公共客户端流”，并将下列权限作为 **委托的权限** 授予并进行管理员同意。该账户不能受多重身份验证或会阻止此登录的条件访问策略限制（使用的是Microsoft已弃用的资源所有者密码凭据流）。爬取范围仅限于该账户可见的内容：其可读取站点的笔记本、其作为成员所属组的笔记本，个人笔记本仅限所有者已与该账户共享的部分。
 
 必需权限：
 
@@ -496,6 +506,8 @@ OneNote
 
 ::
 
+    username=crawler@contoso.onmicrosoft.com
+    password=your_password
     site_note_crawler=true
     user_note_crawler=true
     group_note_crawler=true
