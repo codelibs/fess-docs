@@ -142,6 +142,17 @@
       ``thumbnail``, ``chunk`` 총 4개)을 사용하므로, 이를 변경한 경우에는
       함께 백업하십시오.
 
+   RPM/DEB 버전::
+
+       $ sudo cp /etc/fess/tomcat_config.properties /etc/fess/logging.properties /backup/
+       $ sudo cp /usr/share/fess/app/WEB-INF/classes/log4j2.xml /backup/log4j2.xml
+       $ sudo cp /usr/share/fess/app/WEB-INF/env/crawler/resources/log4j2.xml /backup/log4j2-crawler.xml
+       $ sudo cp /usr/share/fess/app/WEB-INF/env/suggest/resources/log4j2.xml /backup/log4j2-suggest.xml
+       $ sudo cp /usr/share/fess/app/WEB-INF/env/thumbnail/resources/log4j2.xml /backup/log4j2-thumbnail.xml
+       $ sudo cp /usr/share/fess/app/WEB-INF/env/chunk/resources/log4j2.xml /backup/log4j2-chunk.xml
+
+   패키지 업그레이드는 이 ``log4j2.xml`` 파일들을 사본을 남기지 않고 교체합니다.
+
 인덱스 데이터 백업
 ------------------------------
 
@@ -175,6 +186,8 @@ OpenSearch의 스냅샷 기능을 사용하여 인덱스를 백업합니다.
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
+RPM/DEB 버전에서는 복원에 필요한 사전 디렉터리(``configsync.config_path``)도 ``sudo cp -a /etc/opensearch/dictionary /backup/`` 명령 등으로 저장하십시오.
+
 방법 2: 디렉터리별 백업
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -183,8 +196,10 @@ OpenSearch를 중지한 후 데이터 디렉터리를 백업합니다.
 RPM/DEB 버전::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch/data
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
     $ sudo systemctl start opensearch
+
+패키지 버전의 OpenSearch는 데이터를 ``/var/lib/opensearch`` 바로 아래에 저장하므로, 이 가이드가 이전에 안내한 명령(``/var/lib/opensearch/data``)으로 만든 아카이브에는 인덱스 데이터가 들어 있지 않습니다. ``path.data`` 나 ``configsync.config_path`` 가 다른 경우에는 해당 경로로 바꾸십시오.
 
 ZIP 버전에서는 OpenSearch 디렉터리( ``bin/fess-setup`` 으로 설치한 경우에는 |Fess| 의 ``opensearch/`` 아래)의 ``data`` 와 사전 디렉터리( ``configsync.config_path``. ``bin/fess-setup`` 으로 설치한 경우에는 ``config/dictionary`` )를 저장합니다.
 
@@ -689,7 +704,7 @@ Docker 버전::
 플러그인도 |Fess|\ 와 함께 교체하기
 -----------------------------------------
 
-|Fess| 의 ZIP, RPM, DEB 배포본에는 플러그인 JAR이 포함되어 있지 않으므로 업그레이드해도 ``app/WEB-INF/plugin`` 의 JAR은 교체되지 않습니다. 15.10용 ``fess-webapp-v1-api`` (``/api/v1``), ``fess-webapp-classic-api`` (``/json``), ``fess-webapp-mcp`` (``/mcp`` 의 ``search`` 도구)를 남겨 둔 채로도 |Fess| 15.11은 시작되지만, 이들의 검색은 ``AbstractMethodError`` 로 실패합니다. ``/api/v1`` 과 ``/json`` 은 ``500`` 을 반환하며 오류는 ``logs/server_0.log`` 에 출력됩니다.
+|Fess| 의 ZIP, RPM, DEB 배포본에는 플러그인 JAR이 포함되어 있지 않으므로 업그레이드해도 ``app/WEB-INF/plugin`` 의 JAR은 교체되지 않습니다. 15.10용 ``fess-webapp-v1-api`` (``/api/v1``), ``fess-webapp-classic-api`` (``/json``), ``fess-webapp-mcp`` (``/mcp`` 의 ``search`` 도구)를 남겨 둔 채로도 |Fess| 15.11은 시작되지만, 이들의 검색은 ``AbstractMethodError`` 로 실패합니다. ``/api/v1`` 과 ``/json`` 은 ``500`` 을 반환하며 오류는 ``logs/server_0.log`` 에 출력됩니다. 15.10용 ``fess-ds-git`` 을 남겨 두면 크롤링 작업은 성공하지만 추가·변경된 파일은 색인되지 않고( ``NoSuchMethodError`` ), 이름을 바꾼 파일은 색인에서 삭제되며, 저장되는 커밋 ID는 그대로 앞으로 진행합니다. 다음 크롤링 전에 이 플러그인을 교체하십시오. 15.10용 ``fess-storage-gcs`` 를 남겨 두면 ``endpoint`` 를 설정한 ``gcs://`` 크롤링은 아무것도 색인하지 않고 ``NoSuchMethodError`` 를 장애 URL로 기록하지만, 작업은 정상 종료됩니다.
 
 업그레이드한 후 ``bin/fess-setup upgrade plugins`` 를 실행하십시오(Docker에서는 ``FESS_PLUGINS`` 에 지정한 버전을 변경합니다. :ref:`upgrade-plugin-versions` 참조). ``SearchRequestParams`` 를 상속하는 자체 플러그인은 다시 빌드하십시오. ``bin/fess-setup check`` 는 다른 릴리스용으로 빌드된 JAR을 보고합니다.
 
@@ -884,6 +899,7 @@ classic API 플러그인이 login.required를 따름
 - ``theme.api.login.rate.limit.idle.window.seconds`` , ``theme.api.login.rate.limit.sweep.interval.seconds``
 - ``rank.fusion.mode`` ( :ref:`upgrade-1511-rank-fusion-mode` 참조)
 - ``rate.limit.ipv6.prefix.length``
+- ``search_engine.http.connection_timeout`` , ``search_engine.http.socket_timeout``
 - ``thumbnail.html.image.max.pixels`` ( :doc:`../config/crawler-thumbnail` 참조)
 
 15.11은 각 키에 대해 기본 제공 값을 사용하고, 그 키를 처음 읽을 때 키마다 한 번씩 경고를 출력합니다. 경고는 그 키를 읽는 프로세스의 로그에 기록됩니다. 웹 애플리케이션은 ``fess.log``, 크롤링은 ``fess-crawler.log`` 등입니다. 동작에는 문제가 없습니다. 경고를 없애려면 15.11의 파일에서 키를 추가하십시오.
@@ -1733,11 +1749,12 @@ RPM 버전에서는 같은 방식으로 ``/etc/fess/fess_config.properties`` 와
 
 기본 제공 ``fess_config.properties`` 를 사용했거나 다른 키를 사용하는 서버에 백업을 복원한 경우처럼
 설치가 다른 키로 동작하면 저장된 값을 복호화할 수 없으며, ``fess-crawler.log`` 에
-``CipherFailureException`` 이 기록되고 그러한 설정을 포함하는 크롤링은 아무것도 색인하지 못할 수
-있습니다.
+``CipherFailureException`` 이 기록되고 그러한 설정은 크롤링되지 않습니다.
 
-복호화할 수 없는 값을 가진 설정이 하나라도 있으면 크롤링은 그 시점에서 멈춥니다. 복호화할 수 없는 설정만 건너뛰는 것이 아니라,
-같은 크롤링의 대상이 되어 있는 다른 설정도 색인되지 않습니다. ``CipherFailureException`` 의 메시지에는
+복호화할 수 없는 값을 가진 설정만 건너뛰며, 같은 크롤링의 대상이 되어 있는 다른 설정은 색인됩니다.
+웹·파일 크롤링 설정을 건너뛴 경우에는 다른 설정을 크롤링한 후 크롤링 작업이 실패합니다.
+데이터 스토어 설정을 건너뛰어도 작업은 실패하지 않습니다. 두 경우 모두 작업 로그에 건너뛴 설정의 이름과 ID가 기록됩니다.
+``CipherFailureException`` 의 메시지에는
 그 설정의 종류·이름·ID와 복호화하지 못한 파라미터의 키가 표시되며, ``app.cipher.key`` 가 저장했을 때의 키와
 다를 가능성이 있다는 내용도 적혀 있습니다(암호화된 값과 키 자체는 출력되지 않습니다). ``app.cipher.key`` 를 원래 값으로 되돌리십시오.
 
@@ -2320,6 +2337,8 @@ RPM/DEB 버전의 경우::
    ``/etc/fess/fess_config.properties`` 등을 사본을 남기지 않고 덮어씁니다. 단계 1에서 만든
    백업에서 복원하십시오.
 
+RPM/DEB 버전에서는 이전 패키지를 다시 설치해도 ``/usr/share/fess/app/WEB-INF/plugin`` 의 15.11용 플러그인 JAR이 남으며, 이전 |Fess| 는 이 JAR로는 동작하지 않습니다(예를 들어 ``/api/v1`` 은 ``500`` 을 반환합니다). 15.9 또는 15.10으로 되돌리는 경우에는 |Fess| 를 시작하기 전에 ``sudo /usr/share/fess/bin/fess-setup upgrade plugins`` 를 실행하면 해당 릴리스용 버전으로 돌아갑니다. 그보다 오래된 릴리스에는 ``fess-setup`` 이 없으므로 15.11용 JAR을 삭제하고 플러그인을 다시 설치하십시오.
+
 .. _upgrade-1510-rollback-5xx:
 
 .. warning::
@@ -2342,7 +2361,10 @@ RPM/DEB 버전의 경우::
 
 .. warning::
 
-   **OpenSearch도 3.9.x로 되돌리십시오. OpenSearch 3.10.1의 데이터는 되돌릴 수 없습니다.**
+   **15.10.x에서 업그레이드한 경우에는 OpenSearch 3.10.1을 그대로 유지하십시오.** 15.10도 OpenSearch 3.10.1을 사용하므로
+   OpenSearch는 교체하지 말고, 업그레이드 전에 만든 백업을 아래 설명대로 복원하십시오.
+
+   **15.9 이하에서 업그레이드한 경우에는 OpenSearch도 3.9.x로 되돌리십시오. OpenSearch 3.10.1의 데이터는 되돌릴 수 없습니다.**
    OpenSearch 3.9.0은 3.10.1 노드가 연 적이 있는 데이터 디렉터리에서 시작되지 않으며
    (``IndexFormatTooNewException`` 으로 종료됩니다), 3.10.1에서 생성한 스냅샷은 3.9.x로 복원할 수 없습니다
    (``the snapshot was created with OpenSearch version [3.10.1] which is higher than the version of
@@ -2360,7 +2382,7 @@ RPM/DEB 버전의 경우::
    OpenSearch 3.10.1을 그대로 둔 환경에서 |Fess| 15.9.0을 실행해도, 스냅샷을 복원한 후에는 시작되어
    검색할 수 있는 것이 확인되었지만 지원 대상 조합은 아닙니다.
 
-   Docker 버전에서도 마찬가지입니다. OpenSearch 3.10.1이 기록한 볼륨은 3.9.0에서 재사용할 수 없습니다.
+   15.9 이하에서 업그레이드한 경우에는 Docker 버전에서도 마찬가지입니다. OpenSearch 3.10.1이 기록한 볼륨은 3.9.0에서 재사용할 수 없습니다.
    빈 볼륨에서 새 3.9.0 노드를 시작하여 스냅샷을 복원하거나, 아래와 같이 업그레이드 전에 만든
    볼륨 아카이브를 복원하십시오.
 
@@ -2405,10 +2427,14 @@ RPM/DEB 버전의 경우::
    사전 디렉터리(``configsync.config_path``, 사전 파일 포함)는 이전과 같이 존재해야 합니다.
    이를 잃어버린 머신에서는 복원은 완료되지만 사전을 사용하는 인덱스가 red로 남습니다.
 
-또는 백업에서 디렉터리 복원(단계 1에서 생성한 아카이브의 이름을 지정합니다)::
+또는 백업에서 디렉터리를 복원합니다(단계 1에서 생성한 아카이브의 이름을 지정합니다). 먼저 아카이브에 인덱스 데이터가 들어 있는지 확인하고, 다음 명령에서 줄이 출력되는 경우에만 계속하십시오(경로가 다르면 바꾸십시오)::
+
+    $ sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
+
+그런 다음 복원합니다::
 
     $ sudo systemctl stop opensearch
-    $ sudo rm -rf /var/lib/opensearch/data/*
+    $ sudo find /var/lib/opensearch -mindepth 1 -delete
     $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
 

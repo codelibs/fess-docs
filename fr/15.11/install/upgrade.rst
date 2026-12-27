@@ -152,6 +152,19 @@ Sauvegarde des données de configuration
       processus ``crawler``, ``suggest``, ``thumbnail`` et ``chunk``) ; si vous les avez
       personnalisés, pensez à les sauvegarder également.
 
+   Version RPM/DEB :
+
+   ::
+
+       $ sudo cp /etc/fess/tomcat_config.properties /etc/fess/logging.properties /backup/
+       $ sudo cp /usr/share/fess/app/WEB-INF/classes/log4j2.xml /backup/log4j2.xml
+       $ sudo cp /usr/share/fess/app/WEB-INF/env/crawler/resources/log4j2.xml /backup/log4j2-crawler.xml
+       $ sudo cp /usr/share/fess/app/WEB-INF/env/suggest/resources/log4j2.xml /backup/log4j2-suggest.xml
+       $ sudo cp /usr/share/fess/app/WEB-INF/env/thumbnail/resources/log4j2.xml /backup/log4j2-thumbnail.xml
+       $ sudo cp /usr/share/fess/app/WEB-INF/env/chunk/resources/log4j2.xml /backup/log4j2-chunk.xml
+
+   La mise à niveau du paquet remplace ces fichiers ``log4j2.xml`` sans en conserver de copie.
+
 Sauvegarde des données d'index
 -------------------------------
 
@@ -191,6 +204,8 @@ Sauvegardez l'index en utilisant la fonction de snapshot d'OpenSearch.
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
+Avec la version RPM/DEB, sauvegardez aussi le répertoire des dictionnaires (``configsync.config_path``), nécessaire à une restauration : ``sudo cp -a /etc/opensearch/dictionary /backup/``.
+
 Méthode 2 : Sauvegarde du répertoire entier
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -201,8 +216,10 @@ Version RPM/DEB :
 ::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch/data
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
     $ sudo systemctl start opensearch
+
+Les paquets placent les données directement dans ``/var/lib/opensearch`` : une archive créée avec la commande que ce guide indiquait auparavant (``/var/lib/opensearch/data``) ne contient donc aucune donnée d'index. Utilisez vos propres chemins si ``path.data`` ou ``configsync.config_path`` diffèrent.
 
 Avec la version ZIP, sauvegardez ``data`` dans le répertoire d'OpenSearch (sous ``opensearch/`` de |Fess| si vous l'avez installé avec ``bin/fess-setup``) et le répertoire des dictionnaires (``configsync.config_path`` ; ``config/dictionary`` si vous l'avez installé avec ``bin/fess-setup``).
 
@@ -803,7 +820,7 @@ Les changements de cette section concernent toute mise à niveau vers la 15.11. 
 Mettre à niveau les plugins en même temps que |Fess|
 ----------------------------------------------------
 
-Les distributions ZIP, RPM et DEB de |Fess| ne contiennent aucun JAR de plugin : leur mise à niveau ne remplace donc pas les JAR de ``app/WEB-INF/plugin``. Avec le JAR 15.10 de ``fess-webapp-v1-api`` (``/api/v1``), de ``fess-webapp-classic-api`` (``/json``) ou de ``fess-webapp-mcp`` (l'outil ``search`` de ``/mcp``), |Fess| 15.11 démarre, mais leurs recherches échouent avec ``AbstractMethodError``. ``/api/v1`` et ``/json`` répondent ``500``, et l'erreur est écrite dans ``logs/server_0.log``.
+Les distributions ZIP, RPM et DEB de |Fess| ne contiennent aucun JAR de plugin : leur mise à niveau ne remplace donc pas les JAR de ``app/WEB-INF/plugin``. Avec le JAR 15.10 de ``fess-webapp-v1-api`` (``/api/v1``), de ``fess-webapp-classic-api`` (``/json``) ou de ``fess-webapp-mcp`` (l'outil ``search`` de ``/mcp``), |Fess| 15.11 démarre, mais leurs recherches échouent avec ``AbstractMethodError``. ``/api/v1`` et ``/json`` répondent ``500``, et l'erreur est écrite dans ``logs/server_0.log``. Avec le JAR 15.10 de ``fess-ds-git``, la tâche d'exploration réussit, mais les fichiers ajoutés ou modifiés ne sont pas indexés (``NoSuchMethodError``), les fichiers renommés sont supprimés de l'index et l'ID de commit enregistré avance malgré tout ; remplacez donc ce plugin avant l'exploration suivante. Avec le JAR 15.10 de ``fess-storage-gcs``, les explorations ``gcs://`` qui définissent un ``endpoint`` n'indexent rien et consignent ``NoSuchMethodError`` comme URL en échec, alors que la tâche se termine avec succès.
 
 Exécutez ``bin/fess-setup upgrade plugins`` après la mise à niveau (avec Docker, modifiez les versions indiquées dans ``FESS_PLUGINS`` ; voir :ref:`upgrade-plugin-versions`). Recompilez vos propres plugins qui étendent ``SearchRequestParams``. ``bin/fess-setup check`` signale chaque JAR compilé pour une autre version.
 
@@ -1002,6 +1019,7 @@ Un ``fess_config.properties`` repris de la 15.10 (copié lors de la procédure Z
 - ``theme.api.login.rate.limit.idle.window.seconds``, ``theme.api.login.rate.limit.sweep.interval.seconds``
 - ``rank.fusion.mode`` (voir :ref:`upgrade-1511-rank-fusion-mode`)
 - ``rate.limit.ipv6.prefix.length``
+- ``search_engine.http.connection_timeout``, ``search_engine.http.socket_timeout``
 - ``thumbnail.html.image.max.pixels`` (voir :doc:`../config/crawler-thumbnail`)
 
 La 15.11 utilise pour chacune la valeur qu'elle livre et écrit un avertissement à la première lecture de la clé, une fois par clé. L'avertissement va dans le journal du processus qui lit la clé : ``fess.log`` pour l'application Web et, par exemple, ``fess-crawler.log`` pour une exploration. Rien n'est cassé ; pour faire cesser les avertissements, ajoutez les clés du fichier de la 15.11.
@@ -1884,9 +1902,9 @@ qui a enregistré les données : reprenez la clé avec la sauvegarde.
 Si l'installation fonctionne avec une clé différente, par exemple parce que vous avez pris le
 ``fess_config.properties`` fourni ou restauré une sauvegarde sur un serveur qui utilise une autre clé,
 les valeurs enregistrées ne peuvent pas être déchiffrées : ``fess-crawler.log`` consigne une
-``CipherFailureException`` et une exploration qui inclut une telle configuration peut n'indexer rien.
+``CipherFailureException`` et une telle configuration n'est pas explorée.
 
-Dès qu'une seule configuration contient une valeur qui ne peut pas être déchiffrée, l'exploration s'arrête à ce point. La configuration non déchiffrable n'est pas simplement ignorée : les autres configurations visées par la même exploration ne sont pas indexées non plus. Le message de la ``CipherFailureException`` indique le type, le nom et l'ID de cette configuration ainsi que la clé du paramètre qui n'a pas pu être déchiffré, et précise que ``app.cipher.key`` peut différer de la clé utilisée lors de l'enregistrement (ni la valeur chiffrée ni la clé elle-même ne sont affichées). Rétablissez la valeur d'origine de ``app.cipher.key``.
+Seules les configurations contenant une valeur qui ne peut pas être déchiffrée sont ignorées ; les autres configurations de la même exploration sont indexées. Lorsqu'une configuration d'exploration Web ou de fichiers est ignorée, la tâche d'exploration échoue après l'exploration des autres. Une configuration de magasin de données ignorée ne fait pas échouer la tâche. Dans les deux cas, le journal des tâches indique les noms et les ID des configurations ignorées. Le message de la ``CipherFailureException`` indique le type, le nom et l'ID de cette configuration ainsi que la clé du paramètre qui n'a pas pu être déchiffré, et précise que ``app.cipher.key`` peut différer de la clé utilisée lors de l'enregistrement (ni la valeur chiffrée ni la clé elle-même ne sont affichées). Rétablissez la valeur d'origine de ``app.cipher.key``.
 
 Pour changer ``app.cipher.key`` délibérément, saisissez de nouveau les secrets enregistrés après le
 changement. Ouvrez depuis son écran de modification chaque configuration d'exploration Web ou de
@@ -2538,6 +2556,8 @@ Ou :
    donc les fichiers que vous avez modifiés, tels que ``/etc/fess/fess_config.properties``, sans en
    conserver de copie. Restaurez-les depuis la sauvegarde effectuée à l'étape 1.
 
+Avec la version RPM/DEB, la réinstallation de l'ancien paquet laisse les JAR de plugins 15.11 dans ``/usr/share/fess/app/WEB-INF/plugin``, et l'ancien |Fess| ne fonctionne pas avec eux (``/api/v1``, par exemple, répond ``500``). Pour la 15.9 ou la 15.10, exécutez ``sudo /usr/share/fess/bin/fess-setup upgrade plugins`` avant de démarrer |Fess|, ce qui remet les versions de cette release. Les versions plus anciennes n'ont pas ``fess-setup`` : supprimez les JAR 15.11 et réinstallez les plugins.
+
 .. _upgrade-1510-rollback-5xx:
 
 .. warning::
@@ -2562,7 +2582,10 @@ Ou :
 
 .. warning::
 
-   **Revenez aussi à OpenSearch 3.9.x ; les données d'OpenSearch 3.10.1 ne peuvent pas être reprises en arrière.**
+   **Après une mise à niveau depuis la 15.10.x, conservez OpenSearch 3.10.1**, que la 15.10 utilise aussi :
+   laissez-le en place et restaurez la sauvegarde faite avant la mise à niveau comme décrit ci-dessous.
+
+   **Après une mise à niveau depuis la 15.9 ou une version antérieure, revenez aussi à OpenSearch 3.9.x ; les données d'OpenSearch 3.10.1 ne peuvent pas être reprises en arrière.**
    OpenSearch 3.9.0 ne démarre pas sur un répertoire de données qu'un nœud 3.10.1 a ouvert (il se
    termine avec ``IndexFormatTooNewException``), et un snapshot pris sur 3.10.1 ne peut pas être
    restauré dans 3.9.x (``the snapshot was created with OpenSearch version [3.10.1] which is higher than the version of
@@ -2581,7 +2604,7 @@ Ou :
    Il a été observé que |Fess| 15.9.0 démarre et recherche sur un OpenSearch 3.10.1 laissé en place
    une fois le snapshot restauré dessus, mais ce n'est pas une combinaison prise en charge.
 
-   Pour la version Docker, la même règle s'applique : les volumes qu'OpenSearch 3.10.1 a écrits ne
+   Pour la version Docker, la même règle s'applique après une mise à niveau depuis la 15.9 ou une version antérieure : les volumes qu'OpenSearch 3.10.1 a écrits ne
    peuvent pas être réutilisés par 3.9.0. Démarrez un nouveau nœud 3.9.0 sur des volumes vides et
    restaurez le snapshot, ou restaurez l'archive des volumes prise avant la mise à niveau, comme indiqué ci-dessous.
 
@@ -2636,13 +2659,18 @@ Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et 
    les fichiers de dictionnaire). Sur une machine qui l'a perdu, la restauration se termine mais les
    index qui utilisent les dictionnaires restent en rouge.
 
-Ou restauration du répertoire depuis la sauvegarde (utilisez le nom de l'archive que vous avez
-créée à l'étape 1) :
+Ou restauration du répertoire depuis la sauvegarde (utilisez le nom de l'archive que vous avez créée à l'étape 1). Vérifiez d'abord que l'archive contient les données d'index et ne continuez que si cette commande affiche une ligne (utilisez vos propres chemins s'ils diffèrent) :
+
+::
+
+    $ sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
+
+Restaurez-la ensuite :
 
 ::
 
     $ sudo systemctl stop opensearch
-    $ sudo rm -rf /var/lib/opensearch/data/*
+    $ sudo find /var/lib/opensearch -mindepth 1 -delete
     $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
 

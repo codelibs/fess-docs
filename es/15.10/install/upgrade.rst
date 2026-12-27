@@ -177,6 +177,8 @@ Use la función de instantánea de OpenSearch para hacer un respaldo del índice
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
+En la versión RPM/DEB, guarde también el directorio de diccionarios (``configsync.config_path``), que la restauración necesita: ``sudo cp -a /etc/opensearch/dictionary /backup/``.
+
 Método 2: Respaldo de Todo el Directorio
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -185,8 +187,10 @@ Después de detener OpenSearch, haga un respaldo del directorio de datos.
 Versión RPM/DEB::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch/data
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
     $ sudo systemctl start opensearch
+
+Los paquetes guardan los datos directamente en ``/var/lib/opensearch``, por lo que un archivo creado con el comando que esta guía indicaba antes (``/var/lib/opensearch/data``) no contiene datos de índice. Use sus propias rutas si ``path.data`` o ``configsync.config_path`` son distintos.
 
 En la versión ZIP, haga un respaldo de ``data``, dentro del directorio de OpenSearch (en ``opensearch/`` de |Fess| si lo instaló con ``bin/fess-setup``), y del directorio de diccionarios (``configsync.config_path``; ``config/dictionary`` si lo instaló con ``bin/fess-setup``).
 
@@ -2264,10 +2268,14 @@ Restaure desde instantánea. OpenSearch debe estar en ejecución y |Fess| deteni
    archivos de diccionario). En una máquina que lo haya perdido, la restauración termina, pero los
    índices que usan los diccionarios se quedan en rojo.
 
-O restaure el directorio desde el respaldo (use el nombre del archivo que creó en el Paso 1)::
+O restaure el directorio desde el respaldo (use el nombre del archivo que creó en el Paso 1). Compruebe primero que el archivo contiene los datos de índice y continúe solo si este comando muestra una línea (use sus propias rutas si son distintas)::
+
+    $ sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
+
+Después, restáurelo::
 
     $ sudo systemctl stop opensearch
-    $ sudo rm -rf /var/lib/opensearch/data/*
+    $ sudo find /var/lib/opensearch -mindepth 1 -delete
     $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
 
