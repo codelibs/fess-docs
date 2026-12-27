@@ -144,6 +144,8 @@ OpenSearchの最大レプリカ数(index.auto_expand_replicas)を指定するこ
          -H "Content-Type: application/json" \
          -d '{"conflicts":"proceed","source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user","op_type":"create"}}'
 
+   ``fess_config.scheduled_job`` を書き戻した場合は、その後にすべてのインスタンスの |Fess| を再起動します。ジョブがインデックスから欠けている間に実行時刻になると、そのジョブの登録は解除されます。インデックスに書き戻しただけでは、スケジュールどおりに実行されません。
+
 5. 件数を確認し、ログインや設定の内容に問題がなければ、バックアップを削除します。インデックスの件数がバックアップより少なく、自分で削除したのではない場合は、バックアップを残してください。
 
    .. code-block:: bash

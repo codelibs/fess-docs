@@ -141,6 +141,8 @@ Les copies de la reconstruction s'exécutent dans OpenSearch et peuvent continue
          -H "Content-Type: application/json" \
          -d '{"conflicts":"proceed","source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user","op_type":"create"}}'
 
+   Si vous avez recopié ``fess_config.scheduled_job``, redémarrez ensuite |Fess| sur toutes les instances. Une tâche dont l'heure planifiée arrive alors qu'elle est absente de l'index est retirée de la planification, et la recopier dans l'index ne suffit pas pour qu'elle s'exécute à nouveau selon sa planification.
+
 5. Vérifiez le nombre de documents, la connexion et vos paramètres, puis supprimez la sauvegarde. Conservez-la si l'index contient moins de documents qu'elle et que vous ne les avez pas supprimés vous-même.
 
    .. code-block:: bash

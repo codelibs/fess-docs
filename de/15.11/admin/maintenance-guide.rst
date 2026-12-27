@@ -141,6 +141,8 @@ Die Kopiervorgänge der Neuerstellung laufen in OpenSearch und können weiterlau
          -H "Content-Type: application/json" \
          -d '{"conflicts":"proceed","source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user","op_type":"create"}}'
 
+   Wenn Sie ``fess_config.scheduled_job`` zurückkopiert haben, starten Sie |Fess| anschließend auf allen Instanzen neu. Ein Job, dessen geplanter Zeitpunkt eintritt, während er im Index fehlt, wird aus der Zeitplanung entfernt. Das Zurückkopieren in den Index allein genügt nicht, damit er wieder nach Zeitplan ausgeführt wird.
+
 5. Prüfen Sie die Anzahl der Dokumente, die Anmeldung und Ihre Einstellungen und löschen Sie anschließend die Sicherung. Behalten Sie sie, wenn der Index weniger Dokumente als die Sicherung hat und Sie diese nicht selbst gelöscht haben.
 
    .. code-block:: bash

@@ -135,6 +135,8 @@ The rebuild copies documents with tasks that run in OpenSearch, and such a task 
          -H "Content-Type: application/json" \
          -d '{"conflicts":"proceed","source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user","op_type":"create"}}'
 
+   If you copied back ``fess_config.scheduled_job``, restart |Fess| on every instance afterwards. A job whose scheduled time comes while it is missing from the index is unregistered, and copying it back into the index is not enough to run it on schedule again.
+
 5. Check the document count, the login, and your settings, then delete the backup. Keep it if the index has fewer documents than the backup and you did not delete them yourself.
 
    .. code-block:: bash
