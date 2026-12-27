@@ -21,7 +21,7 @@ Prérequis
 
 1. L'installation du plugin est requise
 2. Un compte développeur Dropbox et la création d'une application sont nécessaires
-3. L'obtention d'un token d'accès est requise
+3. L'obtention d'un jeton d'accès ou d'un jeton d'actualisation est requise (le jeton d'actualisation nécessite le plugin 15.10.2 ou ultérieur)
 
 Installation du plugin
 ----------------------
@@ -74,8 +74,17 @@ Liste des paramètres
      - Requis
      - Description
    * - ``access_token``
-     - Oui
-     - Token d'accès Dropbox (généré dans App Console). Il expire au bout de quelques heures ; une fois expiré, définissez un nouveau jeton avant une exploration
+     - Sans ``refresh_token``
+     - Jeton d'accès Dropbox (généré dans App Console). Il expire au bout d'environ quatre heures ; pour les explorations planifiées, utilisez ``refresh_token`` (plugin 15.10.2 ou ultérieur). N'est pas utilisé lorsque ``refresh_token`` est défini
+   * - ``refresh_token``
+     - Non
+     - Plugin 15.10.2 ou ultérieur. Jeton d'actualisation Dropbox, qui sert à obtenir des jetons d'accès selon les besoins (voir « Authentification par jeton d'actualisation »)
+   * - ``app_key``
+     - Avec ``refresh_token``
+     - Plugin 15.10.2 ou ultérieur. App key de votre application Dropbox
+   * - ``app_secret``
+     - Avec ``refresh_token``
+     - Plugin 15.10.2 ou ultérieur. App secret de votre application Dropbox
    * - ``basic_plan``
      - Non
      - ``true`` pour les comptes individuels, ``false`` pour les comptes d'équipe (défaut : ``false``)
@@ -280,7 +289,7 @@ Dans l'onglet « Settings » :
 2. Cliquez sur le bouton « Generate »
 3. Copiez le token généré (ce token ne s'affiche qu'une seule fois)
 
-Un jeton généré dans l'App Console est de courte durée et expire au bout de quelques heures. Le plugin 15.10.x lit uniquement ``access_token`` : une fois le jeton expiré, générez-en un nouveau et définissez-le avant l'exploration suivante. Les jetons émis auparavant comme jetons de longue durée continuent de fonctionner.
+Un jeton généré dans l'App Console est de courte durée et expire au bout d'environ quatre heures. Pour les explorations planifiées, utilisez un jeton d'actualisation (plugin 15.10.2 ou ultérieur ; voir « Authentification par jeton d'actualisation »). Le plugin 15.10.1 et les versions antérieures lisent uniquement ``access_token`` : avec eux, une fois le jeton expiré, générez-en un nouveau et définissez-le avant l'exploration suivante. Les jetons émis auparavant comme jetons de longue durée continuent de fonctionner.
 
 .. warning::
    Conservez le token d'accès en sécurité. Ce token permet d'accéder à votre compte Dropbox.
@@ -293,6 +302,45 @@ Configurez le token obtenu dans les paramètres :
 ::
 
     access_token=sl.your-dropbox-token-here
+
+Authentification par jeton d'actualisation
+------------------------------------------
+
+.. note::
+   L'authentification par jeton d'actualisation est nouvelle ; ses paramètres et son comportement peuvent changer. Si elle ne fonctionne pas comme prévu, signalez-le dans les `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__.
+
+Lorsque ``refresh_token``, ``app_key`` et ``app_secret`` sont définis, le magasin de données obtient lui-même les jetons d'accès. Les trois doivent être définis ensemble. Les scripts ne peuvent pas les lire.
+
+::
+
+    refresh_token=<REFRESH_TOKEN>
+    app_key=<APP_KEY>
+    app_secret=<APP_SECRET>
+
+Obtenez un jeton d'actualisation comme suit (voir aussi l'`OAuth Guide <https://developers.dropbox.com/oauth-guide>`__ de Dropbox).
+
+1. Ouvrez votre application dans l'`App Console <https://www.dropbox.com/developers/apps>`__, sélectionnez dans l'onglet « Permissions » les permissions nécessaires à l'exploration, puis notez l'App key et l'App secret.
+2. Ouvrez dans un navigateur l'URL suivante, avec votre App key, et autorisez l'accès. C'est ``token_access_type=offline`` qui fait que Dropbox délivre un jeton d'actualisation. Un code d'autorisation s'affiche ensuite.
+
+   ::
+
+       https://www.dropbox.com/oauth2/authorize?client_id=<APP_KEY>&response_type=code&token_access_type=offline
+
+3. Échangez le code d'autorisation, utilisable une seule fois, contre les jetons.
+
+   ::
+
+       curl https://api.dropboxapi.com/oauth2/token \
+           -d grant_type=authorization_code \
+           -d code=<AUTHORIZATION_CODE> \
+           -d client_id=<APP_KEY> \
+           -d client_secret=<APP_SECRET>
+
+4. Indiquez la valeur ``refresh_token`` de la réponse dans le paramètre ``refresh_token``.
+
+Après une modification des permissions de l'application, obtenez un nouveau jeton d'actualisation.
+
+Le plugin 15.10.2 ou ultérieur est nécessaire. Si vous effectuez une mise à jour, notez qu'un paramétrage ne définissant qu'une partie des trois échoue désormais. Par exemple, ``access_token`` avec seulement ``app_key`` ou ``app_secret`` fonctionnait auparavant, car ceux-ci étaient ignorés, et provoque maintenant une erreur.
 
 Configuration pour compte individuel
 ======================================
@@ -436,7 +484,7 @@ Erreur d'authentification
 **Points à vérifier** :
 
 1. Vérifiez que le token d'accès est correctement copié
-2. Vérifiez que le token n'a pas expiré (un token généré dans l'App Console expire au bout de quelques heures ; définissez-en un nouveau)
+2. Vérifiez que le jeton n'a pas expiré (un jeton d'accès expire au bout d'environ quatre heures ; pour les explorations planifiées, utilisez ``refresh_token``, avec le plugin 15.10.2 ou ultérieur)
 3. Vérifiez que les permissions nécessaires sont accordées dans Dropbox App Console
 4. Vérifiez que l'application n'est pas désactivée
 

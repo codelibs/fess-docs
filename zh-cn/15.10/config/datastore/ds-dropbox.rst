@@ -21,7 +21,7 @@ Dropbox连接器提供从Dropbox云存储获取文件并
 
 1. 需要安装插件
 2. 需要Dropbox开发者账户和应用程序创建
-3. 需要获取访问令牌
+3. 需要获取访问令牌或刷新令牌（刷新令牌需要插件15.10.2及以上）
 
 插件安装
 --------
@@ -74,8 +74,17 @@ Dropbox连接器提供从Dropbox云存储获取文件并
      - 必须
      - 说明
    * - ``access_token``
-     - 是
-     - Dropbox的访问令牌（在App Console中生成）。该令牌数小时后失效；失效后请在爬取前设置新的令牌
+     - 未使用 ``refresh_token`` 时
+     - Dropbox的访问令牌（在App Console中生成）。约4小时后失效，定期爬取请使用 ``refresh_token``\ （插件15.10.2及以上）。指定了 ``refresh_token`` 时不使用
+   * - ``refresh_token``
+     - 否
+     - 插件15.10.2及以上。Dropbox的刷新令牌。用于在需要时自动获取访问令牌（请参阅“刷新令牌认证”）
+   * - ``app_key``
+     - 指定 ``refresh_token`` 时
+     - 插件15.10.2及以上。Dropbox应用的App key
+   * - ``app_secret``
+     - 指定 ``refresh_token`` 时
+     - 插件15.10.2及以上。Dropbox应用的App secret
    * - ``basic_plan``
      - 否
      - 个人账户时为 ``true``，团队账户时为 ``false``\ （默认：``false``）
@@ -280,7 +289,7 @@ Dropbox认证设置
 2. 点击"Generate"按钮
 3. 复制生成的令牌（此令牌只显示一次）
 
-在App Console中生成的令牌是短期令牌，数小时后失效。插件15.10.x只读取 ``access_token`` ，因此令牌失效后，请在下一次爬取前生成并设置新的令牌。以前作为长期令牌签发的令牌仍可继续使用。
+在App Console中生成的令牌是短期令牌，约4小时后失效。定期爬取请使用刷新令牌（插件15.10.2及以上，请参阅“刷新令牌认证”）。插件15.10.1及更早版本只读取 ``access_token`` ，因此在这些版本中，令牌失效后请在下一次爬取前生成并设置新的令牌。以前作为长期令牌签发的令牌仍可继续使用。
 
 .. warning::
    请安全保管访问令牌。有了此令牌就可以访问
@@ -294,6 +303,45 @@ Dropbox认证设置
 ::
 
     access_token=sl.your-dropbox-token-here
+
+刷新令牌认证
+------------
+
+.. note::
+   刷新令牌认证是新功能，其参数和行为今后可能会变化。如果运行结果与预期不符，请在 `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__ 中反馈。
+
+指定 ``refresh_token``\ 、``app_key``\ 、``app_secret`` 后，数据存储会自动获取访问令牌。这三个参数必须同时指定，且无法在脚本中引用。
+
+::
+
+    refresh_token=<REFRESH_TOKEN>
+    app_key=<APP_KEY>
+    app_secret=<APP_SECRET>
+
+按以下步骤获取刷新令牌（另请参阅Dropbox的 `OAuth Guide <https://developers.dropbox.com/oauth-guide>`__\ ）。
+
+1. 在 `App Console <https://www.dropbox.com/developers/apps>`__ 中打开应用，在“Permissions”标签页中选择爬取所需的权限，并记下App key和App secret。
+2. 在浏览器中打开以下URL（填入您的App key）并允许访问。指定 ``token_access_type=offline`` 后Dropbox才会签发刷新令牌。随后会显示授权码。
+
+   ::
+
+       https://www.dropbox.com/oauth2/authorize?client_id=<APP_KEY>&response_type=code&token_access_type=offline
+
+3. 用授权码（只能使用一次）换取令牌。
+
+   ::
+
+       curl https://api.dropboxapi.com/oauth2/token \
+           -d grant_type=authorization_code \
+           -d code=<AUTHORIZATION_CODE> \
+           -d client_id=<APP_KEY> \
+           -d client_secret=<APP_SECRET>
+
+4. 将响应中 ``refresh_token`` 的值设置到 ``refresh_token`` 参数。
+
+修改应用的权限后，请重新获取刷新令牌。
+
+需要插件15.10.2或更高版本。升级时请注意：只指定这三个参数中的一部分现在会报错。例如，在 ``access_token`` 之外只指定 ``app_key`` 或 ``app_secret`` 的设置，以前因为这两个参数被忽略而可以运行，现在会出错。
 
 个人账户设置
 ============
@@ -437,7 +485,7 @@ Dropbox认证设置
 **检查项**：
 
 1. 确认访问令牌是否正确复制
-2. 确认令牌的有效期是否已过（在App Console中生成的令牌数小时后失效，请设置新的令牌）
+2. 确认令牌的有效期是否已过（访问令牌约4小时后失效，定期爬取请使用 ``refresh_token``\ ，需要插件15.10.2及以上）
 3. 确认在Dropbox App Console中是否授予了所需权限
 4. 确认应用是否被禁用
 

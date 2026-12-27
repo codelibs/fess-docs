@@ -21,7 +21,7 @@ Dropbox 커넥터는 Dropbox 클라우드 스토리지에서 파일을 가져와
 
 1. 플러그인 설치가 필요합니다
 2. Dropbox 개발자 계정과 애플리케이션 생성이 필요합니다
-3. 액세스 토큰 취득이 필요합니다
+3. 액세스 토큰 또는 리프레시 토큰 발급이 필요합니다(리프레시 토큰은 플러그인 15.10.2 이상)
 
 플러그인 설치
 -------------
@@ -74,8 +74,17 @@ Dropbox 커넥터는 Dropbox 클라우드 스토리지에서 파일을 가져와
      - 필수
      - 설명
    * - ``access_token``
-     - 예
-     - Dropbox 액세스 토큰 (App Console에서 생성). 몇 시간 후 만료되므로, 만료된 후에는 크롤링 전에 새 토큰을 설정하십시오
+     - ``refresh_token`` 을 사용하지 않는 경우
+     - Dropbox 액세스 토큰 (App Console에서 생성). 약 4시간 후 만료되므로 정기 크롤링에는 플러그인 15.10.2 이상의 ``refresh_token`` 을 사용하십시오. ``refresh_token`` 을 지정하면 사용되지 않습니다
+   * - ``refresh_token``
+     - 아니오
+     - 플러그인 15.10.2 이상. Dropbox 리프레시 토큰. 필요할 때 액세스 토큰을 자동으로 발급받습니다("리프레시 토큰 인증" 참조)
+   * - ``app_key``
+     - ``refresh_token`` 지정 시
+     - 플러그인 15.10.2 이상. Dropbox 앱의 App key
+   * - ``app_secret``
+     - ``refresh_token`` 지정 시
+     - 플러그인 15.10.2 이상. Dropbox 앱의 App secret
    * - ``basic_plan``
      - 아니오
      - 개인 계정인 경우 ``true``, 팀 계정인 경우 ``false`` (기본값: ``false``)
@@ -280,7 +289,7 @@ https://www.dropbox.com/developers/apps 에 접속:
 2. "Generate" 버튼을 클릭
 3. 생성된 토큰을 복사 (이 토큰은 한 번만 표시됩니다)
 
-App Console에서 생성하는 토큰은 단기 토큰이며 몇 시간 후 만료됩니다. 플러그인 15.10.x는 ``access_token`` 만 읽으므로, 토큰이 만료되면 다음 크롤링 전에 새 토큰을 생성하여 설정하십시오. 이전에 장기 토큰으로 발급된 토큰은 계속 사용할 수 있습니다.
+App Console에서 생성하는 토큰은 단기 토큰이며 약 4시간 후 만료됩니다. 정기 크롤링에는 리프레시 토큰(플러그인 15.10.2 이상, "리프레시 토큰 인증" 참조)을 사용하십시오. 플러그인 15.10.1 이하는 ``access_token`` 만 읽으므로, 토큰이 만료되면 다음 크롤링 전에 새 토큰을 생성하여 설정하십시오. 이전에 장기 토큰으로 발급된 토큰은 계속 사용할 수 있습니다.
 
 .. warning::
    액세스 토큰은 안전하게 보관하세요. 이 토큰이 있으면
@@ -294,6 +303,45 @@ App Console에서 생성하는 토큰은 단기 토큰이며 몇 시간 후 만�
 ::
 
     access_token=sl.your-dropbox-token-here
+
+리프레시 토큰 인증
+------------------
+
+.. note::
+   리프레시 토큰 인증은 새로운 기능이므로 파라미터와 동작이 변경될 수 있습니다. 예상대로 동작하지 않으면 `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__ 에 알려 주십시오.
+
+``refresh_token`` , ``app_key`` , ``app_secret`` 을 지정하면 데이터 스토어가 액세스 토큰을 자동으로 발급받습니다. 세 가지는 반드시 함께 지정해야 합니다. 이 값들은 스크립트에서 참조할 수 없습니다.
+
+::
+
+    refresh_token=<REFRESH_TOKEN>
+    app_key=<APP_KEY>
+    app_secret=<APP_SECRET>
+
+리프레시 토큰은 다음 절차로 발급받습니다(Dropbox의 `OAuth Guide <https://developers.dropbox.com/oauth-guide>`__ 도 참조하십시오).
+
+1. `App Console <https://www.dropbox.com/developers/apps>`__ 에서 앱을 열고 "Permissions" 탭에서 크롤링에 필요한 권한을 선택한 다음, App key와 App secret을 기록해 둡니다.
+2. App key를 지정한 다음 URL을 브라우저에서 열고 액세스를 허용합니다. ``token_access_type=offline`` 을 지정해야 리프레시 토큰이 발급됩니다. 허용하면 인가 코드가 표시됩니다.
+
+   ::
+
+       https://www.dropbox.com/oauth2/authorize?client_id=<APP_KEY>&response_type=code&token_access_type=offline
+
+3. 인가 코드(한 번만 사용할 수 있음)를 토큰으로 교환합니다.
+
+   ::
+
+       curl https://api.dropboxapi.com/oauth2/token \
+           -d grant_type=authorization_code \
+           -d code=<AUTHORIZATION_CODE> \
+           -d client_id=<APP_KEY> \
+           -d client_secret=<APP_SECRET>
+
+4. 응답의 ``refresh_token`` 값을 ``refresh_token`` 파라미터에 지정합니다.
+
+앱의 권한을 변경한 경우에는 리프레시 토큰을 다시 발급받으십시오.
+
+플러그인 15.10.2 이상에서 지원합니다. 업데이트하는 경우, 세 가지 중 일부만 지정한 설정은 오류가 됩니다. 예를 들어 ``access_token`` 과 함께 ``app_key`` 또는 ``app_secret`` 만 지정한 설정은 지금까지 해당 값이 무시되었지만, 이제는 오류가 됩니다.
 
 개인 계정 설정
 ==============
@@ -437,7 +485,7 @@ Dropbox Paper 문서 크롤링
 **확인 사항**:
 
 1. 액세스 토큰이 올바르게 복사되었는지 확인
-2. 토큰 유효기간이 만료되지 않았는지 확인 (App Console에서 생성한 토큰은 몇 시간 후 만료되므로 새 토큰을 설정)
+2. 토큰 유효기간이 만료되지 않았는지 확인 (액세스 토큰은 약 4시간 후 만료됩니다. 정기 크롤링에는 플러그인 15.10.2 이상의 ``refresh_token`` 을 사용하십시오)
 3. Dropbox App Console에서 필요한 권한이 부여되었는지 확인
 4. 앱이 비활성화되지 않았는지 확인
 

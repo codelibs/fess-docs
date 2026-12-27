@@ -381,6 +381,7 @@ Script:
     filename=file.name
     content_length=file.size
     last_modified=file.client_modified
+    role=file.roles
 
 Crawling Dropbox Paper Documents
 ---------------------------------
@@ -401,6 +402,7 @@ Script:
     url=paper.url
     mimetype=paper.mimetype
     filetype=paper.filetype
+    role=paper.roles
 
 Crawling with Permissions
 -------------------------
@@ -466,6 +468,7 @@ Script:
     mimetype=file.mimetype
     filename=file.name
     last_modified=file.client_modified
+    role=file.roles
 
 Troubleshooting
 ===============

@@ -21,7 +21,7 @@ Requisitos Previos
 
 1. Se requiere instalación del plugin
 2. Se requiere una cuenta de desarrollador de Dropbox y la creación de una aplicación
-3. Se requiere obtener un token de acceso
+3. Se requiere obtener un token de acceso o un token de actualización (el token de actualización requiere el plugin 15.10.2 o posterior)
 
 Instalación del Plugin
 ----------------------
@@ -74,8 +74,17 @@ Lista de Parámetros
      - Requerido
      - Descripción
    * - ``access_token``
-     - Sí
-     - Token de acceso de Dropbox (generado en App Console). Expira al cabo de unas horas; una vez expirado, configure un token nuevo antes de rastrear
+     - Si no se usa ``refresh_token``
+     - Token de acceso de Dropbox (generado en App Console). Caduca al cabo de unas cuatro horas, por lo que para rastreos programados use ``refresh_token`` (plugin 15.10.2 o posterior). No se usa cuando ``refresh_token`` está configurado
+   * - ``refresh_token``
+     - No
+     - Plugin 15.10.2 o posterior. Token de actualización de Dropbox, con el que se obtienen tokens de acceso cuando se necesitan (véase "Autenticación con token de actualización")
+   * - ``app_key``
+     - Con ``refresh_token``
+     - Plugin 15.10.2 o posterior. App key de su aplicación de Dropbox
+   * - ``app_secret``
+     - Con ``refresh_token``
+     - Plugin 15.10.2 o posterior. App secret de su aplicación de Dropbox
    * - ``basic_plan``
      - No
      - ``true`` para cuenta individual, ``false`` para cuenta de equipo (predeterminado: ``false``)
@@ -282,7 +291,7 @@ En la pestaña "Settings":
 2. Haga clic en el botón "Generate"
 3. Copie el token generado (este token se muestra solo una vez)
 
-Un token generado en App Console es de corta duración y expira al cabo de unas horas. El plugin 15.10.x solo lee ``access_token``, por lo que, una vez expirado el token, genere y configure uno nuevo antes del siguiente rastreo. Los tokens emitidos anteriormente como de larga duración siguen funcionando.
+Un token generado en App Console es de corta duración y caduca al cabo de unas cuatro horas. Para rastreos programados, use un token de actualización (plugin 15.10.2 o posterior; véase "Autenticación con token de actualización"). El plugin 15.10.1 y anteriores solo leen ``access_token``, por lo que con ellos, una vez caducado el token, genere y configure uno nuevo antes del siguiente rastreo. Los tokens emitidos anteriormente como de larga duración siguen funcionando.
 
 .. warning::
    Guarde el token de acceso de forma segura. Con este token,
@@ -296,6 +305,45 @@ Configure el token obtenido en los parámetros:
 ::
 
     access_token=sl.your-dropbox-token-here
+
+Autenticación con token de actualización
+----------------------------------------
+
+.. note::
+   La autenticación con token de actualización es nueva y sus parámetros y comportamiento pueden cambiar. Si no funciona como espera, infórmelo en `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__.
+
+Cuando se configuran ``refresh_token``, ``app_key`` y ``app_secret``, el almacén de datos obtiene los tokens de acceso por sí mismo. Los tres deben configurarse juntos. Los scripts no pueden leerlos.
+
+::
+
+    refresh_token=<REFRESH_TOKEN>
+    app_key=<APP_KEY>
+    app_secret=<APP_SECRET>
+
+Obtenga un token de actualización de la siguiente manera (consulte también la `OAuth Guide <https://developers.dropbox.com/oauth-guide>`__ de Dropbox).
+
+1. Abra su aplicación en la `App Console <https://www.dropbox.com/developers/apps>`__, seleccione en la pestaña "Permissions" los permisos que necesita el rastreo y anote el App key y el App secret.
+2. Abra en un navegador la siguiente URL, con su App key, y permita el acceso. ``token_access_type=offline`` es lo que hace que Dropbox emita un token de actualización. A continuación se muestra un código de autorización.
+
+   ::
+
+       https://www.dropbox.com/oauth2/authorize?client_id=<APP_KEY>&response_type=code&token_access_type=offline
+
+3. Canjee el código de autorización, que solo puede usarse una vez, por los tokens.
+
+   ::
+
+       curl https://api.dropboxapi.com/oauth2/token \
+           -d grant_type=authorization_code \
+           -d code=<AUTHORIZATION_CODE> \
+           -d client_id=<APP_KEY> \
+           -d client_secret=<APP_SECRET>
+
+4. Configure el valor ``refresh_token`` de la respuesta en el parámetro ``refresh_token``.
+
+Si cambia los permisos de la aplicación, obtenga un nuevo token de actualización.
+
+Requiere el plugin 15.10.2 o posterior. Si está actualizando, tenga en cuenta que una configuración con solo algunos de los tres ahora falla. Por ejemplo, ``access_token`` junto con solo ``app_key`` o ``app_secret`` antes funcionaba porque estos se ignoraban, y ahora produce un error.
 
 Configuración para Cuenta Individual
 =====================================
@@ -439,7 +487,7 @@ Errores de Autenticación
 **Verifique**:
 
 1. Verifique que el token de acceso se haya copiado correctamente
-2. Verifique que el token no haya expirado (un token generado en App Console expira al cabo de unas horas; configure uno nuevo)
+2. Verifique que el token no haya expirado (un token de acceso caduca al cabo de unas cuatro horas; para rastreos programados use ``refresh_token``, con el plugin 15.10.2 o posterior)
 3. Verifique que los permisos requeridos estén otorgados en Dropbox App Console
 4. Verifique que la aplicación no esté desactivada
 

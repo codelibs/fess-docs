@@ -21,7 +21,7 @@ Prerequisites
 
 1. Plugin installation is required
 2. A Dropbox developer account and application creation is required
-3. Access token acquisition is required
+3. Acquisition of an access token or a refresh token is required (a refresh token requires plugin 15.10.2 or later)
 
 Installing the Plugin
 ---------------------
@@ -74,8 +74,17 @@ Parameter List
      - Required
      - Description
    * - ``access_token``
-     - Yes
-     - Dropbox access token (generated in App Console). It expires after a few hours; set a new token before a crawl once it has expired
+     - Unless ``refresh_token`` is used
+     - Dropbox access token (generated in App Console). It expires after about four hours, so use ``refresh_token`` (plugin 15.10.2 or later) for scheduled crawls. Not used when ``refresh_token`` is set
+   * - ``refresh_token``
+     - No
+     - Plugin 15.10.2 or later. Dropbox refresh token, used to get access tokens as they are needed (see "Refresh Token Authentication")
+   * - ``app_key``
+     - With ``refresh_token``
+     - Plugin 15.10.2 or later. App key of your Dropbox app
+   * - ``app_secret``
+     - With ``refresh_token``
+     - Plugin 15.10.2 or later. App secret of your Dropbox app
    * - ``basic_plan``
      - No
      - Set to ``true`` for individual accounts, ``false`` for team accounts (default: ``false``)
@@ -280,7 +289,7 @@ In the "Settings" tab:
 2. Click the "Generate" button
 3. Copy the generated token (this token is only displayed once)
 
-A token generated in the App Console is short-lived and expires after a few hours. Plugin 15.10.x reads only ``access_token``, so once the token has expired, generate and set a new one before the next crawl. Tokens issued earlier as long-lived tokens keep working.
+A token generated in the App Console is short-lived and expires after about four hours. For scheduled crawls, use a refresh token (plugin 15.10.2 or later; see "Refresh Token Authentication"). Plugin 15.10.1 and earlier read only ``access_token``, so with them, once the token has expired, generate and set a new one before the next crawl. Tokens issued earlier as long-lived tokens keep working.
 
 .. warning::
    Keep your access token secure. Anyone with this token can
@@ -294,6 +303,45 @@ Set the obtained token in the parameters:
 ::
 
     access_token=sl.your-dropbox-token-here
+
+Refresh Token Authentication
+----------------------------
+
+.. note::
+   The refresh token authentication is new, and its parameters and behavior may change. If it does not work as you expect, please report it in `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__.
+
+When ``refresh_token``, ``app_key`` and ``app_secret`` are set, the data store gets access tokens by itself. The three have to be set together. Scripts cannot read them.
+
+::
+
+    refresh_token=<REFRESH_TOKEN>
+    app_key=<APP_KEY>
+    app_secret=<APP_SECRET>
+
+Get a refresh token as follows (see also the Dropbox `OAuth Guide <https://developers.dropbox.com/oauth-guide>`__).
+
+1. Open your app in the `App Console <https://www.dropbox.com/developers/apps>`__, select the permissions the crawl needs on the "Permissions" tab, and note the app key and the app secret.
+2. Open the following URL, with your app key, in a browser and allow the access. ``token_access_type=offline`` is what makes Dropbox issue a refresh token. An authorization code is then shown.
+
+   ::
+
+       https://www.dropbox.com/oauth2/authorize?client_id=<APP_KEY>&response_type=code&token_access_type=offline
+
+3. Exchange the authorization code, which can be used only once, for the tokens.
+
+   ::
+
+       curl https://api.dropboxapi.com/oauth2/token \
+           -d grant_type=authorization_code \
+           -d code=<AUTHORIZATION_CODE> \
+           -d client_id=<APP_KEY> \
+           -d client_secret=<APP_SECRET>
+
+4. Set the ``refresh_token`` value of the response to the ``refresh_token`` parameter.
+
+After you change the permissions of the app, get a new refresh token.
+
+This requires plugin 15.10.2 or later. If you are upgrading, note that a setting with only some of the three now fails. For example, ``access_token`` with only ``app_key`` or ``app_secret`` used to work because they were ignored, and is now an error.
 
 Individual Account Settings
 ============================
@@ -437,7 +485,7 @@ Authentication Errors
 **Check**:
 
 1. Verify access token is correctly copied
-2. Verify token has not expired (a token generated in the App Console expires after a few hours, so set a new one)
+2. Verify the token has not expired (an access token expires after about four hours; use ``refresh_token`` for scheduled crawls, with plugin 15.10.2 or later)
 3. Verify required permissions are granted in Dropbox App Console
 4. Verify app is not disabled
 

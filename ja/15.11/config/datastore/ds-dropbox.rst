@@ -381,6 +381,7 @@ Dropboxファイル全体のクロール
     filename=file.name
     content_length=file.size
     last_modified=file.client_modified
+    role=file.roles
 
 Dropbox Paperドキュメントのクロール
 -----------------------------------
@@ -401,6 +402,7 @@ Dropbox Paperドキュメントのクロール
     url=paper.url
     mimetype=paper.mimetype
     filetype=paper.filetype
+    role=paper.roles
 
 権限付きクロール
 ----------------
@@ -466,6 +468,7 @@ Dropbox Paperドキュメントのクロール
     mimetype=file.mimetype
     filename=file.name
     last_modified=file.client_modified
+    role=file.roles
 
 トラブルシューティング
 ======================
