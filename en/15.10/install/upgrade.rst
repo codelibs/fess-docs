@@ -186,7 +186,10 @@ RPM/DEB version::
 
     $ sudo systemctl stop opensearch
     $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
+    $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
+
+The third command checks the archive: if it prints no path that starts with ``var/lib/opensearch/nodes/``, make the archive again.
 
 The packages keep the data directly in ``/var/lib/opensearch``, so an archive made with the command that this guide gave before (``/var/lib/opensearch/data``) holds no index data. Use your own paths if ``path.data`` or ``configsync.config_path`` differ.
 
@@ -2185,9 +2188,9 @@ Restore from snapshot. OpenSearch must be running and |Fess| stopped:
    files). On a machine that has lost it, the restore finishes but the indices that use the
    dictionaries stay red.
 
-Or restore directory from backup (use the name of the archive you created in Step 1). First check that the archive holds the index data, and go on only if this command prints a line (use your own paths if they differ)::
+Or restore directory from backup (use the name of the archive you created in Step 1). First check the archive, and go on only if this command prints a path that starts with ``var/lib/opensearch/nodes/`` (use your own paths if they differ)::
 
-    $ sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
+    $ sudo gzip -t /backup/opensearch-data-<YYYYMMDD>.tar.gz && sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
 
 Then restore it::
 

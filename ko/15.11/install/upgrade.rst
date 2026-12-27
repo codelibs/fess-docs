@@ -197,7 +197,10 @@ RPM/DEB 버전::
 
     $ sudo systemctl stop opensearch
     $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
+    $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
+
+세 번째 명령은 아카이브를 확인합니다. ``var/lib/opensearch/nodes/`` 로 시작하는 경로가 출력되지 않으면 아카이브를 다시 만드십시오.
 
 패키지 버전의 OpenSearch는 데이터를 ``/var/lib/opensearch`` 바로 아래에 저장하므로, 이 가이드가 이전에 안내한 명령(``/var/lib/opensearch/data``)으로 만든 아카이브에는 인덱스 데이터가 들어 있지 않습니다. ``path.data`` 나 ``configsync.config_path`` 가 다른 경우에는 해당 경로로 바꾸십시오.
 
@@ -704,7 +707,7 @@ Docker 버전::
 플러그인도 |Fess|\ 와 함께 교체하기
 -----------------------------------------
 
-|Fess| 의 ZIP, RPM, DEB 배포본에는 플러그인 JAR이 포함되어 있지 않으므로 업그레이드해도 ``app/WEB-INF/plugin`` 의 JAR은 교체되지 않습니다. 15.10용 ``fess-webapp-v1-api`` (``/api/v1``), ``fess-webapp-classic-api`` (``/json``), ``fess-webapp-mcp`` (``/mcp`` 의 ``search`` 도구)를 남겨 둔 채로도 |Fess| 15.11은 시작되지만, 이들의 검색은 ``AbstractMethodError`` 로 실패합니다. ``/api/v1`` 과 ``/json`` 은 ``500`` 을 반환하며 오류는 ``logs/server_0.log`` 에 출력됩니다. 15.10용 ``fess-ds-git`` 을 남겨 두면 크롤링 작업은 성공하지만 추가·변경된 파일은 색인되지 않고( ``NoSuchMethodError`` ), 이름을 바꾼 파일은 색인에서 삭제되며, 저장되는 커밋 ID는 그대로 앞으로 진행합니다. 다음 크롤링 전에 이 플러그인을 교체하십시오. 15.10용 ``fess-storage-gcs`` 를 남겨 두면 ``endpoint`` 를 설정한 ``gcs://`` 크롤링은 아무것도 색인하지 않고 ``NoSuchMethodError`` 를 장애 URL로 기록하지만, 작업은 정상 종료됩니다.
+|Fess| 의 ZIP, RPM, DEB 배포본에는 플러그인 JAR이 포함되어 있지 않으므로 업그레이드해도 ``app/WEB-INF/plugin`` 의 JAR은 교체되지 않습니다. 15.10용 ``fess-webapp-v1-api`` (``/api/v1``), ``fess-webapp-classic-api`` (``/json``), ``fess-webapp-mcp`` (``/mcp`` 의 ``search`` 도구)를 남겨 둔 채로도 |Fess| 15.11은 시작되지만, 이들의 검색은 ``AbstractMethodError`` 로 실패합니다. ``/api/v1`` 과 ``/json`` 은 ``500`` 을 반환하며 오류는 ``logs/server_0.log`` 에 출력됩니다. 15.10용 ``fess-ds-git`` 을 남겨 두면 크롤링 작업은 성공하지만 추가·변경된 파일은 색인되지 않고( ``NoSuchMethodError`` ), 이름을 바꾼 파일은 색인에서 삭제되며, 저장되는 커밋 ID는 그대로 앞으로 진행합니다. 다음 크롤링 전에 이 플러그인을 교체하십시오. 15.11용 JAR로 수행하는 첫 번째 크롤링은 모든 파일을 다시 색인하므로 누락된 파일도 색인됩니다. 15.10용 ``fess-storage-gcs`` 를 남겨 두면 ``endpoint`` 를 설정한 ``gcs://`` 크롤링은 아무것도 색인하지 않고 ``NoSuchMethodError`` 를 장애 URL로 기록하지만, 작업은 정상 종료됩니다.
 
 업그레이드한 후 ``bin/fess-setup upgrade plugins`` 를 실행하십시오(Docker에서는 ``FESS_PLUGINS`` 에 지정한 버전을 변경합니다. :ref:`upgrade-plugin-versions` 참조). ``SearchRequestParams`` 를 상속하는 자체 플러그인은 다시 빌드하십시오. ``bin/fess-setup check`` 는 다른 릴리스용으로 빌드된 JAR을 보고합니다.
 
@@ -2337,7 +2340,7 @@ RPM/DEB 버전의 경우::
    ``/etc/fess/fess_config.properties`` 등을 사본을 남기지 않고 덮어씁니다. 단계 1에서 만든
    백업에서 복원하십시오.
 
-RPM/DEB 버전에서는 이전 패키지를 다시 설치해도 ``/usr/share/fess/app/WEB-INF/plugin`` 의 15.11용 플러그인 JAR이 남으며, 이전 |Fess| 는 이 JAR로는 동작하지 않습니다(예를 들어 ``/api/v1`` 은 ``500`` 을 반환합니다). 15.9 또는 15.10으로 되돌리는 경우에는 |Fess| 를 시작하기 전에 ``sudo /usr/share/fess/bin/fess-setup upgrade plugins`` 를 실행하면 해당 릴리스용 버전으로 돌아갑니다. 그보다 오래된 릴리스에는 ``fess-setup`` 이 없으므로 15.11용 JAR을 삭제하고 플러그인을 다시 설치하십시오.
+RPM/DEB 버전에서는 이전 패키지를 다시 설치해도 ``/usr/share/fess/app/WEB-INF/plugin`` 의 15.11용 플러그인 JAR이 남으며, 이전 |Fess| 는 이 JAR로는 동작하지 않습니다(예를 들어 ``/api/v1`` 은 ``500`` 을 반환합니다). 15.9 또는 15.10으로 되돌리는 경우에는 |Fess| 를 시작하기 전에 ``sudo /usr/share/fess/bin/fess-setup upgrade plugins`` 를 실행하면 해당 릴리스용 버전으로 돌아갑니다. 이 명령은 이전 버전용 릴리스가 없는 플러그인에서 중단되고 그 뒤의 플러그인은 15.11로 남으므로, 그러한 플러그인의 JAR은 먼저 삭제하십시오. 그보다 오래된 릴리스에는 ``fess-setup`` 이 없으므로 15.11용 JAR을 삭제하고 플러그인을 다시 설치하십시오.
 
 .. _upgrade-1510-rollback-5xx:
 
@@ -2427,9 +2430,9 @@ RPM/DEB 버전에서는 이전 패키지를 다시 설치해도 ``/usr/share/fes
    사전 디렉터리(``configsync.config_path``, 사전 파일 포함)는 이전과 같이 존재해야 합니다.
    이를 잃어버린 머신에서는 복원은 완료되지만 사전을 사용하는 인덱스가 red로 남습니다.
 
-또는 백업에서 디렉터리를 복원합니다(단계 1에서 생성한 아카이브의 이름을 지정합니다). 먼저 아카이브에 인덱스 데이터가 들어 있는지 확인하고, 다음 명령에서 줄이 출력되는 경우에만 계속하십시오(경로가 다르면 바꾸십시오)::
+또는 백업에서 디렉터리를 복원합니다(단계 1에서 생성한 아카이브의 이름을 지정합니다). 먼저 아카이브를 확인하고, 다음 명령에서 ``var/lib/opensearch/nodes/`` 로 시작하는 경로가 출력되는 경우에만 계속하십시오(경로가 다르면 바꾸십시오)::
 
-    $ sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
+    $ sudo gzip -t /backup/opensearch-data-<YYYYMMDD>.tar.gz && sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
 
 그런 다음 복원합니다::
 

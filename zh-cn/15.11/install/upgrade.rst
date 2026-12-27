@@ -179,7 +179,10 @@ RPM/DEB 版::
 
     $ sudo systemctl stop opensearch
     $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
+    $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
+
+第三条命令用于检查归档文件：如果没有输出以 ``var/lib/opensearch/nodes/`` 开头的路径，请重新创建归档文件。
 
 软件包版的 OpenSearch 直接把数据存放在 ``/var/lib/opensearch`` 中，因此用本指南以前给出的命令（``/var/lib/opensearch/data``）创建的归档文件不包含任何索引数据。如果 ``path.data`` 或 ``configsync.config_path`` 不同，请替换为实际路径。
 
@@ -600,7 +603,7 @@ Docker 版::
 插件需与 |Fess| 一起升级
 ------------------------
 
-|Fess| 的 ZIP、RPM 和 DEB 发行包中不包含插件 JAR，因此升级 |Fess| 不会替换 ``app/WEB-INF/plugin`` 中的 JAR。保留 15.10 版的 ``fess-webapp-v1-api`` （``/api/v1``）、``fess-webapp-classic-api`` （``/json``）或 ``fess-webapp-mcp`` （``/mcp`` 的 ``search`` 工具）时，|Fess| 15.11 可以启动，但它们的搜索会以 ``AbstractMethodError`` 失败。``/api/v1`` 和 ``/json`` 返回 ``500``，错误写入 ``logs/server_0.log``。保留 15.10 版的 ``fess-ds-git`` 时，爬取作业显示成功，但新增和修改的文件不会被索引（``NoSuchMethodError``），重命名的文件会从索引中删除，而保存的提交 ID 仍会前进，因此请在下一次爬取之前更换该插件。保留 15.10 版的 ``fess-storage-gcs`` 时，设置了 ``endpoint`` 的 ``gcs://`` 爬取不会索引任何内容，并将 ``NoSuchMethodError`` 记录为失败URL，但作业仍正常结束。
+|Fess| 的 ZIP、RPM 和 DEB 发行包中不包含插件 JAR，因此升级 |Fess| 不会替换 ``app/WEB-INF/plugin`` 中的 JAR。保留 15.10 版的 ``fess-webapp-v1-api`` （``/api/v1``）、``fess-webapp-classic-api`` （``/json``）或 ``fess-webapp-mcp`` （``/mcp`` 的 ``search`` 工具）时，|Fess| 15.11 可以启动，但它们的搜索会以 ``AbstractMethodError`` 失败。``/api/v1`` 和 ``/json`` 返回 ``500``，错误写入 ``logs/server_0.log``。保留 15.10 版的 ``fess-ds-git`` 时，爬取作业显示成功，但新增和修改的文件不会被索引（``NoSuchMethodError``），重命名的文件会从索引中删除，而保存的提交 ID 仍会前进，因此请在下一次爬取之前更换该插件。使用 15.11 版 JAR 的第一次爬取会重新索引所有文件，包括之前漏掉的文件。保留 15.10 版的 ``fess-storage-gcs`` 时，设置了 ``endpoint`` 的 ``gcs://`` 爬取不会索引任何内容，并将 ``NoSuchMethodError`` 记录为失败URL，但作业仍正常结束。
 
 升级后请执行 ``bin/fess-setup upgrade plugins`` （使用 Docker 时，请修改 ``FESS_PLUGINS`` 中指定的版本。请参阅 :ref:`upgrade-plugin-versions`）。继承 ``SearchRequestParams`` 的自定义插件需要重新构建。``bin/fess-setup check`` 会报告为其他版本构建的 JAR。
 
@@ -1979,7 +1982,7 @@ RPM/DEB 版的情况::
    15.8.0 的 DEB 软件包没有将 ``/etc/fess/*`` 注册为 conffile，因此 ``dpkg -i`` 会覆盖编辑过的
    ``/etc/fess/fess_config.properties`` 等文件，且不保留副本。请从步骤 1 中获取的备份恢复。
 
-RPM/DEB 版即使重新安装旧软件包，``/usr/share/fess/app/WEB-INF/plugin`` 中的 15.11 插件 JAR 仍会保留，旧版 |Fess| 无法与它们配合工作（例如 ``/api/v1`` 返回 ``500``）。回退到 15.9 或 15.10 时，请在启动 |Fess| 之前执行 ``sudo /usr/share/fess/bin/fess-setup upgrade plugins``，即可换回对应版本的插件。更早的版本没有 ``fess-setup``，请删除 15.11 的 JAR 并重新安装插件。
+RPM/DEB 版即使重新安装旧软件包，``/usr/share/fess/app/WEB-INF/plugin`` 中的 15.11 插件 JAR 仍会保留，旧版 |Fess| 无法与它们配合工作（例如 ``/api/v1`` 返回 ``500``）。回退到 15.9 或 15.10 时，请在启动 |Fess| 之前执行 ``sudo /usr/share/fess/bin/fess-setup upgrade plugins``，即可换回对应版本的插件。该命令会在没有旧版本对应发布版的插件处停止，其后的插件仍停留在 15.11，因此请先删除这类插件的 JAR。更早的版本没有 ``fess-setup``，请删除 15.11 的 JAR 并重新安装插件。
 
 .. _upgrade-1510-rollback-5xx:
 
@@ -2054,9 +2057,9 @@ RPM/DEB 版即使重新安装旧软件包，``/usr/share/fess/app/WEB-INF/plugin
 
    词典目录（``configsync.config_path``，其中包含词典文件）必须与以前一样存在。在丢失了该目录的机器上，恢复虽然会完成，但使用词典的索引会一直是 red 状态。
 
-或从备份恢复目录（请指定步骤 1 中创建的归档文件名）。请先确认归档文件中包含索引数据，仅当下面的命令输出一行时才继续（路径不同时请替换）::
+或从备份恢复目录（请指定步骤 1 中创建的归档文件名）。请先检查归档文件，仅当下面的命令输出以 ``var/lib/opensearch/nodes/`` 开头的路径时才继续（路径不同时请替换）::
 
-    $ sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
+    $ sudo gzip -t /backup/opensearch-data-<YYYYMMDD>.tar.gz && sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
 
 然后进行恢复::
 

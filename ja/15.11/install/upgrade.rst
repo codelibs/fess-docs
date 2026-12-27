@@ -198,7 +198,10 @@ RPM/DEB 版::
 
     $ sudo systemctl stop opensearch
     $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
+    $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
+
+3 つ目のコマンドはアーカイブを確認します。 ``var/lib/opensearch/nodes/`` で始まるパスが表示されない場合は、アーカイブを作り直してください。
 
 パッケージ版の OpenSearch はデータを ``/var/lib/opensearch`` の直下に置くため、このガイドが以前に示していたコマンド（ ``/var/lib/opensearch/data`` ）で作ったアーカイブには、インデックスのデータが含まれません。 ``path.data`` や ``configsync.config_path`` が異なる場合は、そのパスに置き換えてください。
 
@@ -687,7 +690,7 @@ Docker 版::
 プラグインも |Fess| と一緒に入れ替える
 --------------------------------------
 
-ZIP、RPM、DEB の配布物にはプラグインの JAR が含まれないため、 |Fess| をアップグレードしても ``app/WEB-INF/plugin`` の JAR は入れ替わりません。15.10 向けの ``fess-webapp-v1-api`` （ ``/api/v1`` ）、 ``fess-webapp-classic-api`` （ ``/json`` ）、 ``fess-webapp-mcp`` （ ``/mcp`` の ``search`` ツール）を残したままでも |Fess| 15.11 は起動しますが、これらの検索は ``AbstractMethodError`` で失敗します。 ``/api/v1`` と ``/json`` は ``500`` を返し、エラーは ``logs/server_0.log`` に出力されます。15.10 向けの ``fess-ds-git`` を残すと、クロールジョブは成功しますが、追加・変更されたファイルはインデックスされず（ ``NoSuchMethodError`` ）、名前を変更したファイルはインデックスから削除され、保存されるコミット ID は先に進みます。次のクロールより前にこのプラグインを入れ替えてください。15.10 向けの ``fess-storage-gcs`` を残すと、 ``endpoint`` を設定した ``gcs://`` のクロールは何もインデックスせず、 ``NoSuchMethodError`` を障害 URL に記録しますが、ジョブは正常に終了します。
+ZIP、RPM、DEB の配布物にはプラグインの JAR が含まれないため、 |Fess| をアップグレードしても ``app/WEB-INF/plugin`` の JAR は入れ替わりません。15.10 向けの ``fess-webapp-v1-api`` （ ``/api/v1`` ）、 ``fess-webapp-classic-api`` （ ``/json`` ）、 ``fess-webapp-mcp`` （ ``/mcp`` の ``search`` ツール）を残したままでも |Fess| 15.11 は起動しますが、これらの検索は ``AbstractMethodError`` で失敗します。 ``/api/v1`` と ``/json`` は ``500`` を返し、エラーは ``logs/server_0.log`` に出力されます。15.10 向けの ``fess-ds-git`` を残すと、クロールジョブは成功しますが、追加・変更されたファイルはインデックスされず（ ``NoSuchMethodError`` ）、名前を変更したファイルはインデックスから削除され、保存されるコミット ID は先に進みます。次のクロールより前にこのプラグインを入れ替えてください。15.11 向けの JAR で最初に行うクロールは、すべてのファイルをインデックスし直すため、取りこぼしたファイルもインデックスされます。15.10 向けの ``fess-storage-gcs`` を残すと、 ``endpoint`` を設定した ``gcs://`` のクロールは何もインデックスせず、 ``NoSuchMethodError`` を障害 URL に記録しますが、ジョブは正常に終了します。
 
 アップグレード後に ``bin/fess-setup upgrade plugins`` を実行してください（Docker では ``FESS_PLUGINS`` に指定したバージョンを変更します。 :ref:`upgrade-plugin-versions` を参照）。 ``SearchRequestParams`` を継承する独自のプラグインは、ビルドし直してください。 ``bin/fess-setup check`` は、別のリリース向けにビルドされた JAR を報告します。
 
@@ -2331,7 +2334,7 @@ RPM/DEB 版の場合::
    編集した ``/etc/fess/fess_config.properties`` などを、コピーを残さずに上書きします。ステップ 1 で
    取ったバックアップから戻してください。
 
-RPM/DEB 版では、古いパッケージを入れ直しても ``/usr/share/fess/app/WEB-INF/plugin`` の 15.11 向けプラグインの JAR が残り、旧 |Fess| はそれらと組み合わせて動作しません（たとえば ``/api/v1`` は ``500`` を返します）。15.9 または 15.10 に戻す場合は、 |Fess| を起動する前に ``sudo /usr/share/fess/bin/fess-setup upgrade plugins`` を実行すると、戻し先のリリース向けのバージョンに入れ替わります。それより古いリリースには ``fess-setup`` がないため、15.11 向けの JAR を削除して、プラグインを入れ直してください。
+RPM/DEB 版では、古いパッケージを入れ直しても ``/usr/share/fess/app/WEB-INF/plugin`` の 15.11 向けプラグインの JAR が残り、旧 |Fess| はそれらと組み合わせて動作しません（たとえば ``/api/v1`` は ``500`` を返します）。15.9 または 15.10 に戻す場合は、 |Fess| を起動する前に ``sudo /usr/share/fess/bin/fess-setup upgrade plugins`` を実行すると、戻し先のリリース向けのバージョンに入れ替わります。このコマンドは、戻し先向けのリリースがないプラグインで停止し、それ以降のプラグインは 15.11 のまま残るため、そのようなプラグインの JAR は先に削除してください。それより古いリリースには ``fess-setup`` がないため、15.11 向けの JAR を削除して、プラグインを入れ直してください。
 
 .. _upgrade-1510-rollback-5xx:
 
@@ -2418,9 +2421,9 @@ RPM/DEB 版では、古いパッケージを入れ直しても ``/usr/share/fess
    辞書ディレクトリ（ ``configsync.config_path`` 。辞書ファイルを含む）は、以前と同じように存在している
    必要があります。失われたマシンでは、復元は完了しても、辞書を使うインデックスは red のままになります。
 
-または、バックアップからディレクトリを復元します（ステップ 1 で作成したアーカイブの名前を指定します）。まず、アーカイブにインデックスのデータが含まれていることを確認し、次のコマンドで行が表示された場合にだけ先へ進んでください（パスが異なる場合は置き換えます）::
+または、バックアップからディレクトリを復元します（ステップ 1 で作成したアーカイブの名前を指定します）。まず、アーカイブを確認し、次のコマンドで ``var/lib/opensearch/nodes/`` で始まるパスが表示された場合にだけ先へ進んでください（パスが異なる場合は置き換えます）::
 
-    $ sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
+    $ sudo gzip -t /backup/opensearch-data-<YYYYMMDD>.tar.gz && sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
 
 続いて復元します::
 

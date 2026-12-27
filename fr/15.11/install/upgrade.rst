@@ -217,7 +217,10 @@ Version RPM/DEB :
 
     $ sudo systemctl stop opensearch
     $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
+    $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
+
+La troisième commande vérifie l'archive : si elle n'affiche aucun chemin commençant par ``var/lib/opensearch/nodes/``, recréez l'archive.
 
 Les paquets placent les données directement dans ``/var/lib/opensearch`` : une archive créée avec la commande que ce guide indiquait auparavant (``/var/lib/opensearch/data``) ne contient donc aucune donnée d'index. Utilisez vos propres chemins si ``path.data`` ou ``configsync.config_path`` diffèrent.
 
@@ -820,7 +823,7 @@ Les changements de cette section concernent toute mise à niveau vers la 15.11. 
 Mettre à niveau les plugins en même temps que |Fess|
 ----------------------------------------------------
 
-Les distributions ZIP, RPM et DEB de |Fess| ne contiennent aucun JAR de plugin : leur mise à niveau ne remplace donc pas les JAR de ``app/WEB-INF/plugin``. Avec le JAR 15.10 de ``fess-webapp-v1-api`` (``/api/v1``), de ``fess-webapp-classic-api`` (``/json``) ou de ``fess-webapp-mcp`` (l'outil ``search`` de ``/mcp``), |Fess| 15.11 démarre, mais leurs recherches échouent avec ``AbstractMethodError``. ``/api/v1`` et ``/json`` répondent ``500``, et l'erreur est écrite dans ``logs/server_0.log``. Avec le JAR 15.10 de ``fess-ds-git``, la tâche d'exploration réussit, mais les fichiers ajoutés ou modifiés ne sont pas indexés (``NoSuchMethodError``), les fichiers renommés sont supprimés de l'index et l'ID de commit enregistré avance malgré tout ; remplacez donc ce plugin avant l'exploration suivante. Avec le JAR 15.10 de ``fess-storage-gcs``, les explorations ``gcs://`` qui définissent un ``endpoint`` n'indexent rien et consignent ``NoSuchMethodError`` comme URL en échec, alors que la tâche se termine avec succès.
+Les distributions ZIP, RPM et DEB de |Fess| ne contiennent aucun JAR de plugin : leur mise à niveau ne remplace donc pas les JAR de ``app/WEB-INF/plugin``. Avec le JAR 15.10 de ``fess-webapp-v1-api`` (``/api/v1``), de ``fess-webapp-classic-api`` (``/json``) ou de ``fess-webapp-mcp`` (l'outil ``search`` de ``/mcp``), |Fess| 15.11 démarre, mais leurs recherches échouent avec ``AbstractMethodError``. ``/api/v1`` et ``/json`` répondent ``500``, et l'erreur est écrite dans ``logs/server_0.log``. Avec le JAR 15.10 de ``fess-ds-git``, la tâche d'exploration réussit, mais les fichiers ajoutés ou modifiés ne sont pas indexés (``NoSuchMethodError``), les fichiers renommés sont supprimés de l'index et l'ID de commit enregistré avance malgré tout ; remplacez donc ce plugin avant l'exploration suivante. La première exploration avec le JAR 15.11 réindexe tous les fichiers, y compris ceux qui manquaient. Avec le JAR 15.10 de ``fess-storage-gcs``, les explorations ``gcs://`` qui définissent un ``endpoint`` n'indexent rien et consignent ``NoSuchMethodError`` comme URL en échec, alors que la tâche se termine avec succès.
 
 Exécutez ``bin/fess-setup upgrade plugins`` après la mise à niveau (avec Docker, modifiez les versions indiquées dans ``FESS_PLUGINS`` ; voir :ref:`upgrade-plugin-versions`). Recompilez vos propres plugins qui étendent ``SearchRequestParams``. ``bin/fess-setup check`` signale chaque JAR compilé pour une autre version.
 
@@ -2556,7 +2559,7 @@ Ou :
    donc les fichiers que vous avez modifiés, tels que ``/etc/fess/fess_config.properties``, sans en
    conserver de copie. Restaurez-les depuis la sauvegarde effectuée à l'étape 1.
 
-Avec la version RPM/DEB, la réinstallation de l'ancien paquet laisse les JAR de plugins 15.11 dans ``/usr/share/fess/app/WEB-INF/plugin``, et l'ancien |Fess| ne fonctionne pas avec eux (``/api/v1``, par exemple, répond ``500``). Pour la 15.9 ou la 15.10, exécutez ``sudo /usr/share/fess/bin/fess-setup upgrade plugins`` avant de démarrer |Fess|, ce qui remet les versions de cette release. Les versions plus anciennes n'ont pas ``fess-setup`` : supprimez les JAR 15.11 et réinstallez les plugins.
+Avec la version RPM/DEB, la réinstallation de l'ancien paquet laisse les JAR de plugins 15.11 dans ``/usr/share/fess/app/WEB-INF/plugin``, et l'ancien |Fess| ne fonctionne pas avec eux (``/api/v1``, par exemple, répond ``500``). Pour la 15.9 ou la 15.10, exécutez ``sudo /usr/share/fess/bin/fess-setup upgrade plugins`` avant de démarrer |Fess|, ce qui remet les versions de cette release. La commande s'arrête sur un plugin qui n'a aucune release pour l'ancienne version et laisse les suivants en 15.11 : supprimez d'abord les JAR de ces plugins. Les versions plus anciennes n'ont pas ``fess-setup`` : supprimez les JAR 15.11 et réinstallez les plugins.
 
 .. _upgrade-1510-rollback-5xx:
 
@@ -2659,11 +2662,11 @@ Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et 
    les fichiers de dictionnaire). Sur une machine qui l'a perdu, la restauration se termine mais les
    index qui utilisent les dictionnaires restent en rouge.
 
-Ou restauration du répertoire depuis la sauvegarde (utilisez le nom de l'archive que vous avez créée à l'étape 1). Vérifiez d'abord que l'archive contient les données d'index et ne continuez que si cette commande affiche une ligne (utilisez vos propres chemins s'ils diffèrent) :
+Ou restauration du répertoire depuis la sauvegarde (utilisez le nom de l'archive que vous avez créée à l'étape 1). Vérifiez d'abord l'archive et ne continuez que si cette commande affiche un chemin commençant par ``var/lib/opensearch/nodes/`` (utilisez vos propres chemins s'ils diffèrent) :
 
 ::
 
-    $ sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
+    $ sudo gzip -t /backup/opensearch-data-<YYYYMMDD>.tar.gz && sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
 
 Restaurez-la ensuite :
 
