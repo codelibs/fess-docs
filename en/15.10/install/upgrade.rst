@@ -175,6 +175,8 @@ Back up the index using OpenSearch snapshot feature.
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
+With the RPM/DEB version, also save the dictionary directory (``configsync.config_path``), which a restore needs: ``sudo cp -a /etc/opensearch/dictionary /backup/``.
+
 Method 2: Backup Entire Directory
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -183,8 +185,13 @@ Stop OpenSearch and back up the data directory.
 RPM/DEB version::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch/data
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
+    $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
+
+The third command checks the archive: if it prints no path that starts with ``var/lib/opensearch/nodes/``, make the archive again.
+
+The packages keep the data directly in ``/var/lib/opensearch``, so an archive made with the command that this guide gave before (``/var/lib/opensearch/data``) holds no index data. Use your own paths if ``path.data`` or ``configsync.config_path`` differ.
 
 With the ZIP version, save ``data`` in the OpenSearch directory (under ``opensearch/`` of |Fess| if you installed it with ``bin/fess-setup``) and the dictionary directory (``configsync.config_path``; ``config/dictionary`` if you installed it with ``bin/fess-setup``).
 
@@ -2181,10 +2188,14 @@ Restore from snapshot. OpenSearch must be running and |Fess| stopped:
    files). On a machine that has lost it, the restore finishes but the indices that use the
    dictionaries stay red.
 
-Or restore directory from backup (use the name of the archive you created in Step 1)::
+Or restore directory from backup (use the name of the archive you created in Step 1). First check the archive, and go on only if this command prints a path that starts with ``var/lib/opensearch/nodes/`` (use your own paths if they differ)::
+
+    $ sudo gzip -t /backup/opensearch-data-<YYYYMMDD>.tar.gz && sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
+
+Then restore it::
 
     $ sudo systemctl stop opensearch
-    $ sudo rm -rf /var/lib/opensearch/data/*
+    $ sudo find /var/lib/opensearch -mindepth 1 -delete
     $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
 

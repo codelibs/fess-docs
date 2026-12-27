@@ -143,6 +143,17 @@
       ``thumbnail``\ 、\ ``chunk`` の 4 つ）を使用するため、これらを変更している場合は
       あわせてバックアップしてください。
 
+   RPM/DEB 版::
+
+       $ sudo cp /etc/fess/tomcat_config.properties /etc/fess/logging.properties /backup/
+       $ sudo cp /usr/share/fess/app/WEB-INF/classes/log4j2.xml /backup/log4j2.xml
+       $ sudo cp /usr/share/fess/app/WEB-INF/env/crawler/resources/log4j2.xml /backup/log4j2-crawler.xml
+       $ sudo cp /usr/share/fess/app/WEB-INF/env/suggest/resources/log4j2.xml /backup/log4j2-suggest.xml
+       $ sudo cp /usr/share/fess/app/WEB-INF/env/thumbnail/resources/log4j2.xml /backup/log4j2-thumbnail.xml
+       $ sudo cp /usr/share/fess/app/WEB-INF/env/chunk/resources/log4j2.xml /backup/log4j2-chunk.xml
+
+   パッケージのアップグレードは、これらの ``log4j2.xml`` をコピーを残さずに置き換えます。
+
 インデックスデータのバックアップ
 --------------------------------
 
@@ -176,6 +187,8 @@ OpenSearch のスナップショット機能を使用して、インデックス
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
+RPM/DEB 版では、復元に必要な辞書ディレクトリ（ ``configsync.config_path`` ）も ``sudo cp -a /etc/opensearch/dictionary /backup/`` などで保存してください。
+
 方法 2: ディレクトリごとバックアップ
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -184,8 +197,13 @@ OpenSearch を停止してから、データディレクトリをバックアッ
 RPM/DEB 版::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch/data
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
+    $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
+
+3 つ目のコマンドはアーカイブを確認します。 ``var/lib/opensearch/nodes/`` で始まるパスが表示されない場合は、アーカイブを作り直してください。
+
+パッケージ版の OpenSearch はデータを ``/var/lib/opensearch`` の直下に置くため、このガイドが以前に示していたコマンド（ ``/var/lib/opensearch/data`` ）で作ったアーカイブには、インデックスのデータが含まれません。 ``path.data`` や ``configsync.config_path`` が異なる場合は、そのパスに置き換えてください。
 
 ZIP 版では、OpenSearch のディレクトリ（ ``bin/fess-setup`` で導入した場合は |Fess| の ``opensearch/`` の下）の ``data`` と、辞書ディレクトリ（ ``configsync.config_path`` 。``bin/fess-setup`` で導入した場合は ``config/dictionary`` ）を保存します。
 
@@ -672,7 +690,7 @@ Docker 版::
 プラグインも |Fess| と一緒に入れ替える
 --------------------------------------
 
-ZIP、RPM、DEB の配布物にはプラグインの JAR が含まれないため、 |Fess| をアップグレードしても ``app/WEB-INF/plugin`` の JAR は入れ替わりません。15.10 向けの ``fess-webapp-v1-api`` （ ``/api/v1`` ）、 ``fess-webapp-classic-api`` （ ``/json`` ）、 ``fess-webapp-mcp`` （ ``/mcp`` の ``search`` ツール）を残したままでも |Fess| 15.11 は起動しますが、これらの検索は ``AbstractMethodError`` で失敗します。 ``/api/v1`` と ``/json`` は ``500`` を返し、エラーは ``logs/server_0.log`` に出力されます。
+ZIP、RPM、DEB の配布物にはプラグインの JAR が含まれないため、 |Fess| をアップグレードしても ``app/WEB-INF/plugin`` の JAR は入れ替わりません。15.10 向けの ``fess-webapp-v1-api`` （ ``/api/v1`` ）、 ``fess-webapp-classic-api`` （ ``/json`` ）、 ``fess-webapp-mcp`` （ ``/mcp`` の ``search`` ツール）を残したままでも |Fess| 15.11 は起動しますが、これらの検索は ``AbstractMethodError`` で失敗します。 ``/api/v1`` と ``/json`` は ``500`` を返し、エラーは ``logs/server_0.log`` に出力されます。15.10 向けの ``fess-ds-git`` を残すと、クロールジョブは成功しますが、追加・変更されたファイルはインデックスされず（ ``NoSuchMethodError`` ）、名前を変更したファイルはインデックスから削除され、保存されるコミット ID は先に進みます。次のクロールより前にこのプラグインを入れ替えてください。15.11 向けの JAR で最初に行うクロールは、すべてのファイルをインデックスし直すため、取りこぼしたファイルもインデックスされます。15.10 向けの ``fess-storage-gcs`` を残すと、 ``endpoint`` を設定した ``gcs://`` のクロールは何もインデックスせず、 ``NoSuchMethodError`` を障害 URL に記録しますが、ジョブは正常に終了します。
 
 アップグレード後に ``bin/fess-setup upgrade plugins`` を実行してください（Docker では ``FESS_PLUGINS`` に指定したバージョンを変更します。 :ref:`upgrade-plugin-versions` を参照）。 ``SearchRequestParams`` を継承する独自のプラグインは、ビルドし直してください。 ``bin/fess-setup check`` は、別のリリース向けにビルドされた JAR を報告します。
 
@@ -868,6 +886,7 @@ classic API プラグインが login.required に従う
 - ``theme.api.login.rate.limit.idle.window.seconds`` 、 ``theme.api.login.rate.limit.sweep.interval.seconds``
 - ``rank.fusion.mode`` （ :ref:`upgrade-1511-rank-fusion-mode` を参照）
 - ``rate.limit.ipv6.prefix.length``
+- ``search_engine.http.connection_timeout`` 、 ``search_engine.http.socket_timeout``
 - ``thumbnail.html.image.max.pixels`` （ :doc:`../config/crawler-thumbnail` を参照）
 
 15.11 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、警告を出力します。警告の出力先は、そのキーを読み込むプロセスのログです。Web アプリケーションは ``fess.log`` 、クロールは ``fess-crawler.log`` などです。動作に問題はありません。警告を止めるには、15.11 のファイルからキーを追加してください。
@@ -1709,10 +1728,12 @@ RPM 版では、同じように ``/etc/fess/fess_config.properties`` と
 
 別の鍵で動作していると（同梱の ``fess_config.properties`` を使った場合や、別の鍵を使うサーバーへバックアップを
 復元した場合など）、保存された値を復号できず、 ``fess-crawler.log`` に ``CipherFailureException`` が記録され、
-そのような設定を含むクロールは何も索引できないことがあります。
+そのような設定はクロールされません。
 
-復号できない値を持つ設定が 1 つでもあると、クロールはその時点で止まります。復号できない設定だけが飛ばされるのではなく、
-同じクロールの対象になっているほかの設定も索引されません。 ``CipherFailureException`` のメッセージには、
+飛ばされるのは復号できない値を持つ設定だけで、同じクロールの対象になっているほかの設定は索引されます。
+Web・ファイルのクロール設定が飛ばされた場合、ほかの設定をクロールした後にクロールジョブは失敗します。
+データストア設定が飛ばされても、ジョブは失敗しません。どちらの場合も、飛ばされた設定の名前と ID がジョブログに記録されます。
+``CipherFailureException`` のメッセージには、
 その設定の種類・名前・ID と、復号できなかったパラメーターのキーが示され、 ``app.cipher.key`` が保存したときの鍵と
 異なる可能性があることも書かれています（暗号化された値と鍵そのものは出力されません）。 ``app.cipher.key`` を元の値に戻してください。
 
@@ -2313,6 +2334,8 @@ RPM/DEB 版の場合::
    編集した ``/etc/fess/fess_config.properties`` などを、コピーを残さずに上書きします。ステップ 1 で
    取ったバックアップから戻してください。
 
+RPM/DEB 版では、古いパッケージを入れ直しても ``/usr/share/fess/app/WEB-INF/plugin`` の 15.11 向けプラグインの JAR が残り、旧 |Fess| はそれらと組み合わせて動作しません（たとえば ``/api/v1`` は ``500`` を返します）。15.9 または 15.10 に戻す場合は、 |Fess| を起動する前に ``sudo /usr/share/fess/bin/fess-setup upgrade plugins`` を実行すると、戻し先のリリース向けのバージョンに入れ替わります。このコマンドは、戻し先向けのリリースがないプラグインで停止し、それ以降のプラグインは 15.11 のまま残るため、そのようなプラグインの JAR は先に削除してください。それより古いリリースには ``fess-setup`` がないため、15.11 向けの JAR を削除して、プラグインを入れ直してください。
+
 .. _upgrade-1510-rollback-5xx:
 
 .. warning::
@@ -2335,7 +2358,10 @@ RPM/DEB 版の場合::
 
 .. warning::
 
-   **OpenSearch も 3.9.x に戻してください。OpenSearch 3.10.1 のデータは持ち帰れません。**
+   **15.10.x からアップグレードした場合は、OpenSearch を 3.10.1 のままにします。** 15.10 も OpenSearch 3.10.1 を使うため、
+   OpenSearch は入れ替えず、アップグレード前に取得したバックアップを以下のとおり復元してください。
+
+   **15.9 以前からアップグレードした場合は、OpenSearch も 3.9.x に戻してください。OpenSearch 3.10.1 のデータは持ち帰れません。**
    OpenSearch 3.9.0 は、3.10.1 のノードが一度開いたデータディレクトリでは起動せず（ ``IndexFormatTooNewException`` で終了します）、
    3.10.1 で取得したスナップショットは 3.9.x に復元できません（ ``the snapshot was created with OpenSearch version [3.10.1] which is higher than the version of
    this node`` ）。アップグレード前の状態へ戻すには、次のようにします。
@@ -2350,7 +2376,7 @@ RPM/DEB 版の場合::
 
    OpenSearch 3.10.1 のまま残した環境で |Fess| 15.9.0 を動かすと、スナップショットを復元した後に起動して検索できることが確認されていますが、サポート対象の組み合わせではありません。
 
-   Docker 版でも同じです。OpenSearch 3.10.1 が書き込んだボリュームは 3.9.0 では再利用できません。空のボリュームで新しい 3.9.0 のノードを起動してスナップショットを復元するか、
+   15.9 以前からアップグレードした場合は、Docker 版でも同じです。OpenSearch 3.10.1 が書き込んだボリュームは 3.9.0 では再利用できません。空のボリュームで新しい 3.9.0 のノードを起動してスナップショットを復元するか、
    アップグレード前に取得したボリュームのアーカイブを、以下のとおり復元してください。
 
 .. note::
@@ -2395,10 +2421,14 @@ RPM/DEB 版の場合::
    辞書ディレクトリ（ ``configsync.config_path`` 。辞書ファイルを含む）は、以前と同じように存在している
    必要があります。失われたマシンでは、復元は完了しても、辞書を使うインデックスは red のままになります。
 
-または、バックアップからディレクトリを復元（ステップ 1 で作成したアーカイブの名前を指定します）::
+または、バックアップからディレクトリを復元します（ステップ 1 で作成したアーカイブの名前を指定します）。まず、アーカイブを確認し、次のコマンドで ``var/lib/opensearch/nodes/`` で始まるパスが表示された場合にだけ先へ進んでください（パスが異なる場合は置き換えます）::
+
+    $ sudo gzip -t /backup/opensearch-data-<YYYYMMDD>.tar.gz && sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
+
+続いて復元します::
 
     $ sudo systemctl stop opensearch
-    $ sudo rm -rf /var/lib/opensearch/data/*
+    $ sudo find /var/lib/opensearch -mindepth 1 -delete
     $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
 

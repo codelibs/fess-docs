@@ -124,6 +124,17 @@
       ``app/WEB-INF/classes/log4j2.xml`` 是 |Fess| 本体（Web）进程的日志配置。爬虫等子进程使用各自独立的文件（例如 ``app/WEB-INF/env/crawler/resources/log4j2.xml`` 等，\ ``crawler``、\ ``suggest``、
       ``thumbnail``、\ ``chunk`` 共 4 个），如果修改过这些文件，请一并备份。
 
+   RPM/DEB 版::
+
+       $ sudo cp /etc/fess/tomcat_config.properties /etc/fess/logging.properties /backup/
+       $ sudo cp /usr/share/fess/app/WEB-INF/classes/log4j2.xml /backup/log4j2.xml
+       $ sudo cp /usr/share/fess/app/WEB-INF/env/crawler/resources/log4j2.xml /backup/log4j2-crawler.xml
+       $ sudo cp /usr/share/fess/app/WEB-INF/env/suggest/resources/log4j2.xml /backup/log4j2-suggest.xml
+       $ sudo cp /usr/share/fess/app/WEB-INF/env/thumbnail/resources/log4j2.xml /backup/log4j2-thumbnail.xml
+       $ sudo cp /usr/share/fess/app/WEB-INF/env/chunk/resources/log4j2.xml /backup/log4j2-chunk.xml
+
+   软件包升级会替换这些 ``log4j2.xml``，且不保留副本。
+
 备份索引数据
 ------------------------------
 
@@ -157,6 +168,8 @@
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
+RPM/DEB 版还请保存恢复时需要的词典目录（``configsync.config_path``）：``sudo cp -a /etc/opensearch/dictionary /backup/``。
+
 方法 2：整体备份目录
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -165,8 +178,13 @@
 RPM/DEB 版::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch/data
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
+    $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
+
+第三条命令用于检查归档文件：如果没有输出以 ``var/lib/opensearch/nodes/`` 开头的路径，请重新创建归档文件。
+
+软件包版的 OpenSearch 直接把数据存放在 ``/var/lib/opensearch`` 中，因此用本指南以前给出的命令（``/var/lib/opensearch/data``）创建的归档文件不包含任何索引数据。如果 ``path.data`` 或 ``configsync.config_path`` 不同，请替换为实际路径。
 
 使用 ZIP 版时，请保存 OpenSearch 目录中的 ``data`` （如果是通过 ``bin/fess-setup`` 安装的，该目录位于 |Fess| 的 ``opensearch/`` 下）以及词典目录（``configsync.config_path``；通过 ``bin/fess-setup`` 安装时为 ``config/dictionary``）。
 
@@ -585,7 +603,7 @@ Docker 版::
 插件需与 |Fess| 一起升级
 ------------------------
 
-|Fess| 的 ZIP、RPM 和 DEB 发行包中不包含插件 JAR，因此升级 |Fess| 不会替换 ``app/WEB-INF/plugin`` 中的 JAR。保留 15.10 版的 ``fess-webapp-v1-api`` （``/api/v1``）、``fess-webapp-classic-api`` （``/json``）或 ``fess-webapp-mcp`` （``/mcp`` 的 ``search`` 工具）时，|Fess| 15.11 可以启动，但它们的搜索会以 ``AbstractMethodError`` 失败。``/api/v1`` 和 ``/json`` 返回 ``500``，错误写入 ``logs/server_0.log``。
+|Fess| 的 ZIP、RPM 和 DEB 发行包中不包含插件 JAR，因此升级 |Fess| 不会替换 ``app/WEB-INF/plugin`` 中的 JAR。保留 15.10 版的 ``fess-webapp-v1-api`` （``/api/v1``）、``fess-webapp-classic-api`` （``/json``）或 ``fess-webapp-mcp`` （``/mcp`` 的 ``search`` 工具）时，|Fess| 15.11 可以启动，但它们的搜索会以 ``AbstractMethodError`` 失败。``/api/v1`` 和 ``/json`` 返回 ``500``，错误写入 ``logs/server_0.log``。保留 15.10 版的 ``fess-ds-git`` 时，爬取作业显示成功，但新增和修改的文件不会被索引（``NoSuchMethodError``），重命名的文件会从索引中删除，而保存的提交 ID 仍会前进，因此请在下一次爬取之前更换该插件。使用 15.11 版 JAR 的第一次爬取会重新索引所有文件，包括之前漏掉的文件。保留 15.10 版的 ``fess-storage-gcs`` 时，设置了 ``endpoint`` 的 ``gcs://`` 爬取不会索引任何内容，并将 ``NoSuchMethodError`` 记录为失败URL，但作业仍正常结束。
 
 升级后请执行 ``bin/fess-setup upgrade plugins`` （使用 Docker 时，请修改 ``FESS_PLUGINS`` 中指定的版本。请参阅 :ref:`upgrade-plugin-versions`）。继承 ``SearchRequestParams`` 的自定义插件需要重新构建。``bin/fess-setup check`` 会报告为其他版本构建的 JAR。
 
@@ -776,6 +794,7 @@ classic API 插件遵循 login.required
 - ``theme.api.login.rate.limit.idle.window.seconds``、``theme.api.login.rate.limit.sweep.interval.seconds``
 - ``rank.fusion.mode`` （请参阅 :ref:`upgrade-1511-rank-fusion-mode` ）
 - ``rate.limit.ipv6.prefix.length``
+- ``search_engine.http.connection_timeout``、``search_engine.http.socket_timeout``
 - ``thumbnail.html.image.max.pixels`` （请参阅 :doc:`../config/crawler-thumbnail`）
 
 15.11 对每个键使用其内置值，并在首次读取该键时输出一次警告（每个键一次）。警告写入读取该键的进程的日志：Web 应用为 ``fess.log``，爬取时例如为 ``fess-crawler.log``。不会出现故障；如需消除警告，请从 15.11 的文件中添加这些键。
@@ -1522,9 +1541,9 @@ RPM 版请以同样方式比较 ``/etc/fess/fess_config.properties`` 与
 ``app.cipher.key`` 是即使 15.11 没有变更也必须沿用的值。它是对 Web 认证、爬取配置和数据存储配置的参数中保存的密码和密钥进行加密的密钥。升级或恢复到的目标环境必须使用与保存这些数据的环境相同的
 ``app.cipher.key``：请将密钥与备份一起沿用。
 
-如果环境使用的是不同的密钥（例如使用了内置的 ``fess_config.properties``，或将备份恢复到了使用其他密钥的服务器），就无法解密已保存的值：``fess-crawler.log`` 中会记录 ``CipherFailureException``，包含此类配置的爬取可能无法索引任何内容。
+如果环境使用的是不同的密钥（例如使用了内置的 ``fess_config.properties``，或将备份恢复到了使用其他密钥的服务器），就无法解密已保存的值：``fess-crawler.log`` 中会记录 ``CipherFailureException``，此类配置不会被爬取。
 
-只要有一个配置含有无法解密的值，爬取就会在此时停止。不会只跳过无法解密的配置，属于同一次爬取对象的其他配置也不会被索引。``CipherFailureException`` 的消息中会显示该配置的类型、名称和 ID，以及无法解密的参数的键，并写明 ``app.cipher.key`` 可能与保存时的密钥不同（加密后的值和密钥本身不会被输出）。请将 ``app.cipher.key`` 恢复为原来的值。
+只会跳过含有无法解密的值的配置，属于同一次爬取对象的其他配置照常索引。跳过 Web 或文件爬取配置时，爬取作业会在爬取完其他配置后失败；跳过数据存储配置不会使作业失败。两种情况下，作业日志都会记录被跳过配置的名称和 ID。``CipherFailureException`` 的消息中会显示该配置的类型、名称和 ID，以及无法解密的参数的键，并写明 ``app.cipher.key`` 可能与保存时的密钥不同（加密后的值和密钥本身不会被输出）。请将 ``app.cipher.key`` 恢复为原来的值。
 
 如果要有意更改 ``app.cipher.key``，请在更改后重新输入已保存的机密值。从编辑页面打开每个含有加密值的 Web 或文件爬取配置、
 Web 认证或文件认证以及数据存储配置，把每个以 ``{cipher}`` 开头的参数值替换为其明文值。只要还剩一个，保存就会失败，并显示“无法更新数据。”和指明该键的 ``Failed to decrypt a parameter: key=...``。对于 Web 认证或文件认证，还要重新输入密码：页面上的密码字段为空，并显示“无法使用当前的 app.cipher.key 解密已保存的密码。请重新输入密码。”还要重新输入通用页面中的 LDAP 管理员密码（Bind DN 的密码）：它以 ``{cipher}`` 值的形式加密保存在 ``system.properties`` 中。保存失败后，请重新打开编辑页面，而不要从错误页面再次提交。保存时 |Fess| 会用新密钥加密这些值，下一次爬取会对其解密。已登录用户的用户代码是用 ``app.cipher.key`` 加密的用户 ID，因此更改后已登录用户会获得新的用户代码；以旧用户代码记录的数据（例如收藏和搜索日志）不会与新的用户代码关联。
@@ -1963,6 +1982,8 @@ RPM/DEB 版的情况::
    15.8.0 的 DEB 软件包没有将 ``/etc/fess/*`` 注册为 conffile，因此 ``dpkg -i`` 会覆盖编辑过的
    ``/etc/fess/fess_config.properties`` 等文件，且不保留副本。请从步骤 1 中获取的备份恢复。
 
+RPM/DEB 版即使重新安装旧软件包，``/usr/share/fess/app/WEB-INF/plugin`` 中的 15.11 插件 JAR 仍会保留，旧版 |Fess| 无法与它们配合工作（例如 ``/api/v1`` 返回 ``500``）。回退到 15.9 或 15.10 时，请在启动 |Fess| 之前执行 ``sudo /usr/share/fess/bin/fess-setup upgrade plugins``，即可换回对应版本的插件。该命令会在没有旧版本对应发布版的插件处停止，其后的插件仍停留在 15.11，因此请先删除这类插件的 JAR。更早的版本没有 ``fess-setup``，请删除 15.11 的 JAR 并重新安装插件。
+
 .. _upgrade-1510-rollback-5xx:
 
 .. warning::
@@ -1980,7 +2001,10 @@ RPM/DEB 版的情况::
 
 .. warning::
 
-   **请同时回退到 OpenSearch 3.9.x；OpenSearch 3.10.1 的数据无法带回旧版本。**
+   **从 15.10.x 升级的情况下，请保留 OpenSearch 3.10.1。** 15.10 同样运行在 OpenSearch 3.10.1 上，因此无需更换，
+   按下文所述恢复升级前创建的备份即可。
+
+   **从 15.9 或更早版本升级的情况下，请同时回退到 OpenSearch 3.9.x；OpenSearch 3.10.1 的数据无法带回旧版本。**
    OpenSearch 3.9.0 无法在已被 3.10.1 节点打开过的数据目录上启动（它会以
    ``IndexFormatTooNewException`` 退出），并且在 3.10.1 上创建的快照无法恢复到 3.9.x
    （``the snapshot was created with OpenSearch version [3.10.1] which is higher than the version of
@@ -1994,7 +2018,7 @@ RPM/DEB 版的情况::
 
    据观察，让 |Fess| 15.9.0 连接保留不动的 OpenSearch 3.10.1，在其上恢复快照之后可以启动并搜索，但这不是受支持的组合。
 
-   Docker 版同样如此：OpenSearch 3.10.1 写入过的卷无法被 3.9.0 重用。请在空卷上启动新的
+   从 15.9 或更早版本升级的情况下，Docker 版同样如此：OpenSearch 3.10.1 写入过的卷无法被 3.9.0 重用。请在空卷上启动新的
    3.9.0 节点并恢复快照，或按下文所示恢复升级前创建的卷归档。
 
 .. note::
@@ -2033,10 +2057,14 @@ RPM/DEB 版的情况::
 
    词典目录（``configsync.config_path``，其中包含词典文件）必须与以前一样存在。在丢失了该目录的机器上，恢复虽然会完成，但使用词典的索引会一直是 red 状态。
 
-或从备份恢复目录（请指定步骤 1 中创建的归档文件名）::
+或从备份恢复目录（请指定步骤 1 中创建的归档文件名）。请先检查归档文件，仅当下面的命令输出以 ``var/lib/opensearch/nodes/`` 开头的路径时才继续（路径不同时请替换）::
+
+    $ sudo gzip -t /backup/opensearch-data-<YYYYMMDD>.tar.gz && sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
+
+然后进行恢复::
 
     $ sudo systemctl stop opensearch
-    $ sudo rm -rf /var/lib/opensearch/data/*
+    $ sudo find /var/lib/opensearch -mindepth 1 -delete
     $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
 
