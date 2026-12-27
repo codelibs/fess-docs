@@ -94,6 +94,11 @@ OpenSearch의 인덱스 데이터를 백업합니다.
 
 OpenSearch의 스냅샷 기능을 사용하여 인덱스를 백업합니다.
 
+.. note::
+
+   파일 시스템 리포지토리(``fs``)를 등록하려면 사전에 OpenSearch의 ``opensearch.yml`` 의
+   ``path.repo`` 에 백업 대상 디렉터리를 지정하고 OpenSearch를 재시작해 두어야 합니다.
+
 1. 리포지토리 설정::
 
        $ curl -X PUT "http://localhost:9200/_snapshot/fess_backup" -H 'Content-Type: application/json' -d'
@@ -334,7 +339,7 @@ RPM/DEB 버전의 경우::
 
        $ sudo systemctl start opensearch.service
 
-   ZIP 버전에서는 OpenSearch 디렉터리의 ``bin/opensearch -d`` (Windows에서는 ``bin\opensearch.bat`` )로 시작합니다.
+   TAR.GZ/ZIP 버전에서는 OpenSearch 디렉터리의 ``bin/opensearch -d`` (Windows에서는 ``bin\opensearch.bat`` )로 시작합니다.
 
 2. 스냅샷은 존재하는 인덱스 위에 복원할 수 없으므로, 업그레이드 후에(예를 들어 재인덱싱으로)
    생성된 것과 OpenSearch 플러그인이 생성하는 ``configsync`` 인덱스를 포함하여 |Fess| 의 인덱스를

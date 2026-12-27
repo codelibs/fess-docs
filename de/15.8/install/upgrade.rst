@@ -179,13 +179,13 @@ Stoppen Sie OpenSearch und erstellen Sie ein Backup des Datenverzeichnisses.
 RPM/DEB-Version::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch
     $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
 
 Der dritte Befehl prüft das Archiv: Gibt er keinen Pfad aus, der mit ``var/lib/opensearch/nodes/`` beginnt, erstellen Sie das Archiv erneut.
 
-Die Pakete legen die Daten direkt in ``/var/lib/opensearch`` ab. Ein Archiv, das mit dem früher in dieser Anleitung angegebenen Befehl (``/var/lib/opensearch/data``) erstellt wurde, enthält daher keine Indexdaten. Verwenden Sie Ihre eigenen Pfade, wenn ``path.data`` oder ``configsync.config_path`` abweichen.
+Die Pakete legen die Daten direkt in ``/var/lib/opensearch`` ab. Ein Archiv, das mit dem früher in dieser Anleitung angegebenen Befehl (``/var/lib/opensearch/data``) erstellt wurde, enthält daher keine Indexdaten. Verwenden Sie Ihren eigenen Pfad, wenn ``path.data`` abweicht. Liegt ``configsync.config_path`` außerhalb von ``/var/lib/opensearch``, geben Sie dieses Verzeichnis zusätzlich im Befehl an.
 
 Backup der Docker-Version
 --------------------------
@@ -746,7 +746,7 @@ Wiederherstellung aus Snapshot. OpenSearch muss laufen und |Fess| gestoppt sein:
 
        $ sudo systemctl start opensearch.service
 
-   Bei der ZIP-Version starten Sie es mit ``bin/opensearch -d`` im OpenSearch-Verzeichnis (unter Windows mit ``bin\opensearch.bat``).
+   Bei der TAR.GZ/ZIP-Version starten Sie es mit ``bin/opensearch -d`` im OpenSearch-Verzeichnis (unter Windows mit ``bin\opensearch.bat``).
 
 2. Ein Snapshot lässt sich nicht über einen vorhandenen Index wiederherstellen. Löschen Sie daher
    zuerst jeden |Fess|-Index, auch die nach dem Upgrade (zum Beispiel durch eine Neuindizierung)

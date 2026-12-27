@@ -177,13 +177,13 @@ OpenSearch を停止してから、データディレクトリをバックアッ
 RPM/DEB 版::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch
     $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
 
 3 つ目のコマンドはアーカイブを確認します。 ``var/lib/opensearch/nodes/`` で始まるパスが表示されない場合は、アーカイブを作り直してください。
 
-パッケージ版の OpenSearch はデータを ``/var/lib/opensearch`` の直下に置くため、このガイドが以前に示していたコマンド（ ``/var/lib/opensearch/data`` ）で作ったアーカイブには、インデックスのデータが含まれません。 ``path.data`` や ``configsync.config_path`` が異なる場合は、そのパスに置き換えてください。
+パッケージ版の OpenSearch はデータを ``/var/lib/opensearch`` の直下に置くため、このガイドが以前に示していたコマンド（ ``/var/lib/opensearch/data`` ）で作ったアーカイブには、インデックスのデータが含まれません。 ``path.data`` が異なる場合は、そのパスに置き換えてください。 ``configsync.config_path`` が ``/var/lib/opensearch`` の外にある場合は、そのディレクトリもコマンドに追加してください。
 
 Docker 版のバックアップ
 -----------------------
@@ -718,7 +718,7 @@ RPM/DEB 版の場合::
 
        $ sudo systemctl start opensearch.service
 
-   ZIP 版では、OpenSearch のディレクトリの ``bin/opensearch -d`` （Windows では ``bin\opensearch.bat`` ）で起動します。
+   TAR.GZ/ZIP 版では、OpenSearch のディレクトリの ``bin/opensearch -d`` （Windows では ``bin\opensearch.bat`` ）で起動します。
 
 2. スナップショットは、存在するインデックスの上には復元できません。そのため、アップグレード後に
    （再インデクシングなどで）作成されたものと、OpenSearch のプラグインが作成する ``configsync``

@@ -186,7 +186,7 @@ RPM/DEB version::
 
 The third command checks the archive: if it prints no path that starts with ``var/lib/opensearch/nodes/``, make the archive again.
 
-The packages keep the data directly in ``/var/lib/opensearch``, so an archive made with the command that this guide gave before (``/var/lib/opensearch/data``) holds no index data. Use your own paths if ``path.data`` or ``configsync.config_path`` differ.
+The packages keep the data directly in ``/var/lib/opensearch``, so an archive made with the command that this guide gave before (``/var/lib/opensearch/data``) holds no index data. Use your own paths if ``path.data`` or ``configsync.config_path`` differ. If ``/etc/opensearch/dictionary`` does not exist (for example, on an installation made as the guide for 15.7 or earlier describes), leave it out of the command.
 
 Docker Version Backup
 ---------------------

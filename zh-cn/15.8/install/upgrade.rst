@@ -177,13 +177,13 @@
 RPM/DEB 版::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch
     $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
 
 第三条命令用于检查归档文件：如果没有输出以 ``var/lib/opensearch/nodes/`` 开头的路径，请重新创建归档文件。
 
-软件包版的 OpenSearch 直接把数据存放在 ``/var/lib/opensearch`` 中，因此用本指南以前给出的命令（``/var/lib/opensearch/data``）创建的归档文件不包含任何索引数据。如果 ``path.data`` 或 ``configsync.config_path`` 不同，请替换为实际路径。
+软件包版的 OpenSearch 直接把数据存放在 ``/var/lib/opensearch`` 中，因此用本指南以前给出的命令（``/var/lib/opensearch/data``）创建的归档文件不包含任何索引数据。如果 ``path.data`` 不同，请替换为实际路径。如果 ``configsync.config_path`` 位于 ``/var/lib/opensearch`` 之外，请在命令中一并指定该目录。
 
 Docker 版的备份
 ---------------------
@@ -690,7 +690,7 @@ RPM/DEB 版的情况::
 
        $ sudo systemctl start opensearch.service
 
-   使用 ZIP 版时，请执行 OpenSearch 目录中的 ``bin/opensearch -d`` 来启动（Windows 上为 ``bin\opensearch.bat``）。
+   使用 TAR.GZ/ZIP 版时，请执行 OpenSearch 目录中的 ``bin/opensearch -d`` 来启动（Windows 上为 ``bin\opensearch.bat``）。
 
 2. 快照无法恢复到已存在的索引之上，因此请先删除所有 |Fess| 的索引，包括升级后（例如通过重新索引）
    创建的索引，以及 OpenSearch 插件创建的 ``configsync`` 索引。如果只删除快照中包含的索引，

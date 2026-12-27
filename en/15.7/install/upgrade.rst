@@ -361,7 +361,7 @@ Restore from snapshot. OpenSearch must be running and |Fess| stopped:
 
        $ sudo systemctl start opensearch.service
 
-   With the ZIP version, start it with ``bin/opensearch -d`` in the OpenSearch directory (``bin\opensearch.bat`` on Windows).
+   With the TAR.GZ/ZIP version, start it with ``bin/opensearch -d`` in the OpenSearch directory (``bin\opensearch.bat`` on Windows).
 
 2. A snapshot cannot be restored over an index that exists, so delete every |Fess| index first,
    including the ones created after the upgrade (for example by re-indexing), and the ``configsync``

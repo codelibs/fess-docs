@@ -94,6 +94,11 @@ Methode 1: Verwendung der Snapshot-Funktion (empfohlen)
 
 Verwenden Sie die Snapshot-Funktion von OpenSearch für das Backup der Indizes.
 
+.. note::
+
+   Um ein Dateisystem-Repository (``fs``) zu registrieren, müssen Sie zuvor in der ``opensearch.yml`` von OpenSearch
+   das Zielverzeichnis für das Backup unter ``path.repo`` angeben und OpenSearch neu starten.
+
 1. Repository-Konfiguration::
 
        $ curl -X PUT "http://localhost:9200/_snapshot/fess_backup" -H 'Content-Type: application/json' -d'
@@ -334,7 +339,7 @@ Wiederherstellung aus Snapshot. OpenSearch muss laufen und |Fess| gestoppt sein:
 
        $ sudo systemctl start opensearch.service
 
-   Bei der ZIP-Version starten Sie es mit ``bin/opensearch -d`` im OpenSearch-Verzeichnis (unter Windows mit ``bin\opensearch.bat``).
+   Bei der TAR.GZ/ZIP-Version starten Sie es mit ``bin/opensearch -d`` im OpenSearch-Verzeichnis (unter Windows mit ``bin\opensearch.bat``).
 
 2. Ein Snapshot lässt sich nicht über einen vorhandenen Index wiederherstellen. Löschen Sie daher
    zuerst jeden |Fess|-Index, auch die nach dem Upgrade (zum Beispiel durch eine Neuindizierung)

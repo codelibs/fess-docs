@@ -94,6 +94,12 @@ Método 1: Usar Función de Instantánea (Recomendado)
 
 Use la función de instantánea de OpenSearch para hacer un respaldo del índice.
 
+.. note::
+
+   Para registrar un repositorio del sistema de archivos (``fs``), es necesario especificar previamente el
+   directorio de destino del respaldo en ``path.repo`` del archivo ``opensearch.yml`` de OpenSearch
+   y reiniciar OpenSearch.
+
 1. Configuración del repositorio::
 
        $ curl -X PUT "http://localhost:9200/_snapshot/fess_backup" -H 'Content-Type: application/json' -d'
@@ -335,7 +341,7 @@ Restaure desde instantánea. OpenSearch debe estar en ejecución y |Fess| deteni
 
        $ sudo systemctl start opensearch.service
 
-   En la versión ZIP, inícielo con ``bin/opensearch -d`` en el directorio de OpenSearch (``bin\opensearch.bat`` en Windows).
+   En la versión TAR.GZ/ZIP, inícielo con ``bin/opensearch -d`` en el directorio de OpenSearch (``bin\opensearch.bat`` en Windows).
 
 2. Una instantánea no se puede restaurar sobre un índice que existe, así que elimine antes todos los
    índices de |Fess|, incluidos los creados después de la actualización (por ejemplo, con la

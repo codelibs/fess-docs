@@ -188,7 +188,7 @@ RPM/DEB-Version::
 
 Der dritte Befehl prüft das Archiv: Gibt er keinen Pfad aus, der mit ``var/lib/opensearch/nodes/`` beginnt, erstellen Sie das Archiv erneut.
 
-Die Pakete legen die Daten direkt in ``/var/lib/opensearch`` ab. Ein Archiv, das mit dem früher in dieser Anleitung angegebenen Befehl (``/var/lib/opensearch/data``) erstellt wurde, enthält daher keine Indexdaten. Verwenden Sie Ihre eigenen Pfade, wenn ``path.data`` oder ``configsync.config_path`` abweichen.
+Die Pakete legen die Daten direkt in ``/var/lib/opensearch`` ab. Ein Archiv, das mit dem früher in dieser Anleitung angegebenen Befehl (``/var/lib/opensearch/data``) erstellt wurde, enthält daher keine Indexdaten. Verwenden Sie Ihre eigenen Pfade, wenn ``path.data`` oder ``configsync.config_path`` abweichen. Wenn ``/etc/opensearch/dictionary`` nicht existiert (zum Beispiel bei einer Installation nach der Anleitung für 15.7 oder früher), lassen Sie das Verzeichnis im Befehl weg.
 
 Backup der Docker-Version
 --------------------------

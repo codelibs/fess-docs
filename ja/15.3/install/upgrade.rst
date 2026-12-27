@@ -94,6 +94,11 @@ OpenSearch のインデックスデータをバックアップします。
 
 OpenSearch のスナップショット機能を使用して、インデックスをバックアップします。
 
+.. note::
+
+   ファイルシステムリポジトリ（``fs``）を登録するには、事前に OpenSearch の ``opensearch.yml`` の
+   ``path.repo`` にバックアップ先ディレクトリを指定し、OpenSearch を再起動しておく必要があります。
+
 1. リポジトリの設定::
 
        $ curl -X PUT "http://localhost:9200/_snapshot/fess_backup" -H 'Content-Type: application/json' -d'
@@ -334,7 +339,7 @@ RPM/DEB 版の場合::
 
        $ sudo systemctl start opensearch.service
 
-   ZIP 版では、OpenSearch のディレクトリの ``bin/opensearch -d`` （Windows では ``bin\opensearch.bat`` ）で起動します。
+   TAR.GZ/ZIP 版では、OpenSearch のディレクトリの ``bin/opensearch -d`` （Windows では ``bin\opensearch.bat`` ）で起動します。
 
 2. スナップショットは、存在するインデックスの上には復元できません。そのため、アップグレード後に
    （再インデクシングなどで）作成されたものと、OpenSearch のプラグインが作成する ``configsync``

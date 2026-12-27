@@ -177,13 +177,13 @@ Stop OpenSearch and back up the data directory.
 RPM/DEB version::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch
     $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
 
 The third command checks the archive: if it prints no path that starts with ``var/lib/opensearch/nodes/``, make the archive again.
 
-The packages keep the data directly in ``/var/lib/opensearch``, so an archive made with the command that this guide gave before (``/var/lib/opensearch/data``) holds no index data. Use your own paths if ``path.data`` or ``configsync.config_path`` differ.
+The packages keep the data directly in ``/var/lib/opensearch``, so an archive made with the command that this guide gave before (``/var/lib/opensearch/data``) holds no index data. Use your own path if ``path.data`` differs. If ``configsync.config_path`` is outside ``/var/lib/opensearch``, add that directory to the command.
 
 Docker Version Backup
 ---------------------
@@ -719,7 +719,7 @@ Restore from snapshot. OpenSearch must be running and |Fess| stopped:
 
        $ sudo systemctl start opensearch.service
 
-   With the ZIP version, start it with ``bin/opensearch -d`` in the OpenSearch directory (``bin\opensearch.bat`` on Windows).
+   With the TAR.GZ/ZIP version, start it with ``bin/opensearch -d`` in the OpenSearch directory (``bin\opensearch.bat`` on Windows).
 
 2. A snapshot cannot be restored over an index that exists, so delete every |Fess| index first,
    including the ones created after the upgrade (for example by re-indexing), and the ``configsync``

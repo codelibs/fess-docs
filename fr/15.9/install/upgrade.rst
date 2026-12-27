@@ -188,7 +188,7 @@ Version RPM/DEB ::
 
 La troisième commande vérifie l'archive : si elle n'affiche aucun chemin commençant par ``var/lib/opensearch/nodes/``, recréez l'archive.
 
-Les paquets placent les données directement dans ``/var/lib/opensearch`` : une archive créée avec la commande que ce guide indiquait auparavant (``/var/lib/opensearch/data``) ne contient donc aucune donnée d'index. Utilisez vos propres chemins si ``path.data`` ou ``configsync.config_path`` diffèrent.
+Les paquets placent les données directement dans ``/var/lib/opensearch`` : une archive créée avec la commande que ce guide indiquait auparavant (``/var/lib/opensearch/data``) ne contient donc aucune donnée d'index. Utilisez vos propres chemins si ``path.data`` ou ``configsync.config_path`` diffèrent. Si ``/etc/opensearch/dictionary`` n'existe pas (par exemple pour une installation faite selon le guide de la version 15.7 ou antérieure), retirez-le de la commande.
 
 Sauvegarde de la version Docker
 --------------------------------

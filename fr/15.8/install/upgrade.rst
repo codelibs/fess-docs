@@ -179,13 +179,13 @@ Après avoir arrêté OpenSearch, sauvegardez le répertoire de données.
 Version RPM/DEB ::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch
     $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
 
 La troisième commande vérifie l'archive : si elle n'affiche aucun chemin commençant par ``var/lib/opensearch/nodes/``, recréez l'archive.
 
-Les paquets placent les données directement dans ``/var/lib/opensearch`` : une archive créée avec la commande que ce guide indiquait auparavant (``/var/lib/opensearch/data``) ne contient donc aucune donnée d'index. Utilisez vos propres chemins si ``path.data`` ou ``configsync.config_path`` diffèrent.
+Les paquets placent les données directement dans ``/var/lib/opensearch`` : une archive créée avec la commande que ce guide indiquait auparavant (``/var/lib/opensearch/data``) ne contient donc aucune donnée d'index. Utilisez votre propre chemin si ``path.data`` diffère. Si ``configsync.config_path`` se trouve hors de ``/var/lib/opensearch``, ajoutez aussi ce répertoire à la commande.
 
 Sauvegarde de la version Docker
 --------------------------------
@@ -751,7 +751,7 @@ Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et 
 
        $ sudo systemctl start opensearch.service
 
-   Avec la version ZIP, démarrez-le avec ``bin/opensearch -d`` dans le répertoire d'OpenSearch (``bin\opensearch.bat`` sous Windows).
+   Avec la version TAR.GZ/ZIP, démarrez-le avec ``bin/opensearch -d`` dans le répertoire d'OpenSearch (``bin\opensearch.bat`` sous Windows).
 
 2. Un snapshot ne peut pas être restauré par-dessus un index existant ; supprimez donc d'abord tous
    les index |Fess|, y compris ceux créés après la mise à niveau (par exemple par une

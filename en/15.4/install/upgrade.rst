@@ -94,6 +94,11 @@ Method 1: Use Snapshot Feature (Recommended)
 
 Back up the index using OpenSearch snapshot feature.
 
+.. note::
+
+   To register a filesystem (``fs``) repository, you must first specify the backup destination
+   directory in ``path.repo`` in OpenSearch's ``opensearch.yml`` and restart OpenSearch.
+
 1. Configure repository::
 
        $ curl -X PUT "http://localhost:9200/_snapshot/fess_backup" -H 'Content-Type: application/json' -d'
@@ -334,7 +339,7 @@ Restore from snapshot. OpenSearch must be running and |Fess| stopped:
 
        $ sudo systemctl start opensearch.service
 
-   With the ZIP version, start it with ``bin/opensearch -d`` in the OpenSearch directory (``bin\opensearch.bat`` on Windows).
+   With the TAR.GZ/ZIP version, start it with ``bin/opensearch -d`` in the OpenSearch directory (``bin\opensearch.bat`` on Windows).
 
 2. A snapshot cannot be restored over an index that exists, so delete every |Fess| index first,
    including the ones created after the upgrade (for example by re-indexing), and the ``configsync``

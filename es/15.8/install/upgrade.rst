@@ -178,13 +178,13 @@ Después de detener OpenSearch, haga un respaldo del directorio de datos.
 Versión RPM/DEB::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch
     $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
 
 El tercer comando comprueba el archivo: si no muestra ninguna ruta que empiece por ``var/lib/opensearch/nodes/``, vuelva a crear el archivo.
 
-Los paquetes guardan los datos directamente en ``/var/lib/opensearch``, por lo que un archivo creado con el comando que esta guía indicaba antes (``/var/lib/opensearch/data``) no contiene datos de índice. Use sus propias rutas si ``path.data`` o ``configsync.config_path`` son distintos.
+Los paquetes guardan los datos directamente en ``/var/lib/opensearch``, por lo que un archivo creado con el comando que esta guía indicaba antes (``/var/lib/opensearch/data``) no contiene datos de índice. Use su propia ruta si ``path.data`` es distinto. Si ``configsync.config_path`` está fuera de ``/var/lib/opensearch``, añada también ese directorio al comando.
 
 Respaldo de Versión Docker
 ---------------------------
@@ -747,7 +747,7 @@ Restaure desde instantánea. OpenSearch debe estar en ejecución y |Fess| deteni
 
        $ sudo systemctl start opensearch.service
 
-   En la versión ZIP, inícielo con ``bin/opensearch -d`` en el directorio de OpenSearch (``bin\opensearch.bat`` en Windows).
+   En la versión TAR.GZ/ZIP, inícielo con ``bin/opensearch -d`` en el directorio de OpenSearch (``bin\opensearch.bat`` en Windows).
 
 2. Una instantánea no se puede restaurar sobre un índice que existe, así que elimine antes todos los
    índices de |Fess|, incluidos los creados después de la actualización (por ejemplo, con la

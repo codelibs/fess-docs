@@ -94,6 +94,11 @@
 
 使用 OpenSearch 的快照功能备份索引。
 
+.. note::
+
+   要注册文件系统仓库（``fs``），需要事先在 OpenSearch 的 ``opensearch.yml`` 的
+   ``path.repo`` 中指定备份目标目录，并重启 OpenSearch。
+
 1. 配置仓库::
 
        $ curl -X PUT "http://localhost:9200/_snapshot/fess_backup" -H 'Content-Type: application/json' -d'
@@ -334,7 +339,7 @@ RPM/DEB 版的情况::
 
        $ sudo systemctl start opensearch.service
 
-   使用 ZIP 版时，请执行 OpenSearch 目录中的 ``bin/opensearch -d`` 来启动（Windows 上为 ``bin\opensearch.bat``）。
+   使用 TAR.GZ/ZIP 版时，请执行 OpenSearch 目录中的 ``bin/opensearch -d`` 来启动（Windows 上为 ``bin\opensearch.bat``）。
 
 2. 快照无法恢复到已存在的索引之上，因此请先删除所有 |Fess| 的索引，包括升级后（例如通过重新索引）
    创建的索引，以及 OpenSearch 插件创建的 ``configsync`` 索引。如果只删除快照中包含的索引，
