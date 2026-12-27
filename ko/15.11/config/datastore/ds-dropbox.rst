@@ -381,6 +381,7 @@ Dropbox 파일 전체 크롤링
     filename=file.name
     content_length=file.size
     last_modified=file.client_modified
+    role=file.roles
 
 Dropbox Paper 문서 크롤링
 -------------------------
@@ -401,6 +402,7 @@ Dropbox Paper 문서 크롤링
     url=paper.url
     mimetype=paper.mimetype
     filetype=paper.filetype
+    role=paper.roles
 
 권한 포함 크롤링
 ----------------
@@ -466,6 +468,7 @@ Dropbox Paper 문서 크롤링
     mimetype=file.mimetype
     filename=file.name
     last_modified=file.client_modified
+    role=file.roles
 
 문제 해결
 =========

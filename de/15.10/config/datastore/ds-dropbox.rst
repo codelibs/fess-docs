@@ -21,7 +21,7 @@ Voraussetzungen
 
 1. Die Installation des Plugins ist erforderlich
 2. Ein Dropbox-Entwicklerkonto und eine Anwendung müssen erstellt werden
-3. Ein Zugriffstoken muss abgerufen werden
+3. Ein Zugriffstoken oder ein Refresh-Token muss abgerufen werden (ein Refresh-Token erfordert Plugin 15.10.2 oder höher)
 
 Plugin-Installation
 -------------------
@@ -74,8 +74,17 @@ Parameterliste
      - Erforderlich
      - Beschreibung
    * - ``access_token``
-     - Ja
-     - Zugriffstoken von Dropbox (in der App Console generiert). Es läuft nach wenigen Stunden ab; setzen Sie nach Ablauf vor einem Crawl ein neues Token
+     - Ohne ``refresh_token``
+     - Zugriffstoken von Dropbox (in der App Console generiert). Es läuft nach etwa vier Stunden ab, verwenden Sie daher für geplante Crawls ``refresh_token`` (ab Plugin 15.10.2). Wird nicht verwendet, wenn ``refresh_token`` gesetzt ist
+   * - ``refresh_token``
+     - Nein
+     - Ab Plugin 15.10.2. Refresh-Token von Dropbox, mit dem bei Bedarf Zugriffstoken abgerufen werden (siehe „Authentifizierung mit Refresh-Token“)
+   * - ``app_key``
+     - Mit ``refresh_token``
+     - Ab Plugin 15.10.2. App Key Ihrer Dropbox-App
+   * - ``app_secret``
+     - Mit ``refresh_token``
+     - Ab Plugin 15.10.2. App Secret Ihrer Dropbox-App
    * - ``basic_plan``
      - Nein
      - Bei Einzelkonto auf ``true``, bei Teamkonto auf ``false`` setzen (Standard: ``false``)
@@ -280,7 +289,7 @@ Im Tab "Settings":
 2. Klicken Sie auf die Schaltfläche "Generate"
 3. Kopieren Sie das generierte Token (dieses Token wird nur einmal angezeigt)
 
-Ein in der App Console generiertes Token ist kurzlebig und läuft nach wenigen Stunden ab. Plugin 15.10.x liest nur ``access_token``; generieren und setzen Sie daher nach Ablauf des Tokens vor dem nächsten Crawl ein neues. Früher als langlebig ausgestellte Tokens funktionieren weiterhin.
+Ein in der App Console generiertes Token ist kurzlebig und läuft nach etwa vier Stunden ab. Verwenden Sie für geplante Crawls ein Refresh-Token (ab Plugin 15.10.2, siehe „Authentifizierung mit Refresh-Token“). Plugin 15.10.1 und älter liest nur ``access_token``; generieren und setzen Sie damit nach Ablauf des Tokens vor dem nächsten Crawl ein neues. Früher als langlebig ausgestellte Tokens funktionieren weiterhin.
 
 .. warning::
    Bewahren Sie das Zugriffstoken sicher auf. Mit diesem Token kann auf das Dropbox-Konto zugegriffen werden.
@@ -293,6 +302,45 @@ Setzen Sie das abgerufene Token in den Parametern:
 ::
 
     access_token=sl.your-dropbox-token-here
+
+Authentifizierung mit Refresh-Token
+-----------------------------------
+
+.. note::
+   Die Authentifizierung mit Refresh-Token ist neu, ihre Parameter und ihr Verhalten können sich noch ändern. Falls sie nicht wie erwartet funktioniert, melden Sie dies bitte unter `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__.
+
+Sind ``refresh_token``, ``app_key`` und ``app_secret`` gesetzt, ruft der Datenspeicher die Zugriffstoken selbst ab. Die drei müssen gemeinsam gesetzt werden. Skripte können sie nicht lesen.
+
+::
+
+    refresh_token=<REFRESH_TOKEN>
+    app_key=<APP_KEY>
+    app_secret=<APP_SECRET>
+
+Ein Refresh-Token erhalten Sie wie folgt (siehe auch den `OAuth Guide <https://developers.dropbox.com/oauth-guide>`__ von Dropbox).
+
+1. Öffnen Sie Ihre App in der `App Console <https://www.dropbox.com/developers/apps>`__, wählen Sie im Tab „Permissions“ die für den Crawl benötigten Berechtigungen und notieren Sie App Key und App Secret.
+2. Öffnen Sie die folgende URL mit Ihrem App Key in einem Browser und erlauben Sie den Zugriff. Erst ``token_access_type=offline`` bewirkt, dass Dropbox ein Refresh-Token ausstellt. Anschließend wird ein Autorisierungscode angezeigt.
+
+   ::
+
+       https://www.dropbox.com/oauth2/authorize?client_id=<APP_KEY>&response_type=code&token_access_type=offline
+
+3. Tauschen Sie den Autorisierungscode, der nur einmal verwendet werden kann, gegen die Token ein.
+
+   ::
+
+       curl https://api.dropboxapi.com/oauth2/token \
+           -d grant_type=authorization_code \
+           -d code=<AUTHORIZATION_CODE> \
+           -d client_id=<APP_KEY> \
+           -d client_secret=<APP_SECRET>
+
+4. Setzen Sie den Wert ``refresh_token`` der Antwort in den Parameter ``refresh_token`` ein.
+
+Rufen Sie nach einer Änderung der Berechtigungen der App ein neues Refresh-Token ab.
+
+Dies erfordert Plugin 15.10.2 oder höher. Beachten Sie beim Aktualisieren: Eine Einstellung, in der nur ein Teil der drei gesetzt ist, schlägt jetzt fehl. Zum Beispiel wurden ``app_key`` oder ``app_secret`` allein neben ``access_token`` bisher ignoriert, führen nun aber zu einem Fehler.
 
 Einzelkonto-Einstellungen
 =========================
@@ -436,7 +484,7 @@ Authentifizierungsfehler
 **Zu überprüfen**:
 
 1. Überprüfen Sie, ob das Zugriffstoken korrekt kopiert wurde
-2. Überprüfen Sie, ob das Token nicht abgelaufen ist (ein in der App Console generiertes Token läuft nach wenigen Stunden ab; setzen Sie ein neues)
+2. Überprüfen Sie, ob das Token nicht abgelaufen ist (ein Zugriffstoken läuft nach etwa vier Stunden ab; verwenden Sie für geplante Crawls ``refresh_token``, ab Plugin 15.10.2)
 3. Überprüfen Sie, ob die erforderlichen Berechtigungen in der Dropbox App Console erteilt wurden
 4. Überprüfen Sie, ob die App nicht deaktiviert wurde
 

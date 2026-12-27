@@ -380,6 +380,7 @@ Skript:
     filename=file.name
     content_length=file.size
     last_modified=file.client_modified
+    role=file.roles
 
 Dropbox Paper-Dokumente crawlen
 --------------------------------
@@ -400,6 +401,7 @@ Skript:
     url=paper.url
     mimetype=paper.mimetype
     filetype=paper.filetype
+    role=paper.roles
 
 Crawling mit Berechtigungen
 ---------------------------
@@ -465,6 +467,7 @@ Skript:
     mimetype=file.mimetype
     filename=file.name
     last_modified=file.client_modified
+    role=file.roles
 
 Fehlerbehebung
 ==============

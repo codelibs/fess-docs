@@ -378,6 +378,7 @@ Dropbox认证设置
     filename=file.name
     content_length=file.size
     last_modified=file.client_modified
+    role=file.roles
 
 爬取Dropbox Paper文档
 ---------------------
@@ -398,6 +399,7 @@ Dropbox认证设置
     url=paper.url
     mimetype=paper.mimetype
     filetype=paper.filetype
+    role=paper.roles
 
 带权限爬取
 ----------
@@ -462,6 +464,7 @@ Dropbox认证设置
     mimetype=file.mimetype
     filename=file.name
     last_modified=file.client_modified
+    role=file.roles
 
 故障排除
 ========
