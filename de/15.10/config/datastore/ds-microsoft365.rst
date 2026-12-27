@@ -74,6 +74,10 @@ Grundeinstellungen
    * - Aktiviert
      - Ein
 
+.. warning::
+
+   Die Maske „Neu erstellen“ füllt das Feld „Berechtigungen“ mit ``{role}guest`` vor. Die Datenspeicher für OneDrive, OneNote, Teams, SharePoint-Dokumentbibliotheken, SharePoint-Listen und SharePoint-Seiten fügen den Wert von „Berechtigungen“ zu den Rollen jedes Dokuments hinzu (``file.roles``, ``message.roles`` usw.). Bleibt er stehen, kann jeder, auch ohne Anmeldung, jedes Dokument finden, einschließlich Dateien in persönlichen OneDrive-Laufwerken und Teams-Chatnachrichten. Sollen die Berechtigungen von Microsoft 365 gelten, entfernen Sie ``{role}guest`` aus dem Feld „Berechtigungen“ und crawlen Sie erneut. SharePoint-Listen, SharePoint-Seiten und OneNote-Website-Notizbücher erhalten keine Berechtigungen von Microsoft 365: Nennen Sie ihre Leser in ``default_permissions`` oder „Berechtigungen“, sonst kann sie niemand finden.
+
 Parameter-Einstellungen (gemeinsam)
 -----------------------------------
 
@@ -436,6 +440,10 @@ OneDrive
     shared_documents_drive_crawler=true
     user_drive_crawler=true
     group_drive_crawler=true
+
+.. note::
+
+   Jede Datei eines Gruppenlaufwerks von Microsoft 365 (``group_drive_crawler``) erhält zusätzlich zu den Rollen aus den eigenen Berechtigungen der Datei die Rolle der Gruppe. Eine Datei oder ein Ordner, der nur für einige Mitglieder der Gruppe freigegeben ist, kann daher von allen Mitgliedern gefunden werden. Um solche Dateien nicht zu indexieren, schließen Sie sie mit ``exclude_pattern`` aus. Dieser reguläre Ausdruck muss zur gesamten URL einer Datei passen (``file.url``, prozentkodiert), zum Beispiel ``exclude_pattern=.*/Confidential/.*``. Das Muster gilt für jedes Laufwerk, das die Datenspeicher-Konfiguration crawlt.
 
 OneNote
 -------

@@ -137,7 +137,7 @@ Crawl Parameters (Optional)
      - Number of threads for crawl processing
    * - ``ignore_folder``
      - ``true``
-     - Whether to exclude folders from indexing. In the current implementation, folders themselves are not indexed (only files are targeted), so this parameter has no effect.
+     - Whether to leave folders out of the index. With ``false``, every folder below the crawled root is also indexed, as a document of its own with empty content.
    * - ``ignore_error``
      - ``true``
      - Whether to continue processing when an error occurs
@@ -147,6 +147,12 @@ Crawl Parameters (Optional)
    * - ``fields``
      - (all fields)
      - Specification of fields to retrieve from the Box API
+   * - ``default_permissions``
+     - (none)
+     - Permissions added to ``file.roles`` of every document, comma-separated, in the ``{role}name``, ``{group}name`` or ``{user}name`` form.
+   * - ``company_shared_link_role``
+     - (none)
+     - Permission added to ``file.roles`` of an item whose shared link is open to the whole enterprise, for example ``{role}employee``.
 
 Connection Parameters (Optional)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -188,6 +194,14 @@ Script Configuration
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
+
+.. warning::
+
+   Both of the following are needed for the Box permissions to apply to search results:
+
+   - ``role=file.roles`` in the script. Without it, a document has just the value of the "Permissions" field.
+   - No ``{role}guest`` in the "Permissions" field. The "Create New" screen pre-fills it, and it is added to ``file.roles`` too: left there, every document, private files included, can be found by anyone, including users who have not logged in.
 
 Available Fields
 ~~~~~~~~~~~~~~~~
@@ -205,6 +219,8 @@ Primary Fields
      - Link to open the file in a browser
    * - ``file.contents``
      - Text content of the file
+   * - ``file.roles``
+     - Search roles built from the Box collaborations (see "Permissions and Access Control")
    * - ``file.mimetype``
      - File MIME type
    * - ``file.filetype``
@@ -391,6 +407,7 @@ Script:
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 Crawling Only Specific Folders
 --------------------------------
@@ -422,6 +439,7 @@ Script:
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 Crawling Only PDF Files
 ------------------------
@@ -453,6 +471,7 @@ Script:
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 Troubleshooting
 ===============
@@ -521,27 +540,26 @@ Permissions and Access Control
 Reflecting Box Collaboration Permissions
 -----------------------------------------
 
-Through the ``BoxFileAPI`` object provided by the ``file.api`` field, you can map
-Box collaboration information to |Fess| search roles.
-``file.api.collaborationRoles`` returns a list of search roles corresponding to the
-users and groups that can access the file.
+Set ``role=file.roles`` in the script. ``file.roles`` is the list of search roles of each file (and, with ``ignore_folder=false``, of each folder), built from:
 
-Set permissions in the script:
+- the accepted collaborations of the item and of all its parent folders, and the item's owner (pending and rejected collaborations and the uploader role grant nothing)
+- ``default_permissions``
+- ``company_shared_link_role``, when the item's shared link is open to the whole enterprise
+- the "Permissions" field of the data store configuration
 
 ::
 
     url=file.url
     title=file.name
     content=file.contents
-    role=file.api.collaborationRoles
+    role=file.roles
     mimetype=file.mimetype
     filename=file.name
     created=file.created_at
     last_modified=file.modified_at
 
 .. note::
-   ``file.api.collaborationRoles`` retrieves collaboration information for each file,
-   which increases the number of Box API calls and may slow down crawling.
+   ``file.api.collaborationRoles``, an older form, returns only the roles of the file's own collaborations: not those of its parent folders, ``default_permissions``, ``company_shared_link_role`` or the "Permissions" field. ``file.api`` exists for files only, so with ``ignore_folder=false`` a script which uses it fails on every folder.
 
 To assign a fixed role to all files, specify it as follows:
 

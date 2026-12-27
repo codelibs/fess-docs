@@ -137,7 +137,7 @@ Parámetros de rastreo (opcionales)
      - Número de hilos del proceso de rastreo
    * - ``ignore_folder``
      - ``true``
-     - Indica si las carpetas deben quedar fuera del índice. En la implementación actual, las carpetas en sí mismas no se indexan (solo los archivos son el objetivo), por lo que este parámetro no tiene efecto.
+     - Indica si las carpetas deben quedar fuera del índice. Con ``false``, cada carpeta situada bajo la raíz rastreada se indexa también como un documento propio, sin contenido.
    * - ``ignore_error``
      - ``true``
      - Indica si se debe continuar el procesamiento cuando ocurre un error
@@ -147,6 +147,12 @@ Parámetros de rastreo (opcionales)
    * - ``fields``
      - (todos los campos)
      - Especificación de los campos a obtener desde la API de Box
+   * - ``default_permissions``
+     - (ninguno)
+     - Permisos que se añaden a ``file.roles`` de cada documento, separados por comas, con la forma ``{role}nombre``, ``{group}nombre`` o ``{user}nombre``.
+   * - ``company_shared_link_role``
+     - (ninguno)
+     - Permiso que se añade a ``file.roles`` de un elemento cuyo enlace compartido está abierto a toda la empresa, por ejemplo ``{role}employee``.
 
 Parámetros de conexión (opcionales)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -188,6 +194,14 @@ Configuración de script
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
+
+.. warning::
+
+   Para que los permisos de Box se apliquen a los resultados de búsqueda se necesitan las dos cosas siguientes:
+
+   - ``role=file.roles`` en el script. Sin él, un documento solo tiene el valor del campo «Permisos».
+   - Que no haya ``{role}guest`` en el campo «Permisos». La pantalla de creación lo rellena de antemano y también se añade a ``file.roles``: si se deja, cualquiera, incluso sin iniciar sesión, puede encontrar todos los documentos, incluidos los archivos privados.
 
 Campos disponibles
 ~~~~~~~~~~~~~~~~~~
@@ -205,6 +219,8 @@ Campos principales
      - Enlace para abrir el archivo en el navegador
    * - ``file.contents``
      - Contenido de texto del archivo
+   * - ``file.roles``
+     - Roles de búsqueda generados a partir de las colaboraciones de Box (consulte «Permisos y control de acceso»)
    * - ``file.mimetype``
      - Tipo MIME del archivo
    * - ``file.filetype``
@@ -391,6 +407,7 @@ Script:
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 Rastrear solo una carpeta específica
 -------------------------------------
@@ -422,6 +439,7 @@ Script:
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 Rastrear solo archivos PDF
 --------------------------
@@ -453,6 +471,7 @@ Script:
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 Solución de problemas
 =====================
@@ -521,28 +540,26 @@ Permisos y control de acceso
 Reflejar los permisos de colaboración de Box
 ---------------------------------------------
 
-Mediante el objeto ``BoxFileAPI`` proporcionado por el campo ``file.api``, es posible
-asignar la información de colaboración de Box a los roles de búsqueda de |Fess|.
-``file.api.collaborationRoles`` devuelve una lista de roles de búsqueda correspondientes
-a los usuarios y grupos que tienen acceso al archivo.
+Indique ``role=file.roles`` en el script. ``file.roles`` es la lista de roles de búsqueda de cada archivo (y, con ``ignore_folder=false``, de cada carpeta), generada a partir de:
 
-Establecer los permisos en el script:
+- las colaboraciones aceptadas del elemento y de todas sus carpetas superiores, y el propietario del elemento (las colaboraciones pendientes o rechazadas y el rol «uploader» no conceden nada)
+- ``default_permissions``
+- ``company_shared_link_role``, cuando el enlace compartido del elemento está abierto a toda la empresa
+- el campo «Permisos» de la configuración del almacén de datos
 
 ::
 
     url=file.url
     title=file.name
     content=file.contents
-    role=file.api.collaborationRoles
+    role=file.roles
     mimetype=file.mimetype
     filename=file.name
     created=file.created_at
     last_modified=file.modified_at
 
 .. note::
-   ``file.api.collaborationRoles`` obtiene la información de colaboración de cada archivo,
-   lo que incrementa el número de llamadas a la API de Box y puede hacer que el rastreo
-   tarde más tiempo.
+   ``file.api.collaborationRoles``, una forma anterior, solo devuelve los roles de las colaboraciones del propio archivo: no los de las carpetas superiores, ni ``default_permissions``, ``company_shared_link_role`` o el campo «Permisos». ``file.api`` solo existe en los archivos, por lo que, con ``ignore_folder=false``, un script que lo use falla en todas las carpetas.
 
 Para asignar un rol fijo a todos los archivos, especifíquelo de la siguiente manera:
 

@@ -133,7 +133,7 @@ JWT认证示例：
      - 爬取处理的线程数
    * - ``ignore_folder``
      - ``true``
-     - 是否将文件夹排除在索引之外。当前实现中，文件夹本身不会被索引（仅以文件为对象），因此本参数无效。
+     - 是否将文件夹排除在索引之外。设为 ``false`` 时，爬取根目录下的每个文件夹也会作为一篇内容为空的独立文档建立索引。
    * - ``ignore_error``
      - ``true``
      - 发生错误时是否继续处理
@@ -143,6 +143,12 @@ JWT认证示例：
    * - ``fields``
      - （全部字段）
      - 指定从Box API获取的字段
+   * - ``default_permissions``
+     - （无）
+     - 添加到所有文档的 ``file.roles`` 中的权限，以逗号分隔，使用 ``{role}名称``、``{group}名称`` 或 ``{user}名称`` 的形式指定。
+   * - ``company_shared_link_role``
+     - （无）
+     - 当项目的共享链接向整个企业开放时，添加到其 ``file.roles`` 中的权限（例如 ``{role}employee``）。
 
 .. note::
    当某个用户的文件夹无法爬取时，会记录失败URL（``BoxDataStore:user:<用户ID>``），继续爬取其他用户，最后判定爬取失败。之前爬取登记的文档不会作为旧文档删除。
@@ -187,6 +193,14 @@ JWT认证示例：
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
+
+.. warning::
+
+   要使Box的权限在搜索结果中生效，以下两项缺一不可：
+
+   - 在脚本中指定 ``role=file.roles``。未指定时，文档只带有“权限”字段的值。
+   - 从“权限”字段中删除 ``{role}guest``。“新建”画面会预先填入该值，并且它也会添加到 ``file.roles`` 中：如果保留，包括私有文件在内的所有文档，任何人（包括未登录的用户）都能搜索到。
 
 可用字段
 ~~~~~~~~~~~~~~~~~~~~
@@ -204,6 +218,8 @@ JWT认证示例：
      - 在浏览器中打开文件的链接
    * - ``file.contents``
      - 文件的文本内容
+   * - ``file.roles``
+     - 根据Box协作信息等生成的搜索角色（参见“权限与访问控制”）
    * - ``file.mimetype``
      - 文件的MIME类型
    * - ``file.filetype``
@@ -390,6 +406,7 @@ JWT认证设置步骤
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 仅爬取特定文件夹
 ----------------------------
@@ -421,6 +438,7 @@ JWT认证设置步骤
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 仅爬取PDF文件
 -------------------------
@@ -452,6 +470,7 @@ JWT认证设置步骤
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 故障排除
 ======================
@@ -520,24 +539,26 @@ JWT认证设置步骤
 映射Box协作权限
 -------------------------------
 
-通过 ``file.api`` 字段提供的 ``BoxFileAPI`` 对象，可将Box的协作信息映射到 |Fess| 的搜索角色。
-``file.api.collaborationRoles`` 返回与可访问该文件的用户及组对应的搜索角色列表。
+请在脚本中指定 ``role=file.roles``。``file.roles`` 是每个文件（``ignore_folder=false`` 时也包括每个文件夹）的搜索角色列表，由以下内容生成：
 
-在脚本中设置权限：
+- 该项目及其所有上级文件夹中已接受的协作，以及项目的所有者（待接受、已拒绝的协作以及上传者角色不授予任何权限）
+- ``default_permissions``
+- 当项目的共享链接向整个企业开放时的 ``company_shared_link_role``
+- 数据存储设置的“权限”字段
 
 ::
 
     url=file.url
     title=file.name
     content=file.contents
-    role=file.api.collaborationRoles
+    role=file.roles
     mimetype=file.mimetype
     filename=file.name
     created=file.created_at
     last_modified=file.modified_at
 
 .. note::
-   ``file.api.collaborationRoles`` 会对每个文件获取协作信息，因此会增加Box API的调用次数，可能导致爬取速度下降。
+   较早的写法 ``file.api.collaborationRoles`` 只返回文件自身协作的角色，不包含上级文件夹的协作、``default_permissions``、``company_shared_link_role`` 以及“权限”字段的值。``file.api`` 只存在于文件上，因此在 ``ignore_folder=false`` 时，使用它的脚本会在每个文件夹上失败。
 
 若要对所有文件分配固定角色，请按如下方式指定：
 

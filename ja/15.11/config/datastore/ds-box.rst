@@ -137,7 +137,7 @@ JWT認証の例:
      - クロール処理のスレッド数
    * - ``ignore_folder``
      - ``true``
-     - フォルダをインデックス対象外にするかどうか。現在の実装ではフォルダ自体はインデックスされず（ファイルのみが対象）、このパラメーターは効果を持ちません。
+     - フォルダをインデックス対象外にするかどうか。``false`` にすると、クロール対象の配下にある各フォルダも、本文が空の 1 件の文書としてインデックスされます。
    * - ``ignore_error``
      - ``true``
      - エラー発生時に処理を継続するかどうか
@@ -147,6 +147,12 @@ JWT認証の例:
    * - ``fields``
      - （全フィールド）
      - Box APIから取得するフィールドの指定
+   * - ``default_permissions``
+     - （なし）
+     - すべての文書の ``file.roles`` に追加する権限。``{role}名前`` 、 ``{group}名前`` 、 ``{user}名前`` 形式で、カンマ区切りで指定します。
+   * - ``company_shared_link_role``
+     - （なし）
+     - 企業内の全員に公開する共有リンクが設定されたアイテムの ``file.roles`` に追加する権限（例: ``{role}employee`` ）。
 
 .. note::
    あるユーザーのフォルダをクロールできない場合は、失敗URL（ ``BoxDataStore:user:<ユーザーID>`` ）を記録して他のユーザーのクロールを続け、最後にクロールが失敗します。前回までに登録した文書は古い文書として削除されません。
@@ -191,6 +197,14 @@ JWT認証の例:
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
+
+.. warning::
+
+   Boxの権限を検索に反映するには、次の 2 つが必要です。
+
+   - スクリプトに ``role=file.roles`` を指定する。指定しない場合、文書には「権限」欄の値だけが付きます。
+   - 「権限」欄から ``{role}guest`` を削除する。「新規作成」画面ではこの値があらかじめ入力されており、``file.roles`` にも追加されるため、そのままにすると非公開のファイルを含むすべての文書が、ログインしていないユーザーを含む誰でも検索できるようになります。
 
 利用可能なフィールド
 ~~~~~~~~~~~~~~~~~~~~
@@ -208,6 +222,8 @@ JWT認証の例:
      - ブラウザでファイルを開くリンク
    * - ``file.contents``
      - ファイルのテキストコンテンツ
+   * - ``file.roles``
+     - Boxのコラボレーションなどから作成した検索ロール（「権限とアクセス制御」を参照）
    * - ``file.mimetype``
      - ファイルのMIMEタイプ
    * - ``file.filetype``
@@ -394,6 +410,7 @@ Box管理コンソールで:
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 特定のフォルダのみをクロール
 ----------------------------
@@ -425,6 +442,7 @@ Box管理コンソールで:
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 PDFファイルのみをクロール
 -------------------------
@@ -456,6 +474,7 @@ PDFファイルのみをクロール
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 トラブルシューティング
 ======================
@@ -524,27 +543,26 @@ PDFファイルのみをクロール
 Boxのコラボレーション権限を反映
 -------------------------------
 
-``file.api`` フィールドが提供する ``BoxFileAPI`` オブジェクトを通じて、
-Boxのコラボレーション情報を |Fess| の検索ロールにマッピングできます。
-``file.api.collaborationRoles`` は、ファイルにアクセスできるユーザーおよび
-グループに対応する検索ロールのリストを返します。
+スクリプトに ``role=file.roles`` を指定します。``file.roles`` は、ファイルごと（``ignore_folder=false`` の場合はフォルダも）に次の内容から作成される検索ロールのリストです。
 
-スクリプトで権限を設定:
+- そのアイテムとすべての親フォルダの、承諾済みのコラボレーション、およびアイテムの所有者（承諾待ち・拒否されたコラボレーションと、アップローダーのロールは対象外です）
+- ``default_permissions``
+- 共有リンクが企業内の全員に公開されている場合は ``company_shared_link_role``
+- データストア設定の「権限」欄
 
 ::
 
     url=file.url
     title=file.name
     content=file.contents
-    role=file.api.collaborationRoles
+    role=file.roles
     mimetype=file.mimetype
     filename=file.name
     created=file.created_at
     last_modified=file.modified_at
 
 .. note::
-   ``file.api.collaborationRoles`` はファイルごとにコラボレーション情報を
-   取得するため、Box APIの呼び出し回数が増え、クロールに時間がかかる場合があります。
+   以前の形式の ``file.api.collaborationRoles`` は、ファイル自体のコラボレーションから作成したロールだけを返します。親フォルダのコラボレーション、``default_permissions`` 、``company_shared_link_role`` 、「権限」欄の値は含まれません。また、``file.api`` はファイルにしかないため、``ignore_folder=false`` でこれを使うスクリプトは、すべてのフォルダで失敗します。
 
 固定のロールをすべてのファイルに割り当てる場合は、次のように指定します:
 

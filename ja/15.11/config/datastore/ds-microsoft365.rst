@@ -82,6 +82,10 @@ Microsoft 365コネクタは、Microsoft 365サービス（OneDrive、OneNote、
    * - 有効
      - オン
 
+.. warning::
+
+   「新規作成」画面は「権限」欄に ``{role}guest`` を初期入力します。OneDrive、OneNote、Teams、SharePoint ドキュメントライブラリ、SharePoint リスト、SharePoint ページの各データストアは、「権限」欄の値をすべての文書のロール（ ``file.roles`` や ``message.roles`` など）に追加します。そのままにすると、個人の OneDrive のファイルや Teams のチャットメッセージを含むすべての文書が、ログインしていないユーザーを含む誰でも検索できるようになります。Microsoft 365 側の権限を適用する場合は、「権限」欄から ``{role}guest`` を削除して、クロールし直してください。SharePoint のリストとページ、OneNote のサイトノートブックには Microsoft 365 の権限が付かないため、閲覧者を ``default_permissions`` または「権限」欄に指定しないと、誰も検索できません。Outlookメールのデータストアは、ゲストロールがあるとエラーで停止します（「Outlookメール（Experimental）」を参照）。
+
 パラメーター設定（共通）
 ------------------------
 
@@ -482,6 +486,10 @@ OneDrive
     shared_documents_drive_crawler=true
     user_drive_crawler=true
     group_drive_crawler=true
+
+.. note::
+
+   Microsoft 365 グループのドライブ（ ``group_drive_crawler`` ）のファイルには、ファイル自体の権限によるロールに加えて、すべてグループのロールが付きます。そのため、グループの一部のメンバーだけに共有したファイルやフォルダも、グループの全メンバーが検索できます。インデックスしたくないファイルは ``exclude_pattern`` で除外してください。これはファイルの URL（ ``file.url`` 、パーセントエンコードされた形式）全体に一致させる正規表現です（例: ``exclude_pattern=.*/Confidential/.*`` ）。このパターンは、そのデータストア設定でクロールするすべてのドライブに適用されます。
 
 OneNote
 -------

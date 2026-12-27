@@ -75,6 +75,10 @@ Configuration de base
    * - Activé
      - Oui
 
+.. warning::
+
+   L'écran « Créer un nouveau » préremplit le champ « Autorisations » avec ``{role}guest``. Les magasins de données OneDrive, OneNote, Teams, bibliothèques de documents SharePoint, listes SharePoint et pages SharePoint ajoutent la valeur du champ « Autorisations » aux rôles de chaque document (``file.roles``, ``message.roles``, etc.). Si vous la laissez, tout le monde, y compris sans être connecté, peut trouver tous les documents, dont les fichiers des OneDrive personnels et les messages de discussion Teams. Pour que les permissions de Microsoft 365 s'appliquent, supprimez ``{role}guest`` du champ « Autorisations » et relancez l'exploration. Les listes SharePoint, les pages SharePoint et les blocs-notes OneNote de sites ne reçoivent aucune permission de Microsoft 365 : indiquez leurs lecteurs dans ``default_permissions`` ou dans « Autorisations », sinon personne ne peut les trouver.
+
 Configuration des paramètres (communs)
 --------------------------------------
 
@@ -437,6 +441,10 @@ OneDrive
     shared_documents_drive_crawler=true
     user_drive_crawler=true
     group_drive_crawler=true
+
+.. note::
+
+   Chaque fichier d'un lecteur de groupe Microsoft 365 (``group_drive_crawler``) reçoit le rôle du groupe, en plus des rôles issus des permissions du fichier. Un fichier ou un dossier partagé avec quelques membres du groupe seulement peut donc être trouvé par tous. Pour ne pas indexer ces fichiers, excluez-les avec ``exclude_pattern``, une expression régulière qui doit correspondre à l'URL complète d'un fichier (``file.url``, encodée en pourcentage), par exemple ``exclude_pattern=.*/Confidential/.*``. Le motif s'applique à tous les lecteurs explorés par la configuration du magasin de données.
 
 OneNote
 -------

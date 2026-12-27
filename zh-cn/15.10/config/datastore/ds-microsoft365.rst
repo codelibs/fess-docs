@@ -75,6 +75,10 @@ Microsoft 365连接器提供从Microsoft 365服务（OneDrive、OneNote、Teams�
    * - 启用
      - 开
 
+.. warning::
+
+   “新建”界面会在“权限”字段中预先填入 ``{role}guest``。OneDrive、OneNote、Teams、SharePoint 文档库、SharePoint 列表和 SharePoint 页面这些数据存储会把“权限”字段的值添加到每个文档的角色中（``file.roles``、``message.roles`` 等）。如果保留该值，包括个人 OneDrive 中的文件和 Teams 聊天消息在内的所有文档，任何人（包括未登录的用户）都能搜索到。如需应用 Microsoft 365 的权限，请从“权限”字段中删除 ``{role}guest`` 并重新爬取。SharePoint 列表、SharePoint 页面和 OneNote 站点笔记本不会从 Microsoft 365 获得权限：请在 ``default_permissions`` 或“权限”字段中指定读者，否则任何人都搜索不到。
+
 参数设置（通用）
 ----------------
 
@@ -437,6 +441,10 @@ OneDrive
     shared_documents_drive_crawler=true
     user_drive_crawler=true
     group_drive_crawler=true
+
+.. note::
+
+   Microsoft 365 组云端硬盘（``group_drive_crawler``）中的每个文件，除了文件自身权限对应的角色外，还会获得该组的角色。因此，仅与组内部分成员共享的文件或文件夹，组内所有成员都能搜索到。如果不希望索引这些文件，请用 ``exclude_pattern`` 排除。它是一个需要匹配文件完整 URL（``file.url``，百分号编码形式）的正则表达式，例如 ``exclude_pattern=.*/Confidential/.*``。该模式适用于此数据存储设置爬取的所有云端硬盘。
 
 OneNote
 -------

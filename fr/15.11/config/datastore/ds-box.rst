@@ -137,7 +137,7 @@ Paramètres d'exploration (optionnels)
      - Nombre de threads pour le traitement de l'exploration
    * - ``ignore_folder``
      - ``true``
-     - Indique si les dossiers doivent être exclus de l'indexation. Dans l'implémentation actuelle, les dossiers ne sont pas indexés (seuls les fichiers sont ciblés), donc ce paramètre n'a aucun effet.
+     - Indique si les dossiers doivent être exclus de l'indexation. Avec ``false``, chaque dossier situé sous la racine explorée est aussi indexé comme un document distinct, au contenu vide.
    * - ``ignore_error``
      - ``true``
      - Indique si le traitement doit continuer en cas d'erreur
@@ -147,6 +147,12 @@ Paramètres d'exploration (optionnels)
    * - ``fields``
      - (tous les champs)
      - Spécification des champs à récupérer depuis l'API Box
+   * - ``default_permissions``
+     - (aucun)
+     - Autorisations ajoutées à ``file.roles`` de chaque document, séparées par des virgules, sous la forme ``{role}nom``, ``{group}nom`` ou ``{user}nom``.
+   * - ``company_shared_link_role``
+     - (aucun)
+     - Autorisation ajoutée à ``file.roles`` d'un élément dont le lien partagé est ouvert à toute l'entreprise, par exemple ``{role}employee``.
 
 .. note::
    Si les dossiers d'un utilisateur ne peuvent pas être explorés, une URL en échec (``BoxDataStore:user:<ID utilisateur>``) est enregistrée, les autres utilisateurs sont tout de même explorés, puis l'exploration échoue. Les documents des explorations précédentes ne sont pas supprimés comme obsolètes.
@@ -191,6 +197,14 @@ Configuration du script
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
+
+.. warning::
+
+   Pour que les permissions Box s'appliquent aux résultats de recherche, les deux conditions suivantes sont nécessaires :
+
+   - ``role=file.roles`` dans le script. Sans cela, un document n'a que la valeur du champ « Autorisations ».
+   - Pas de ``{role}guest`` dans le champ « Autorisations ». L'écran de création le préremplit, et il est aussi ajouté à ``file.roles`` : si vous le laissez, tout le monde, y compris sans être connecté, peut trouver tous les documents, fichiers privés compris.
 
 Champs disponibles
 ~~~~~~~~~~~~~~~~~~
@@ -208,6 +222,8 @@ Champs principaux
      - Lien pour ouvrir le fichier dans le navigateur
    * - ``file.contents``
      - Contenu texte du fichier
+   * - ``file.roles``
+     - Rôles de recherche construits à partir des collaborations Box (voir « Droits et contrôle d'accès »)
    * - ``file.mimetype``
      - Type MIME du fichier
    * - ``file.filetype``
@@ -394,6 +410,7 @@ Script :
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 Explorer uniquement un dossier spécifique
 -----------------------------------------
@@ -425,6 +442,7 @@ Script :
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 Explorer uniquement les fichiers PDF
 -------------------------------------
@@ -456,6 +474,7 @@ Script :
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 Dépannage
 =========
@@ -524,28 +543,26 @@ Droits et contrôle d'accès
 Prise en compte des permissions de collaboration Box
 -----------------------------------------------------
 
-Grâce à l'objet ``BoxFileAPI`` fourni par le champ ``file.api``, vous pouvez
-associer les informations de collaboration Box aux rôles de recherche de |Fess|.
-``file.api.collaborationRoles`` retourne une liste de rôles de recherche correspondant
-aux utilisateurs et groupes pouvant accéder au fichier.
+Indiquez ``role=file.roles`` dans le script. ``file.roles`` est la liste des rôles de recherche de chaque fichier (et, avec ``ignore_folder=false``, de chaque dossier), construite à partir :
 
-Définissez les permissions dans le script :
+- des collaborations acceptées de l'élément et de tous ses dossiers parents, ainsi que du propriétaire de l'élément (les collaborations en attente ou refusées et le rôle « uploader » n'accordent rien)
+- de ``default_permissions``
+- de ``company_shared_link_role``, lorsque le lien partagé de l'élément est ouvert à toute l'entreprise
+- du champ « Autorisations » de la configuration du magasin de données
 
 ::
 
     url=file.url
     title=file.name
     content=file.contents
-    role=file.api.collaborationRoles
+    role=file.roles
     mimetype=file.mimetype
     filename=file.name
     created=file.created_at
     last_modified=file.modified_at
 
 .. note::
-   ``file.api.collaborationRoles`` récupère les informations de collaboration pour
-   chaque fichier, ce qui augmente le nombre d'appels à l'API Box et peut ralentir
-   l'exploration.
+   ``file.api.collaborationRoles``, une forme plus ancienne, ne retourne que les rôles des collaborations du fichier lui-même : ni ceux des dossiers parents, ni ``default_permissions``, ``company_shared_link_role`` ou le champ « Autorisations ». ``file.api`` n'existe que pour les fichiers : avec ``ignore_folder=false``, un script qui l'utilise échoue sur chaque dossier.
 
 Pour attribuer un rôle fixe à tous les fichiers, spécifiez-le comme suit :
 

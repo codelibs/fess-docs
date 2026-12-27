@@ -133,7 +133,7 @@ Crawl-Parameter (optional)
      - Anzahl der Threads für die Crawl-Verarbeitung
    * - ``ignore_folder``
      - ``true``
-     - Gibt an, ob Ordner von der Indexierung ausgeschlossen werden sollen. In der aktuellen Implementierung werden Ordner selbst nicht indexiert (nur Dateien werden erfasst), daher hat dieser Parameter keine Auswirkung.
+     - Gibt an, ob Ordner von der Indexierung ausgeschlossen werden sollen. Bei ``false`` wird zusätzlich jeder Ordner unterhalb des gecrawlten Stamms als eigenes Dokument mit leerem Inhalt indexiert.
    * - ``ignore_error``
      - ``true``
      - Gibt an, ob die Verarbeitung bei einem Fehler fortgesetzt werden soll
@@ -143,6 +143,12 @@ Crawl-Parameter (optional)
    * - ``fields``
      - (alle Felder)
      - Angabe der Felder, die über die Box API abgerufen werden sollen
+   * - ``default_permissions``
+     - (keine)
+     - Berechtigungen, die zu ``file.roles`` jedes Dokuments hinzugefügt werden, kommagetrennt, in der Form ``{role}name``, ``{group}name`` oder ``{user}name``.
+   * - ``company_shared_link_role``
+     - (keine)
+     - Berechtigung, die zu ``file.roles`` eines Elements hinzugefügt wird, dessen freigegebener Link für das gesamte Unternehmen offen ist, zum Beispiel ``{role}employee``.
 
 Verbindungsparameter (optional)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -184,6 +190,14 @@ Skript-Einstellungen
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
+
+.. warning::
+
+   Damit die Box-Berechtigungen für die Suchergebnisse gelten, ist beides nötig:
+
+   - ``role=file.roles`` im Skript. Ohne diese Angabe hat ein Dokument nur den Wert des Feldes „Berechtigungen“.
+   - Kein ``{role}guest`` im Feld „Berechtigungen“. Der Bildschirm „Neu erstellen“ füllt es vorab aus, und es wird auch zu ``file.roles`` hinzugefügt: Bleibt es dort stehen, kann jeder, auch ohne Anmeldung, jedes Dokument finden, einschließlich privater Dateien.
 
 Verfügbare Felder
 ~~~~~~~~~~~~~~~~~
@@ -201,6 +215,8 @@ Hauptfelder
      - Link zum Öffnen der Datei im Browser
    * - ``file.contents``
      - Textinhalt der Datei
+   * - ``file.roles``
+     - Aus den Box-Kollaborationen erzeugte Suchrollen (siehe „Berechtigungen und Zugriffskontrolle“)
    * - ``file.mimetype``
      - MIME-Typ der Datei
    * - ``file.filetype``
@@ -387,6 +403,7 @@ Skript:
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 Nur bestimmte Ordner crawlen
 ----------------------------
@@ -418,6 +435,7 @@ Skript:
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 Nur PDF-Dateien crawlen
 -----------------------
@@ -449,6 +467,7 @@ Skript:
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 Fehlerbehebung
 ==============
@@ -517,23 +536,26 @@ Berechtigungen und Zugriffskontrolle
 Box-Kollaborationsberechtigungen abbilden
 ------------------------------------------
 
-Über das ``BoxFileAPI``-Objekt, das vom Feld ``file.api`` bereitgestellt wird, können Box-Kollaborationsinformationen auf |Fess|-Suchrollen abgebildet werden. ``file.api.collaborationRoles`` gibt eine Liste von Suchrollen zurück, die den Benutzern und Gruppen entsprechen, die auf die Datei zugreifen können.
+Geben Sie im Skript ``role=file.roles`` an. ``file.roles`` ist die Liste der Suchrollen jeder Datei (bei ``ignore_folder=false`` auch jedes Ordners). Sie wird erzeugt aus:
 
-Berechtigungen im Skript setzen:
+- den angenommenen Kollaborationen des Elements und aller übergeordneten Ordner sowie dem Eigentümer des Elements (ausstehende und abgelehnte Kollaborationen sowie die Uploader-Rolle gewähren nichts)
+- ``default_permissions``
+- ``company_shared_link_role``, wenn der freigegebene Link des Elements für das gesamte Unternehmen offen ist
+- dem Feld „Berechtigungen“ der Datenspeicher-Konfiguration
 
 ::
 
     url=file.url
     title=file.name
     content=file.contents
-    role=file.api.collaborationRoles
+    role=file.roles
     mimetype=file.mimetype
     filename=file.name
     created=file.created_at
     last_modified=file.modified_at
 
 .. note::
-   ``file.api.collaborationRoles`` ruft für jede Datei Kollaborationsinformationen ab, was die Anzahl der Box-API-Aufrufe erhöht und das Crawling verlangsamen kann.
+   ``file.api.collaborationRoles``, eine ältere Form, gibt nur die Rollen aus den eigenen Kollaborationen der Datei zurück: nicht die der übergeordneten Ordner, nicht ``default_permissions``, ``company_shared_link_role`` oder das Feld „Berechtigungen“. ``file.api`` gibt es nur bei Dateien. Mit ``ignore_folder=false`` schlägt ein Skript, das es verwendet, daher bei jedem Ordner fehl.
 
 Um allen Dateien eine feste Rolle zuzuweisen, geben Sie diese wie folgt an:
 

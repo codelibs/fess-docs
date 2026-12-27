@@ -82,6 +82,10 @@ Microsoft 365 커넥터는 Microsoft 365 서비스(OneDrive, OneNote, Teams, Sha
    * - 활성화
      - 켬
 
+.. warning::
+
+   "새로 만들기" 화면은 "권한" 필드에 ``{role}guest`` 를 미리 입력합니다. OneDrive, OneNote, Teams, SharePoint 문서 라이브러리, SharePoint 목록, SharePoint 페이지 데이터 스토어는 "권한" 필드의 값을 모든 문서의 역할(``file.roles`` , ``message.roles`` 등)에 추가합니다. 그대로 두면 개인 OneDrive의 파일과 Teams 채팅 메시지를 포함한 모든 문서를 로그인하지 않은 사용자를 비롯한 누구나 검색할 수 있게 됩니다. Microsoft 365의 권한을 적용하려면 "권한" 필드에서 ``{role}guest`` 를 삭제하고 다시 크롤링하십시오. SharePoint 목록과 페이지, OneNote 사이트 노트북에는 Microsoft 365의 권한이 부여되지 않으므로, 열람자를 ``default_permissions`` 나 "권한" 필드에 지정하지 않으면 아무도 검색할 수 없습니다. Outlook 메일 데이터 스토어는 게스트 역할이 있으면 오류로 중단됩니다("Outlook 메일(Experimental)" 참조).
+
 파라미터 설정(공통)
 -------------------
 
@@ -482,6 +486,10 @@ OneDrive
     shared_documents_drive_crawler=true
     user_drive_crawler=true
     group_drive_crawler=true
+
+.. note::
+
+   Microsoft 365 그룹 드라이브(``group_drive_crawler``)의 모든 파일에는 파일 자체 권한의 역할에 더해 그룹의 역할이 부여됩니다. 따라서 그룹의 일부 멤버에게만 공유한 파일이나 폴더도 그룹의 모든 멤버가 검색할 수 있습니다. 이러한 파일을 인덱싱하지 않으려면 ``exclude_pattern`` 으로 제외하십시오. 이는 파일의 URL(``file.url`` , 퍼센트 인코딩된 형식) 전체와 일치해야 하는 정규 표현식입니다(예: ``exclude_pattern=.*/Confidential/.*`` ). 이 패턴은 해당 데이터 스토어 설정이 크롤링하는 모든 드라이브에 적용됩니다.
 
 OneNote
 -------
