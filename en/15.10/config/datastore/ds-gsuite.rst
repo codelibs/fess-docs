@@ -197,6 +197,9 @@ Parameter List
    * - ``incremental``
      - No
      - Whether to crawl through the Drive change feed instead of listing everything. Default: ``false``. It is read straight from the parameter field of the data store configuration, before the crawl starts. See `Incremental Crawling`_.
+   * - ``full_walk_interval_hours``
+     - No
+     - In an incremental crawl, everything is listed again once this many hours have passed since the last full walk started (plugin 15.10.1 or later). ``0`` turns it off. Default: ``23``
 
 Advanced Parameters
 ~~~~~~~~~~~~~~~~~~~
@@ -256,8 +259,8 @@ Advanced Parameters
 
 .. note::
 
-   When incremental crawling is enabled, the connector writes ``start_page_tokens`` and
-   ``crawl_signature`` back into the parameter field of the data store configuration. They
+   When incremental crawling is enabled, the connector writes ``start_page_tokens``,
+   ``crawl_signature`` and ``last_full_walk`` back into the parameter field of the data store configuration. They
    are managed by the connector and appear alongside the parameters you set; leave them
    alone. Editing or deleting them makes the next run crawl every scope in full.
 
@@ -321,16 +324,15 @@ with no stored token is listed in full and its change feed is anchored for the n
    crawl did not touch, which assumes a full crawl; an incremental run only touches the
    documents that changed, so the sweep would delete the rest of the index.
 
-   An incremental run does not delete documents which vanished from Drive. Those
-   with an expiration (the "Delete old documents" setting of General, three days)
-   are removed once it has passed. To remove those without one (the setting is
-   ``-1``), run the same configuration once with ``incremental=false``. A separate
-   configuration does not work for this, because the sweep only deletes documents
-   of the configuration being crawled.
+   An incremental run does not delete the documents of files which vanished from Drive without the change feed reporting it. Since plugin 15.10.1, the documents of an incremental configuration have no expiration date, so the "Delete old documents" setting of General does not remove them either.
 
-   In |Fess| 15.10.0, the documents of unchanged files expire too: an incremental run writes only the changed files, so the others are removed once their expiration passes (about three days). To avoid this, add a large ``time_to_live`` (in minutes; ``5256000`` is ten years) to the parameters of this data store configuration, run it once with ``incremental=false``, which indexes every file again with the new expiration, and then set ``incremental`` back to ``true``.
+   To remove them, run the same data store configuration once with ``incremental=false`` (remove a ``delete_old_docs=false`` line if there is one). When the run completes, it deletes the documents without an expiration date which it did not write. Then set ``incremental=true`` again and delete the ``last_full_walk`` line: the ``incremental=false`` run gives documents an expiration date, so the next run has to index everything again. If the run fails or is stopped, nothing is deleted. If it cannot list the files of a drive or a user, the documents it did not reach are deleted too, so check the log (the next full walk indexes them again). A separate configuration does not work for this, because only documents of the configuration being crawled are deleted.
 
-   Documents which vanished from Drive without the change feed reporting it then stay as long. To remove them, run the configuration once with ``incremental=false`` and ``keep_expires_docs=false``. In 15.10.0, such a run also deletes the documents it did not read if it fails, so run it until it succeeds.
+   With plugin 15.10.0, the documents of unchanged files are removed once their expiration passes (about three days). This is fixed in 15.10.1, so update the plugin. The first incremental crawl after the update indexes every file again, so a ``time_to_live`` which you added as a workaround can be removed. Documents of files which vanished from Drive while you used the workaround keep the long expiration date; to remove them, add ``keep_expires_docs=false`` to the ``incremental=false`` run above. Also, if "Delete old documents" is ``-1`` and you crawled with ``incremental=true`` and ``crawl_target=users`` (or ``both`` with files in shared drives of another organization), the shared drive documents written by 15.10.0 remain: run the steps above once after the update.
+
+The change feed of a user does not include shared drive items, like the full listing of a user. Changes in the shared drives of your domain are read from the change feed of each drive (``shared_drives`` and ``both``). ``legacy`` reads shared drive items from its own change feed.
+
+A change to the permissions of a shared drive or a folder is not reported for the files which inherit it. Everything is therefore listed again when the last full walk started at least ``full_walk_interval_hours`` (default ``23``) ago, so a daily schedule lists everything on every run. Such a permission change takes up to that long to apply to search results.
 
 The start page tokens are persisted only when the crawl finished and the worker threads
 drained. A crawl that was stopped leaves the tokens untouched and the next run reads the
@@ -835,7 +837,7 @@ Large Number of Files
 
 **Resolution**:
 
-1. Enable ``incremental=true`` so that only the changes since the previous run are crawled
+1. Enable ``incremental=true`` so that only the changes since the previous run are crawled (everything is still listed again every 23 hours by default; see ``full_walk_interval_hours``)
 2. Split shared drives and users into separate data store configurations rather than using
    ``crawl_target=both``
 3. Narrow the scope with ``query``, ``user_query`` or ``supported_mimetypes``
@@ -916,10 +918,7 @@ Limitations
   ``crawl_target=users`` or ``both``, revoking one user's access to a document drops it
   from the index even though another user can still read it. It comes back on the next
   change to that file, or on the next full crawl.
-- When a scope falls back to a full crawl during an incremental run, the stale document
-  sweep stays suppressed, so documents that were deleted from Drive while a scope was
-  unanchored remain in the index until their expiration passes. To remove documents
-  without an expiration, run this configuration once with ``incremental=false``.
+- A file deleted from Drive while its scope had no stored start position (including while a full walk was running) is not reported by the change feed, so its document remains in the index. To remove it, run once with ``incremental=false`` as described in `Incremental Crawling`_.
 - Propagating a deletion assumes the indexed URL contains the Drive file ID, which holds
   for ``webViewLink`` and for the fallback URL. A crawl script that rewrites ``url`` to a
   value the file ID does not appear in will not have deletions propagated to it.

@@ -28,7 +28,7 @@ Installing the Plugin
 
 Install from the admin console under "System" -> "Plugins":
 
-1. Download ``fess-ds-dropbox-X.X.X.jar`` from Maven Central
+1. Download ``fess-ds-dropbox-X.X.X.jar`` from the `CodeLibs repository <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-dropbox/>`__ (15.8.0 and later are not on Maven Central)
 2. Upload and install from the plugin management screen
 3. Restart |Fess|
 
@@ -75,10 +75,13 @@ Parameter List
      - Description
    * - ``access_token``
      - Yes
-     - Dropbox access token (generated in App Console)
+     - Dropbox access token (generated in App Console). It expires after a few hours; set a new token before a crawl once it has expired
    * - ``basic_plan``
      - No
      - Set to ``true`` for individual accounts, ``false`` for team accounts (default: ``false``)
+   * - ``use_team_folder_members``
+     - No
+     - Plugin 15.10.1 or later. The files of a team folder get only the roles of the members of that folder, directly or through a group. Set ``false`` to give them the roles of every team member (default: ``true``). See "Team Folder Members"
    * - ``proxy_host``
      - No
      - Host name of the HTTP proxy to connect to Dropbox through. When it is not set, Dropbox is accessed directly. The JVM proxy settings (such as ``-Dhttps.proxyHost``) are not used because the Dropbox SDK ignores them, so set this parameter in an environment that reaches the outside only through a proxy. It applies to both the Dropbox and the Dropbox Paper data stores. There is no parameter for proxy authentication
@@ -261,6 +264,7 @@ In the "Permissions" tab, select the required permissions:
 **Additional permissions required for team accounts** (``basic_plan=false``):
 
 - ``members.read`` - Read team member listing
+- ``groups.read`` - Read group members (team folders which have a group among their members)
 - Access permissions for team data / team spaces (required for crawling per-member files and team folders)
 
 .. note::
@@ -275,6 +279,8 @@ In the "Settings" tab:
 1. Scroll to the "Generated access token" section
 2. Click the "Generate" button
 3. Copy the generated token (this token is only displayed once)
+
+A token generated in the App Console is short-lived and expires after a few hours. Plugin 15.10.x reads only ``access_token``, so once the token has expired, generate and set a new one before the next crawl. Tokens issued earlier as long-lived tokens keep working.
 
 .. warning::
    Keep your access token secure. Anyone with this token can
@@ -331,6 +337,7 @@ Script:
     filename=file.name
     content_length=file.size
     last_modified=file.client_modified
+    role=file.roles
 
 Crawling Dropbox Paper Documents
 ---------------------------------
@@ -351,6 +358,7 @@ Script:
     url=paper.url
     mimetype=paper.mimetype
     filetype=paper.filetype
+    role=paper.roles
 
 Crawling with Permissions
 -------------------------
@@ -416,6 +424,7 @@ Script:
     mimetype=file.mimetype
     filename=file.name
     last_modified=file.client_modified
+    role=file.roles
 
 Troubleshooting
 ===============
@@ -428,7 +437,7 @@ Authentication Errors
 **Check**:
 
 1. Verify access token is correctly copied
-2. Verify token has not expired (use long-lived tokens)
+2. Verify token has not expired (a token generated in the App Console expires after a few hours, so set a new one)
 3. Verify required permissions are granted in Dropbox App Console
 4. Verify app is not disabled
 
@@ -516,10 +525,23 @@ Script:
     last_modified=file.client_modified
 
 For a team account (``basic_plan=false``), ``file.roles`` and ``paper.roles`` contain the role for
-the email address of the team member the file was retrieved from (for team folder files,
-all team members) and the values of ``default_permissions``. With ``basic_plan=true`` they contain
+the email address of the team member the file was retrieved from (for team folder files, by default,
+the members of the folder) and the values of ``default_permissions``. With ``basic_plan=true`` they contain
 only the values of ``default_permissions``, and if none is set, the documents appear in no one's
-search results. Dropbox sharing settings are not reflected.
+search results. Apart from the members of team folders, Dropbox sharing settings are not reflected.
+
+Team Folder Members
+-------------------
+
+By default, the files of a team folder get only the roles of those who are members of that folder, directly or through a group. With ``use_team_folder_members=false``, they get the roles of every team member (``DropboxDataStore`` with a team account only).
+
+- This requires plugin 15.10.1 or later. With 15.10.0, every team member can find the files of team folders.
+- The ``sharing.read`` and ``groups.read`` permissions are required to list the members of a folder and of a group. Without them the crawl fails. A token does not get a permission which was added to the app after the token was issued, so get a new one.
+- The scripts need ``role=file.roles``. Without it, neither the member roles nor ``default_permissions`` reach the documents.
+- A team folder whose members cannot be listed is not indexed and the crawl fails. The documents of earlier crawls stay until they expire. However, when they have no expiration date ("Delete old documents" of General is ``-1``) or with ``keep_expires_docs=false``, |Fess| 15.10 deletes them even though the crawl fails.
+- If no team member is a member of the team folder itself (for example, when members are added only to folders inside it), its files get no member role and can be found only through ``default_permissions``. A warning is logged.
+- The members are taken from the team folder itself. The members of a folder inside it are not used, so a member added only to such a folder gets no role on the documents of the team folder. A folder inside it with its own members gets the members of the team folder.
+- After updating from 15.10.0, documents whose roles changed do not replace the old ones, so the documents which every team member can find stay until they expire (about three days with the default settings). Delete them if they must not be found until then.
 
 Reference Information
 =====================

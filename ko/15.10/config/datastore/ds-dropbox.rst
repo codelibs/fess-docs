@@ -28,7 +28,7 @@ Dropbox 커넥터는 Dropbox 클라우드 스토리지에서 파일을 가져와
 
 관리 화면의 "시스템" → "플러그인"에서 설치합니다:
 
-1. Maven Central에서 ``fess-ds-dropbox-X.X.X.jar`` 를 다운로드
+1. `CodeLibs 리포지토리 <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-dropbox/>`__ 에서 ``fess-ds-dropbox-X.X.X.jar`` 를 다운로드 (15.8.0 이후는 Maven Central에 없습니다)
 2. 플러그인 관리 화면에서 업로드하여 설치
 3. |Fess| 를 재시작
 
@@ -75,10 +75,13 @@ Dropbox 커넥터는 Dropbox 클라우드 스토리지에서 파일을 가져와
      - 설명
    * - ``access_token``
      - 예
-     - Dropbox 액세스 토큰 (App Console에서 생성)
+     - Dropbox 액세스 토큰 (App Console에서 생성). 몇 시간 후 만료되므로, 만료된 후에는 크롤링 전에 새 토큰을 설정하십시오
    * - ``basic_plan``
      - 아니오
      - 개인 계정인 경우 ``true``, 팀 계정인 경우 ``false`` (기본값: ``false``)
+   * - ``use_team_folder_members``
+     - 아니오
+     - 플러그인 15.10.1 이상. 팀 폴더의 파일에는 해당 폴더에 직접 또는 그룹을 통해 참여하는 멤버의 역할만 부여합니다. ``false`` 를 지정하면 모든 팀 멤버의 역할을 부여합니다(기본값: ``true``). "팀 폴더 멤버"를 참조하십시오
    * - ``proxy_host``
      - 아니오
      - Dropbox에 연결할 때 거치는 HTTP 프록시의 호스트 이름. 설정하지 않으면 Dropbox에 직접 연결합니다. JVM의 프록시 설정(``-Dhttps.proxyHost`` 등)은 Dropbox SDK가 사용하지 않으므로, 프록시를 거쳐야만 외부에 연결할 수 있는 환경에서는 이 파라미터를 설정하십시오. Dropbox와 Dropbox Paper 데이터 스토어 모두에 적용됩니다. 프록시 인증용 파라미터는 없습니다
@@ -261,6 +264,7 @@ https://www.dropbox.com/developers/apps 에 접속:
 **팀 계정** (``basic_plan=false``) **에서 추가로 필요한 권한**:
 
 - ``members.read`` - 팀 멤버 목록 읽기
+- ``groups.read`` - 그룹 멤버 읽기 (멤버에 그룹이 포함된 팀 폴더)
 - 팀 데이터/팀 스페이스 액세스 권한 (멤버 단위 파일 및 팀 폴더 크롤링에 필요)
 
 .. note::
@@ -275,6 +279,8 @@ https://www.dropbox.com/developers/apps 에 접속:
 1. "Generated access token" 섹션까지 스크롤
 2. "Generate" 버튼을 클릭
 3. 생성된 토큰을 복사 (이 토큰은 한 번만 표시됩니다)
+
+App Console에서 생성하는 토큰은 단기 토큰이며 몇 시간 후 만료됩니다. 플러그인 15.10.x는 ``access_token`` 만 읽으므로, 토큰이 만료되면 다음 크롤링 전에 새 토큰을 생성하여 설정하십시오. 이전에 장기 토큰으로 발급된 토큰은 계속 사용할 수 있습니다.
 
 .. warning::
    액세스 토큰은 안전하게 보관하세요. 이 토큰이 있으면
@@ -331,6 +337,7 @@ Dropbox 파일 전체 크롤링
     filename=file.name
     content_length=file.size
     last_modified=file.client_modified
+    role=file.roles
 
 Dropbox Paper 문서 크롤링
 -------------------------
@@ -351,6 +358,7 @@ Dropbox Paper 문서 크롤링
     url=paper.url
     mimetype=paper.mimetype
     filetype=paper.filetype
+    role=paper.roles
 
 권한 포함 크롤링
 ----------------
@@ -416,6 +424,7 @@ Dropbox Paper 문서 크롤링
     mimetype=file.mimetype
     filename=file.name
     last_modified=file.client_modified
+    role=file.roles
 
 문제 해결
 =========
@@ -428,7 +437,7 @@ Dropbox Paper 문서 크롤링
 **확인 사항**:
 
 1. 액세스 토큰이 올바르게 복사되었는지 확인
-2. 토큰 유효기간이 만료되지 않았는지 확인 (장기 토큰 사용)
+2. 토큰 유효기간이 만료되지 않았는지 확인 (App Console에서 생성한 토큰은 몇 시간 후 만료되므로 새 토큰을 설정)
 3. Dropbox App Console에서 필요한 권한이 부여되었는지 확인
 4. 앱이 비활성화되지 않았는지 확인
 
@@ -516,9 +525,22 @@ Dropbox 액세스 권한 반영
     last_modified=file.client_modified
 
 ``file.roles`` 와 ``paper.roles`` 에는 팀 계정(``basic_plan=false``)의 경우, 파일을 가져온 팀 멤버
-(팀 폴더의 파일은 모든 팀 멤버)의 이메일 주소에 해당하는 역할과 ``default_permissions``
+(팀 폴더의 파일은 기본적으로 해당 폴더의 멤버)의 이메일 주소에 해당하는 역할과 ``default_permissions``
 값이 포함됩니다. ``basic_plan=true`` 인 경우에는 ``default_permissions`` 값뿐이며, 지정하지 않으면
-문서는 누구의 검색 결과에도 표시되지 않습니다. Dropbox의 공유 설정은 반영되지 않습니다.
+문서는 누구의 검색 결과에도 표시되지 않습니다. 팀 폴더의 멤버를 제외하고 Dropbox의 공유 설정은 반영되지 않습니다.
+
+팀 폴더 멤버
+------------
+
+기본적으로 팀 폴더의 파일에는 해당 폴더에 직접 또는 그룹을 통해 참여하는 멤버의 역할만 부여됩니다. ``use_team_folder_members=false`` 를 지정하면 모든 팀 멤버의 역할이 부여됩니다(팀 계정의 ``DropboxDataStore`` 만 해당).
+
+- 플러그인 15.10.1 이상에서 지원합니다. 15.10.0에서는 모든 팀 멤버가 팀 폴더의 파일을 검색할 수 있습니다.
+- 폴더와 그룹의 멤버를 조회하려면 ``sharing.read`` 와 ``groups.read`` 권한이 필요합니다. 권한이 없으면 크롤링이 실패합니다. 토큰 발급 후에 앱에 추가한 권한은 그 토큰에 반영되지 않으므로 새 토큰을 발급받으십시오.
+- 스크립트에 ``role=file.roles`` 가 필요합니다. 지정하지 않으면 멤버 역할도 ``default_permissions`` 도 문서에 부여되지 않습니다.
+- 멤버를 조회할 수 없는 팀 폴더는 인덱싱되지 않으며 크롤링이 실패합니다. 이전 크롤링에서 등록한 문서는 유효 기간까지 남습니다. 다만 유효 기간이 없는 경우(일반 설정의 "이전 문서 삭제"가 ``-1``)나 ``keep_expires_docs=false`` 를 지정한 경우에는 크롤링이 실패해도 |Fess| 15.10이 삭제합니다.
+- 팀 폴더 자체에 참여하는 팀 멤버가 없는 경우(내부 폴더에만 멤버를 추가한 경우 등) 해당 파일에는 멤버 역할이 부여되지 않으며 ``default_permissions`` 의 권한으로만 검색할 수 있습니다. 로그에 경고가 출력됩니다.
+- 멤버는 팀 폴더 자체에서 가져옵니다. 내부 폴더의 멤버는 사용되지 않으므로, 내부 폴더에만 추가한 멤버에게는 팀 폴더 문서의 역할이 부여되지 않습니다. 자체 멤버를 가진 내부 폴더에도 팀 폴더의 멤버가 적용됩니다.
+- 15.10.0에서 업데이트해도 역할이 바뀐 문서는 기존 문서를 대체하지 않으므로, 모든 팀 멤버가 검색할 수 있는 문서는 유효 기간(기본 설정에서는 약 3일)까지 남습니다. 그때까지 검색되면 안 되는 경우에는 삭제하십시오.
 
 참고 정보
 =========
