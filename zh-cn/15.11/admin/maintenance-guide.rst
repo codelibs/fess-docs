@@ -144,6 +144,8 @@
          -H "Content-Type: application/json" \
          -d '{"conflicts":"proceed","source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user","op_type":"create"}}'
 
+   如果写回了 ``fess_config.scheduled_job``，请随后重新启动所有实例上的 |Fess|。作业在索引中缺失期间如果到了执行时间，其注册会被解除。仅将其写回索引，并不能使其按计划执行。
+
 5. 确认文档数、登录和设置内容没有问题后，删除备份。如果索引的文档数少于备份，并且不是您自己删除的，请保留备份。
 
    .. code-block:: bash

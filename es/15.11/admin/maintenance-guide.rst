@@ -141,6 +141,8 @@ Las copias de la reconstrucción se ejecutan en OpenSearch y pueden continuar de
          -H "Content-Type: application/json" \
          -d '{"conflicts":"proceed","source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user","op_type":"create"}}'
 
+   Si ha copiado de vuelta ``fess_config.scheduled_job``, reinicie después |Fess| en todas las instancias. Un trabajo cuya hora programada llega mientras falta en el índice se retira de la programación, y copiarlo de vuelta al índice no basta para que vuelva a ejecutarse según lo programado.
+
 5. Compruebe el número de documentos, el inicio de sesión y su configuración, y después elimine la copia de seguridad. Consérvela si el índice tiene menos documentos que ella y no los ha eliminado usted.
 
    .. code-block:: bash

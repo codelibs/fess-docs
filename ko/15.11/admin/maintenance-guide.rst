@@ -144,6 +144,8 @@ OpenSearch의 최대 복제본 수(index.auto_expand_replicas)를 지정할 수 
          -H "Content-Type: application/json" \
          -d '{"conflicts":"proceed","source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user","op_type":"create"}}'
 
+   ``fess_config.scheduled_job``\ 을 되돌려 쓴 경우에는 그 후 모든 인스턴스의 |Fess|\ 를 다시 시작합니다. 스케줄러 작업이 인덱스에서 빠져 있는 동안 실행 시각이 되면 그 작업의 등록이 해제됩니다. 인덱스에 되돌려 쓰는 것만으로는 스케줄대로 실행되지 않습니다.
+
 5. 문서 수를 확인하고 로그인과 설정 내용에 문제가 없으면 백업을 삭제합니다. 인덱스의 문서 수가 백업보다 적고 직접 삭제한 것이 아니라면 백업을 남겨 두십시오.
 
    .. code-block:: bash
