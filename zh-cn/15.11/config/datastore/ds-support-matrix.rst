@@ -43,7 +43,7 @@
 
        `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__
      - ``file.roles``, ``paper.roles``
-     - 成员的文件归该成员。团队文件夹默认归全体团队成员，指定 ``use_team_folder_members=true`` 时归文件夹成员（组会展开）。 ``basic_plan`` 只使用 ``default_permissions``
+     - 成员的文件归该成员。团队文件夹默认归文件夹成员（组会展开），指定 ``use_team_folder_members=false`` 时归全体团队成员。 ``basic_plan`` 只使用 ``default_permissions``
      - 共享链接与共享设置、团队文件夹内子文件夹的限制、团队外的用户
      - 替换
    * - :doc:`Google Drive <ds-gsuite>`

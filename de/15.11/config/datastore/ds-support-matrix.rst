@@ -43,7 +43,7 @@ Diese Konnektoren können Berechtigungen der Datenquelle auf die Dokumente über
 
        `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__
      - ``file.roles``, ``paper.roles``
-     - Dateien eines Mitglieds: dieses Mitglied. Teamordner: standardmäßig alle Teammitglieder, mit ``use_team_folder_members=true`` die Ordnermitglieder (Gruppen aufgelöst). ``basic_plan``: nur ``default_permissions``
+     - Dateien eines Mitglieds: dieses Mitglied. Teamordner: standardmäßig die Ordnermitglieder (Gruppen aufgelöst), mit ``use_team_folder_members=false`` alle Teammitglieder. ``basic_plan``: nur ``default_permissions``
      - Freigabelinks und Freigabeeinstellungen, Einschränkungen von Unterordnern in Teamordnern, Benutzer außerhalb des Teams
      - Ersetzt
    * - :doc:`Google Drive <ds-gsuite>`

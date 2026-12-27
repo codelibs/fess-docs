@@ -43,7 +43,7 @@
 
        `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__
      - ``file.roles``, ``paper.roles``
-     - 구성원의 파일은 해당 구성원. 팀 폴더는 기본적으로 팀 전원, ``use_team_folder_members=true`` 이면 폴더 구성원 (그룹은 전개). ``basic_plan`` 은 ``default_permissions`` 만
+     - 구성원의 파일은 해당 구성원. 팀 폴더는 기본적으로 폴더 구성원 (그룹은 전개), ``use_team_folder_members=false`` 이면 팀 전원. ``basic_plan`` 은 ``default_permissions`` 만
      - 공유 링크와 공유 설정, 팀 폴더 안 하위 폴더의 제한, 팀 외부 사용자
      - 대체
    * - :doc:`Google Drive <ds-gsuite>`

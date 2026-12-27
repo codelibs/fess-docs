@@ -43,7 +43,7 @@ These connectors can apply source permissions to documents.
 
        `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__
      - ``file.roles``, ``paper.roles``
-     - A member's files: that member. Team folders: all team members by default, or the folder members (groups expanded) with ``use_team_folder_members=true``. ``basic_plan``: ``default_permissions`` only
+     - A member's files: that member. Team folders: the folder members (groups expanded) by default, or all team members with ``use_team_folder_members=false``. ``basic_plan``: ``default_permissions`` only
      - Shared links and sharing settings, restrictions on subfolders inside a team folder, users outside the team
      - Replaced
    * - :doc:`Google Drive <ds-gsuite>`

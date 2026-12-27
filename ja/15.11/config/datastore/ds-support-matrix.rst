@@ -43,7 +43,7 @@
 
        `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__
      - ``file.roles``, ``paper.roles``
-     - メンバーのファイルはそのメンバー。チームフォルダは既定でチーム全員、 ``use_team_folder_members=true`` でフォルダのメンバー（グループは展開）。 ``basic_plan`` は ``default_permissions`` のみ
+     - メンバーのファイルはそのメンバー。チームフォルダは既定でフォルダのメンバー（グループは展開）、 ``use_team_folder_members=false`` でチーム全員。 ``basic_plan`` は ``default_permissions`` のみ
      - 共有リンクと共有設定、チームフォルダ内のサブフォルダの制限、チーム外のユーザー
      - 置換
    * - :doc:`Google Drive <ds-gsuite>`

@@ -114,7 +114,7 @@ Parameter List
      - The URL of the space, for example ``https://example.backlog.com``. Only ``https`` is accepted, and only the scheme and host may be given (a trailing slash is ignored). A missing, malformed or ``http`` value aborts the crawl
    * - ``project_keys``
      - No
-     - Comma-separated project keys to crawl (case-insensitive). If empty, every project the user can see is crawled. A key that is not visible to the user is logged as a warning
+     - Comma-separated project keys to crawl (case-insensitive). If empty, every project the user can see is crawled. A key that is not visible to the user fails the crawl; an archived project is skipped with a warning unless ``include_archived=true``
    * - ``include_archived``
      - No
      - Also crawl archived projects (default: ``false``)
@@ -331,7 +331,7 @@ and does not delete documents that have one when a crawl ends. The documents are
   stay until they expire. During that time the remaining members see duplicate results
 
 To remove such documents when the crawl ends instead, add ``keep_expires_docs=false`` to the parameters of the data store configuration.
-|Fess| then deletes every document of that configuration that the crawl did not re-index, which also applies to everything the crawl did not reach (see "Error Handling").
+|Fess| then deletes, when a crawl completes, every document of that configuration that the crawl did not re-index (see "Error Handling").
 
 Usage Examples
 ==============
@@ -380,12 +380,13 @@ Error Handling
 - On HTTP ``429``, the request waits until the time given by the ``X-RateLimit-Reset`` header (at most 120 seconds; 60 seconds when the header is missing) and is retried.
   On HTTP ``5xx`` and connection failures, the request is retried with exponential backoff (1 second, 2 seconds, 4 seconds, up to 60 seconds).
   When ``max_retry_count`` retries are used up, that item fails.
-- Any other failure (``403``, ``404``, exhausted retries) is recorded for that one item and the crawl continues.
-- A failed item does not fail the crawl job. Check "System Info" -> "Failure URL" and the crawler log after a crawl.
-- With ``keep_expires_docs=false``, content under a failure is not re-indexed and is therefore deleted at the end of that crawl:
-  everything under a failed listing, a skipped project or a feature skipped on a 403 disappears from the index until a later crawl completes without that failure.
-  A crawl which ends in failure, such as an aborted one, deletes nothing.
-  By default, such content stays searchable until it expires.
+- Any other failure is recorded for that one item and the crawl continues.
+- A crawl which could not read some data fails at its end. This covers exhausted retries, ``408``, an unexpected ``400``, a redirected API call, a response which cannot be parsed, any error on the second or a later page of a paged listing, and any other error except those of the next item. ``ignore_error`` does not change this.
+- An item which the user of the API key cannot access is skipped and does not fail the crawl: ``403``, ``404`` or ``423`` on a project's members, a listing, an issue, a Wiki page or a file, and a project whose members resolve to no search role. A redirected file download is also recorded as a failure URL and skipped.
+- A project named in ``project_keys`` must be readable. The crawl fails when it is not visible to the user, when its members cannot be fetched, or when its issues, Wiki pages, Documents or top shared-file directory cannot be listed. A feature skipped on a 403 does not count, and an archived project left out because ``include_archived`` is not ``true`` is skipped with a warning without failing the crawl.
+- The scheduler job can still report success, so check "System Info" -> "Failure URL" and the crawler log after a crawl.
+- With ``keep_expires_docs=false``, documents which a completed crawl did not re-index are deleted at its end, including those of skipped items and of features skipped on a 403.
+  A failed crawl deletes nothing. By default, such content stays searchable until it expires.
 
 Troubleshooting
 ===============

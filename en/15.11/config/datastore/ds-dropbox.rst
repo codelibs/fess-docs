@@ -90,7 +90,7 @@ Parameter List
      - Set to ``true`` for individual accounts, ``false`` for team accounts (default: ``false``)
    * - ``use_team_folder_members``
      - No
-     - When ``true``, the files of a team folder get only the roles of the members of that folder instead of those of every team member (default: ``false``). See "Team Folder Members"
+     - The files of a team folder get only the roles of the members of that folder, directly or through a group. Set ``false`` to give them the roles of every team member (default: ``true``). See "Team Folder Members"
    * - ``proxy_host``
      - No
      - Host name of the HTTP proxy to connect to Dropbox through. When it is not set, Dropbox is accessed directly. The JVM proxy settings (such as ``-Dhttps.proxyHost``) are not used because the Dropbox SDK ignores them, so set this parameter in an environment that reaches the outside only through a proxy. It applies to both the Dropbox and the Dropbox Paper data stores. There is no parameter for proxy authentication
@@ -273,6 +273,7 @@ In the "Permissions" tab, select the required permissions:
 **Additional permissions required for team accounts (**\ ``basic_plan=false``):
 
 - ``members.read`` - Read team member listing
+- ``groups.read`` - Read group members (team folders which have a group among their members)
 - Access permissions for team data / team spaces (required for crawling per-member files and team folders)
 
 .. note::
@@ -566,16 +567,16 @@ Script:
 
 For a team account (``basic_plan=false``), ``file.roles`` and ``paper.roles`` contain the role for
 the email address of the team member the file was retrieved from (for team folder files, by default,
-all team members) and the values of ``default_permissions``. With ``basic_plan=true`` they contain
+the members of the folder) and the values of ``default_permissions``. With ``basic_plan=true`` they contain
 only the values of ``default_permissions``, and if none is set, the documents appear in no one's
-search results. Except with ``use_team_folder_members=true``, Dropbox sharing settings are not reflected.
+search results. Apart from the members of team folders, Dropbox sharing settings are not reflected.
 
 Team Folder Members
 -------------------
 
-By default, the files of a team folder get the roles of every team member. With ``use_team_folder_members=true``, they get only the roles of those who are members of that folder, directly or through a group (``DropboxDataStore`` with a team account only).
+By default, the files of a team folder get only the roles of those who are members of that folder, directly or through a group. With ``use_team_folder_members=false``, they get the roles of every team member (``DropboxDataStore`` with a team account only).
 
-- The ``sharing.read`` and ``groups.read`` permissions are required to list the members of a folder and of a group.
+- The ``sharing.read`` and ``groups.read`` permissions are required to list the members of a folder and of a group. Without them the crawl fails. A token does not get a permission which was added to the app after the token was issued, so get a new one.
 - A team folder whose members cannot be listed is not indexed and the crawl fails. The documents of earlier crawls are kept.
 - If no team member is a member of the team folder itself (for example, when members are added only to folders inside it), its files get no member role and can be found only through ``default_permissions``. A warning is logged.
 - The members are taken from the team folder itself. A folder inside it with its own members gets the members of the team folder.

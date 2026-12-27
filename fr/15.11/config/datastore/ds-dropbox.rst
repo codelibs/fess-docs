@@ -90,7 +90,7 @@ Liste des paramètres
      - ``true`` pour les comptes individuels, ``false`` pour les comptes d'équipe (défaut : ``false``)
    * - ``use_team_folder_members``
      - Non
-     - Si ``true``, les fichiers d'un dossier d'équipe reçoivent uniquement les rôles des membres de ce dossier au lieu de ceux de tous les membres de l'équipe (défaut : ``false``). Voir « Membres des dossiers d'équipe »
+     - Les fichiers d'un dossier d'équipe reçoivent uniquement les rôles des membres de ce dossier, directement ou via un groupe. Avec ``false``, ils reçoivent les rôles de tous les membres de l'équipe (défaut : ``true``). Voir « Membres des dossiers d'équipe »
    * - ``proxy_host``
      - Non
      - Nom d'hôte du proxy HTTP par lequel passer pour se connecter à Dropbox. S'il n'est pas défini, Dropbox est contacté directement. Les paramètres de proxy de la JVM (comme ``-Dhttps.proxyHost``) ne sont pas utilisés car le SDK Dropbox les ignore ; définissez donc ce paramètre dans un environnement qui n'accède à l'extérieur que par un proxy. Il s'applique aux magasins de données Dropbox et Dropbox Paper. Il n'existe pas de paramètre pour l'authentification auprès du proxy
@@ -273,6 +273,7 @@ Dans l'onglet « Permissions », sélectionnez les permissions nécessaires :
 **Permissions supplémentaires requises pour les comptes d'équipe** (``basic_plan=false``) :
 
 - ``members.read`` - Lecture de la liste des membres de l'équipe
+- ``groups.read`` - Lecture des membres des groupes (dossiers d'équipe dont un groupe fait partie des membres)
 - Permissions d'accès aux données d'équipe / espaces d'équipe (nécessaires pour explorer les fichiers par membre et les dossiers d'équipe)
 
 .. note::
@@ -564,18 +565,18 @@ Script :
 
 Pour un compte d'équipe (``basic_plan=false``), ``file.roles`` et ``paper.roles`` contiennent le
 rôle correspondant à l'adresse e-mail du membre de l'équipe auprès duquel le fichier a été
-récupéré (pour les fichiers des dossiers d'équipe, par défaut, tous les membres de l'équipe) ainsi que
+récupéré (pour les fichiers des dossiers d'équipe, par défaut, les membres du dossier) ainsi que
 les valeurs de ``default_permissions``. Avec ``basic_plan=true``, ils ne contiennent que les
 valeurs de ``default_permissions`` et, si aucune n'est définie, les documents n'apparaissent dans
-les résultats de personne. Sauf avec
-``use_team_folder_members=true``, les paramètres de partage Dropbox ne sont pas reflétés.
+les résultats de personne. Hormis les membres des dossiers d'équipe, les paramètres de partage
+Dropbox ne sont pas reflétés.
 
 Membres des dossiers d'équipe
 -----------------------------
 
-Par défaut, les fichiers d'un dossier d'équipe reçoivent les rôles de tous les membres de l'équipe. Avec ``use_team_folder_members=true``, ils reçoivent uniquement les rôles des membres de ce dossier, directement ou via un groupe (``DropboxDataStore`` avec un compte d'équipe uniquement).
+Par défaut, les fichiers d'un dossier d'équipe reçoivent uniquement les rôles des membres de ce dossier, directement ou via un groupe. Avec ``use_team_folder_members=false``, ils reçoivent les rôles de tous les membres de l'équipe (``DropboxDataStore`` avec un compte d'équipe uniquement).
 
-- Les permissions ``sharing.read`` et ``groups.read`` sont nécessaires pour lister les membres d'un dossier et d'un groupe.
+- Les permissions ``sharing.read`` et ``groups.read`` sont nécessaires pour lister les membres d'un dossier et d'un groupe. Sans elles, l'exploration échoue. Un jeton ne reçoit pas une permission ajoutée à l'application après son émission : obtenez-en un nouveau.
 - Un dossier d'équipe dont les membres ne peuvent pas être listés n'est pas indexé et l'exploration échoue. Les documents des explorations précédentes sont conservés.
 - Si aucun membre de l'équipe n'est membre du dossier d'équipe lui-même (par exemple lorsque les membres ne sont ajoutés qu'à des dossiers qu'il contient), ses fichiers ne reçoivent aucun rôle de membre et ne peuvent être trouvés que via ``default_permissions``. Un avertissement est journalisé.
 - Les membres sont ceux du dossier d'équipe lui-même. Un dossier intérieur qui a ses propres membres reçoit les membres du dossier d'équipe.

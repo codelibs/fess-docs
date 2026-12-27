@@ -114,7 +114,7 @@ Parameterliste
      - Die URL des Space, zum Beispiel ``https://example.backlog.com``. Nur ``https`` wird akzeptiert, und es dürfen nur Schema und Host angegeben werden (ein abschließender Schrägstrich wird ignoriert). Ein fehlender, fehlerhafter oder ``http``-Wert bricht den Crawl ab
    * - ``project_keys``
      - Nein
-     - Kommagetrennte Projektschlüssel, die gecrawlt werden (Groß-/Kleinschreibung wird nicht unterschieden). Ist der Parameter leer, werden alle Projekte gecrawlt, die der Benutzer sehen kann. Ein Schlüssel, den der Benutzer nicht sehen kann, wird als Warnung protokolliert
+     - Kommagetrennte Projektschlüssel, die gecrawlt werden (Groß-/Kleinschreibung wird nicht unterschieden). Ist der Parameter leer, werden alle Projekte gecrawlt, die der Benutzer sehen kann. Ein Schlüssel, den der Benutzer nicht sehen kann, lässt den Crawl fehlschlagen; ein archiviertes Projekt wird mit einer Warnung übersprungen, sofern nicht ``include_archived=true`` gesetzt ist
    * - ``include_archived``
      - Nein
      - Auch archivierte Projekte crawlen (Standard: ``false``)
@@ -331,7 +331,7 @@ und löscht Dokumente, die eines haben, am Ende eines Crawls nicht. Abgelaufene 
   bleiben bis zu ihrem Ablauf bestehen. In dieser Zeit sehen die übrigen Mitglieder doppelte Ergebnisse
 
 Um solche Dokumente stattdessen am Ende des Crawls zu entfernen, fügen Sie ``keep_expires_docs=false`` zu den Parametern der Datenspeicher-Konfiguration hinzu.
-|Fess| löscht dann jedes Dokument dieser Konfiguration, das der Crawl nicht erneut indexiert hat; das gilt auch für alles, was der Crawl nicht erreicht hat (siehe „Fehlerbehandlung“).
+|Fess| löscht dann nach Abschluss eines Crawls jedes Dokument dieser Konfiguration, das der Crawl nicht erneut indexiert hat (siehe „Fehlerbehandlung“).
 
 Anwendungsbeispiele
 ===================
@@ -380,12 +380,13 @@ Fehlerbehandlung
 - Bei HTTP ``429`` wartet die Anfrage bis zu dem Zeitpunkt, den der Header ``X-RateLimit-Reset`` angibt (höchstens 120 Sekunden; 60 Sekunden, wenn der Header fehlt), und wird wiederholt.
   Bei HTTP ``5xx`` und Verbindungsfehlern wird die Anfrage mit exponentiellem Backoff wiederholt (1 Sekunde, 2 Sekunden, 4 Sekunden, bis zu 60 Sekunden).
   Sind ``max_retry_count`` Wiederholungen aufgebraucht, schlägt dieses Element fehl.
-- Jeder andere Fehler (``403``, ``404``, aufgebrauchte Wiederholungen) wird für dieses eine Element aufgezeichnet und der Crawl läuft weiter.
-- Ein fehlgeschlagenes Element lässt den Crawl-Job nicht fehlschlagen. Prüfen Sie nach einem Crawl „Systeminformationen“ -> „Fehler-URL“ und das Crawler-Protokoll.
-- Mit ``keep_expires_docs=false`` werden Inhalte unter einem Fehler nicht erneut indexiert und deshalb am Ende dieses Crawls gelöscht:
-  alles unter einer fehlgeschlagenen Auflistung, einem übersprungenen Projekt oder einer bei einem 403 übersprungenen Funktion verschwindet aus dem Index, bis ein späterer Crawl ohne diesen Fehler abgeschlossen wird.
-  Ein Crawl, der mit einem Fehler endet, etwa ein abgebrochener, löscht nichts.
-  Standardmäßig bleiben solche Inhalte bis zu ihrem Ablauf durchsuchbar.
+- Jeder andere Fehler wird für dieses eine Element aufgezeichnet und der Crawl läuft weiter.
+- Ein Crawl, der einen Teil der Daten nicht lesen konnte, schlägt am Ende fehl. Dazu zählen aufgebrauchte Wiederholungen, ``408``, ein unerwartetes ``400``, ein weitergeleiteter API-Aufruf, eine nicht auswertbare Antwort, jeder Fehler auf der zweiten oder einer späteren Seite einer seitenweisen Liste und jeder andere Fehler außer denen des nächsten Punkts. ``ignore_error`` ändert daran nichts.
+- Ein Element, auf das der Benutzer des API-Schlüssels nicht zugreifen darf, wird übersprungen und lässt den Crawl nicht fehlschlagen: ``403``, ``404`` oder ``423`` bei den Mitgliedern eines Projekts, einer Liste, einem Vorgang, einer Wiki-Seite oder einer Datei sowie ein Projekt, dessen Mitglieder keine Suchrolle ergeben. Auch ein weitergeleiteter Datei-Download wird als Fehler-URL aufgezeichnet und übersprungen.
+- Ein in ``project_keys`` genanntes Projekt muss lesbar sein. Der Crawl schlägt fehl, wenn es für den Benutzer nicht sichtbar ist, wenn seine Mitglieder nicht abgerufen werden können oder wenn seine Vorgänge, Wiki-Seiten, Dokumente oder das oberste Verzeichnis der gemeinsamen Dateien nicht aufgelistet werden können. Eine bei einem 403 übersprungene Funktion zählt nicht dazu, und ein archiviertes Projekt, das ausgelassen wird, weil ``include_archived`` nicht ``true`` ist, wird mit einer Warnung übersprungen, ohne den Crawl fehlschlagen zu lassen.
+- Der Job im Scheduler kann dennoch Erfolg melden. Prüfen Sie daher nach einem Crawl „Systeminformationen“ -> „Fehler-URL“ und das Crawler-Protokoll.
+- Mit ``keep_expires_docs=false`` werden Dokumente, die ein abgeschlossener Crawl nicht erneut indexiert hat, an dessen Ende gelöscht, auch die übersprungener Elemente und bei einem 403 übersprungener Funktionen.
+  Ein fehlgeschlagener Crawl löscht nichts. Standardmäßig bleiben solche Inhalte bis zu ihrem Ablauf durchsuchbar.
 
 Fehlerbehebung
 ==============

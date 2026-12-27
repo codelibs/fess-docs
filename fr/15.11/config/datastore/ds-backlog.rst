@@ -114,7 +114,7 @@ Liste des paramètres
      - L'URL de l'espace, par exemple ``https://example.backlog.com``. Seul ``https`` est accepté, et seuls le schéma et l'hôte peuvent être indiqués (une barre oblique finale est ignorée). Une valeur absente, mal formée ou en ``http`` interrompt l'exploration
    * - ``project_keys``
      - Non
-     - Clés de projet à explorer, séparées par des virgules (insensible à la casse). Si vide, tous les projets visibles par l'utilisateur sont explorés. Une clé non visible par l'utilisateur est consignée comme avertissement
+     - Clés de projet à explorer, séparées par des virgules (insensible à la casse). Si vide, tous les projets visibles par l'utilisateur sont explorés. Une clé non visible par l'utilisateur fait échouer l'exploration ; un projet archivé est ignoré avec un avertissement, sauf si ``include_archived=true``
    * - ``include_archived``
      - Non
      - Explorer aussi les projets archivés (par défaut : ``false``)
@@ -331,7 +331,7 @@ et ne supprime pas à la fin d'une exploration les documents qui en ont une. Les
   restent jusqu'à leur expiration. Pendant ce temps, les autres membres voient des résultats en double
 
 Pour supprimer ces documents à la fin de l'exploration, ajoutez ``keep_expires_docs=false`` aux paramètres de la configuration du magasin de données.
-|Fess| supprime alors tous les documents de cette configuration que l'exploration n'a pas réindexés, ce qui s'applique aussi à tout ce que l'exploration n'a pas atteint (voir « Gestion des erreurs »).
+|Fess| supprime alors, lorsqu'une exploration se termine, tous les documents de cette configuration qu'elle n'a pas réindexés (voir « Gestion des erreurs »).
 
 Exemples d'utilisation
 ======================
@@ -380,11 +380,13 @@ Gestion des erreurs
 - Sur HTTP ``429``, la requête attend jusqu'à l'heure indiquée par l'en-tête ``X-RateLimit-Reset`` (120 secondes au maximum ; 60 secondes si l'en-tête est absent) puis est relancée.
   Sur HTTP ``5xx`` et les échecs de connexion, la requête est relancée avec un délai exponentiel (1 seconde, 2 secondes, 4 secondes, jusqu'à 60 secondes).
   Une fois les ``max_retry_count`` nouvelles tentatives épuisées, cet élément échoue.
-- Toute autre erreur (``403``, ``404``, tentatives épuisées) est enregistrée pour cet élément seulement et l'exploration continue.
-- Un élément en échec ne fait pas échouer la tâche d'exploration. Après une exploration, consultez « Informations système » → « URL d'échec » et le journal du robot d'exploration.
-- Avec ``keep_expires_docs=false``, le contenu situé sous un échec n'est pas réindexé et est donc supprimé à la fin de cette exploration :
-  tout ce qui se trouve sous un listage en échec, un projet ignoré ou une fonctionnalité ignorée sur un 403 disparaît de l'index jusqu'à ce qu'une exploration ultérieure se termine sans cet échec.
-  Une exploration qui se termine en échec, par exemple interrompue, ne supprime rien. Par défaut, ce contenu reste consultable jusqu'à son expiration.
+- Toute autre erreur est enregistrée pour cet élément seulement et l'exploration continue.
+- Une exploration qui n'a pas pu lire une partie des données échoue à la fin. Cela couvre les nouvelles tentatives épuisées, ``408``, un ``400`` inattendu, un appel d'API redirigé, une réponse impossible à analyser, toute erreur sur la deuxième page ou une page suivante d'une liste paginée, et toute autre erreur hormis celles du point suivant. ``ignore_error`` n'y change rien.
+- Un élément auquel l'utilisateur de la clé d'API n'a pas accès est ignoré et ne fait pas échouer l'exploration : ``403``, ``404`` ou ``423`` sur les membres d'un projet, une liste, un ticket, une page Wiki ou un fichier, ainsi qu'un projet dont les membres ne donnent aucun rôle de recherche. Un téléchargement de fichier redirigé est lui aussi enregistré comme URL d'échec et ignoré.
+- Un projet nommé dans ``project_keys`` doit être lisible. L'exploration échoue s'il n'est pas visible pour l'utilisateur, si ses membres ne peuvent pas être récupérés, ou si ses tickets, ses pages Wiki, ses Documents ou le répertoire racine des fichiers partagés ne peuvent pas être listés. Une fonctionnalité ignorée sur un 403 ne compte pas, et un projet archivé écarté parce que ``include_archived`` ne vaut pas ``true`` est ignoré avec un avertissement, sans faire échouer l'exploration.
+- La tâche du planificateur peut tout de même signaler un succès. Après une exploration, consultez donc « Informations système » → « URL d'échec » et le journal du robot d'exploration.
+- Avec ``keep_expires_docs=false``, les documents qu'une exploration terminée n'a pas réindexés sont supprimés à la fin de celle-ci, y compris ceux des éléments ignorés et des fonctionnalités ignorées sur un 403.
+  Une exploration en échec ne supprime rien. Par défaut, ce contenu reste consultable jusqu'à son expiration.
 
 Dépannage
 =========

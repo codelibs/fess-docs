@@ -114,7 +114,7 @@ Lista de Parámetros
      - La URL del espacio, por ejemplo ``https://example.backlog.com``. Solo se acepta ``https`` y solo pueden indicarse el esquema y el host (se ignora una barra final). Un valor ausente, mal formado o ``http`` aborta el rastreo
    * - ``project_keys``
      - No
-     - Claves de proyecto que se rastrean, separadas por comas (no distingue mayúsculas de minúsculas). Si está vacío, se rastrean todos los proyectos que el usuario puede ver. Una clave que el usuario no puede ver se registra como advertencia
+     - Claves de proyecto que se rastrean, separadas por comas (no distingue mayúsculas de minúsculas). Si está vacío, se rastrean todos los proyectos que el usuario puede ver. Una clave que el usuario no puede ver hace fallar el rastreo; un proyecto archivado se omite con una advertencia salvo que ``include_archived=true``
    * - ``include_archived``
      - No
      - Rastrear también los proyectos archivados (predeterminado: ``false``)
@@ -331,7 +331,7 @@ y no elimina al final de un rastreo los documentos que la tienen. Los documentos
   permanecen hasta que vencen. Durante ese tiempo, los miembros restantes ven resultados duplicados
 
 Para eliminar esos documentos al final del rastreo, añada ``keep_expires_docs=false`` a los parámetros de la configuración del almacén de datos.
-|Fess| elimina entonces todos los documentos de esa configuración que el rastreo no reindexó, lo que también se aplica a todo lo que el rastreo no alcanzó (consulte «Manejo de Errores»).
+|Fess| elimina entonces, cuando un rastreo finaliza, todos los documentos de esa configuración que el rastreo no ha reindexado (véase "Gestión de Errores").
 
 Ejemplos de Uso
 ===============
@@ -380,11 +380,13 @@ Manejo de Errores
 - Ante HTTP ``429``, la solicitud espera hasta el momento indicado por el encabezado ``X-RateLimit-Reset`` (como máximo 120 segundos; 60 segundos si falta el encabezado) y se reintenta.
   Ante HTTP ``5xx`` y fallos de conexión, la solicitud se reintenta con retroceso exponencial (1 segundo, 2 segundos, 4 segundos, hasta 60 segundos).
   Cuando se agotan los ``max_retry_count`` reintentos, ese elemento falla.
-- Cualquier otro fallo (``403``, ``404``, reintentos agotados) se registra para ese único elemento y el rastreo continúa.
-- Un elemento fallido no hace fallar el trabajo de rastreo. Tras un rastreo, revise "Información del sistema" -> "URL de fallo" y el registro del rastreador.
-- Con ``keep_expires_docs=false``, el contenido bajo un fallo no se reindexa y por tanto se elimina al final de ese rastreo:
-  todo lo que cuelga de un listado fallido, de un proyecto omitido o de una función omitida por un 403 desaparece del índice hasta que un rastreo posterior se complete sin ese fallo.
-  Un rastreo que termina con error, por ejemplo uno abortado, no elimina nada. De forma predeterminada, ese contenido sigue siendo buscable hasta que vence.
+- Cualquier otro fallo se registra para ese único elemento y el rastreo continúa.
+- Un rastreo que no ha podido leer parte de los datos falla al final. Esto incluye los reintentos agotados, ``408``, un ``400`` inesperado, una llamada a la API redirigida, una respuesta que no se puede analizar, cualquier error en la segunda página o en una posterior de un listado paginado y cualquier otro error salvo los del punto siguiente. ``ignore_error`` no cambia este comportamiento.
+- Un elemento al que el usuario de la clave de API no puede acceder se omite y no hace fallar el rastreo: ``403``, ``404`` o ``423`` en los miembros de un proyecto, un listado, una incidencia, una página Wiki o un archivo, y un proyecto cuyos miembros no dan ningún rol de búsqueda. Una descarga de archivo redirigida también se registra como URL de fallo y se omite.
+- Un proyecto indicado en ``project_keys`` debe poder leerse. El rastreo falla si no es visible para el usuario, si no se pueden obtener sus miembros o si no se pueden listar sus incidencias, páginas Wiki, Documentos o el directorio superior de archivos compartidos. Una función omitida por un 403 no cuenta, y un proyecto archivado que se deja fuera porque ``include_archived`` no es ``true`` se omite con una advertencia sin hacer fallar el rastreo.
+- El trabajo del planificador puede informar de éxito igualmente. Tras un rastreo, revise "Información del sistema" -> "URL de fallo" y el registro del rastreador.
+- Con ``keep_expires_docs=false``, los documentos que un rastreo completado no ha reindexado se eliminan al final de este, incluidos los de elementos omitidos y de funciones omitidas por un 403.
+  Un rastreo fallido no elimina nada. De forma predeterminada, ese contenido sigue siendo buscable hasta que vence.
 
 Solución de Problemas
 =====================

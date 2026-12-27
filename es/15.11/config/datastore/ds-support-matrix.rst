@@ -43,7 +43,7 @@ Estos conectores pueden aplicar a los documentos los permisos del origen.
 
        `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__
      - ``file.roles``, ``paper.roles``
-     - Archivos de un miembro: ese miembro. Carpetas de equipo: todo el equipo de forma predeterminada, o los miembros de la carpeta (grupos expandidos) con ``use_team_folder_members=true``. ``basic_plan``: solo ``default_permissions``
+     - Archivos de un miembro: ese miembro. Carpetas de equipo: los miembros de la carpeta (grupos expandidos) de forma predeterminada, o todo el equipo con ``use_team_folder_members=false``. ``basic_plan``: solo ``default_permissions``
      - Enlaces y ajustes de uso compartido, restricciones de subcarpetas dentro de una carpeta de equipo, usuarios ajenos al equipo
      - Se sustituye
    * - :doc:`Google Drive <ds-gsuite>`
