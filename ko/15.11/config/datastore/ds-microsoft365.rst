@@ -317,7 +317,7 @@ OneNote
 사용 가능한 필드:
 
 - ``notebook.name`` - 노트북 이름
-- ``notebook.contents`` - 섹션과 페이지의 통합 콘텐츠
+- ``notebook.contents`` - 섹션과 페이지의 통합 콘텐츠(섹션 그룹 안의 것 포함)
 - ``notebook.size`` - 콘텐츠 크기(문자 수)
 - ``notebook.created`` - 생성 일시
 - ``notebook.last_modified`` - 최종 수정 일시

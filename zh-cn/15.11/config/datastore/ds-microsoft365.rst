@@ -317,7 +317,7 @@ OneNote
 可用字段：
 
 - ``notebook.name`` - 笔记本名称
-- ``notebook.contents`` - 节和页面的整合内容
+- ``notebook.contents`` - 节和页面的整合内容（包括节组内的内容）
 - ``notebook.size`` - 内容大小（字符数）
 - ``notebook.created`` - 创建时间
 - ``notebook.last_modified`` - 最后更新时间

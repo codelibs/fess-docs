@@ -301,7 +301,7 @@ OneNote
 Campos disponibles:
 
 - ``notebook.name`` - Nombre del cuaderno
-- ``notebook.contents`` - Contenido integrado de secciones y páginas
+- ``notebook.contents`` - Contenido integrado de secciones y páginas. Las páginas que están dentro de grupos de secciones no se indexan
 - ``notebook.size`` - Tamaño del contenido (número de caracteres)
 - ``notebook.created`` - Fecha y hora de creación
 - ``notebook.last_modified`` - Fecha y hora de última modificación

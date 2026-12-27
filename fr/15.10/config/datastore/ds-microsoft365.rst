@@ -300,7 +300,7 @@ OneNote
 Champs disponibles :
 
 - ``notebook.name`` - Nom du carnet
-- ``notebook.contents`` - Contenu intégré des sections et pages
+- ``notebook.contents`` - Contenu intégré des sections et pages. Les pages situées dans des groupes de sections ne sont pas indexées
 - ``notebook.size`` - Taille du contenu (nombre de caractères)
 - ``notebook.created`` - Date de création
 - ``notebook.last_modified`` - Date de dernière modification
