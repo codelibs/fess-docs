@@ -181,8 +181,8 @@ Auslieferung und API
   (Standard: ``'none'``). Ein leerer Wert lässt ``frame-ancestors`` weg
   (``X-Frame-Options: DENY`` wird weiterhin gesendet). Unter
   ``frame-ancestors 'none'`` lassen WebKit-basierte Browser wie Safari die
-  Frames leer, die ein Theme aus einer ``blob:``-URL anzeigt (PDF-Vorschau
-  oder zwischengespeicherte Kopie). Setzen Sie den Wert leer, um sie
+  Frames leer, die ein Theme aus einer ``blob:``-URL anzeigt (Dateivorschau,
+  etwa eines PDFs). Setzen Sie den Wert leer, um sie
   anzuzeigen.
 - Die SPA des Themes ruft Daten wie Suchergebnisse und Chat über die
   ``/api/v2/*`` API ab.

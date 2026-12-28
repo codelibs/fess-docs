@@ -172,8 +172,8 @@ Serving and API
   (default: ``'none'``). An empty value drops ``frame-ancestors``
   (``X-Frame-Options: DENY`` is still sent). Under
   ``frame-ancestors 'none'``, WebKit-based browsers such as Safari leave
-  blank the frames that a theme shows from a ``blob:`` URL (a PDF
-  preview or a cached copy). Set the value to empty to show them.
+  blank the frames that a theme shows from a ``blob:`` URL (a file
+  preview, such as a PDF). Set the value to empty to show them.
 - The theme's SPA retrieves data such as search results and chat from
   the ``/api/v2/*`` API.
 
