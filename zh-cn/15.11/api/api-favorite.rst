@@ -84,6 +84,8 @@ HTTP 方法            GET
      - 请求不合法时（包括 ``user.favorite`` 功能未启用的情形）。
    * - 401 Unauthorized
      - 需要认证时（匿名调用方）。
+   * - 403 Forbidden
+     - 登录会话必须先修改密码时。 ``error.code`` 为 ``password_change_required`` （参见 :ref:`api-password-change-required` ）。
    * - 405 Method Not Allowed
      - 不允许使用该 HTTP 方法时。
    * - 500 Internal Server Error
@@ -161,6 +163,8 @@ HTTP 方法            GET
      - 说明
    * - 400 Bad Request
      - 请求不合法时。
+   * - 403 Forbidden
+     - 登录会话必须先修改密码时。 ``error.code`` 为 ``password_change_required`` （参见 :ref:`api-password-change-required` ）。
    * - 404 Not Found
      - 找不到资源时。
    * - 405 Method Not Allowed
@@ -277,5 +281,7 @@ HTTP 方法            POST
      - 不支持的 ``Content-Type`` 时。
    * - 500 Internal Server Error
      - 发生服务器内部错误时。
+   * - 503 Service Unavailable
+     - 搜索引擎无法处理该请求时（无法连接，或因处理能力不足而拒绝了请求）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 响应头。请求本身没有问题，请稍等片刻后重试。在重建配置索引或用户索引期间请求的更改也会以此状态码拒绝（ ``error.details.reason`` 为 ``rebuild_in_progress`` ）。
 
 表：错误响应

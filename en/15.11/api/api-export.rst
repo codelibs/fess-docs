@@ -84,6 +84,8 @@ Error Response
        ``api.search.export=false``.
    * - 401 Unauthorized
      - When authentication is required (for example, an anonymous caller with ``login.required=true``).
+   * - 403 Forbidden
+     - The login session must change its password first. ``error.code`` is ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - When the HTTP method is not allowed.
    * - 429 Too Many Requests

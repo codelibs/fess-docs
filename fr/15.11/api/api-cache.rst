@@ -90,6 +90,8 @@ Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP 
      - La requête est incorrecte.
    * - 401 Unauthorized
      - Authentification requise (paramètre de connexion obligatoire activé avec appelant anonyme).
+   * - 403 Forbidden
+     - La session de connexion doit d'abord changer son mot de passe. ``error.code`` vaut ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 404 Not Found
      - Le document n'existe pas, ne possède pas de corps en cache, ou n'est pas accessible avec les permissions de l'appelant.
    * - 405 Method Not Allowed

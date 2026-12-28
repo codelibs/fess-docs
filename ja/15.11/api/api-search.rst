@@ -211,6 +211,8 @@ HTTPメソッド         GET
      - リクエストが不正な場合（不正なクエリ、 ``num`` が ``0`` 以下、不正な ``facet.*`` パラメーター、 ``track_total_hits=false`` など）。
    * - 401 Unauthorized
      - 認証が必要な場合（ログイン必須設定が有効で匿名の呼び出し元、または未登録・期限切れのアクセストークンを付けた場合）。
+   * - 403 Forbidden
+     - パスワードの変更が必要なログインセッションの場合。 ``error.code`` は ``password_change_required`` です（ :ref:`api-password-change-required` を参照）。
    * - 405 Method Not Allowed
      - HTTP メソッドが許可されていない場合。
    * - 500 Internal Server Error
@@ -292,6 +294,8 @@ HTTPメソッド         GET
      - 不正なクエリ、 ``num <= 0`` 、または ``api.search.scroll=false`` でスクロール検索が無効な場合。
    * - 401 Unauthorized
      - 認証が必要な場合（ログイン必須設定が有効で匿名の呼び出し元、または未登録・期限切れのアクセストークンを付けた場合）。
+   * - 403 Forbidden
+     - パスワードの変更が必要なログインセッションの場合。 ``error.code`` は ``password_change_required`` です（ :ref:`api-password-change-required` を参照）。
    * - 405 Method Not Allowed
      - HTTP メソッドが許可されていない場合。
    * - 500 Internal Server Error

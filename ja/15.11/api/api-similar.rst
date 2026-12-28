@@ -136,6 +136,8 @@ HTTPメソッド        GET
      - ``docId`` がパターンに一致しない、または ``num`` が ``0`` 以下の場合。
    * - 401 Unauthorized
      - 認証が必要な場合（ログイン必須の設定が有効でログインしていない、または登録されていない・期限切れのアクセストークンが指定された）。
+   * - 403 Forbidden
+     - パスワードの変更が必要なログインセッションの場合。 ``error.code`` は ``password_change_required`` です（ :ref:`api-password-change-required` を参照）。
    * - 404 Not Found
      - 指定したドキュメントが存在しない、または呼び出し元から見えない場合（ ``not_found`` ）。
    * - 405 Method Not Allowed

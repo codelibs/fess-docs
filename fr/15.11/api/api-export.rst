@@ -90,6 +90,8 @@ Réponses d'erreur
        désactivée par ``api.search.export=false``.
    * - 401 Unauthorized
      - Lorsqu'une authentification est requise (par exemple, un appelant anonyme avec ``login.required=true``).
+   * - 403 Forbidden
+     - La session de connexion doit d'abord changer son mot de passe. ``error.code`` vaut ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - Lorsque la méthode HTTP n'est pas autorisée.
    * - 429 Too Many Requests

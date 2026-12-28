@@ -211,6 +211,8 @@ HTTP 메서드          GET
      - 요청이 잘못된 경우 (잘못된 쿼리, ``0`` 이하의 ``num``, 잘못된 ``facet.*`` 파라미터, ``track_total_hits=false`` 등).
    * - 401 Unauthorized
      - 인증이 필요한 경우 ("로그인 필요" 설정이 활성화되어 있고 익명 호출자이거나, 등록되지 않았거나 만료된 액세스 토큰이 포함된 요청).
+   * - 403 Forbidden
+     - 비밀번호를 먼저 변경해야 하는 로그인 세션인 경우. ``error.code`` 는 ``password_change_required`` 입니다( :ref:`api-password-change-required` 을 참조).
    * - 405 Method Not Allowed
      - HTTP 메서드가 허용되지 않는 경우.
    * - 500 Internal Server Error
@@ -292,6 +294,8 @@ HTTP 메서드          GET
      - 잘못된 쿼리, ``num <= 0`` , 또는 ``api.search.scroll=false`` 로 스크롤 검색이 비활성화된 경우.
    * - 401 Unauthorized
      - 인증이 필요한 경우 ("로그인 필요" 설정이 활성화되어 있고 익명 호출자이거나, 등록되지 않았거나 만료된 액세스 토큰이 포함된 요청).
+   * - 403 Forbidden
+     - 비밀번호를 먼저 변경해야 하는 로그인 세션인 경우. ``error.code`` 는 ``password_change_required`` 입니다( :ref:`api-password-change-required` 을 참조).
    * - 405 Method Not Allowed
      - HTTP 메서드가 허용되지 않는 경우.
    * - 500 Internal Server Error

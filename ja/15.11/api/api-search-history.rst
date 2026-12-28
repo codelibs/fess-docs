@@ -90,6 +90,8 @@ HTTPメソッド        GET
      - 検索履歴の機能が無効な場合。
    * - 401 Unauthorized
      - ログインしていない場合。
+   * - 403 Forbidden
+     - パスワードの変更が必要なログインセッションの場合。 ``error.code`` は ``password_change_required`` です（ :ref:`api-password-change-required` を参照）。
    * - 405 Method Not Allowed
      - HTTP メソッドが許可されていない場合。
    * - 500 Internal Server Error

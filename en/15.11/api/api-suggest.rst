@@ -123,6 +123,8 @@ When the Suggest API fails, a common error envelope is returned. For details on 
      - ``num`` is ``0`` or less; ``q``, ``fn``, ``lang`` or ``label`` exceeds ``api.param.max.length`` or ``api.param.max.array.size``; or ``q`` has more terms than ``api.suggest.max.terms``. ``error.code`` is ``invalid_request``.
    * - 401 Unauthorized
      - Authentication is required (the login-required setting is enabled with an anonymous caller, or the request carries an access token that is not registered or has expired).
+   * - 403 Forbidden
+     - The login session must change its password first. ``error.code`` is ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - An unsupported HTTP method was specified. The ``Allow`` header indicates ``GET``.
    * - 500 Internal Server Error

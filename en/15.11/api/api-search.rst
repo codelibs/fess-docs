@@ -211,6 +211,8 @@ For details on the error model, see :doc:`api-overview`. The HTTP statuses retur
      - The request is invalid (for example an invalid query, ``num`` of ``0`` or less, an invalid ``facet.*`` parameter, or ``track_total_hits=false``).
    * - 401 Unauthorized
      - Authentication is required (the login-required setting is enabled with an anonymous caller, or the request carries an access token that is not registered or has expired).
+   * - 403 Forbidden
+     - The login session must change its password first. ``error.code`` is ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - The HTTP method is not allowed.
    * - 500 Internal Server Error
@@ -292,6 +294,8 @@ For details on the error model, see :doc:`api-overview`. The HTTP statuses retur
      - Invalid query, ``num <= 0``, or scroll search disabled with ``api.search.scroll=false``.
    * - 401 Unauthorized
      - Authentication is required (the login-required setting is enabled with an anonymous caller, or the request carries an access token that is not registered or has expired).
+   * - 403 Forbidden
+     - The login session must change its password first. ``error.code`` is ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - The HTTP method is not allowed.
    * - 500 Internal Server Error

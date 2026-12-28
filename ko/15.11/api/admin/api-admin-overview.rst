@@ -359,6 +359,8 @@ Admin API는 대부분의 경우 HTTP 상태 ``200`` 을 반환하며, 처리 �
      - 검색 엔진의 CodeLibs 플러그인을 전제로 하는 API(사전 API 및 :doc:`api-admin-maintenance` 의
        리로드)를 플러그인이 없는 검색 엔진에서 호출한 경우. 응답 본문의 ``status`` 는
        ``9`` 가 됩니다.
+   * - 503
+     - 설정 인덱스나 사용자 인덱스를 재구축하는 동안 변경(``POST``, ``PUT``, ``DELETE``)을 요청한 경우( :doc:`api-admin-maintenance` 의 작업과 ``PUT /api/admin/scheduler/{id}/stop`` 은 제외). 응답 본문의 ``status`` 는 ``9`` 가 됩니다.
 
 .. note::
 

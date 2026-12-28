@@ -82,6 +82,8 @@ curl 명령으로 요청하는 예:
      - 디코딩할 수 없는 요청 파라미터 (예: ``?q=%ff``)가 지정된 경우. ``error.code`` 는 ``invalid_request`` 입니다.
    * - 401 Unauthorized
      - 인증이 필요한 경우 ("로그인 필요" 설정이 활성화되어 있고 익명 호출자). ``error.code`` 는 ``auth_required`` 입니다.
+   * - 403 Forbidden
+     - 비밀번호를 먼저 변경해야 하는 로그인 세션인 경우. ``error.code`` 는 ``password_change_required`` 입니다( :ref:`api-password-change-required` 을 참조).
    * - 405 Method Not Allowed
      - 지원되지 않는 HTTP 메서드가 지정된 경우. ``Allow`` 헤더에 ``GET`` 이 표시됩니다.
    * - 500 Internal Server Error
@@ -158,6 +160,8 @@ curl 명령으로 요청하는 예:
      - 디코딩할 수 없는 요청 파라미터 (예: ``?q=%ff``)가 지정된 경우. ``error.code`` 는 ``invalid_request`` 입니다.
    * - 401 Unauthorized
      - 인증이 필요한 경우 ("로그인 필요" 설정이 활성화되어 있고 익명 호출자). ``error.code`` 는 ``auth_required`` 입니다.
+   * - 403 Forbidden
+     - 비밀번호를 먼저 변경해야 하는 로그인 세션인 경우. ``error.code`` 는 ``password_change_required`` 입니다( :ref:`api-password-change-required` 을 참조).
    * - 405 Method Not Allowed
      - 지원되지 않는 HTTP 메서드가 지정된 경우. ``Allow`` 헤더에 ``GET`` 이 표시됩니다.
    * - 500 Internal Server Error

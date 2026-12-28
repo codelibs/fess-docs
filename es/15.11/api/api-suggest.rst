@@ -123,6 +123,8 @@ Si la API de sugerencias falla, se devuelve el sobre de error común. Consulte :
      - Cuando ``num`` es ``0`` o menos, cuando ``q``, ``fn``, ``lang`` o ``label`` superan ``api.param.max.length`` o ``api.param.max.array.size``, o cuando ``q`` tiene más términos que ``api.suggest.max.terms``. ``error.code`` es ``invalid_request``.
    * - 401 Unauthorized
      - Cuando se requiere autenticación (el inicio de sesión obligatorio está habilitado y el llamante es anónimo, o la solicitud lleva un token de acceso no registrado o caducado).
+   * - 403 Forbidden
+     - La sesión iniciada debe cambiar primero su contraseña. ``error.code`` es ``password_change_required`` (consulte :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - Cuando se especifica un método HTTP no admitido. El encabezado ``Allow`` indica ``GET``.
    * - 500 Internal Server Error

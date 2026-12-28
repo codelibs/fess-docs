@@ -84,6 +84,8 @@ Details zum Fehlermodell finden Sie unter :doc:`api-overview`. Folgende HTTP-Sta
      - Wenn die Anfrage ungültig ist (einschließlich des Falls, dass die Funktion ``user.favorite`` deaktiviert ist).
    * - 401 Unauthorized
      - Wenn Authentifizierung erforderlich ist (anonymer Aufrufer).
+   * - 403 Forbidden
+     - Die Anmeldesitzung muss zuerst ihr Passwort ändern. ``error.code`` ist ``password_change_required`` (siehe :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - Wenn die HTTP-Methode nicht erlaubt ist.
    * - 500 Internal Server Error
@@ -161,6 +163,8 @@ Details zum Fehlermodell finden Sie unter :doc:`api-overview`. Folgende HTTP-Sta
      - Beschreibung
    * - 400 Bad Request
      - Wenn die Anfrage ungültig ist.
+   * - 403 Forbidden
+     - Die Anmeldesitzung muss zuerst ihr Passwort ändern. ``error.code`` ist ``password_change_required`` (siehe :ref:`api-password-change-required`).
    * - 404 Not Found
      - Wenn die Ressource nicht gefunden wurde.
    * - 405 Method Not Allowed
@@ -278,5 +282,7 @@ Details zum Fehlermodell finden Sie unter :doc:`api-overview`. Folgende HTTP-Sta
      - Wenn ein nicht unterstützter ``Content-Type`` angegeben wurde.
    * - 500 Internal Server Error
      - Wenn ein interner Serverfehler auftritt.
+   * - 503 Service Unavailable
+     - Wenn die Suchmaschine die Anfrage nicht entgegennehmen konnte: Sie ist nicht erreichbar oder hat die Anfrage wegen fehlender Kapazität abgelehnt. ``error.code`` ist ``service_unavailable``, und ein ``Retry-After``-Header nennt die Wartezeit in Sekunden (``5``). Die Anfrage selbst ist in Ordnung; versuchen Sie es nach kurzer Wartezeit erneut. Änderungen, die während des Neuerstellens der Konfigurations- oder Benutzerindizes angefordert werden, werden ebenfalls mit diesem Code abgelehnt (``error.details.reason`` ist ``rebuild_in_progress``).
 
 Tabelle: Fehlerantwort

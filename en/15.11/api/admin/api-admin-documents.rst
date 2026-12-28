@@ -267,7 +267,7 @@ Bulk Register Documents
 .. code-block:: bash
 
     curl -X PUT "http://localhost:8080/api/admin/documents/bulk" \
-         -H "Authorization: Bearer ${FESS_TOKEN}" \
+         -H "Authorization: Bearer YOUR_TOKEN" \
          -H "Content-Type: application/json" \
          -d '{
            "documents": [
@@ -290,7 +290,7 @@ Enclosing the URL in double quotes, as in ``url:"..."``, selects the documents w
 .. code-block:: bash
 
     curl -X DELETE "http://localhost:8080/api/admin/searchlist/query" \
-         -H "Authorization: Bearer ${FESS_TOKEN}" \
+         -H "Authorization: Bearer YOUR_TOKEN" \
          -H "Content-Type: application/json" \
          -d '{"q": "url:\"https://example.com/page1\""}'
 

@@ -90,6 +90,8 @@ For details on the error model, see :doc:`api-overview`. The HTTP statuses retur
      - The request is invalid.
    * - 401 Unauthorized
      - Authentication is required (the login-required setting is enabled with an anonymous caller).
+   * - 403 Forbidden
+     - The login session must change its password first. ``error.code`` is ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 404 Not Found
      - The document does not exist, has no cached body, or is not accessible with the caller's permissions.
    * - 405 Method Not Allowed

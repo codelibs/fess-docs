@@ -359,6 +359,8 @@ Les codes de statut HTTP réellement retournés sont les suivants.
      - Lorsqu'une API qui suppose les plugins CodeLibs du moteur de recherche (les API
        de dictionnaire et le rechargement de :doc:`api-admin-maintenance`) est appelée
        avec un moteur de recherche sans ces plugins. Le ``status`` du corps de la réponse est ``9``.
+   * - 503
+     - Lorsqu'une modification (``POST``, ``PUT`` ou ``DELETE``) est demandée pendant la reconstruction des index de configuration ou des utilisateurs, à l'exception des opérations de :doc:`api-admin-maintenance` et de ``PUT /api/admin/scheduler/{id}/stop``. Le ``status`` du corps de la réponse est ``9``.
 
 .. note::
 

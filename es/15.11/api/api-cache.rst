@@ -90,6 +90,8 @@ Consulte :doc:`api-overview` para detalles del modelo de errores. Los estados HT
      - Cuando la solicitud no es válida.
    * - 401 Unauthorized
      - Cuando se requiere autenticación (el inicio de sesión obligatorio está habilitado y el llamante es anónimo).
+   * - 403 Forbidden
+     - La sesión iniciada debe cambiar primero su contraseña. ``error.code`` es ``password_change_required`` (consulte :ref:`api-password-change-required`).
    * - 404 Not Found
      - Cuando el documento no existe, no tiene contenido en caché o no es accesible con los permisos del llamante.
    * - 405 Method Not Allowed

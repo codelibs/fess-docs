@@ -82,6 +82,8 @@ Respuesta de error
      - Cuando se ha indicado un parámetro de la solicitud que no se puede decodificar (por ejemplo, ``?q=%ff``). El ``error.code`` es ``invalid_request``.
    * - 401 Unauthorized
      - Cuando se requiere autenticación (el inicio de sesión obligatorio está habilitado y el llamante es anónimo). ``error.code`` es ``auth_required``.
+   * - 403 Forbidden
+     - La sesión iniciada debe cambiar primero su contraseña. ``error.code`` es ``password_change_required`` (consulte :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - Cuando se especifica un método HTTP no admitido. El encabezado ``Allow`` indica ``GET``.
    * - 500 Internal Server Error
@@ -158,6 +160,8 @@ Respuesta de error
      - Cuando se ha indicado un parámetro de la solicitud que no se puede decodificar (por ejemplo, ``?q=%ff``). El ``error.code`` es ``invalid_request``.
    * - 401 Unauthorized
      - Cuando se requiere autenticación (el inicio de sesión obligatorio está habilitado y el llamante es anónimo). ``error.code`` es ``auth_required``.
+   * - 403 Forbidden
+     - La sesión iniciada debe cambiar primero su contraseña. ``error.code`` es ``password_change_required`` (consulte :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - Cuando se especifica un método HTTP no admitido. El encabezado ``Allow`` indica ``GET``.
    * - 500 Internal Server Error

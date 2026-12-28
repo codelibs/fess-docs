@@ -90,6 +90,8 @@ When the Popular Words API fails, a common error envelope is returned. For detai
      - The request is invalid (including when the feature is disabled with ``web.api.popularword=false``). The ``error.code`` is ``invalid_request``.
    * - 401 Unauthorized
      - Authentication is required (the login-required setting is enabled with an anonymous caller, or the request carries an access token that is not registered or has expired). ``error.code`` is ``auth_required``.
+   * - 403 Forbidden
+     - The login session must change its password first. ``error.code`` is ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - An unsupported HTTP method was specified.
    * - 500 Internal Server Error

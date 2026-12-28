@@ -88,6 +88,8 @@ Fehlerantwort
        ``api.search.export=false`` deaktivierter Export.
    * - 401 Unauthorized
      - Wenn eine Authentifizierung erforderlich ist (z. B. anonymer Aufrufer bei ``login.required=true``).
+   * - 403 Forbidden
+     - Die Anmeldesitzung muss zuerst ihr Passwort ändern. ``error.code`` ist ``password_change_required`` (siehe :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - Wenn die HTTP-Methode nicht zulässig ist.
    * - 429 Too Many Requests

@@ -91,6 +91,8 @@ HTTP 메서드         GET
      - 검색 기록 기능이 비활성화된 경우.
    * - 401 Unauthorized
      - 로그인하지 않은 경우.
+   * - 403 Forbidden
+     - 비밀번호를 먼저 변경해야 하는 로그인 세션인 경우. ``error.code`` 는 ``password_change_required`` 입니다( :ref:`api-password-change-required` 을 참조).
    * - 405 Method Not Allowed
      - HTTP 메서드가 허용되지 않는 경우.
    * - 500 Internal Server Error

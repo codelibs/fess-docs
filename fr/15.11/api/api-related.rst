@@ -82,6 +82,8 @@ Réponse d'erreur
      - Un paramètre de requête impossible à décoder (par exemple ``?q=%ff``) a été fourni. ``error.code`` vaut ``invalid_request``.
    * - 401 Unauthorized
      - Authentification requise (connexion obligatoire activée avec un appelant anonyme). ``error.code`` vaut ``auth_required``.
+   * - 403 Forbidden
+     - La session de connexion doit d'abord changer son mot de passe. ``error.code`` vaut ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - Une méthode HTTP non prise en charge a été spécifiée. L'en-tête ``Allow`` indique ``GET``.
    * - 500 Internal Server Error
@@ -158,6 +160,8 @@ Réponse d'erreur
      - Un paramètre de requête impossible à décoder (par exemple ``?q=%ff``) a été fourni. ``error.code`` vaut ``invalid_request``.
    * - 401 Unauthorized
      - Authentification requise (connexion obligatoire activée avec un appelant anonyme). ``error.code`` vaut ``auth_required``.
+   * - 403 Forbidden
+     - La session de connexion doit d'abord changer son mot de passe. ``error.code`` vaut ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - Une méthode HTTP non prise en charge a été spécifiée. L'en-tête ``Allow`` indique ``GET``.
    * - 500 Internal Server Error

@@ -359,6 +359,8 @@ Die tatsächlich zurückgegebenen HTTP-Statuscodes sind wie folgt.
      - Die API funktioniert nur mit den CodeLibs-Plugins der Suchmaschine (die Wörterbuch-APIs und Reload in
        :doc:`api-admin-maintenance`), und die Suchmaschine läuft ohne diese Plugins.
        Das Feld ``status`` im Antwortkörper ist ``9``.
+   * - 503
+     - Eine Änderung (``POST``, ``PUT`` oder ``DELETE``) wird angefordert, während die Konfigurations- oder Benutzerindizes neu erstellt werden; ausgenommen sind die Operationen von :doc:`api-admin-maintenance` und ``PUT /api/admin/scheduler/{id}/stop``. Das Feld ``status`` im Antwortkörper ist ``9``.
 
 .. note::
 

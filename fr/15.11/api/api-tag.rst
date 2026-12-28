@@ -404,7 +404,7 @@ statuts HTTP suivants.
    * - 500 Internal Server Error
      - Lorsqu'une erreur interne du serveur se produit.
    * - 503 Service Unavailable
-     - Le moteur de recherche n'a pas pu prendre la requête en charge : il est injoignable ou a refusé la requête faute de capacité. ``error.code`` vaut ``service_unavailable`` et un en-tête ``Retry-After`` indique le nombre de secondes à attendre (``5``). La requête elle-même est correcte : réessayez après une courte attente.
+     - Le moteur de recherche n'a pas pu prendre la requête en charge : il est injoignable ou a refusé la requête faute de capacité. ``error.code`` vaut ``service_unavailable`` et un en-tête ``Retry-After`` indique le nombre de secondes à attendre (``5``). La requête elle-même est correcte : réessayez après une courte attente. Les modifications demandées pendant la reconstruction des index de configuration ou des utilisateurs sont également refusées avec ce code (``error.details.reason`` vaut ``rebuild_in_progress``).
 
 Tableau : Réponses d'erreur
 

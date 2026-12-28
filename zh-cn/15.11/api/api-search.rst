@@ -211,6 +211,8 @@ HTTP 方法            GET
      - 请求不合法时（例如查询不正确、 ``num`` 小于等于 ``0`` 、 ``facet.*`` 参数不正确、 ``track_total_hits=false`` 等）。
    * - 401 Unauthorized
      - 需要认证时（“需要登录”设置已启用且调用方为匿名，或请求携带了未注册或已过期的访问令牌）。
+   * - 403 Forbidden
+     - 登录会话必须先修改密码时。 ``error.code`` 为 ``password_change_required`` （参见 :ref:`api-password-change-required` ）。
    * - 405 Method Not Allowed
      - 不允许使用该 HTTP 方法时。
    * - 500 Internal Server Error
@@ -292,6 +294,8 @@ HTTP 方法            GET
      - 查询不合法、\ ``num <= 0``\ ，或 ``api.search.scroll=false`` 禁用了滚动搜索时。
    * - 401 Unauthorized
      - 需要认证时（“需要登录”设置已启用且调用方为匿名，或请求携带了未注册或已过期的访问令牌）。
+   * - 403 Forbidden
+     - 登录会话必须先修改密码时。 ``error.code`` 为 ``password_change_required`` （参见 :ref:`api-password-change-required` ）。
    * - 405 Method Not Allowed
      - 不允许使用该 HTTP 方法时。
    * - 500 Internal Server Error

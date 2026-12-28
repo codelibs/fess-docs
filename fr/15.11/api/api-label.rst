@@ -94,6 +94,8 @@ Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP 
      - Un paramètre de requête impossible à décoder (par exemple ``?q=%ff``) a été fourni. ``error.code`` vaut ``invalid_request``.
    * - 401 Unauthorized
      - Authentification requise (connexion obligatoire activée avec un appelant anonyme, ou requête portant un jeton d'accès non enregistré ou expiré). ``error.code`` vaut ``auth_required``.
+   * - 403 Forbidden
+     - La session de connexion doit d'abord changer son mot de passe. ``error.code`` vaut ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - Une méthode HTTP autre que GET a été spécifiée. ``error.code`` vaut ``method_not_allowed`` et l'en-tête ``Allow: GET`` est ajouté à la réponse.
    * - 500 Internal Server Error

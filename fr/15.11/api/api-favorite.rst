@@ -84,6 +84,8 @@ Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP 
      - La requête est incorrecte (y compris si la fonctionnalité ``user.favorite`` est désactivée).
    * - 401 Unauthorized
      - Authentification requise (appelant anonyme).
+   * - 403 Forbidden
+     - La session de connexion doit d'abord changer son mot de passe. ``error.code`` vaut ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - La méthode HTTP n'est pas autorisée.
    * - 500 Internal Server Error
@@ -161,6 +163,8 @@ Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP 
      - Description
    * - 400 Bad Request
      - La requête est incorrecte.
+   * - 403 Forbidden
+     - La session de connexion doit d'abord changer son mot de passe. ``error.code`` vaut ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 404 Not Found
      - Ressource introuvable.
    * - 405 Method Not Allowed
@@ -277,5 +281,7 @@ Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP 
      - ``Content-Type`` non pris en charge.
    * - 500 Internal Server Error
      - Une erreur interne s'est produite sur le serveur.
+   * - 503 Service Unavailable
+     - Le moteur de recherche n'a pas pu prendre la requête en charge : il est injoignable ou a refusé la requête faute de capacité. ``error.code`` vaut ``service_unavailable`` et un en-tête ``Retry-After`` indique le nombre de secondes à attendre (``5``). La requête elle-même est correcte : réessayez après une courte attente. Les modifications demandées pendant la reconstruction des index de configuration ou des utilisateurs sont également refusées avec ce code (``error.details.reason`` vaut ``rebuild_in_progress``).
 
 Tableau : Réponses d'erreur

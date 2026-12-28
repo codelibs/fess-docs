@@ -90,6 +90,8 @@ HTTP 方法            GET
      - 请求不合法时。
    * - 401 Unauthorized
      - 需要认证时（“需要登录”已启用且调用方为匿名）。
+   * - 403 Forbidden
+     - 登录会话必须先修改密码时。 ``error.code`` 为 ``password_change_required`` （参见 :ref:`api-password-change-required` ）。
    * - 404 Not Found
      - 文档不存在、无缓存正文，或调用方权限无法访问该文档时。
    * - 405 Method Not Allowed

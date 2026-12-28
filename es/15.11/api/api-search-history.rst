@@ -99,6 +99,8 @@ Respuesta de error
      - Cuando el historial de búsqueda está deshabilitado.
    * - 401 Unauthorized
      - Cuando quien llama no ha iniciado sesión.
+   * - 403 Forbidden
+     - La sesión iniciada debe cambiar primero su contraseña. ``error.code`` es ``password_change_required`` (consulte :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - Cuando el método HTTP no está permitido.
    * - 500 Internal Server Error

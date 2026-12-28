@@ -97,6 +97,8 @@ Error Response
      - When search history is disabled.
    * - 401 Unauthorized
      - When the caller is not logged in.
+   * - 403 Forbidden
+     - The login session must change its password first. ``error.code`` is ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - When the HTTP method is not allowed.
    * - 500 Internal Server Error

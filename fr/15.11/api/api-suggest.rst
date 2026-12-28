@@ -123,6 +123,8 @@ En cas d'échec de l'API de suggestions, l'enveloppe d'erreur commune est retour
      - ``num`` est inférieur ou égal à ``0`` ; ``q``, ``fn``, ``lang`` ou ``label`` dépasse ``api.param.max.length`` ou ``api.param.max.array.size`` ; ou ``q`` contient plus de termes que ``api.suggest.max.terms``. ``error.code`` vaut ``invalid_request``.
    * - 401 Unauthorized
      - Authentification requise (connexion obligatoire activée avec un appelant anonyme, ou requête portant un jeton d'accès non enregistré ou expiré).
+   * - 403 Forbidden
+     - La session de connexion doit d'abord changer son mot de passe. ``error.code`` vaut ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - Une méthode HTTP non prise en charge a été spécifiée. L'en-tête ``Allow`` indique ``GET``.
    * - 500 Internal Server Error
