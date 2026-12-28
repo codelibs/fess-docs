@@ -824,16 +824,16 @@ Chromium(기본값)과 15.11의 ``fess-crawler-playwright`` 플러그인에서�
 
 .. _upgrade-1511-crawl-limits:
 
-큰 파일과 zip 폭탄 의심 문서는 콘텐츠 없이 색인
------------------------------------------------
+큰 파일과 zip 폭탄 의심 문서도 색인
+-----------------------------------
 
-15.10은 최대 콘텐츠 길이를 초과하는 파일이나 페이지와, Tika 추출기가 zip 폭탄으로 판단한 문서를 장애 URL로 기록하고 색인하지 않았습니다. 15.11은 이들을 콘텐츠 없이 각각의 권한을 붙여 색인하므로 이름으로 검색할 수 있으며, 크롤러 로그에 경고( ``The content is over the maximum length`` 또는 ``Could not extract a text`` )를 출력합니다. 상한을 초과하는 사이트맵은 계속 실패입니다. 크기 상한의 변경은 데이터 스토어 크롤링에 영향을 주지 않습니다. 아래의 더 엄격해진 zip 폭탄 판정은 데이터 스토어 크롤링에도 적용되며, zip 폭탄 의심 문서는 플러그인이 추출 실패를 처리하는 방식대로 처리됩니다.
+15.10은 최대 콘텐츠 길이를 초과하는 파일이나 페이지와, Tika 추출기가 zip 폭탄으로 판단한 문서를 장애 URL로 기록하고 색인하지 않았습니다. 15.11은 이들을 각각의 권한을 붙여 색인합니다. 상한을 초과하는 파일이나 페이지는 콘텐츠 없이 색인하므로 이름으로 검색할 수 있고, zip 폭탄 의심 문서는 텍스트의 처음 1,000,000자로 색인합니다(그 범위에 텍스트가 없으면 콘텐츠 없이 색인). 크롤러 로그에는 경고(전자는 ``The content is over the maximum length`` , 후자는 ``The extracted text is truncated because of a suspected zip bomb`` , 텍스트를 남기지 않는 경우는 ``Could not extract a text`` )를 출력합니다. 상한을 초과하는 사이트맵은 계속 실패입니다. 크기 상한의 변경은 데이터 스토어 크롤링에 영향을 주지 않습니다. 아래의 더 엄격해진 zip 폭탄 판정은 데이터 스토어 크롤링에도 적용되며, 데이터 스토어 크롤링도 같은 방식으로 텍스트의 앞부분을 남깁니다. ``crawler.ignore.zip.bomb.exception=false`` 또는 ``crawler.ignore.content.exception=false`` 인 경우에는 zip 폭탄 의심 문서를 플러그인이 추출 실패를 처리하는 방식대로 처리합니다.
 
 - 웹 크롤링과 파일 크롤링에서 이전처럼 장애 URL로 기록하려면 ``fess_config.properties`` 에 ``crawler.ignore.max.content.length.exception=false`` 또는 ``crawler.ignore.zip.bomb.exception=false`` 를 설정하십시오.
-- zip 폭탄 판정은 더 엄격해졌습니다. 15.10은 10,000,000자를 넘는 텍스트가 파일 크기의 100배도 넘는 경우에만 zip 폭탄으로 판단했지만, 15.11은 2배를 넘으면 그렇게 판단하므로 큰 일반 아카이브나 Office 문서가 텍스트 없이 색인될 수 있습니다. 15.10처럼 텍스트를 가져오려면 ``crawler.document.tika.max.compression.ratio=100`` 을 설정하십시오(크롤러 힙이 더 필요합니다).
+- zip 폭탄 판정은 더 엄격해졌습니다. 15.10은 10,000,000자를 넘는 텍스트가 파일 크기의 100배도 넘는 경우에만 zip 폭탄으로 판단했지만, 15.11은 2배를 넘으면 그렇게 판단하므로 큰 일반 아카이브나 Office 문서가 텍스트의 앞부분만으로 색인될 수 있습니다. 15.10처럼 텍스트 전체를 가져오려면 ``crawler.document.tika.max.compression.ratio=100`` 을 설정하십시오(크롤러 힙이 더 필요합니다).
 - 이제 이 상한은 ``fess_config.properties`` 에서 설정할 수 있습니다( :doc:`../config/crawler-basic` 참조). ``app/WEB-INF/classes`` 의 ``crawler/contentlength.xml`` , ``crawler_opensearch+dataService.xml`` , ``crawler/extractor+tikaExtractor.xml`` 에 자체 복사본을 두고 있다면 15.11의 파일을 가져와 이 키로 값을 설정하십시오. 15.10용으로 만든 복사본은 이 키를 읽지 않습니다.
 - 일반 화면의 "장애 수 임계값"에 도달한 URL은 계속 건너뜁니다. 해당 파일을 다시 크롤링하려면 그 장애 URL을 삭제하십시오.
-- 콘텐츠가 없는 문서는 파일이 변경될 때까지 다시 읽지 않습니다. 상한을 변경한 뒤에는 일반 화면의 "최종 갱신 일시 확인"을 비활성화하고 한 번 크롤링하십시오.
+- 색인된 문서는 파일이 변경될 때까지 다시 읽지 않습니다. 상한을 변경한 뒤에는 일반 화면의 "최종 갱신 일시 확인"을 비활성화하고 한 번 크롤링하십시오.
 
 .. _upgrade-1511-password-change:
 
@@ -1032,7 +1032,7 @@ AI 요약이 속도 제한에 걸리면(LLM에 의한 것이든 ``api.summary.ra
 
 15.9에서 이어받은 ``fess_config.properties`` 에는 이전 목록이 남아 있어, HTTP 500을 반환하는 페이지는 계속 기록되지 않습니다. 목록에 ``5xx`` 를 추가하거나 15.11의 파일과 비교한 다음 |Fess|\ 를 다시 시작하십시오. 직접 설정한 목록은 업그레이드로 바뀌지 않으므로, 이러한 페이지를 기록하려면 그 목록에도 ``5xx`` 를 추가하십시오. 15.9 이전 버전은 목록의 각 항목을 숫자로 읽기 때문에 ``5xx`` 를 읽지 못합니다. 롤백하기 전에 제거하십시오(:ref:`롤백 절차 <upgrade-1510-rollback-5xx>` 의 경고 참조).
 
-15.10은 Tika 추출기가 zip 폭탄으로 의심하여 거부한 문서도 장애 URL로 기록하고 색인하지 않도록 했습니다. 15.11은 그렇지 않습니다. 기본 설정에서는 이러한 문서를 콘텐츠 없이 색인하고 장애 URL로 기록하지 않으며 크롤러 로그에 경고를 출력합니다. ``crawler.ignore.zip.bomb.exception=false`` 또는 ``crawler.ignore.content.exception=false`` 인 경우에는 장애 URL로 기록되며 색인되지 않습니다. 추출한 텍스트가 ``crawler.document.tika.max.uncompression.size`` (10,000,000자)보다 길고 파일 바이트 크기의 ``crawler.document.tika.max.compression.ratio`` (2)배보다도 긴 문서를 zip 폭탄으로 의심합니다. 이 두 상한은 이제 ``crawler/extractor+tikaExtractor.xml`` 의 프로퍼티가 아니라 ``fess_config.properties`` 의 키입니다. :ref:`upgrade-1511-crawl-limits` 를 참조하십시오.
+15.10은 Tika 추출기가 zip 폭탄으로 의심하여 거부한 문서도 장애 URL로 기록하고 색인하지 않도록 했습니다. 15.11은 그렇지 않습니다. 기본 설정에서는 이러한 문서를 텍스트의 처음 1,000,000자로 색인하고(그 범위에 텍스트가 없으면 콘텐츠 없이 색인) 장애 URL로 기록하지 않으며 크롤러 로그에 경고를 출력합니다. ``crawler.ignore.zip.bomb.exception=false`` 또는 ``crawler.ignore.content.exception=false`` 인 경우에는 장애 URL로 기록되며 색인되지 않습니다. 추출한 텍스트가 ``crawler.document.tika.max.uncompression.size`` (10,000,000자)보다 길고 파일 바이트 크기의 ``crawler.document.tika.max.compression.ratio`` (2)배보다도 긴 문서를 zip 폭탄으로 의심합니다. 이 두 상한은 이제 ``crawler/extractor+tikaExtractor.xml`` 의 프로퍼티가 아니라 ``fess_config.properties`` 의 키입니다. :ref:`upgrade-1511-crawl-limits` 를 참조하십시오.
 
 .. _upgrade-1510-robots-txt:
 

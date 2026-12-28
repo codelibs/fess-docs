@@ -515,7 +515,7 @@ OpenSearch는 JSON 문서 안의 50,000,000자를 초과하는 문자열을 읽�
 
        crawler.data.max.bytes=74000000
 
-4. ``crawler.document.tika.max.text.bytes``: 마찬가지로 ``fess_config.properties`` 에 설정합니다. 예를 들어 매우 큰 Excel 파일은 zip 폭탄(텍스트가 10,000,000자를 넘고 파일 바이트 크기의 2배도 넘는 경우, :doc:`crawler-advanced` 참조)으로 판단되어 텍스트가 인덱싱되지 않을 수도 있으므로, ``crawler.document.tika.max.compression.ratio`` (기본값: ``2``)도 함께 올리십시오.
+4. ``crawler.document.tika.max.text.bytes``: 마찬가지로 ``fess_config.properties`` 에 설정합니다. 예를 들어 매우 큰 Excel 파일은 zip 폭탄(텍스트가 10,000,000자를 넘고 파일 바이트 크기의 2배도 넘는 경우, :doc:`crawler-advanced` 참조)으로 판단되어 텍스트의 처음 1,000,000자만 인덱싱될 수 있으므로, ``crawler.document.tika.max.compression.ratio`` (기본값: ``2``)도 함께 올리십시오.
 
    ::
 

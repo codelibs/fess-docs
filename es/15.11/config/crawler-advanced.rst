@@ -286,7 +286,7 @@ Configuración de robots.txt
      - Ignorar excepción de contenido
      - ``true``
    * - ``crawler.ignore.zip.bomb.exception``
-     - Indexar sin contenido un documento sospechoso de zip bomb
+     - Indexar con el comienzo de su texto un documento sospechoso de zip bomb
      - ``true``
    * - ``crawler.ignore.max.content.length.exception``
      - Indexar sin contenido un archivo o una página que supera el tamaño máximo
@@ -307,7 +307,7 @@ Ejemplo de Configuración
     crawler.ignore.content.exception=true
 
 .. note::
-   Un documento que el extractor Tika considera una zip bomb se indexa sin su contenido y se escribe una advertencia en el registro del rastreador. Con ``crawler.ignore.zip.bomb.exception=false``, o con ``crawler.ignore.content.exception=false``, se registra como URL de fallo y no se indexa. El extractor considera que un documento es una zip bomb cuando su texto supera ``crawler.document.tika.max.uncompression.size`` (por defecto: ``10000000``) caracteres y además ``crawler.document.tika.max.compression.ratio`` (por defecto: ``2``) veces el tamaño del archivo en bytes.
+   Un documento que el extractor Tika considera una zip bomb se indexa con los primeros 1.000.000 de caracteres de su texto, o sin contenido cuando estos no contienen texto, y se escribe una advertencia en el registro del rastreador. Con ``crawler.ignore.zip.bomb.exception=false``, o con ``crawler.ignore.content.exception=false``, se registra como URL de fallo y no se indexa. El extractor considera que un documento es una zip bomb cuando su texto supera ``crawler.document.tika.max.uncompression.size`` (por defecto: ``10000000``) caracteres y además ``crawler.document.tika.max.compression.ratio`` (por defecto: ``2``) veces el tamaño del archivo en bytes.
 
    Un archivo o una página que supera el tamaño máximo también se indexa sin su contenido. Con ``crawler.ignore.max.content.length.exception=false``, se registra como URL de fallo y no se indexa (consulte :doc:`crawler-basic`).
 

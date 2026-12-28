@@ -716,16 +716,16 @@ Playwright 爬虫仅向被爬取的站点发送请求头
 
 .. _upgrade-1511-crawl-limits:
 
-大型文件和疑似 zip 炸弹的文档不含内容编入索引
----------------------------------------------
+大型文件和疑似 zip 炸弹的文档会编入索引
+---------------------------------------
 
-15.10 会把超过最大内容长度的文件或页面，以及被 Tika 提取器判定为 zip 炸弹的文档记录为失败 URL，且不编入索引。15.11 会在不含内容的情况下连同各自的权限将它们编入索引，因此可以按名称搜索到，并在爬虫日志中输出警告（ ``The content is over the maximum length`` 或 ``Could not extract a text`` ）。超过上限的站点地图仍视为失败。大小上限的变更不影响数据存储爬取。下面所述更严格的 zip 炸弹判定同样适用于数据存储爬取，疑似 zip 炸弹的文档按插件处理提取失败的方式处理。
+15.10 会把超过最大内容长度的文件或页面，以及被 Tika 提取器判定为 zip 炸弹的文档记录为失败 URL，且不编入索引。15.11 会连同各自的权限将它们编入索引：超过长度上限的文件或页面不含内容，因此可以按名称搜索到；疑似 zip 炸弹的文档则以其文本的前 1,000,000 个字符编入索引（这部分没有文本时则不含内容）。爬虫日志中会输出警告（前者为 ``The content is over the maximum length`` ，后者为 ``The extracted text is truncated because of a suspected zip bomb`` ，不保留任何文本时为 ``Could not extract a text`` ）。超过上限的站点地图仍视为失败。大小上限的变更不影响数据存储爬取。下面所述更严格的 zip 炸弹判定同样适用于数据存储爬取，数据存储爬取也以相同方式保留文本的开头部分。当 ``crawler.ignore.zip.bomb.exception=false`` 或 ``crawler.ignore.content.exception=false`` 时，疑似 zip 炸弹的文档按插件处理提取失败的方式处理。
 
 - 要让网页爬取和文件爬取像以前一样将它们记录为失败 URL，请在 ``fess_config.properties`` 中设置 ``crawler.ignore.max.content.length.exception=false`` 或 ``crawler.ignore.zip.bomb.exception=false``。
-- zip 炸弹的判定更严格了。15.10 仅当超过 10,000,000 个字符的文本同时超过文件大小的 100 倍时才判定为 zip 炸弹；15.11 超过 2 倍即作此判定，因此较大的普通压缩包或 Office 文档可能在没有文本的情况下编入索引。如需像 15.10 那样提取其文本，请设置 ``crawler.document.tika.max.compression.ratio=100`` （这需要更多的爬虫堆内存）。
+- zip 炸弹的判定更严格了。15.10 仅当超过 10,000,000 个字符的文本同时超过文件大小的 100 倍时才判定为 zip 炸弹；15.11 超过 2 倍即作此判定，因此较大的普通压缩包或 Office 文档可能只以文本的开头部分编入索引。如需像 15.10 那样提取其全部文本，请设置 ``crawler.document.tika.max.compression.ratio=100`` （这需要更多的爬虫堆内存）。
 - 现在可以在 ``fess_config.properties`` 中设置这些上限（参见 :doc:`../config/crawler-basic` ）。如果在 ``app/WEB-INF/classes`` 中保留了自己的 ``crawler/contentlength.xml``、``crawler_opensearch+dataService.xml`` 或 ``crawler/extractor+tikaExtractor.xml`` 副本，请改用 15.11 的文件，并通过这些键设置数值：为 15.10 制作的副本不会读取这些键。
 - 已达到“通用”页面的“失败次数阈值”的 URL 仍会被跳过。要重新爬取这些文件，请删除其失败 URL。
-- 没有内容的文档在文件发生变化之前不会被重新读取。更改上限后，请在禁用“通用”页面的“检查上次修改时间”的情况下爬取一次。
+- 已编入索引的文档在文件发生变化之前不会被重新读取。更改上限后，请在禁用“通用”页面的“检查上次修改时间”的情况下爬取一次。
 
 .. _upgrade-1511-password-change:
 
@@ -922,7 +922,7 @@ AI 摘要是独立于 AI 搜索模式（聊天）的功能：调用 LLM 时使�
 
 沿用自 15.9 的 ``fess_config.properties`` 仍保留旧列表，此时返回 HTTP 500 的页面仍不会被记录。请在列表中添加 ``5xx``，或与 15.11 的文件对比，然后重启 |Fess|。您自行设置的列表不会因升级而改变，如果希望记录这些页面，也请在其中添加 ``5xx``。15.9 及更早版本会把列表的每一项都当作数字读取，无法读取 ``5xx``，因此回滚之前请将其删除（请参阅 :ref:`回滚步骤 <upgrade-1510-rollback-5xx>` 中的警告）。
 
-15.10 还曾将 Tika 提取器判定为疑似 zip 炸弹而拒绝的文档记录为失败 URL 且不编入索引。15.11 并非如此：在默认设置下，这类文档会不含内容编入索引，不记录失败 URL，并在爬虫日志中输出警告。当 ``crawler.ignore.zip.bomb.exception=false`` 或 ``crawler.ignore.content.exception=false`` 时，它会被记录为失败 URL，并且不会被索引。提取出的文本长度超过 ``crawler.document.tika.max.uncompression.size`` （10,000,000 个字符），并且超过文件字节大小的 ``crawler.document.tika.max.compression.ratio`` （2）倍时，该文档会被判定为疑似 zip 炸弹。这两个上限现在是 ``fess_config.properties`` 的键，而不是 ``crawler/extractor+tikaExtractor.xml`` 的属性；请参阅 :ref:`upgrade-1511-crawl-limits`。
+15.10 还曾将 Tika 提取器判定为疑似 zip 炸弹而拒绝的文档记录为失败 URL 且不编入索引。15.11 并非如此：在默认设置下，这类文档会以其文本的前 1,000,000 个字符编入索引（这部分没有文本时则不含内容），不记录失败 URL，并在爬虫日志中输出警告。当 ``crawler.ignore.zip.bomb.exception=false`` 或 ``crawler.ignore.content.exception=false`` 时，它会被记录为失败 URL，并且不会被索引。提取出的文本长度超过 ``crawler.document.tika.max.uncompression.size`` （10,000,000 个字符），并且超过文件字节大小的 ``crawler.document.tika.max.compression.ratio`` （2）倍时，该文档会被判定为疑似 zip 炸弹。这两个上限现在是 ``fess_config.properties`` 的键，而不是 ``crawler/extractor+tikaExtractor.xml`` 的属性；请参阅 :ref:`upgrade-1511-crawl-limits`。
 
 .. _upgrade-1510-robots-txt:
 
