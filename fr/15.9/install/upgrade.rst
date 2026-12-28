@@ -179,11 +179,16 @@ Méthode 2 : Sauvegarde du répertoire entier
 
 Après avoir arrêté OpenSearch, sauvegardez le répertoire de données.
 
-::
+Version RPM/DEB ::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch/data
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
+    $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
+
+La troisième commande vérifie l'archive : si elle n'affiche aucun chemin commençant par ``var/lib/opensearch/nodes/``, recréez l'archive.
+
+Les paquets placent les données directement dans ``/var/lib/opensearch`` : une archive créée avec la commande que ce guide indiquait auparavant (``/var/lib/opensearch/data``) ne contient donc aucune donnée d'index. Utilisez vos propres chemins si ``path.data`` ou ``configsync.config_path`` diffèrent. Si ``/etc/opensearch/dictionary`` n'existe pas (par exemple pour une installation faite selon le guide de la version 15.7 ou antérieure), retirez-le de la commande.
 
 Sauvegarde de la version Docker
 --------------------------------
@@ -1589,9 +1594,13 @@ Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et 
 
    Exécutez la seconde commande pour chaque index que la première liste.
 
-3. Restaurez le snapshot ::
+3. Restaurez le snapshot en indiquant les index à restaurer ::
 
-       $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true"
+       $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" \
+           -H 'Content-Type: application/json' \
+           -d '{"indices":"fess*,.fess*,configsync,.configsync*","include_global_state":false}'
+
+   Un snapshot pris comme à l'étape 1 contient tous les index du cluster, y compris des index système de plugins d'OpenSearch comme ``.plugins-ml-config`` ou ``.opensearch-sap-log-types-config``. Un tel index est ouvert sur le cluster en cours d'exécution ; une restauration sans le paramètre ``indices`` est donc refusée avec ``cannot restore index [<index>] because an open index with same name already exists``. Avec ce paramètre, seuls les index de |Fess| et l'index ``configsync`` sont restaurés.
 
 .. note::
 
@@ -1599,11 +1608,14 @@ Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et 
    les fichiers de dictionnaire). Sur une machine qui l'a perdu, la restauration se termine mais les
    index qui utilisent les dictionnaires restent en rouge.
 
-Ou restauration du répertoire depuis la sauvegarde (utilisez le nom de l'archive que vous avez
-créée à l'étape 1) ::
+Ou restauration du répertoire depuis la sauvegarde (utilisez le nom de l'archive que vous avez créée à l'étape 1). Vérifiez d'abord l'archive et ne continuez que si cette commande affiche un chemin commençant par ``var/lib/opensearch/nodes/`` (utilisez vos propres chemins s'ils diffèrent) ::
+
+    $ sudo gzip -t /backup/opensearch-data-<YYYYMMDD>.tar.gz && sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
+
+Restaurez-la ensuite ::
 
     $ sudo systemctl stop opensearch
-    $ sudo rm -rf /var/lib/opensearch/data/*
+    $ sudo find /var/lib/opensearch -mindepth 1 -delete
     $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
 

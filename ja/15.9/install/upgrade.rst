@@ -177,11 +177,16 @@ OpenSearch のスナップショット機能を使用して、インデックス
 
 OpenSearch を停止してから、データディレクトリをバックアップします。
 
-::
+RPM/DEB 版::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch/data
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
+    $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
+
+3 つ目のコマンドはアーカイブを確認します。 ``var/lib/opensearch/nodes/`` で始まるパスが表示されない場合は、アーカイブを作り直してください。
+
+パッケージ版の OpenSearch はデータを ``/var/lib/opensearch`` の直下に置くため、このガイドが以前に示していたコマンド（ ``/var/lib/opensearch/data`` ）で作ったアーカイブには、インデックスのデータが含まれません。 ``path.data`` や ``configsync.config_path`` が異なる場合は、そのパスに置き換えてください。 ``/etc/opensearch/dictionary`` が存在しない場合（15.7 以前の手順で導入した場合など）は、コマンドから外してください。
 
 Docker 版のバックアップ
 -----------------------
@@ -1493,19 +1498,27 @@ RPM/DEB 版の場合::
 
    2 つ目のコマンドは、1 つ目が表示したインデックスごとに実行します。
 
-3. スナップショットを復元します::
+3. 復元するインデックスを指定して、スナップショットを復元します::
 
-       $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true"
+       $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" \
+           -H 'Content-Type: application/json' \
+           -d '{"indices":"fess*,.fess*,configsync,.configsync*","include_global_state":false}'
+
+   ステップ 1 の方法で取得したスナップショットには、 ``.plugins-ml-config`` や ``.opensearch-sap-log-types-config`` などの OpenSearch プラグインのシステムインデックスを含む、クラスターのすべてのインデックスが含まれています。このようなインデックスは稼働中のクラスターでオープンされているため、 ``indices`` を指定しない復元は ``cannot restore index [<index>] because an open index with same name already exists`` で拒否されます。 ``indices`` を指定すると、|Fess| のインデックスと ``configsync`` インデックスだけが復元されます。
 
 .. note::
 
    辞書ディレクトリ（ ``configsync.config_path`` 。辞書ファイルを含む）は、以前と同じように存在している
    必要があります。失われたマシンでは、復元は完了しても、辞書を使うインデックスは red のままになります。
 
-または、バックアップからディレクトリを復元（ステップ 1 で作成したアーカイブの名前を指定します）::
+または、バックアップからディレクトリを復元します（ステップ 1 で作成したアーカイブの名前を指定します）。まず、アーカイブを確認し、次のコマンドで ``var/lib/opensearch/nodes/`` で始まるパスが表示された場合にだけ先へ進んでください（パスが異なる場合は置き換えます）::
+
+    $ sudo gzip -t /backup/opensearch-data-<YYYYMMDD>.tar.gz && sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
+
+続いて復元します::
 
     $ sudo systemctl stop opensearch
-    $ sudo rm -rf /var/lib/opensearch/data/*
+    $ sudo find /var/lib/opensearch -mindepth 1 -delete
     $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
 

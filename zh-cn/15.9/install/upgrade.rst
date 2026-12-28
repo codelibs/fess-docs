@@ -177,11 +177,16 @@
 
 停止 OpenSearch 后，备份数据目录。
 
-::
+RPM/DEB 版::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch/data
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch /etc/opensearch/dictionary
+    $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
+
+第三条命令用于检查归档文件：如果没有输出以 ``var/lib/opensearch/nodes/`` 开头的路径，请重新创建归档文件。
+
+软件包版的 OpenSearch 直接把数据存放在 ``/var/lib/opensearch`` 中，因此用本指南以前给出的命令（``/var/lib/opensearch/data``）创建的归档文件不包含任何索引数据。如果 ``path.data`` 或 ``configsync.config_path`` 不同，请替换为实际路径。如果 ``/etc/opensearch/dictionary`` 不存在（例如按照 15.7 或更早版本的指南安装时），请从命令中去掉该路径。
 
 Docker 版的备份
 ---------------------
@@ -1374,19 +1379,27 @@ RPM/DEB 版的情况::
 
    对第一条命令列出的每个索引，分别执行第二条命令。
 
-3. 恢复快照::
+3. 指定要恢复的索引，恢复快照::
 
-       $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true"
+       $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" \
+           -H 'Content-Type: application/json' \
+           -d '{"indices":"fess*,.fess*,configsync,.configsync*","include_global_state":false}'
+
+   按步骤 1 创建的快照包含集群中的所有索引，其中包括 ``.plugins-ml-config`` 或 ``.opensearch-sap-log-types-config`` 等 OpenSearch 插件的系统索引。这类索引在运行中的集群上处于打开状态，因此不指定 ``indices`` 的恢复会被拒绝，并提示 ``cannot restore index [<index>] because an open index with same name already exists`` 。指定 ``indices`` 后，只会恢复 |Fess| 的索引和 ``configsync`` 索引。
 
 .. note::
 
    词典目录（``configsync.config_path`` ，其中包含词典文件）必须与以前一样存在。在丢失了该目录的
    机器上，恢复虽然会完成，但使用词典的索引会一直是 red 状态。
 
-或从备份恢复目录（请指定步骤 1 中创建的归档文件名）::
+或从备份恢复目录（请指定步骤 1 中创建的归档文件名）。请先检查归档文件，仅当下面的命令输出以 ``var/lib/opensearch/nodes/`` 开头的路径时才继续（路径不同时请替换）::
+
+    $ sudo gzip -t /backup/opensearch-data-<YYYYMMDD>.tar.gz && sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
+
+然后进行恢复::
 
     $ sudo systemctl stop opensearch
-    $ sudo rm -rf /var/lib/opensearch/data/*
+    $ sudo find /var/lib/opensearch -mindepth 1 -delete
     $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
 

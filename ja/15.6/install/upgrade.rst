@@ -94,6 +94,11 @@ OpenSearch のインデックスデータをバックアップします。
 
 OpenSearch のスナップショット機能を使用して、インデックスをバックアップします。
 
+.. note::
+
+   ファイルシステムリポジトリ（``fs``）を登録するには、事前に OpenSearch の ``opensearch.yml`` の
+   ``path.repo`` にバックアップ先ディレクトリを指定し、OpenSearch を再起動しておく必要があります。
+
 1. リポジトリの設定::
 
        $ curl -X PUT "http://localhost:9200/_snapshot/fess_backup" -H 'Content-Type: application/json' -d'
@@ -117,21 +122,45 @@ OpenSearch のスナップショット機能を使用して、インデックス
 
 OpenSearch を停止してから、データディレクトリをバックアップします。
 
-::
+RPM/DEB 版::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch/data
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch
+    $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
+
+3 つ目のコマンドはアーカイブを確認します。 ``var/lib/opensearch/nodes/`` で始まるパスが表示されない場合は、アーカイブを作り直してください。
+
+パッケージ版の OpenSearch はデータを ``/var/lib/opensearch`` の直下に置くため、このガイドが以前に示していたコマンド（ ``/var/lib/opensearch/data`` ）で作ったアーカイブには、インデックスのデータが含まれません。 ``path.data`` が異なる場合は、そのパスに置き換えてください。 ``configsync.config_path`` が ``/var/lib/opensearch`` の外にある場合は、そのディレクトリもコマンドに追加してください。
 
 Docker 版のバックアップ
 ---------------------
 
-Docker ボリュームをバックアップします::
+OpenSearch のデータは Docker ボリュームに保存されます。\ ``compose-opensearch3.yaml`` では、
+インデックスデータ用の ``search01_data`` と、辞書ファイル用の ``search01_dictionary`` の
+2 つのボリュームが定義されています。
+
+.. note::
+
+   実際のボリューム名には、Compose のプロジェクト名（既定では Compose ファイルを配置した
+   ディレクトリ名）が接頭辞として付与されます。正確な名前は次のコマンドで確認してください::
+
+       $ docker volume ls
+
+コンテナーを停止してから、ボリュームをバックアップします。\ ``docker run`` の ``-v`` には、
+接頭辞を含む実際のボリューム名を指定します::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml stop
-    $ docker run --rm -v fess-es-data:/data -v $(pwd):/backup ubuntu tar czf /backup/fess-es-data-backup.tar.gz /data
-    $ docker run --rm -v fess-data:/data -v $(pwd):/backup ubuntu tar czf /backup/fess-data-backup.tar.gz /data
+    $ PROJECT=$(basename "$(pwd)")
+    $ docker run --rm -v ${PROJECT}_search01_data:/data -v $(pwd):/backup ubuntu tar czf /backup/search01-data-backup.tar.gz /data
+    $ docker run --rm -v ${PROJECT}_search01_dictionary:/data -v $(pwd):/backup ubuntu tar czf /backup/search01-dictionary-backup.tar.gz /data
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml start
+
+.. warning::
+
+   ``-v`` に接頭辞なしの ``search01_data`` を指定すると、Docker は既存のボリュームを参照せず、
+   同名の空のボリュームを新規作成します。コマンドはエラーにならず中身が空のアーカイブが
+   作成されるため、バックアップが取得できたように見えてしまいます。
 
 ステップ 2: 現在のバージョンの停止
 ================================
@@ -304,15 +333,42 @@ RPM/DEB 版の場合::
 ステップ 3: データの復元
 ----------------------
 
-スナップショットから復元::
+スナップショットから復元します。OpenSearch を起動し、 |Fess| は停止したままにしてください。
 
-    $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true"
+1. OpenSearch を起動します::
 
-または、バックアップからディレクトリを復元::
+       $ sudo systemctl start opensearch.service
+
+   TAR.GZ/ZIP 版では、OpenSearch のディレクトリの ``bin/opensearch -d`` （Windows では ``bin\opensearch.bat`` ）で起動します。
+
+2. スナップショットは、存在するインデックスの上には復元できません。そのため、アップグレード後に
+   （再インデクシングなどで）作成されたものと、OpenSearch のプラグインが作成する ``configsync``
+   インデックスを含め、|Fess| のインデックスをすべて先に削除します。スナップショットに含まれる
+   インデックスだけを削除すると、再インデクシングで作られたインデックスが残り、 ``fess.search`` が
+   2 つのインデックスを指して、元のバージョンの |Fess| が起動しません::
+
+       $ curl "http://localhost:9200/_cat/indices/fess*,configsync?h=index"
+       $ curl -X DELETE "http://localhost:9200/<index name>"
+
+   2 つ目のコマンドは、1 つ目が表示したインデックスごとに実行します。
+
+3. 復元するインデックスを指定して、スナップショットを復元します::
+
+       $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" \
+           -H 'Content-Type: application/json' \
+           -d '{"indices":"fess*,.fess*,configsync,.configsync*","include_global_state":false}'
+
+   ステップ 1 の方法で取得したスナップショットには、 ``.plugins-ml-config`` や ``.opensearch-sap-log-types-config`` などの OpenSearch プラグインのシステムインデックスを含む、クラスターのすべてのインデックスが含まれています。このようなインデックスは稼働中のクラスターでオープンされているため、 ``indices`` を指定しない復元は ``cannot restore index [<index>] because an open index with same name already exists`` で拒否されます。 ``indices`` を指定すると、|Fess| のインデックスと ``configsync`` インデックスだけが復元されます。
+
+または、バックアップからディレクトリを復元します（ステップ 1 で作成したアーカイブの名前を指定します）。まず、アーカイブを確認し、次のコマンドで ``var/lib/opensearch/nodes/`` で始まるパスが表示された場合にだけ先へ進んでください（パスが異なる場合は置き換えます）::
+
+    $ sudo gzip -t /backup/opensearch-data-<YYYYMMDD>.tar.gz && sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
+
+続いて復元します::
 
     $ sudo systemctl stop opensearch
-    $ sudo rm -rf /var/lib/opensearch/data/*
-    $ sudo tar xzf /backup/opensearch-data-backup.tar.gz -C /
+    $ sudo find /var/lib/opensearch -mindepth 1 -delete
+    $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
 
 ステップ 4: サービスの起動と確認

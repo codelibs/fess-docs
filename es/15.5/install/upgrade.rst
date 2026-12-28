@@ -94,6 +94,12 @@ Método 1: Usar Función de Instantánea (Recomendado)
 
 Use la función de instantánea de OpenSearch para hacer un respaldo del índice.
 
+.. note::
+
+   Para registrar un repositorio del sistema de archivos (``fs``), es necesario especificar previamente el
+   directorio de destino del respaldo en ``path.repo`` del archivo ``opensearch.yml`` de OpenSearch
+   y reiniciar OpenSearch.
+
 1. Configuración del repositorio::
 
        $ curl -X PUT "http://localhost:9200/_snapshot/fess_backup" -H 'Content-Type: application/json' -d'
@@ -117,21 +123,46 @@ Método 2: Respaldo de Todo el Directorio
 
 Después de detener OpenSearch, haga un respaldo del directorio de datos.
 
-::
+Versión RPM/DEB::
 
     $ sudo systemctl stop opensearch
-    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch/data
+    $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch
+    $ sudo gzip -t /backup/opensearch-data-$(date +%Y%m%d).tar.gz && sudo tar tzf /backup/opensearch-data-$(date +%Y%m%d).tar.gz | grep -m 1 var/lib/opensearch/nodes/
     $ sudo systemctl start opensearch
+
+El tercer comando comprueba el archivo: si no muestra ninguna ruta que empiece por ``var/lib/opensearch/nodes/``, vuelva a crear el archivo.
+
+Los paquetes guardan los datos directamente en ``/var/lib/opensearch``, por lo que un archivo creado con el comando que esta guía indicaba antes (``/var/lib/opensearch/data``) no contiene datos de índice. Use su propia ruta si ``path.data`` es distinto. Si ``configsync.config_path`` está fuera de ``/var/lib/opensearch``, añada también ese directorio al comando.
 
 Respaldo de Versión Docker
 ---------------------------
 
-Haga un respaldo de los volúmenes Docker::
+Los datos de OpenSearch se almacenan en volúmenes Docker. En ``compose-opensearch3.yaml`` se definen
+dos volúmenes: ``search01_data`` para los datos del índice y ``search01_dictionary`` para los archivos
+de diccionario.
+
+.. note::
+
+   El nombre real del volumen lleva como prefijo el nombre del proyecto Compose (por defecto, el nombre
+   del directorio donde se encuentra el archivo Compose). Para obtener el nombre exacto, ejecute::
+
+       $ docker volume ls
+
+Detenga los contenedores y luego haga un respaldo de los volúmenes. En el ``-v`` de ``docker run``,
+especifique el nombre real del volumen, incluido el prefijo::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml stop
-    $ docker run --rm -v fess-es-data:/data -v $(pwd):/backup ubuntu tar czf /backup/fess-es-data-backup.tar.gz /data
-    $ docker run --rm -v fess-data:/data -v $(pwd):/backup ubuntu tar czf /backup/fess-data-backup.tar.gz /data
+    $ PROJECT=$(basename "$(pwd)")
+    $ docker run --rm -v ${PROJECT}_search01_data:/data -v $(pwd):/backup ubuntu tar czf /backup/search01-data-backup.tar.gz /data
+    $ docker run --rm -v ${PROJECT}_search01_dictionary:/data -v $(pwd):/backup ubuntu tar czf /backup/search01-dictionary-backup.tar.gz /data
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml start
+
+.. warning::
+
+   Si especifica ``search01_data`` sin el prefijo en ``-v``, Docker no hará referencia al volumen
+   existente, sino que creará uno nuevo y vacío con el mismo nombre. El comando no producirá ningún
+   error, pero generará un archivo comprimido vacío, por lo que puede parecer que el respaldo se
+   realizó correctamente cuando en realidad no contiene datos.
 
 Paso 2: Detención de la Versión Actual
 =======================================
@@ -304,15 +335,42 @@ O::
 Paso 3: Restauración de Datos
 ------------------------------
 
-Restaure desde instantánea::
+Restaure desde instantánea. OpenSearch debe estar en ejecución y |Fess| detenido:
 
-    $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true"
+1. Inicie OpenSearch::
 
-O restaure el directorio desde el respaldo::
+       $ sudo systemctl start opensearch.service
+
+   En la versión TAR.GZ/ZIP, inícielo con ``bin/opensearch -d`` en el directorio de OpenSearch (``bin\opensearch.bat`` en Windows).
+
+2. Una instantánea no se puede restaurar sobre un índice que existe, así que elimine antes todos los
+   índices de |Fess|, incluidos los creados después de la actualización (por ejemplo, con la
+   reindexación) y el índice ``configsync`` que crea el plugin de OpenSearch. Si elimina solo los
+   índices que están en la instantánea, un índice creado por la reindexación se queda, ``fess.search``
+   apunta a dos índices y el |Fess| anterior no se inicia::
+
+       $ curl "http://localhost:9200/_cat/indices/fess*,configsync?h=index"
+       $ curl -X DELETE "http://localhost:9200/<index name>"
+
+   Ejecute la segunda orden para cada índice que liste la primera.
+
+3. Restaure la instantánea indicando los índices que se van a restaurar::
+
+       $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" \
+           -H 'Content-Type: application/json' \
+           -d '{"indices":"fess*,.fess*,configsync,.configsync*","include_global_state":false}'
+
+   Una instantánea tomada como en el paso 1 contiene todos los índices del clúster, incluidos índices de sistema de plugins de OpenSearch como ``.plugins-ml-config`` o ``.opensearch-sap-log-types-config``. Un índice así está abierto en el clúster en ejecución, por lo que una restauración sin el ajuste ``indices`` se rechaza con ``cannot restore index [<index>] because an open index with same name already exists``. Con el ajuste solo se restauran los índices de |Fess| y el índice ``configsync``.
+
+O restaure el directorio desde el respaldo (use el nombre del archivo que creó en el Paso 1). Compruebe primero el archivo y continúe solo si este comando muestra una ruta que empiece por ``var/lib/opensearch/nodes/`` (use sus propias rutas si son distintas)::
+
+    $ sudo gzip -t /backup/opensearch-data-<YYYYMMDD>.tar.gz && sudo tar tzf /backup/opensearch-data-<YYYYMMDD>.tar.gz | grep -m 1 var/lib/opensearch/nodes/
+
+Después, restáurelo::
 
     $ sudo systemctl stop opensearch
-    $ sudo rm -rf /var/lib/opensearch/data/*
-    $ sudo tar xzf /backup/opensearch-data-backup.tar.gz -C /
+    $ sudo find /var/lib/opensearch -mindepth 1 -delete
+    $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
 
 Paso 4: Inicio y Verificación del Servicio
