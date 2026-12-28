@@ -357,6 +357,7 @@ stdio でしか MCP サーバーを起動できないデスクトップ向けク
 ============
 
 - MCP 経由で見せる文書をロールで分けたい: :doc:`guide-05`
+- claude.ai や Claude Code から、利用者ごとの権限で検索させたい: :doc:`claude-assistant-search`
 - |Fess| 自身に LLM で回答させたい: :doc:`guide-19`
 - キーワードが一致しなくても意味の近い文書を探したい: :doc:`guide-18`
 - 検索 API を業務システムから使いたい、アクセストークンを使い分けたい: :doc:`guide-11`
