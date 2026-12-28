@@ -682,6 +682,19 @@ solo en el log del rastreador y no en la lista de URL fallidas.
    ``anyone`` con ``allowFileDiscovery=false`` no concede ningún rol de búsqueda, porque
    Drive tampoco hace localizable ese documento mediante la búsqueda.
 
+Carpetas de acceso limitado
+===========================
+
+A partir del plugin 15.10.2, un elemento de una unidad compartida que está dentro de una carpeta de `acceso limitado <https://developers.google.com/workspace/drive/api/guides/limited-expansive-access>`__ o por debajo de ella (incluida la propia carpeta) recibe los roles de la carpeta de este tipo más cercana en lugar de los de la unidad compartida, además de sus propios permisos directos. Un permiso que solo muestra la carpeta sin su contenido (``view=metadata``) no concede ningún rol. Para encontrar estas carpetas, el rastreo llama a ``files.get`` una vez por cada carpeta situada por encima de los elementos rastreados y a ``permissions.list`` una vez por cada carpeta de acceso limitado. Si define usted mismo ``fields`` con ``permissions(...)``, incluya ``view`` dentro.
+
+Si una de estas carpetas no se puede leer, los elementos que están debajo no se indexan y no se usa ``default_permissions`` para ellos.
+
+Si Drive no muestra una carpeta superior, por ejemplo en un elemento compartido con alguien que no es miembro, solo se usan los permisos directos del elemento. Si no queda ningún rol, se aplica ``default_permissions``, y si no está definido, el elemento se omite.
+
+No se tiene en cuenta un uso compartido directo de una carpeta situada entre la carpeta de acceso limitado y el archivo. Un cambio en la restricción solo se aplica a los resultados de búsqueda después del siguiente rastreo completo.
+
+El plugin 15.10.1 y anteriores asignaban a los archivos situados bajo una carpeta de acceso limitado los roles de toda la unidad compartida. Ejecute un rastreo completo después de actualizar. Si ``incremental=true`` y ``full_walk_interval_hours`` es ``0``, elimine una vez la línea ``last_full_walk``. Para eliminar el documento anterior de un elemento que ahora se omite, quite la línea ``delete_old_docs=false`` si existe y ejecute la configuración una vez con ``incremental=false`` y ``keep_expires_docs=false``. Sin esta ejecución, el documento permanece hasta que caduca; en una configuración incremental no tiene fecha de caducidad y permanece. Si rastrea de forma incremental, quite después la línea ``keep_expires_docs``, vuelva a poner ``incremental=true`` y elimine la línea ``last_full_walk``.
+
 Limitaciones
 ============
 

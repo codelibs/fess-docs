@@ -897,14 +897,12 @@ Permisos y Control de Acceso
 Cómo se Convierten los Permisos de Drive en Roles de |Fess|
 -----------------------------------------------------------
 
-La ACL de un documento se resuelve en tres pasos, de modo que el número de llamadas
-adicionales a la API sea proporcional al número de unidades compartidas y no al número de
-archivos:
+La ACL de un documento se resuelve en tres pasos:
 
 1. los permisos en línea que devuelve el listado de archivos, que no cuestan nada adicional;
 2. para un elemento de una unidad compartida, cuyos permisos en línea la API de Drive no
    rellena, la ACL de la propia unidad compartida. Se obtiene una vez por unidad con acceso
-   de administrador del dominio y se almacena en caché;
+   de administrador del dominio y se almacena en caché. Bajo una carpeta de acceso limitado se usan en su lugar los permisos de esa carpeta (véase más abajo);
 3. para un elemento que tiene permisos adicionales propios, esos permisos.
 
 Cada permiso de Drive se convierte en un rol de búsqueda de |Fess|:
@@ -929,6 +927,17 @@ Cada permiso de Drive se convierte en un rol de búsqueda de |Fess|:
 Cuando el resultado está vacío se utiliza ``default_permissions``, como valor de reserva y
 no como añadido. Si ``default_permissions`` tampoco está definido, el documento se omite.
 El documento que esta configuración de almacén de datos hubiera indexado antes para un archivo así se elimina del índice, tanto en un rastreo completo como en uno incremental. No se elimina cuando el archivo se omite porque a la cuenta de rastreo se le denegaron los permisos de su unidad compartida.
+
+Carpetas de acceso limitado
+---------------------------
+
+Un elemento de una unidad compartida que está dentro de una carpeta de `acceso limitado <https://developers.google.com/workspace/drive/api/guides/limited-expansive-access>`__ o por debajo de ella (incluida la propia carpeta) recibe los roles de la carpeta de este tipo más cercana en lugar de los de la unidad compartida, además de sus propios permisos directos. Un permiso que solo muestra la carpeta sin su contenido (``view=metadata``) no concede ningún rol. Para encontrar estas carpetas, el rastreo llama a ``files.get`` una vez por cada carpeta situada por encima de los elementos rastreados y a ``permissions.list`` una vez por cada carpeta de acceso limitado. Si define usted mismo ``fields`` con ``permissions(...)``, incluya ``view`` dentro.
+
+Si una de estas carpetas no se puede leer, los elementos que están debajo no se indexan y no se usa ``default_permissions`` para ellos. Si Drive rechaza la solicitud, también se eliminan sus documentos indexados.
+
+Si Drive no muestra una carpeta superior, por ejemplo en un elemento compartido con alguien que no es miembro, solo se usan los permisos directos del elemento. Si no queda ningún rol, se aplica ``default_permissions``, y si no está definido, el elemento se omite y su documento indexado se elimina.
+
+No se tiene en cuenta un uso compartido directo de una carpeta situada entre la carpeta de acceso limitado y el archivo. Un cambio en la restricción solo se aplica a los resultados de búsqueda después del siguiente rastreo completo.
 
 Reflejar los Permisos de Uso Compartido de Google Drive
 -------------------------------------------------------

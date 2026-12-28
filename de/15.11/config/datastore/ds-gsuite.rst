@@ -901,14 +901,12 @@ Berechtigungen und Zugriffskontrolle
 Wie Drive-Berechtigungen zu |Fess|-Rollen werden
 ------------------------------------------------
 
-Die ACL eines Dokuments wird in drei Stufen aufgelöst, damit die Anzahl zusätzlicher
-API-Aufrufe proportional zur Anzahl der freigegebenen Ablagen bleibt und nicht zur Anzahl
-der Dateien:
+Die ACL eines Dokuments wird in drei Stufen aufgelöst:
 
 1. die in der Dateiauflistung enthaltenen Berechtigungen, die nichts zusätzlich kosten;
 2. bei einem Element einer freigegebenen Ablage, für das die Drive API keine solchen
    Berechtigungen liefert, die ACL der freigegebenen Ablage selbst. Sie wird einmal pro
-   Ablage mit Domain-Administratorzugriff abgerufen und zwischengespeichert;
+   Ablage mit Domain-Administratorzugriff abgerufen und zwischengespeichert. Unter einem Ordner mit eingeschränktem Zugriff werden stattdessen dessen Berechtigungen verwendet (siehe unten);
 3. bei einem Element mit eigenen zusätzlichen Berechtigungen diese Berechtigungen.
 
 Jede Drive-Berechtigung wird zu einer |Fess|-Suchrolle:
@@ -934,6 +932,17 @@ Ist das Ergebnis leer, wird stattdessen ``default_permissions`` verwendet -- als
 Rückfallwert, nicht als Ergänzung. Ist auch ``default_permissions`` nicht gesetzt, wird das
 Dokument übersprungen.
 Ein Dokument, das diese Datenspeicher-Konfiguration früher für eine solche Datei indiziert hat, wird aus dem Index entfernt, bei einem vollständigen ebenso wie bei einem inkrementellen Crawl. Es wird nicht entfernt, wenn die Datei übersprungen wird, weil dem crawlenden Konto die Berechtigungen ihrer geteilten Ablage verweigert wurden.
+
+Ordner mit eingeschränktem Zugriff
+----------------------------------
+
+Ein Element einer geteilten Ablage, das sich in oder unter einem Ordner mit `eingeschränktem Zugriff <https://developers.google.com/workspace/drive/api/guides/limited-expansive-access>`__ befindet (der Ordner selbst eingeschlossen), erhält die Rollen des nächstgelegenen solchen Ordners anstelle derjenigen der geteilten Ablage, zuzüglich seiner eigenen direkten Berechtigungen. Eine Berechtigung, die nur den Ordner ohne seinen Inhalt anzeigt (``view=metadata``), ergibt keine Rolle. Um diese Ordner zu finden, ruft der Crawl ``files.get`` einmal für jeden Ordner oberhalb der gecrawlten Elemente und ``permissions.list`` einmal für jeden Ordner mit eingeschränktem Zugriff auf. Wenn Sie ``fields`` selbst setzen und darin ``permissions(...)`` aufführen, nehmen Sie ``view`` darin auf.
+
+Kann einer dieser Ordner nicht gelesen werden, werden die darunter liegenden Elemente nicht indexiert, und ``default_permissions`` wird für sie nicht verwendet. Lehnt Drive die Anfrage ab, werden auch ihre indexierten Dokumente gelöscht.
+
+Zeigt Drive keinen übergeordneten Ordner an, etwa bei einem für ein Nichtmitglied freigegebenen Element, werden nur die direkten Berechtigungen des Elements verwendet. Bleibt keine Rolle übrig, gilt ``default_permissions``; ist auch das nicht gesetzt, wird das Element übersprungen und sein indexiertes Dokument gelöscht.
+
+Eine direkte Freigabe eines Ordners zwischen dem eingeschränkten Ordner und der Datei wird nicht berücksichtigt. Eine geänderte Einschränkung wirkt sich erst nach dem nächsten vollständigen Crawl auf die Suchergebnisse aus.
 
 Google Drive-Freigabeberechtigungen abbilden
 --------------------------------------------

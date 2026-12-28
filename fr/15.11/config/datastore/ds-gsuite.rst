@@ -896,14 +896,12 @@ Permissions et contrôle d'accès
 Conversion des permissions Drive en rôles |Fess|
 ------------------------------------------------
 
-L'ACL d'un document est résolue en trois étapes, afin que le nombre d'appels d'API
-supplémentaires reste proportionnel au nombre de Drive partagés plutôt qu'au nombre de
-fichiers :
+L'ACL d'un document est résolue en trois étapes :
 
 1. les permissions incluses dans le listage des fichiers, qui ne coûtent rien de plus ;
 2. pour un élément d'un Drive partagé, dont l'API Drive ne renseigne pas ces permissions,
    l'ACL du Drive partagé lui-même. Elle est récupérée une fois par Drive avec un accès
-   d'administrateur de domaine, puis mise en cache ;
+   d'administrateur de domaine, puis mise en cache. Sous un dossier à accès limité, les autorisations de ce dossier sont utilisées à la place (voir ci-dessous) ;
 3. pour un élément portant ses propres permissions supplémentaires, ces permissions.
 
 Chaque permission Drive devient un rôle de recherche |Fess| :
@@ -929,6 +927,17 @@ Lorsque le résultat est vide, ``default_permissions`` est utilisé à la place 
 de repli, et non comme ajout. Lorsque ``default_permissions`` n'est pas défini non plus, le
 document est ignoré.
 Un document que cette configuration de magasin de données avait indexé auparavant pour un tel fichier est supprimé de l'index, lors d'une exploration complète comme d'une exploration incrémentale. Il n'est pas supprimé lorsque le fichier est ignoré parce que les autorisations de son Drive partagé ont été refusées au compte d'exploration.
+
+Dossiers à accès limité
+-----------------------
+
+Un élément d'un Drive partagé situé dans un dossier à `accès limité <https://developers.google.com/workspace/drive/api/guides/limited-expansive-access>`__ ou en dessous (le dossier lui-même compris) reçoit les rôles du dossier de ce type le plus proche au lieu de ceux du Drive partagé, plus ses propres autorisations directes. Une autorisation qui montre seulement le dossier sans son contenu (``view=metadata``) n'accorde aucun rôle. Pour trouver ces dossiers, l'exploration appelle ``files.get`` une fois pour chaque dossier situé au-dessus des éléments explorés, et ``permissions.list`` une fois pour chaque dossier à accès limité. Si vous définissez vous-même ``fields`` avec ``permissions(...)``, incluez-y ``view``.
+
+Si l'un de ces dossiers ne peut pas être lu, les éléments situés en dessous ne sont pas indexés, et ``default_permissions`` n'est pas utilisé pour eux. Si Drive refuse la requête, leurs documents indexés sont également supprimés.
+
+Si Drive n'indique pas de dossier parent, par exemple pour un élément partagé avec un non-membre, seules les autorisations directes de l'élément sont utilisées. S'il ne reste aucun rôle, ``default_permissions`` s'applique, et à défaut l'élément est ignoré et son document indexé est supprimé.
+
+Un partage direct d'un dossier situé entre le dossier à accès limité et le fichier n'est pas pris en compte. Une restriction modifiée ne s'applique aux résultats de recherche qu'après la prochaine exploration complète.
 
 Reflet des permissions de partage Google Drive
 ----------------------------------------------

@@ -864,14 +864,12 @@ Permissions et contrôle d'accès
 Conversion des permissions Drive en rôles |Fess|
 ------------------------------------------------
 
-L'ACL d'un document est résolue en trois étapes, afin que le nombre d'appels d'API
-supplémentaires reste proportionnel au nombre de Drive partagés plutôt qu'au nombre de
-fichiers :
+L'ACL d'un document est résolue en trois étapes :
 
 1. les permissions incluses dans le listage des fichiers, qui ne coûtent rien de plus ;
 2. pour un élément d'un Drive partagé, dont l'API Drive ne renseigne pas ces permissions,
    l'ACL du Drive partagé lui-même. Elle est récupérée une fois par Drive avec un accès
-   d'administrateur de domaine, puis mise en cache ;
+   d'administrateur de domaine, puis mise en cache. Sous un dossier à accès limité, les autorisations de ce dossier sont utilisées à la place (voir ci-dessous) ;
 3. pour un élément portant ses propres permissions supplémentaires, ces permissions.
 
 Chaque permission Drive devient un rôle de recherche |Fess| :
@@ -896,6 +894,19 @@ Chaque permission Drive devient un rôle de recherche |Fess| :
 Lorsque le résultat est vide, ``default_permissions`` est utilisé à la place -- comme valeur
 de repli, et non comme ajout. Lorsque ``default_permissions`` n'est pas défini non plus, le
 document est ignoré.
+
+Dossiers à accès limité
+-----------------------
+
+Depuis le plugin 15.10.2, un élément d'un Drive partagé situé dans un dossier à `accès limité <https://developers.google.com/workspace/drive/api/guides/limited-expansive-access>`__ ou en dessous (le dossier lui-même compris) reçoit les rôles du dossier de ce type le plus proche au lieu de ceux du Drive partagé, plus ses propres autorisations directes. Une autorisation qui montre seulement le dossier sans son contenu (``view=metadata``) n'accorde aucun rôle. Pour trouver ces dossiers, l'exploration appelle ``files.get`` une fois pour chaque dossier situé au-dessus des éléments explorés, et ``permissions.list`` une fois pour chaque dossier à accès limité. Si vous définissez vous-même ``fields`` avec ``permissions(...)``, incluez-y ``view``.
+
+Si l'un de ces dossiers ne peut pas être lu, les éléments situés en dessous ne sont pas indexés, et ``default_permissions`` n'est pas utilisé pour eux.
+
+Si Drive n'indique pas de dossier parent, par exemple pour un élément partagé avec un non-membre, seules les autorisations directes de l'élément sont utilisées. S'il ne reste aucun rôle, ``default_permissions`` s'applique, et à défaut l'élément est ignoré.
+
+Un partage direct d'un dossier situé entre le dossier à accès limité et le fichier n'est pas pris en compte. Une restriction modifiée ne s'applique aux résultats de recherche qu'après la prochaine exploration complète.
+
+Le plugin 15.10.1 et les versions antérieures attribuaient aux fichiers situés sous un dossier à accès limité les rôles de tout le Drive partagé. Lancez une exploration complète après la mise à jour. Si ``incremental=true`` et ``full_walk_interval_hours`` vaut ``0``, supprimez une fois la ligne ``last_full_walk``. Pour supprimer l'ancien document d'un élément désormais ignoré, retirez la ligne ``delete_old_docs=false`` si elle existe et exécutez la configuration une fois avec ``incremental=false`` et ``keep_expires_docs=false``. Sans cette exécution, le document est conservé jusqu'à son expiration ; avec une configuration incrémentale, il n'a pas de date d'expiration et reste. Si vous explorez de façon incrémentale, retirez ensuite la ligne ``keep_expires_docs``, remettez ``incremental=true`` et supprimez la ligne ``last_full_walk``.
 
 Reflet des permissions de partage Google Drive
 ----------------------------------------------

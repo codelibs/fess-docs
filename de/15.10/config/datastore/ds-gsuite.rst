@@ -868,14 +868,12 @@ Berechtigungen und Zugriffskontrolle
 Wie Drive-Berechtigungen zu |Fess|-Rollen werden
 ------------------------------------------------
 
-Die ACL eines Dokuments wird in drei Stufen aufgelöst, damit die Anzahl zusätzlicher
-API-Aufrufe proportional zur Anzahl der freigegebenen Ablagen bleibt und nicht zur Anzahl
-der Dateien:
+Die ACL eines Dokuments wird in drei Stufen aufgelöst:
 
 1. die in der Dateiauflistung enthaltenen Berechtigungen, die nichts zusätzlich kosten;
 2. bei einem Element einer freigegebenen Ablage, für das die Drive API keine solchen
    Berechtigungen liefert, die ACL der freigegebenen Ablage selbst. Sie wird einmal pro
-   Ablage mit Domain-Administratorzugriff abgerufen und zwischengespeichert;
+   Ablage mit Domain-Administratorzugriff abgerufen und zwischengespeichert. Unter einem Ordner mit eingeschränktem Zugriff werden stattdessen dessen Berechtigungen verwendet (siehe unten);
 3. bei einem Element mit eigenen zusätzlichen Berechtigungen diese Berechtigungen.
 
 Jede Drive-Berechtigung wird zu einer |Fess|-Suchrolle:
@@ -900,6 +898,19 @@ Jede Drive-Berechtigung wird zu einer |Fess|-Suchrolle:
 Ist das Ergebnis leer, wird stattdessen ``default_permissions`` verwendet -- als
 Rückfallwert, nicht als Ergänzung. Ist auch ``default_permissions`` nicht gesetzt, wird das
 Dokument übersprungen.
+
+Ordner mit eingeschränktem Zugriff
+----------------------------------
+
+Seit Plugin 15.10.2 erhält ein Element einer geteilten Ablage, das sich in oder unter einem Ordner mit `eingeschränktem Zugriff <https://developers.google.com/workspace/drive/api/guides/limited-expansive-access>`__ befindet (der Ordner selbst eingeschlossen), die Rollen des nächstgelegenen solchen Ordners anstelle derjenigen der geteilten Ablage, zuzüglich seiner eigenen direkten Berechtigungen. Eine Berechtigung, die nur den Ordner ohne seinen Inhalt anzeigt (``view=metadata``), ergibt keine Rolle. Um diese Ordner zu finden, ruft der Crawl ``files.get`` einmal für jeden Ordner oberhalb der gecrawlten Elemente und ``permissions.list`` einmal für jeden Ordner mit eingeschränktem Zugriff auf. Wenn Sie ``fields`` selbst setzen und darin ``permissions(...)`` aufführen, nehmen Sie ``view`` darin auf.
+
+Kann einer dieser Ordner nicht gelesen werden, werden die darunter liegenden Elemente nicht indexiert, und ``default_permissions`` wird für sie nicht verwendet.
+
+Zeigt Drive keinen übergeordneten Ordner an, etwa bei einem für ein Nichtmitglied freigegebenen Element, werden nur die direkten Berechtigungen des Elements verwendet. Bleibt keine Rolle übrig, gilt ``default_permissions``; ist auch das nicht gesetzt, wird das Element übersprungen.
+
+Eine direkte Freigabe eines Ordners zwischen dem eingeschränkten Ordner und der Datei wird nicht berücksichtigt. Eine geänderte Einschränkung wirkt sich erst nach dem nächsten vollständigen Crawl auf die Suchergebnisse aus.
+
+Plugin 15.10.1 und früher gab den Dateien unter einem Ordner mit eingeschränktem Zugriff die Rollen der gesamten geteilten Ablage. Führen Sie nach dem Update einen vollständigen Crawl aus. Bei ``incremental=true`` und ``full_walk_interval_hours`` gleich ``0`` löschen Sie einmalig die Zeile ``last_full_walk``. Um das frühere Dokument eines Elements zu löschen, das der Crawl jetzt überspringt, entfernen Sie eine eventuell vorhandene Zeile ``delete_old_docs=false`` und führen Sie die Konfiguration einmal mit ``incremental=false`` und ``keep_expires_docs=false`` aus. Ohne diesen Lauf bleibt das Dokument bis zu seinem Ablauf erhalten; bei einer inkrementellen Konfiguration hat es kein Ablaufdatum und bleibt bestehen. Wenn Sie inkrementell crawlen, entfernen Sie danach die Zeile ``keep_expires_docs``, setzen Sie wieder ``incremental=true`` und löschen Sie die Zeile ``last_full_walk``.
 
 Google Drive-Freigabeberechtigungen abbilden
 --------------------------------------------
