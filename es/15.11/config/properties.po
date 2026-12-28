@@ -36,6 +36,12 @@ msgstr "Contraseña para autenticarse en el motor de búsqueda."
 msgid "Interval (ms) for heartbeat checks to the search engine."
 msgstr "Intervalo (ms) de las comprobaciones de heartbeat al motor de búsqueda."
 
+msgid "Timeout (ms) for connecting to the search engine. 0 means no timeout."
+msgstr "Tiempo de espera (ms) para conectarse al motor de búsqueda. 0 significa sin límite."
+
+msgid "Timeout (ms) for waiting for data from the search engine. 0 means no timeout. Keep it longer than the index.*.timeout values, except index.health.timeout."
+msgstr "Tiempo de espera (ms) para recibir datos del motor de búsqueda. 0 significa sin límite. Manténgalo por encima de los valores index.*.timeout, excepto index.health.timeout."
+
 msgid "Cipher algorithm used for encryption."
 msgstr "Algoritmo de cifrado utilizado para el cifrado."
 
@@ -378,8 +384,8 @@ msgstr "Indica si se ignoran las excepciones de contenido durante el rastreo."
 msgid "Whether a file or page over the maximum content length is indexed by its name, without its content (true), or recorded as a failure URL (false)."
 msgstr "Indica si un archivo o una página que supera la longitud máxima de contenido se indexa por su nombre, sin su contenido (true), o se registra como URL de fallo (false)."
 
-msgid "Whether a document that is taken for a zip bomb is indexed without its content (true) or recorded as a failure URL (false). It is not indexed without content when crawler.ignore.content.exception is false."
-msgstr "Indica si un documento considerado una zip bomb se indexa sin su contenido (true) o se registra como URL de fallo (false). No se indexa sin contenido cuando crawler.ignore.content.exception es false."
+msgid "Whether a document that is taken for a zip bomb is indexed with the first 1,000,000 characters of its text, or without content when they hold none (true), or recorded as a failure URL (false). It is also recorded as a failure URL when crawler.ignore.content.exception is false."
+msgstr "Indica si un documento considerado una zip bomb se indexa con el primer millón de caracteres de su texto, o sin contenido cuando estos no contienen texto (true), o se registra como URL de fallo (false). También se registra como URL de fallo cuando crawler.ignore.content.exception es false."
 
 msgid "The extractor of Office documents, archives and text takes a document for a zip bomb when its text is longer than max.uncompression.size characters and than max.compression.ratio times its size in bytes."
 msgstr "El extractor de documentos de Office, archivos comprimidos y texto considera que un documento es una zip bomb cuando su texto supera max.uncompression.size caracteres y además max.compression.ratio veces su tamaño en bytes."
