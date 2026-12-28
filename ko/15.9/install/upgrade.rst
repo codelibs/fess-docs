@@ -248,7 +248,7 @@ TAR.GZ/ZIP 버전 또는 RPM/DEB 버전을 사용하며, 15.7까지의 설치 �
        $ mkdir -p /path/to/opensearch/config/dictionary
        $ cp -a /path/to/opensearch/data/config/. /path/to/opensearch/config/dictionary/
 
-3. 이전 디렉터리를 사용하는 인덱스를 나열합니다. ``OLD`` 에는 ``FESS_DICTIONARY_PATH`` 의 값을 끝의 슬래시까지 지정합니다. ``NEW`` 는 OpenSearch 설정 디렉터리를 기준으로 한 상대 경로입니다. 명령에는 ``curl`` 과 ``jq`` 가 필요합니다::
+3. 이전 디렉터리를 사용하는 인덱스를 나열합니다. ``OLD`` 에는 이전 디렉터리, 즉 인덱스를 생성할 당시의 ``FESS_DICTIONARY_PATH`` 값을 끝의 슬래시까지 지정합니다. Windows에서는 이 값이 ``bin\fess.in.bat`` 의 ``-Dfess.dictionary.path`` 줄에 있습니다. ``NEW`` 는 OpenSearch 설정 디렉터리를 기준으로 한 상대 경로입니다. 명령에는 bash 또는 zsh 셸과 ``curl``, ``jq`` 가 필요합니다::
 
        $ OLD=/var/lib/opensearch/data/config/
        $ NEW=dictionary/
@@ -267,13 +267,13 @@ TAR.GZ/ZIP 버전 또는 RPM/DEB 버전을 사용하며, 15.7까지의 설치 �
            curl -X POST "http://localhost:9200/$index/_open"
          done < indices.txt
 
-   항목 3의 명령을 다시 실행하여 아무것도 출력되지 않는지 확인합니다. 요청이 거부되면 해당 인덱스는 닫힌 상태로 남습니다. 원인을 해결하고 항목 4를 다시 실행하거나, ``POST /<index>/_open`` 을 보내 이전과 같이 사용하십시오.
+   항목 3의 명령을 다시 실행하여 아무것도 출력되지 않는지 확인합니다. 설정 변경 요청이 거부되면 인덱스는 이전 경로 그대로 다시 열립니다. 원인을 해결하고 항목 4를 다시 실행하십시오. ``GET /_cat/indices`` 에서 인덱스가 ``close`` 로 표시되면 ``POST /<index>/_open`` 을 보내십시오.
 
-5. OpenSearch를 중지하고 업그레이드를 계속합니다. 이전 설정으로는 사전 변경이 이전 디렉터리에 기록되고 이 인덱스들은 더 이상 그것을 읽지 않으므로, 새 |Fess| 가 실행될 때까지 사전을 변경하지 마십시오. ZIP 버전에서는 새 OpenSearch를 설치한 후, 이전 OpenSearch의 ``config/dictionary/`` 를 새 OpenSearch의 같은 위치로 복사합니다.
+5. OpenSearch를 중지하고 업그레이드를 계속합니다. 이전 설정으로는 사전 변경이 이전 디렉터리에 기록되고 이 인덱스들은 더 이상 그것을 읽지 않으므로, 새 |Fess| 가 실행될 때까지 사전을 변경하지 마십시오. ZIP 버전에서는 새 OpenSearch를 설치한 후, 이전 OpenSearch의 ``config/dictionary/`` 를 새 OpenSearch의 같은 위치로 복사합니다. 데이터를 복원하지 않고 이전 OpenSearch로 되돌리는 경우, 인덱스가 이제 새 디렉터리의 파일을 읽으므로 ``configsync.config_path`` 와 ``FESS_DICTIONARY_PATH`` 를 새 디렉터리로 설정하십시오.
 
 **이미 OpenSearch 3.8.0 이상을 실행했고 이 인덱스들이 red인 경우**
 
-그 상태에서는 경로를 변경할 수 없습니다. 단계 1(방법 1)에서 만든 스냅샷에서 새 경로를 지정하여 복원합니다. |Fess| 는 중지한 상태로 두고, 먼저 사전 디렉터리를 이동하여(단계 4의 항목 3) 파일이 설정 디렉터리 아래의 ``dictionary/`` 에 있고 ``configsync.config_path`` 가 그곳을 가리키도록 하십시오. 스냅샷 리포지토리 ``fess_backup`` 이 등록되어 있어야 합니다. 위 항목 3의 명령을 실행한 다음 아래를 실행합니다::
+그 상태에서는 경로를 변경할 수 없습니다. 단계 1(방법 1)에서 만든 스냅샷에서 새 경로를 지정하여 복원합니다. |Fess| 는 중지한 상태로 두고, 먼저 사전 디렉터리를 이동하십시오(단계 4의 항목 3). 파일이 설정 디렉터리 아래의 ``dictionary/`` 에 있고, ``configsync.config_path`` 가 그곳을 가리키며, 그 변경 후에 OpenSearch를 다시 시작한 상태여야 합니다. 스냅샷 리포지토리 ``fess_backup`` 이 등록되어 있어야 합니다. ``OLD`` 에는 새 디렉터리가 아니라 이전 디렉터리를 지정한 상태로 위 항목 3의 명령을 실행한 다음 아래를 실행합니다::
 
     $ while read -r index; do
         curl -s "http://localhost:9200/_snapshot/fess_backup/snapshot_1" \
@@ -281,12 +281,21 @@ TAR.GZ/ZIP 버전 또는 RPM/DEB 버전을 사용하며, 15.7까지의 설치 �
           || { echo "$index: not in the snapshot"; continue; }
         curl -s "http://localhost:9200/$index/_settings?flat_settings=true" \
           | jq -c --arg old "$OLD" --arg new "$NEW" --arg index "$index" \
-            '{indices: $index, include_global_state: false, index_settings: (.[].settings | with_entries(select(.value | type == "string" and startswith($old)) | .value |= $new + ltrimstr($old)))}' > restore.json
+            'select($old != "" and $new != "") | {indices: $index, include_global_state: false, index_settings: (.[].settings | with_entries(select(.value | type == "string" and startswith($old)) | .value |= $new + ltrimstr($old)))} | select(.index_settings != {})' > restore.tmp
+        [ -s restore.tmp ] || { echo "$index: skipped"; continue; }
+        mv restore.tmp "restore-$index.json"
         curl -X DELETE "http://localhost:9200/$index"
-        curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" -H "Content-Type: application/json" -d @restore.json
+        curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" -H "Content-Type: application/json" -d @"restore-$index.json"
       done < indices.txt
 
-이 명령은 각 인덱스를 삭제하고 스냅샷에서 복원하며, 스냅샷에 없는 인덱스는 건너뜁니다. 스냅샷 이후에 등록한 문서는 복원되지 않으므로 다시 크롤하십시오. 이러한 스냅샷이 없으면 이 가이드의 롤백 절차로 이전 버전으로 되돌린 다음 위 절차를 실시하십시오.
+이 명령은 인덱스마다 요청을 ``restore-<index>.json`` 에 저장하고, 인덱스를 삭제한 뒤 스냅샷에서 복원합니다. 스냅샷에 없는 인덱스는 삭제하지 않습니다. 스냅샷 이후에 등록한 문서는 복원되지 않으므로 다시 크롤하십시오. 이러한 스냅샷이 없으면 이 가이드의 롤백 절차로 이전 버전으로 되돌린 다음 위 절차를 실시하십시오.
+
+각 복원의 응답이 ``"failed":0`` 이고, 이후 ``GET /_cluster/health`` 가 ``red`` 가 아닌지 확인합니다. 그렇지 않으면 ``dictionary/`` 에 사전 파일이 없는 것과 같은 원인을 해결하고, 저장해 둔 요청으로 해당 인덱스를 다시 복원합니다::
+
+    $ curl -X DELETE "http://localhost:9200/<index>"
+    $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" -H "Content-Type: application/json" -d @"restore-<index>.json"
+
+**현재 버전 중지**
 
 |Fess|\ 와 OpenSearch를 중지합니다.
 

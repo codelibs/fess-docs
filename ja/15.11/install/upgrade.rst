@@ -279,7 +279,7 @@ TAR.GZ/ZIP 版または RPM/DEB 版で、15.7 までのインストール手順�
        $ mkdir -p /path/to/opensearch/config/dictionary
        $ cp -a /path/to/opensearch/data/config/. /path/to/opensearch/config/dictionary/
 
-3. 古いディレクトリを使っているインデックスを一覧表示します。 ``OLD`` には ``FESS_DICTIONARY_PATH`` の値を末尾のスラッシュ付きで指定します。 ``NEW`` は OpenSearch の設定ディレクトリからの相対パスです。コマンドには ``curl`` と ``jq`` が必要です::
+3. 古いディレクトリを使っているインデックスを一覧表示します。 ``OLD`` には古いディレクトリ、つまりインデックスを作成した時点の ``FESS_DICTIONARY_PATH`` の値を末尾のスラッシュ付きで指定します。Windows では、この値は ``bin\fess.in.bat`` の ``-Dfess.dictionary.path`` の行にあります。 ``NEW`` は OpenSearch の設定ディレクトリからの相対パスです。コマンドには bash または zsh のシェルと ``curl`` 、 ``jq`` が必要です::
 
        $ OLD=/var/lib/opensearch/data/config/
        $ NEW=dictionary/
@@ -298,13 +298,13 @@ TAR.GZ/ZIP 版または RPM/DEB 版で、15.7 までのインストール手順�
            curl -X POST "http://localhost:9200/$index/_open"
          done < indices.txt
 
-   項目 3 のコマンドをもう一度実行し、何も表示されないことを確認します。リクエストが拒否された場合、そのインデックスはクローズされたままになります。原因を取り除いて項目 4 をやり直すか、 ``POST /<index>/_open`` を送って元の状態で使用してください。
+   項目 3 のコマンドをもう一度実行し、何も表示されないことを確認します。設定の変更リクエストが拒否された場合、インデックスは古いパスのまま再びオープンされます。原因を取り除いて項目 4 をやり直してください。 ``GET /_cat/indices`` でインデックスが ``close`` と表示される場合は、 ``POST /<index>/_open`` を送ってください。
 
-5. OpenSearch を停止して、アップグレードを続けます。古い設定のままでは辞書の変更が古いディレクトリに書き込まれ、これらのインデックスはそれを読まないため、新しい |Fess| が起動するまで辞書を変更しないでください。ZIP 版では、新しい OpenSearch をインストールした後、古い OpenSearch の ``config/dictionary/`` を新しい OpenSearch の同じ場所へコピーします。
+5. OpenSearch を停止して、アップグレードを続けます。古い設定のままでは辞書の変更が古いディレクトリに書き込まれ、これらのインデックスはそれを読まないため、新しい |Fess| が起動するまで辞書を変更しないでください。ZIP 版では、新しい OpenSearch をインストールした後、古い OpenSearch の ``config/dictionary/`` を新しい OpenSearch の同じ場所へコピーします。データを復元せずに古い OpenSearch に戻す場合、インデックスは新しいディレクトリのファイルを読むようになっているため、 ``configsync.config_path`` と ``FESS_DICTIONARY_PATH`` を新しいディレクトリに変更してください。
 
 **すでに OpenSearch 3.8.0 以降を起動していて、これらのインデックスが red の場合**
 
-その状態ではパスを変更できません。ステップ 1（方法 1）で取得したスナップショットから、新しいパスを指定して復元します。 |Fess| は停止したままにし、先に辞書ディレクトリを移動して（ステップ 4 の項目 3）、辞書ファイルが設定ディレクトリの下の ``dictionary/`` にあり、 ``configsync.config_path`` がそこを指すようにしてください。スナップショットリポジトリ ``fess_backup`` が登録されている必要があります。上の項目 3 のコマンドを実行してから、次を実行します::
+その状態ではパスを変更できません。ステップ 1（方法 1）で取得したスナップショットから、新しいパスを指定して復元します。 |Fess| は停止したままにし、先に辞書ディレクトリを移動してください（ステップ 4 の項目 3）。辞書ファイルが設定ディレクトリの下の ``dictionary/`` にあり、 ``configsync.config_path`` がそこを指し、その変更後に OpenSearch を再起動している必要があります。スナップショットリポジトリ ``fess_backup`` が登録されている必要があります。 ``OLD`` には新しいディレクトリではなく古いディレクトリを指定したまま、上の項目 3 のコマンドを実行してから、次を実行します::
 
     $ while read -r index; do
         curl -s "http://localhost:9200/_snapshot/fess_backup/snapshot_1" \
@@ -312,12 +312,21 @@ TAR.GZ/ZIP 版または RPM/DEB 版で、15.7 までのインストール手順�
           || { echo "$index: not in the snapshot"; continue; }
         curl -s "http://localhost:9200/$index/_settings?flat_settings=true" \
           | jq -c --arg old "$OLD" --arg new "$NEW" --arg index "$index" \
-            '{indices: $index, include_global_state: false, index_settings: (.[].settings | with_entries(select(.value | type == "string" and startswith($old)) | .value |= $new + ltrimstr($old)))}' > restore.json
+            'select($old != "" and $new != "") | {indices: $index, include_global_state: false, index_settings: (.[].settings | with_entries(select(.value | type == "string" and startswith($old)) | .value |= $new + ltrimstr($old)))} | select(.index_settings != {})' > restore.tmp
+        [ -s restore.tmp ] || { echo "$index: skipped"; continue; }
+        mv restore.tmp "restore-$index.json"
         curl -X DELETE "http://localhost:9200/$index"
-        curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" -H "Content-Type: application/json" -d @restore.json
+        curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" -H "Content-Type: application/json" -d @"restore-$index.json"
       done < indices.txt
 
-このコマンドはインデックスを削除してスナップショットから復元します。スナップショットに含まれないインデックスは処理しません。スナップショットより後に登録した文書は復元されないため、再クロールしてください。このようなスナップショットがない場合は、本ガイドのロールバック手順で古いバージョンに戻してから、上記の手順を実施してください。
+このコマンドは、インデックスごとにリクエストを ``restore-<index>.json`` に保存し、インデックスを削除してスナップショットから復元します。スナップショットに含まれないインデックスは削除しません。スナップショットより後に登録した文書は復元されないため、再クロールしてください。このようなスナップショットがない場合は、本ガイドのロールバック手順で古いバージョンに戻してから、上記の手順を実施してください。
+
+各復元の応答が ``"failed":0`` であること、その後の ``GET /_cluster/health`` が ``red`` でないことを確認します。そうでない場合は、 ``dictionary/`` に辞書ファイルがないなどの原因を取り除き、保存したリクエストでそのインデックスをもう一度復元します::
+
+    $ curl -X DELETE "http://localhost:9200/<index>"
+    $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" -H "Content-Type: application/json" -d @"restore-<index>.json"
+
+**現在のバージョンの停止**
 
 |Fess| と OpenSearch を停止します。
 

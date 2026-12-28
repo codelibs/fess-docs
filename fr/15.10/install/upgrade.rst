@@ -271,7 +271,7 @@ Les paramètres d'un index existant contiennent le chemin de chaque fichier de d
        $ mkdir -p /path/to/opensearch/config/dictionary
        $ cp -a /path/to/opensearch/data/config/. /path/to/opensearch/config/dictionary/
 
-3. Listez les index qui utilisent l'ancien répertoire. Donnez à ``OLD`` la valeur de ``FESS_DICTIONARY_PATH``, avec la barre oblique finale. ``NEW`` est relatif au répertoire de configuration d'OpenSearch. Les commandes nécessitent ``curl`` et ``jq``::
+3. Listez les index qui utilisent l'ancien répertoire. Donnez à ``OLD`` l'ancien répertoire : la valeur qu'avait ``FESS_DICTIONARY_PATH`` lors de la création des index, avec la barre oblique finale. Sous Windows, cette valeur se trouve à la ligne ``-Dfess.dictionary.path`` de ``bin\fess.in.bat``. ``NEW`` est relatif au répertoire de configuration d'OpenSearch. Les commandes nécessitent un shell bash ou zsh, ``curl`` et ``jq``::
 
        $ OLD=/var/lib/opensearch/data/config/
        $ NEW=dictionary/
@@ -290,13 +290,13 @@ Les paramètres d'un index existant contiennent le chemin de chaque fichier de d
            curl -X POST "http://localhost:9200/$index/_open"
          done < indices.txt
 
-   Exécutez de nouveau les commandes du point 3 : elles ne doivent rien afficher. Si une requête est refusée, l'index reste fermé. Corrigez la cause et recommencez le point 4, ou envoyez ``POST /<index>/_open`` pour utiliser l'index comme auparavant.
+   Exécutez de nouveau les commandes du point 3 : elles ne doivent rien afficher. Si une demande de modification des paramètres est refusée, l'index est rouvert avec ses anciens chemins : corrigez la cause et recommencez le point 4. Si ``GET /_cat/indices`` affiche un index comme ``close``, envoyez ``POST /<index>/_open``.
 
-5. Arrêtez OpenSearch et poursuivez la mise à niveau. Ne modifiez pas les dictionnaires tant que le nouveau |Fess| ne fonctionne pas, car avec les anciens paramètres ils sont toujours écrits dans l'ancien répertoire, que ces index ne lisent plus. Avec la version ZIP, après avoir installé le nouvel OpenSearch, copiez ``config/dictionary/`` de l'ancien au même emplacement dans le nouveau.
+5. Arrêtez OpenSearch et poursuivez la mise à niveau. Ne modifiez pas les dictionnaires tant que le nouveau |Fess| ne fonctionne pas, car avec les anciens paramètres ils sont toujours écrits dans l'ancien répertoire, que ces index ne lisent plus. Avec la version ZIP, après avoir installé le nouvel OpenSearch, copiez ``config/dictionary/`` de l'ancien au même emplacement dans le nouveau. Si vous revenez à l'ancien OpenSearch sans restaurer les données, définissez ``configsync.config_path`` et ``FESS_DICTIONARY_PATH`` sur le nouveau répertoire, car les index lisent désormais les fichiers à cet endroit.
 
 **Si OpenSearch 3.8.0 ou ultérieur fonctionne déjà et que ces index sont rouges**
 
-Leurs chemins ne peuvent pas y être modifiés. Restaurez-les avec de nouveaux chemins à partir du snapshot créé à l'étape 1 (méthode 1). Laissez |Fess| arrêté et déplacez d'abord le répertoire des dictionnaires (point 3 de l'étape 4), afin que les fichiers se trouvent dans ``dictionary/`` sous le répertoire de configuration et que ``configsync.config_path`` pointe vers lui. Le dépôt de snapshots ``fess_backup`` doit être enregistré. Exécutez les commandes du point 3 ci-dessus, puis::
+Leurs chemins ne peuvent pas y être modifiés. Restaurez-les avec de nouveaux chemins à partir du snapshot créé à l'étape 1 (méthode 1). Laissez |Fess| arrêté et déplacez d'abord le répertoire des dictionnaires (point 3 de l'étape 4) : les fichiers doivent se trouver dans ``dictionary/`` sous le répertoire de configuration, ``configsync.config_path`` doit pointer vers lui et OpenSearch doit avoir été redémarré après ce changement. Le dépôt de snapshots ``fess_backup`` doit être enregistré. Exécutez les commandes du point 3 ci-dessus avec ``OLD`` toujours défini sur l'ancien répertoire, et non sur le nouveau, puis::
 
     $ while read -r index; do
         curl -s "http://localhost:9200/_snapshot/fess_backup/snapshot_1" \
@@ -304,12 +304,21 @@ Leurs chemins ne peuvent pas y être modifiés. Restaurez-les avec de nouveaux c
           || { echo "$index: not in the snapshot"; continue; }
         curl -s "http://localhost:9200/$index/_settings?flat_settings=true" \
           | jq -c --arg old "$OLD" --arg new "$NEW" --arg index "$index" \
-            '{indices: $index, include_global_state: false, index_settings: (.[].settings | with_entries(select(.value | type == "string" and startswith($old)) | .value |= $new + ltrimstr($old)))}' > restore.json
+            'select($old != "" and $new != "") | {indices: $index, include_global_state: false, index_settings: (.[].settings | with_entries(select(.value | type == "string" and startswith($old)) | .value |= $new + ltrimstr($old)))} | select(.index_settings != {})' > restore.tmp
+        [ -s restore.tmp ] || { echo "$index: skipped"; continue; }
+        mv restore.tmp "restore-$index.json"
         curl -X DELETE "http://localhost:9200/$index"
-        curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" -H "Content-Type: application/json" -d @restore.json
+        curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" -H "Content-Type: application/json" -d @"restore-$index.json"
       done < indices.txt
 
-Les commandes suppriment chaque index et le restaurent à partir du snapshot, et ignorent un index que le snapshot ne contient pas. Les documents indexés après le snapshot ne sont pas restaurés : explorez-les de nouveau. Sans un tel snapshot, revenez à l'ancienne version avec la procédure de retour arrière de ce guide, puis suivez les étapes ci-dessus.
+Pour chaque index, les commandes enregistrent la demande dans ``restore-<index>.json``, suppriment l'index et le restaurent à partir du snapshot. Un index que le snapshot ne contient pas n'est pas supprimé. Les documents indexés après le snapshot ne sont pas restaurés : explorez-les de nouveau. Sans un tel snapshot, revenez à l'ancienne version avec la procédure de retour arrière de ce guide, puis suivez les étapes ci-dessus.
+
+Chaque restauration doit répondre ``"failed":0``, et ``GET /_cluster/health`` ne doit pas être ``red`` ensuite. Sinon, corrigez la cause, par exemple un fichier de dictionnaire absent de ``dictionary/``, puis restaurez de nouveau cet index avec la demande enregistrée::
+
+    $ curl -X DELETE "http://localhost:9200/<index>"
+    $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" -H "Content-Type: application/json" -d @"restore-<index>.json"
+
+**Arrêter la version actuelle**
 
 Arrêtez |Fess| et OpenSearch.
 
