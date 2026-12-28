@@ -250,6 +250,67 @@ indiquez le nom réel du volume, préfixe inclus ::
 Étape 2 : Arrêt de la version actuelle
 =========================================
 
+.. _upgrade-dictionary-paths:
+
+**Avant d'arrêter OpenSearch : fichiers de dictionnaire hors de son répertoire de configuration**
+
+Ignorez cette partie, sauf si vous utilisez la version TAR.GZ/ZIP ou RPM/DEB et que ``configsync.config_path`` pointe hors du répertoire de configuration d'OpenSearch, comme le décrivaient les instructions d'installation jusqu'à la version 15.7 (``/var/lib/opensearch/data/config/``, ou ``data/config/`` d'OpenSearch). La version Docker conserve les fichiers de dictionnaire dans le répertoire de configuration.
+
+Les paramètres d'un index existant contiennent le chemin de chaque fichier de dictionnaire. OpenSearch 3.8.0 et les versions ultérieures ne peuvent pas ouvrir un index dont les chemins sont hors du répertoire de configuration : l'index reste rouge avec ``Resource path must be inside config directory``. Modifiez les chemins sur l'ancien OpenSearch tant qu'il fonctionne, car le nouveau refuse de les modifier.
+
+1. Arrêtez |Fess| avec les commandes ci-dessous et laissez OpenSearch en fonctionnement.
+
+2. Copiez les fichiers de dictionnaire dans ``dictionary/`` sous le répertoire de configuration d'OpenSearch. Pour la version RPM/DEB::
+
+       $ sudo install -d -o opensearch -g opensearch -m 0750 /etc/opensearch/dictionary
+       $ sudo cp -a /var/lib/opensearch/data/config/. /etc/opensearch/dictionary/
+       $ sudo chown -R opensearch:opensearch /etc/opensearch/dictionary
+
+   Pour la version ZIP::
+
+       $ mkdir -p /path/to/opensearch/config/dictionary
+       $ cp -a /path/to/opensearch/data/config/. /path/to/opensearch/config/dictionary/
+
+3. Listez les index qui utilisent l'ancien répertoire. Donnez à ``OLD`` la valeur de ``FESS_DICTIONARY_PATH``, avec la barre oblique finale. ``NEW`` est relatif au répertoire de configuration d'OpenSearch. Les commandes nécessitent ``curl`` et ``jq``::
+
+       $ OLD=/var/lib/opensearch/data/config/
+       $ NEW=dictionary/
+       $ curl -s "http://localhost:9200/_all/_settings?flat_settings=true&expand_wildcards=all" \
+           | jq -r --arg old "$OLD" 'to_entries[] | select(any(.value.settings[]; type == "string" and startswith($old))) | .key' > indices.txt
+       $ cat indices.txt
+
+4. Modifiez les chemins. Chaque index est fermé, mis à jour puis rouvert, et chaque requête répond ``"acknowledged":true``::
+
+       $ while read -r index; do
+           curl -s "http://localhost:9200/$index/_settings?flat_settings=true" \
+             | jq -c --arg old "$OLD" --arg new "$NEW" \
+               '.[].settings | with_entries(select(.value | type == "string" and startswith($old)) | .value |= $new + ltrimstr($old))' > paths.json
+           curl -X POST "http://localhost:9200/$index/_close"
+           curl -X PUT "http://localhost:9200/$index/_settings" -H "Content-Type: application/json" -d @paths.json
+           curl -X POST "http://localhost:9200/$index/_open"
+         done < indices.txt
+
+   Exécutez de nouveau les commandes du point 3 : elles ne doivent rien afficher. Si une requête est refusée, l'index reste fermé. Corrigez la cause et recommencez le point 4, ou envoyez ``POST /<index>/_open`` pour utiliser l'index comme auparavant.
+
+5. Arrêtez OpenSearch et poursuivez la mise à niveau. Ne modifiez pas les dictionnaires tant que le nouveau |Fess| ne fonctionne pas, car avec les anciens paramètres ils sont toujours écrits dans l'ancien répertoire, que ces index ne lisent plus. Avec la version ZIP, après avoir installé le nouvel OpenSearch, copiez ``config/dictionary/`` de l'ancien au même emplacement dans le nouveau.
+
+**Si OpenSearch 3.8.0 ou ultérieur fonctionne déjà et que ces index sont rouges**
+
+Leurs chemins ne peuvent pas y être modifiés. Restaurez-les avec de nouveaux chemins à partir du snapshot créé à l'étape 1 (méthode 1). Laissez |Fess| arrêté et déplacez d'abord le répertoire des dictionnaires (point 3 de l'étape 4), afin que les fichiers se trouvent dans ``dictionary/`` sous le répertoire de configuration et que ``configsync.config_path`` pointe vers lui. Le dépôt de snapshots ``fess_backup`` doit être enregistré. Exécutez les commandes du point 3 ci-dessus, puis::
+
+    $ while read -r index; do
+        curl -s "http://localhost:9200/_snapshot/fess_backup/snapshot_1" \
+          | jq -e --arg index "$index" '.snapshots[0] | .state == "SUCCESS" and ((.indices | index($index)) != null)' > /dev/null \
+          || { echo "$index: not in the snapshot"; continue; }
+        curl -s "http://localhost:9200/$index/_settings?flat_settings=true" \
+          | jq -c --arg old "$OLD" --arg new "$NEW" --arg index "$index" \
+            '{indices: $index, include_global_state: false, index_settings: (.[].settings | with_entries(select(.value | type == "string" and startswith($old)) | .value |= $new + ltrimstr($old)))}' > restore.json
+        curl -X DELETE "http://localhost:9200/$index"
+        curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" -H "Content-Type: application/json" -d @restore.json
+      done < indices.txt
+
+Les commandes suppriment chaque index et le restaurent à partir du snapshot, et ignorent un index que le snapshot ne contient pas. Les documents indexés après le snapshot ne sont pas restaurés : explorez-les de nouveau. Sans un tel snapshot, revenez à l'ancienne version avec la procédure de retour arrière de ce guide, puis suivez les étapes ci-dessus.
+
 Arrêtez |Fess| et OpenSearch.
 
 La version ZIP ne fournit pas de script d'arrêt pour Linux / macOS. Si vous aviez démarré ``bin/fess`` avec
@@ -545,6 +606,8 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
 
    Modifiez ensuite ``configsync.config_path`` dans ``/etc/opensearch/opensearch.yml`` et ``FESS_DICTIONARY_PATH`` de |Fess| (``/etc/sysconfig/fess`` pour la version RPM, ``/etc/default/fess`` pour la version DEB) pour qu'ils pointent tous deux vers ``/etc/opensearch/dictionary/``.
    Pour la version ZIP, utilisez le répertoire ``config/dictionary/`` d'OpenSearch. Pour plus de détails, consultez :doc:`install-linux`.
+
+   Les index existants conservent les anciens chemins. Modifiez-les avant l'étape 2 : voir :ref:`les chemins de dictionnaire des index existants <upgrade-dictionary-paths>`.
 
 4. Démarrez OpenSearch ::
 

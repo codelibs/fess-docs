@@ -247,6 +247,67 @@ OpenSearch のデータは Docker ボリュームに保存されます。\ ``com
 ステップ 2: 現在のバージョンの停止
 ==================================
 
+.. _upgrade-dictionary-paths:
+
+**OpenSearch を停止する前に: 辞書ファイルが設定ディレクトリの外にある場合**
+
+TAR.GZ/ZIP 版または RPM/DEB 版で、15.7 までのインストール手順のとおり ``configsync.config_path`` に OpenSearch の設定ディレクトリの外（ ``/var/lib/opensearch/data/config/`` や OpenSearch の ``data/config/`` ）を指定している場合だけ実施してください。Docker 版は辞書ファイルを設定ディレクトリに置いているため、対象外です。
+
+既存のインデックスの設定には、各辞書ファイルのパスが保存されています。OpenSearch 3.8.0 以降は、パスが設定ディレクトリの外を指すインデックスを開けず、インデックスは ``Resource path must be inside config directory`` のエラーで red のままになります。新しい OpenSearch ではパスの変更も拒否されるため、古い OpenSearch が動いているうちにパスを変更します。
+
+1. 下記のコマンドで |Fess| を停止します。OpenSearch は起動したままにします。
+
+2. 辞書ファイルを OpenSearch の設定ディレクトリの下の ``dictionary/`` へコピーします。RPM/DEB 版の場合::
+
+       $ sudo install -d -o opensearch -g opensearch -m 0750 /etc/opensearch/dictionary
+       $ sudo cp -a /var/lib/opensearch/data/config/. /etc/opensearch/dictionary/
+       $ sudo chown -R opensearch:opensearch /etc/opensearch/dictionary
+
+   ZIP 版の場合::
+
+       $ mkdir -p /path/to/opensearch/config/dictionary
+       $ cp -a /path/to/opensearch/data/config/. /path/to/opensearch/config/dictionary/
+
+3. 古いディレクトリを使っているインデックスを一覧表示します。 ``OLD`` には ``FESS_DICTIONARY_PATH`` の値を末尾のスラッシュ付きで指定します。 ``NEW`` は OpenSearch の設定ディレクトリからの相対パスです。コマンドには ``curl`` と ``jq`` が必要です::
+
+       $ OLD=/var/lib/opensearch/data/config/
+       $ NEW=dictionary/
+       $ curl -s "http://localhost:9200/_all/_settings?flat_settings=true&expand_wildcards=all" \
+           | jq -r --arg old "$OLD" 'to_entries[] | select(any(.value.settings[]; type == "string" and startswith($old))) | .key' > indices.txt
+       $ cat indices.txt
+
+4. パスを変更します。インデックスごとにクローズ、更新、再オープンを行い、各リクエストは ``"acknowledged":true`` を返します::
+
+       $ while read -r index; do
+           curl -s "http://localhost:9200/$index/_settings?flat_settings=true" \
+             | jq -c --arg old "$OLD" --arg new "$NEW" \
+               '.[].settings | with_entries(select(.value | type == "string" and startswith($old)) | .value |= $new + ltrimstr($old))' > paths.json
+           curl -X POST "http://localhost:9200/$index/_close"
+           curl -X PUT "http://localhost:9200/$index/_settings" -H "Content-Type: application/json" -d @paths.json
+           curl -X POST "http://localhost:9200/$index/_open"
+         done < indices.txt
+
+   項目 3 のコマンドをもう一度実行し、何も表示されないことを確認します。リクエストが拒否された場合、そのインデックスはクローズされたままになります。原因を取り除いて項目 4 をやり直すか、 ``POST /<index>/_open`` を送って元の状態で使用してください。
+
+5. OpenSearch を停止して、アップグレードを続けます。古い設定のままでは辞書の変更が古いディレクトリに書き込まれ、これらのインデックスはそれを読まないため、新しい |Fess| が起動するまで辞書を変更しないでください。ZIP 版では、新しい OpenSearch をインストールした後、古い OpenSearch の ``config/dictionary/`` を新しい OpenSearch の同じ場所へコピーします。
+
+**すでに OpenSearch 3.8.0 以降を起動していて、これらのインデックスが red の場合**
+
+その状態ではパスを変更できません。ステップ 1（方法 1）で取得したスナップショットから、新しいパスを指定して復元します。 |Fess| は停止したままにし、先に辞書ディレクトリを移動して（ステップ 4 の項目 3）、辞書ファイルが設定ディレクトリの下の ``dictionary/`` にあり、 ``configsync.config_path`` がそこを指すようにしてください。スナップショットリポジトリ ``fess_backup`` が登録されている必要があります。上の項目 3 のコマンドを実行してから、次を実行します::
+
+    $ while read -r index; do
+        curl -s "http://localhost:9200/_snapshot/fess_backup/snapshot_1" \
+          | jq -e --arg index "$index" '.snapshots[0] | .state == "SUCCESS" and ((.indices | index($index)) != null)' > /dev/null \
+          || { echo "$index: not in the snapshot"; continue; }
+        curl -s "http://localhost:9200/$index/_settings?flat_settings=true" \
+          | jq -c --arg old "$OLD" --arg new "$NEW" --arg index "$index" \
+            '{indices: $index, include_global_state: false, index_settings: (.[].settings | with_entries(select(.value | type == "string" and startswith($old)) | .value |= $new + ltrimstr($old)))}' > restore.json
+        curl -X DELETE "http://localhost:9200/$index"
+        curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" -H "Content-Type: application/json" -d @restore.json
+      done < indices.txt
+
+このコマンドはインデックスを削除してスナップショットから復元します。スナップショットに含まれないインデックスは処理しません。スナップショットより後に登録した文書は復元されないため、再クロールしてください。このようなスナップショットがない場合は、本ガイドのロールバック手順で古いバージョンに戻してから、上記の手順を実施してください。
+
 |Fess| と OpenSearch を停止します。
 
 ZIP 版には、Linux / macOS 向けの停止スクリプトは同梱されていません。\ ``bin/fess`` を ``-p`` オプション付きで
@@ -504,6 +565,8 @@ Docker 版
 
    そのうえで、 ``/etc/opensearch/opensearch.yml`` の ``configsync.config_path`` と、 |Fess| の ``FESS_DICTIONARY_PATH`` （RPM 版は ``/etc/sysconfig/fess`` 、DEB 版は ``/etc/default/fess``）を、どちらも ``/etc/opensearch/dictionary/`` に変更します。
    ZIP 版では、OpenSearch の ``config/dictionary/`` を使用します。詳細は :doc:`install-linux` を参照してください。
+
+   既存のインデックスには古いパスが残ります。ステップ 2 の前に変更してください（ :ref:`既存インデックスの辞書パス <upgrade-dictionary-paths>` を参照）。
 
 4. OpenSearch を起動::
 
