@@ -169,6 +169,8 @@ OpenSearch のスナップショット機能を使用して、インデックス
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
+辞書ディレクトリ（``configsync.config_path`` が指すディレクトリ）も保存してください。ロールバックではそのファイルが必要です。
+
 方法 2: ディレクトリごとバックアップ
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

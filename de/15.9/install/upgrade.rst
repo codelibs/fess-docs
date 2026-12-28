@@ -174,6 +174,8 @@ Verwenden Sie die Snapshot-Funktion von OpenSearch für das Backup der Indizes.
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
+Sichern Sie außerdem das Wörterbuchverzeichnis, also das Verzeichnis, auf das ``configsync.config_path`` verweist. Ein Rollback benötigt dessen Dateien.
+
 Methode 2: Backup des gesamten Verzeichnisses
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

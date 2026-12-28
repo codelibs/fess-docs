@@ -172,6 +172,8 @@ Back up the index using OpenSearch snapshot feature.
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
+Also save the dictionary directory, the one that ``configsync.config_path`` names. A rollback needs its files.
+
 Method 2: Backup Entire Directory
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

@@ -172,6 +172,8 @@
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
+同时请保存词典目录（``configsync.config_path`` 指向的目录）。回退时需要其中的文件。
+
 方法 2: 整体备份目录
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

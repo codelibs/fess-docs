@@ -170,6 +170,8 @@ Use la función de instantánea de OpenSearch para hacer un respaldo del índice
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
+Guarde también el directorio de diccionarios, el que indica ``configsync.config_path``. Una reversión necesita sus archivos.
+
 Método 2: Respaldo de Todo el Directorio
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

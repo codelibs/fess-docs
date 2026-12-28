@@ -169,6 +169,8 @@ OpenSearch의 스냅샷 기능을 사용하여 인덱스를 백업합니다.
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
+사전 디렉터리(``configsync.config_path`` 가 가리키는 디렉터리)도 저장하십시오. 롤백에는 그 파일이 필요합니다.
+
 방법 2: 디렉터리별 백업
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

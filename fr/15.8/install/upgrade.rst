@@ -171,6 +171,8 @@ Sauvegardez l'index en utilisant la fonction de snapshot d'OpenSearch.
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
+Sauvegardez aussi le répertoire des dictionnaires, celui que désigne ``configsync.config_path``. Un retour arrière a besoin de ses fichiers.
+
 Méthode 2 : Sauvegarde du répertoire entier
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
