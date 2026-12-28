@@ -231,6 +231,76 @@ OpenSearch 的数据保存在 Docker 卷中。\ ``compose-opensearch3.yaml`` 中
 步骤 2：停止当前版本
 ================================
 
+.. _upgrade-dictionary-paths:
+
+**停止 OpenSearch 之前：词典文件位于配置目录之外的情况**
+
+仅当您使用 TAR.GZ/ZIP 版或 RPM/DEB 版，且按照 15.7 及以前的安装步骤将 ``configsync.config_path`` 指向了 OpenSearch 配置目录之外（ ``/var/lib/opensearch/data/config/`` 或 OpenSearch 的 ``data/config/`` ）时，才需要执行本节。Docker 版将词典文件放在配置目录中，不受影响。
+
+现有索引的设置中保存了每个词典文件的路径。OpenSearch 3.8.0 及以上版本无法打开路径位于配置目录之外的索引，索引会因 ``Resource path must be inside config directory`` 错误一直处于 red 状态。由于新的 OpenSearch 也拒绝修改这些路径，请在旧的 OpenSearch 仍在运行时修改。
+
+1. 使用下面的命令停止 |Fess| ，保持 OpenSearch 运行。
+
+2. 将词典文件复制到 OpenSearch 配置目录下的 ``dictionary/`` 。RPM/DEB 版::
+
+       $ sudo install -d -o opensearch -g opensearch -m 0750 /etc/opensearch/dictionary
+       $ sudo cp -a /var/lib/opensearch/data/config/. /etc/opensearch/dictionary/
+       $ sudo chown -R opensearch:opensearch /etc/opensearch/dictionary
+
+   ZIP 版::
+
+       $ mkdir -p /path/to/opensearch/config/dictionary
+       $ cp -a /path/to/opensearch/data/config/. /path/to/opensearch/config/dictionary/
+
+3. 列出使用旧目录的索引。将 ``OLD`` 设置为旧目录，即创建这些索引时 ``FESS_DICTIONARY_PATH`` 的值（包含末尾的斜杠）。在 Windows 上，该值位于 ``bin\fess.in.bat`` 的 ``-Dfess.dictionary.path`` 行。 ``NEW`` 是相对于 OpenSearch 配置目录的路径。这些命令需要 bash 或 zsh shell 以及 ``curl`` 和 ``jq`` ::
+
+       $ OLD=/var/lib/opensearch/data/config/
+       $ NEW=dictionary/
+       $ curl -s "http://localhost:9200/_all/_settings?flat_settings=true&expand_wildcards=all" \
+           | jq -r --arg old "$OLD" 'to_entries[] | select(any(.value.settings[]; type == "string" and startswith($old))) | .key' > indices.txt
+       $ cat indices.txt
+
+4. 修改路径。每个索引会依次关闭、更新并重新打开，每个请求都返回 ``"acknowledged":true`` ::
+
+       $ while read -r index; do
+           curl -s "http://localhost:9200/$index/_settings?flat_settings=true" \
+             | jq -c --arg old "$OLD" --arg new "$NEW" \
+               '.[].settings | with_entries(select(.value | type == "string" and startswith($old)) | .value |= $new + ltrimstr($old))' > paths.json
+           curl -X POST "http://localhost:9200/$index/_close"
+           curl -X PUT "http://localhost:9200/$index/_settings" -H "Content-Type: application/json" -d @paths.json
+           curl -X POST "http://localhost:9200/$index/_open"
+         done < indices.txt
+
+   再次执行第 3 项的命令，应当没有任何输出。如果设置修改请求被拒绝，索引会以旧路径重新打开，请排除原因后重新执行第 4 项。如果 ``GET /_cat/indices`` 显示某个索引为 ``close`` ，请发送 ``POST /<index>/_open`` 。
+
+5. 停止 OpenSearch，继续升级。在新的 |Fess| 运行之前请不要修改词典，因为按旧的设置，修改内容仍会写入旧目录，而这些索引已不再读取该目录。ZIP 版请在安装新的 OpenSearch 之后，将旧 OpenSearch 的 ``config/dictionary/`` 复制到新 OpenSearch 的相同位置。如果不恢复数据就回到旧的 OpenSearch，由于索引现在读取新目录中的文件，请将 ``configsync.config_path`` 和 ``FESS_DICTIONARY_PATH`` 设置为新目录。
+
+**如果已经启动了 OpenSearch 3.8.0 及以上版本，且这些索引处于 red 状态**
+
+在该状态下无法修改路径。请从步骤 1（方法 1）创建的快照中指定新路径进行恢复。保持 |Fess| 停止，并先移动词典目录（步骤 4 的第 3 项）：词典文件必须位于配置目录下的 ``dictionary/`` ， ``configsync.config_path`` 必须指向该目录，并且在修改后已重启 OpenSearch。快照仓库 ``fess_backup`` 必须已注册。在 ``OLD`` 仍设置为旧目录（而不是新目录）的情况下执行上面第 3 项的命令，然后执行::
+
+    $ while read -r index; do
+        curl -s "http://localhost:9200/_snapshot/fess_backup/snapshot_1" \
+          | jq -e --arg index "$index" '.snapshots[0] | .state == "SUCCESS" and ((.indices | index($index)) != null)' > /dev/null \
+          || { echo "$index: not in the snapshot"; continue; }
+        curl -s "http://localhost:9200/$index/_settings?flat_settings=true" \
+          | jq -c --arg old "$OLD" --arg new "$NEW" --arg index "$index" \
+            'select($old != "" and $new != "") | {indices: $index, include_global_state: false, index_settings: (.[].settings | with_entries(select(.value | type == "string" and startswith($old)) | .value |= $new + ltrimstr($old)))} | select(.index_settings != {})' > restore.tmp
+        [ -s restore.tmp ] || { echo "$index: skipped"; continue; }
+        mv restore.tmp "restore-$index.json"
+        curl -X DELETE "http://localhost:9200/$index"
+        curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" -H "Content-Type: application/json" -d @"restore-$index.json"
+      done < indices.txt
+
+这些命令会对每个索引将请求保存到 ``restore-<index>.json`` ，删除该索引并从快照中恢复。快照中不包含的索引不会被删除。快照之后登记的文档不会被恢复，请重新抓取。如果没有这样的快照，请按本指南的回滚步骤回到旧版本，然后执行上述步骤。
+
+每次恢复的响应都应为 ``"failed":0`` ，之后 ``GET /_cluster/health`` 不应为 ``red`` 。否则请排除原因（例如 ``dictionary/`` 中缺少词典文件），并使用保存的请求重新恢复该索引::
+
+    $ curl -X DELETE "http://localhost:9200/<index>"
+    $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" -H "Content-Type: application/json" -d @"restore-<index>.json"
+
+**停止当前版本**
+
 停止 |Fess| 和 OpenSearch。
 
 ZIP 版没有附带用于 Linux / macOS 的停止脚本。\ ``bin/fess`` 如果是使用 ``-p`` 选项启动的，可以使用 PID 文件停止::
@@ -449,6 +519,8 @@ Docker 版
        $ sudo chown -R opensearch:opensearch /etc/opensearch/dictionary
 
    然后，将 ``/etc/opensearch/opensearch.yml`` 中的 ``configsync.config_path`` 和 |Fess| 的 ``FESS_DICTIONARY_PATH``\ （RPM 版为 ``/etc/sysconfig/fess``，DEB 版为 ``/etc/default/fess``）都更改为 ``/etc/opensearch/dictionary/``。对于 ZIP 版，请使用 OpenSearch 的 ``config/dictionary/``。详情请参阅 :doc:`install-linux`。
+
+   现有索引会保留旧路径。请在步骤 2 之前修改，参见 :ref:`现有索引的词典路径 <upgrade-dictionary-paths>` 。
 
 4. 启动 OpenSearch::
 
