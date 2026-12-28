@@ -1483,7 +1483,15 @@ RPM/DEB 版の場合::
 
 .. warning::
 
-   **辞書ディレクトリを移動したアップグレードを戻す場合は、3.8.0 以降ではなく、以前に使っていたバージョンの OpenSearch に戻してください。** アップグレード前の ``configsync.config_path`` が OpenSearch の設定ディレクトリの外だった場合（15.7 以前の手順ではデータディレクトリの下に設定していました）が該当します。該当する場合は、このページで示すほかの OpenSearch のバージョンより、こちらを優先してください。OpenSearch 3.8.0 以降は設定ディレクトリの外のファイルを拒否するため、そのバージョンに復元すると、辞書を使うインデックスは red のままになります（``Resource path must be inside config directory``）。戻す OpenSearch には空のデータディレクトリを使い（以前の OpenSearch のディレクトリを残してある場合は、それを使います）、``configsync.config_path`` を以前の値にしてから、以下の手順で復元してください。
+   **アップグレード前の辞書ディレクトリが OpenSearch の設定ディレクトリの外にあった場合は、3.8.0 以降ではなく、以前に使っていたバージョンの OpenSearch に戻してください。** 15.7 以前の手順では ``configsync.config_path`` をデータディレクトリの下に設定していたため、その手順で導入した環境が該当します。該当する場合は、このページで示すほかの OpenSearch のバージョンより、こちらを優先してください。OpenSearch 3.8.0 以降は設定ディレクトリの外のファイルを拒否するため、そのバージョンに復元すると、辞書を使うインデックスは red のままになります（``Resource path must be inside config directory``）。
+
+   アップグレード前の OpenSearch をデータディレクトリごとそのまま残してある場合は、それを起動してください。復元は不要です。それ以外の場合は、戻す OpenSearch（そのバージョンのプラグインを入れたもの）に空のデータディレクトリを使い、``configsync.config_path`` を以前の値にしてください。データディレクトリを空にすると辞書ファイルも失われ、辞書がないまま復元したインデックスは red のままになるため、復元する前に、アップグレードで移動した先から辞書ファイルをコピーして戻してください。RPM/DEB 版の場合::
+
+       $ sudo mkdir -p /var/lib/opensearch/data/config
+       $ sudo cp -a /etc/opensearch/dictionary/. /var/lib/opensearch/data/config/
+       $ sudo chown -R opensearch:opensearch /var/lib/opensearch/data
+
+   ZIP 版の場合は、新しい OpenSearch の ``config/dictionary/`` をコピーしてください。そのうえで、以下の手順で復元してください。
 
 スナップショットから復元します。OpenSearch を起動し、 |Fess| は停止したままにしてください。
 

@@ -204,7 +204,7 @@ Sauvegardez l'index en utilisant la fonction de snapshot d'OpenSearch.
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
-Avec la version RPM/DEB, sauvegardez aussi le répertoire des dictionnaires (``configsync.config_path``), nécessaire à une restauration : ``sudo cp -a /etc/opensearch/dictionary /backup/``.
+Avec la version RPM/DEB, sauvegardez aussi le répertoire des dictionnaires (``configsync.config_path``), nécessaire à une restauration : ``sudo cp -a /etc/opensearch/dictionary /backup/``. Si ``configsync.config_path`` désigne un autre répertoire, copiez celui-ci.
 
 Méthode 2 : Sauvegarde du répertoire entier
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -2585,7 +2585,15 @@ Avec la version RPM/DEB, la réinstallation de l'ancien paquet laisse les JAR de
 
 .. warning::
 
-   **Après une mise à niveau qui a déplacé le répertoire des dictionnaires, revenez à la version d'OpenSearch utilisée auparavant, et non à la 3.8.0 ou ultérieure.** C'est le cas si ``configsync.config_path`` se trouvait hors du répertoire de configuration d'OpenSearch avant la mise à niveau (les guides des versions 15.7 et antérieures le plaçaient sous le répertoire de données) ; cette consigne prime alors sur toute autre version d'OpenSearch indiquée dans cette procédure. OpenSearch 3.8.0 et ultérieur refuse les fichiers situés hors de son répertoire de configuration : les index qui utilisent les dictionnaires restent donc en rouge après une restauration sur ces versions (``Resource path must be inside config directory``). Donnez à l'ancien OpenSearch un répertoire de données vide (ou utilisez l'ancien répertoire OpenSearch, si vous l'avez conservé), remettez ``configsync.config_path`` à son ancienne valeur, puis restaurez comme décrit ci-dessous.
+   **Si le répertoire des dictionnaires se trouvait hors du répertoire de configuration d'OpenSearch avant la mise à niveau, revenez à la version d'OpenSearch utilisée auparavant, et non à la 3.8.0 ou ultérieure.** Les guides des versions 15.7 et antérieures plaçaient ``configsync.config_path`` sous le répertoire de données : les installations faites en les suivant sont donc concernées, et cette consigne prime alors sur toute autre version d'OpenSearch indiquée dans cette procédure. OpenSearch 3.8.0 et ultérieur refuse les fichiers situés hors de son répertoire de configuration : les index qui utilisent les dictionnaires restent donc en rouge après une restauration sur ces versions (``Resource path must be inside config directory``).
+
+   Si vous avez conservé tel quel l'ancien OpenSearch avec son répertoire de données, redémarrez-le : aucune restauration n'est nécessaire. Sinon, donnez à l'ancien OpenSearch, avec les plugins de sa version, un répertoire de données vide et remettez ``configsync.config_path`` à son ancienne valeur. Vider le répertoire de données supprime les fichiers de dictionnaire, et un index restauré sans eux reste en rouge : avant de restaurer, recopiez-les depuis l'emplacement où la mise à niveau les a déplacés. Pour la version RPM/DEB::
+
+       $ sudo mkdir -p /var/lib/opensearch/data/config
+       $ sudo cp -a /etc/opensearch/dictionary/. /var/lib/opensearch/data/config/
+       $ sudo chown -R opensearch:opensearch /var/lib/opensearch/data
+
+   Pour la version ZIP, copiez ``config/dictionary/`` du nouvel OpenSearch. Restaurez ensuite comme décrit ci-dessous.
 
 .. warning::
 

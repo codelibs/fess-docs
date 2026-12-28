@@ -1573,7 +1573,15 @@ Schritt 3: Datenwiederherstellung
 
 .. warning::
 
-   **Nach einem Upgrade, bei dem das Wörterbuchverzeichnis verschoben wurde, kehren Sie zur zuvor verwendeten OpenSearch-Version zurück, nicht zu 3.8.0 oder neuer.** Das gilt, wenn ``configsync.config_path`` vor dem Upgrade außerhalb des Konfigurationsverzeichnisses von OpenSearch lag (die Anleitungen für 15.7 und früher legten es unter das Datenverzeichnis), und hat dann Vorrang vor jeder anderen OpenSearch-Version, die in diesem Ablauf genannt wird. OpenSearch ab 3.8.0 lehnt Dateien außerhalb seines Konfigurationsverzeichnisses ab, sodass die Indizes, die die Wörterbücher verwenden, nach einer Wiederherstellung dort rot bleiben (``Resource path must be inside config directory``). Geben Sie dem älteren OpenSearch ein leeres Datenverzeichnis (oder verwenden Sie das alte OpenSearch-Verzeichnis, falls Sie es aufbewahrt haben), setzen Sie ``configsync.config_path`` auf den alten Wert und stellen Sie dann wie unten beschrieben wieder her.
+   **Lag das Wörterbuchverzeichnis vor dem Upgrade außerhalb des Konfigurationsverzeichnisses von OpenSearch, kehren Sie zur zuvor verwendeten OpenSearch-Version zurück, nicht zu 3.8.0 oder neuer.** Die Anleitungen für 15.7 und früher legten ``configsync.config_path`` unter das Datenverzeichnis; dies betrifft also nach ihnen eingerichtete Installationen und hat dann Vorrang vor jeder anderen OpenSearch-Version, die in diesem Ablauf genannt wird. OpenSearch ab 3.8.0 lehnt Dateien außerhalb seines Konfigurationsverzeichnisses ab, sodass die Indizes, die die Wörterbücher verwenden, nach einer Wiederherstellung dort rot bleiben (``Resource path must be inside config directory``).
+
+   Haben Sie das alte OpenSearch samt Datenverzeichnis unverändert aufbewahrt, starten Sie es wieder; eine Wiederherstellung ist dann nicht nötig. Andernfalls geben Sie dem älteren OpenSearch, mit den Plugins seiner Version, ein leeres Datenverzeichnis und setzen ``configsync.config_path`` auf den alten Wert. Beim Leeren des Datenverzeichnisses gehen die Wörterbuchdateien verloren, und ein ohne sie wiederhergestellter Index bleibt rot. Kopieren Sie sie deshalb vor der Wiederherstellung von dort zurück, wohin das Upgrade sie verschoben hat. Für die RPM/DEB-Version::
+
+       $ sudo mkdir -p /var/lib/opensearch/data/config
+       $ sudo cp -a /etc/opensearch/dictionary/. /var/lib/opensearch/data/config/
+       $ sudo chown -R opensearch:opensearch /var/lib/opensearch/data
+
+   Für die ZIP-Version kopieren Sie ``config/dictionary/`` des neueren OpenSearch. Stellen Sie dann wie unten beschrieben wieder her.
 
 Wiederherstellung aus Snapshot. OpenSearch muss laufen und |Fess| gestoppt sein:
 

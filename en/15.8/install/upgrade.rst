@@ -715,7 +715,15 @@ Step 3: Restore Data
 
 .. warning::
 
-   **After an upgrade that moved the dictionary directory, go back to the OpenSearch version you used before, not to 3.8.0 or later.** This applies if ``configsync.config_path`` was outside the OpenSearch configuration directory before the upgrade (the guides for 15.7 and earlier put it under the data directory), and it then overrides any other OpenSearch version that this procedure names. OpenSearch 3.8.0 and later refuse files outside their configuration directory, so the indices that use the dictionaries stay red after a restore there (``Resource path must be inside config directory``). Give the older OpenSearch an empty data directory (or use the old OpenSearch directory, if you kept it), set ``configsync.config_path`` to its old value, and then restore as described below.
+   **If the dictionary directory was outside the OpenSearch configuration directory before the upgrade, go back to the OpenSearch version you used before, not to 3.8.0 or later.** The guides for 15.7 and earlier put ``configsync.config_path`` under the data directory, so this applies to installations made as they describe, and it then overrides any other OpenSearch version that this procedure names. OpenSearch 3.8.0 and later refuse files outside their configuration directory, so the indices that use the dictionaries stay red after a restore there (``Resource path must be inside config directory``).
+
+   If you kept the old OpenSearch as it was, data directory included, start it again: no restore is needed. Otherwise give the older OpenSearch, with the plugins of its own version, an empty data directory and set ``configsync.config_path`` to its old value. Emptying the data directory removes the dictionary files, and an index restored without them stays red, so before you restore, copy them back from where the upgrade moved them. For the RPM/DEB version::
+
+       $ sudo mkdir -p /var/lib/opensearch/data/config
+       $ sudo cp -a /etc/opensearch/dictionary/. /var/lib/opensearch/data/config/
+       $ sudo chown -R opensearch:opensearch /var/lib/opensearch/data
+
+   For the ZIP version, copy ``config/dictionary/`` of the newer OpenSearch. Then restore as described below.
 
 Restore from snapshot. OpenSearch must be running and |Fess| stopped:
 

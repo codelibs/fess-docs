@@ -743,7 +743,15 @@ Paso 3: Restauración de Datos
 
 .. warning::
 
-   **Tras una actualización que movió el directorio de diccionarios, vuelva a la versión de OpenSearch que usaba antes, no a la 3.8.0 o posterior.** Es el caso si antes de la actualización ``configsync.config_path`` estaba fuera del directorio de configuración de OpenSearch (las guías de la 15.7 y anteriores lo situaban bajo el directorio de datos), y entonces prevalece sobre cualquier otra versión de OpenSearch que indique este procedimiento. OpenSearch 3.8.0 y posteriores rechazan los archivos situados fuera de su directorio de configuración, por lo que los índices que usan los diccionarios quedan en rojo tras restaurarlos allí (``Resource path must be inside config directory``). Dé al OpenSearch anterior un directorio de datos vacío (o use el antiguo directorio de OpenSearch, si lo conservó), devuelva ``configsync.config_path`` a su valor anterior y restaure como se describe a continuación.
+   **Si antes de la actualización el directorio de diccionarios estaba fuera del directorio de configuración de OpenSearch, vuelva a la versión de OpenSearch que usaba antes, no a la 3.8.0 o posterior.** Las guías de la 15.7 y anteriores situaban ``configsync.config_path`` bajo el directorio de datos, por lo que esto afecta a las instalaciones hechas según ellas, y entonces prevalece sobre cualquier otra versión de OpenSearch que indique este procedimiento. OpenSearch 3.8.0 y posteriores rechazan los archivos situados fuera de su directorio de configuración, por lo que los índices que usan los diccionarios quedan en rojo tras restaurarlos allí (``Resource path must be inside config directory``).
+
+   Si conservó el OpenSearch anterior tal como estaba, con su directorio de datos, vuelva a iniciarlo: no hace falta restaurar. En caso contrario, dé al OpenSearch anterior, con los plugins de su versión, un directorio de datos vacío y devuelva ``configsync.config_path`` a su valor anterior. Al vaciar el directorio de datos se eliminan los archivos de diccionario, y un índice restaurado sin ellos queda en rojo, así que antes de restaurar cópielos de nuevo desde donde los movió la actualización. En la versión RPM/DEB::
+
+       $ sudo mkdir -p /var/lib/opensearch/data/config
+       $ sudo cp -a /etc/opensearch/dictionary/. /var/lib/opensearch/data/config/
+       $ sudo chown -R opensearch:opensearch /var/lib/opensearch/data
+
+   En la versión ZIP, copie ``config/dictionary/`` del OpenSearch más nuevo. Después restaure como se describe a continuación.
 
 Restaure desde instantánea. OpenSearch debe estar en ejecución y |Fess| detenido:
 
