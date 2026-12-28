@@ -493,7 +493,7 @@ OpenSearch 无法读取 JSON 文档中超过 50,000,000 个字符的字符串。
 
        crawler.data.max.bytes=74000000
 
-4. ``crawler.document.tika.max.text.bytes``：同样在 ``fess_config.properties`` 中设置。例如，非常大的 Excel 文件还可能被判定为 zip 炸弹（文本超过 10,000,000 个字符，且超过文件字节大小的 2 倍，参见 :doc:`crawler-advanced` ），此时其文本不会被索引。因此请同时提高 ``crawler.document.tika.max.compression.ratio`` （默认为 ``2``）。
+4. ``crawler.document.tika.max.text.bytes``：同样在 ``fess_config.properties`` 中设置。例如，非常大的 Excel 文件还可能被判定为 zip 炸弹（文本超过 10,000,000 个字符，且超过文件字节大小的 2 倍，参见 :doc:`crawler-advanced` ），此时只有其文本的前 1,000,000 个字符会被索引。因此请同时提高 ``crawler.document.tika.max.compression.ratio`` （默认为 ``2``）。
 
    ::
 

@@ -286,7 +286,7 @@ robots.txt 設定
      - コンテンツ例外を無視
      - ``true``
    * - ``crawler.ignore.zip.bomb.exception``
-     - zip 爆弾の疑いがある文書を本文なしでインデックス
+     - zip 爆弾の疑いがある文書をテキストの先頭部分でインデックス
      - ``true``
    * - ``crawler.ignore.max.content.length.exception``
      - 上限サイズを超えるファイルやページを本文なしでインデックス
@@ -307,7 +307,7 @@ robots.txt 設定
     crawler.ignore.content.exception=true
 
 .. note::
-   Tika の抽出処理が zip 爆弾と判定した文書は、本文なしでインデックスされ、クローラーのログに警告が出力されます。 ``crawler.ignore.zip.bomb.exception=false`` または ``crawler.ignore.content.exception=false`` の場合は、障害 URL に記録され、インデックスされません。テキストが ``crawler.document.tika.max.uncompression.size`` （デフォルトは ``10000000``）文字より長く、かつファイルのバイト数の ``crawler.document.tika.max.compression.ratio`` （デフォルトは ``2``）倍よりも長い文書が、zip 爆弾と判定されます。
+   Tika の抽出処理が zip 爆弾と判定した文書は、テキストの先頭 1,000,000 文字を本文としてインデックスされ（その範囲にテキストがない場合は本文なし）、クローラーのログに警告が出力されます。 ``crawler.ignore.zip.bomb.exception=false`` または ``crawler.ignore.content.exception=false`` の場合は、障害 URL に記録され、インデックスされません。テキストが ``crawler.document.tika.max.uncompression.size`` （デフォルトは ``10000000``）文字より長く、かつファイルのバイト数の ``crawler.document.tika.max.compression.ratio`` （デフォルトは ``2``）倍よりも長い文書が、zip 爆弾と判定されます。
 
    上限サイズを超えるファイルやページも、本文なしでインデックスされます。 ``crawler.ignore.max.content.length.exception=false`` の場合は、障害 URL に記録され、インデックスされません（ :doc:`crawler-basic` を参照）。
 

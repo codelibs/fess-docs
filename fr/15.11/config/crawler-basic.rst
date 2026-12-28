@@ -522,7 +522,7 @@ Pour indexer des textes plus volumineux, relevez ensemble les quatre paramètres
 
        crawler.data.max.bytes=74000000
 
-4. ``crawler.document.tika.max.text.bytes`` : définissez-la aussi dans ``fess_config.properties``. Par exemple, un fichier Excel très volumineux peut aussi être pris pour une bombe zip, c'est-à-dire un texte de plus de 10 000 000 de caractères qui fait plus du double de la taille du fichier (voir :doc:`crawler-advanced`), et son texte n'est alors pas indexé. Augmentez aussi ``crawler.document.tika.max.compression.ratio`` (par défaut : ``2``).
+4. ``crawler.document.tika.max.text.bytes`` : définissez-la aussi dans ``fess_config.properties``. Par exemple, un fichier Excel très volumineux peut aussi être pris pour une bombe zip, c'est-à-dire un texte de plus de 10 000 000 de caractères qui fait plus du double de la taille du fichier (voir :doc:`crawler-advanced`), et seuls les 1 000 000 premiers caractères de son texte sont alors indexés. Augmentez aussi ``crawler.document.tika.max.compression.ratio`` (par défaut : ``2``).
 
    ::
 

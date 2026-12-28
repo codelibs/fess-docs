@@ -286,7 +286,7 @@ robots.txt 설정
      - 콘텐츠 예외 무시
      - ``true``
    * - ``crawler.ignore.zip.bomb.exception``
-     - zip 폭탄 의심 문서를 콘텐츠 없이 색인
+     - zip 폭탄 의심 문서를 텍스트의 앞부분으로 색인
      - ``true``
    * - ``crawler.ignore.max.content.length.exception``
      - 최대 크기를 초과하는 파일이나 페이지를 콘텐츠 없이 색인
@@ -307,7 +307,7 @@ robots.txt 설정
     crawler.ignore.content.exception=true
 
 .. note::
-   Tika 추출기가 zip 폭탄으로 판단한 문서는 콘텐츠 없이 색인되고 크롤러 로그에 경고가 출력됩니다. ``crawler.ignore.zip.bomb.exception=false`` 또는 ``crawler.ignore.content.exception=false`` 인 경우에는 장애 URL로 기록되며 색인되지 않습니다. 텍스트가 ``crawler.document.tika.max.uncompression.size`` (기본값: ``10000000``)자보다 길고 파일 바이트 크기의 ``crawler.document.tika.max.compression.ratio`` (기본값: ``2``)배보다도 긴 문서를 zip 폭탄으로 판단합니다.
+   Tika 추출기가 zip 폭탄으로 판단한 문서는 텍스트의 처음 1,000,000자로 색인되고(그 범위에 텍스트가 없으면 콘텐츠 없이 색인) 크롤러 로그에 경고가 출력됩니다. ``crawler.ignore.zip.bomb.exception=false`` 또는 ``crawler.ignore.content.exception=false`` 인 경우에는 장애 URL로 기록되며 색인되지 않습니다. 텍스트가 ``crawler.document.tika.max.uncompression.size`` (기본값: ``10000000``)자보다 길고 파일 바이트 크기의 ``crawler.document.tika.max.compression.ratio`` (기본값: ``2``)배보다도 긴 문서를 zip 폭탄으로 판단합니다.
 
    최대 크기를 초과하는 파일이나 페이지도 콘텐츠 없이 색인됩니다. ``crawler.ignore.max.content.length.exception=false`` 인 경우에는 장애 URL로 기록되며 색인되지 않습니다( :doc:`crawler-basic` 참조).
 

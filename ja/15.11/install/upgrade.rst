@@ -880,16 +880,16 @@ Chromium（既定）と 15.11 の ``fess-crawler-playwright`` プラグインで
 
 .. _upgrade-1511-crawl-limits:
 
-大きなファイルと zip 爆弾の疑いがある文書は本文なしでインデックスする
----------------------------------------------------------------------
+大きなファイルと zip 爆弾の疑いがある文書もインデックスする
+-----------------------------------------------------------
 
-15.10 は、最大コンテンツ長を超えるファイルやページと、Tika の抽出処理が zip 爆弾と判定した文書を、障害 URL に記録してインデックスしませんでした。15.11 は、これらを本文なしで、それぞれの権限を付けてインデックスするため、名前で検索できます。クローラーのログには警告（ ``The content is over the maximum length`` または ``Could not extract a text`` ）を出力します。上限を超えるサイトマップは、引き続き失敗になります。サイズの上限の変更は、データストアクロールには影響しません。次に述べる厳しくなった zip 爆弾の判定はデータストアクロールにも適用され、zip 爆弾と判定された文書は、プラグインが抽出の失敗を扱うのと同じように扱われます。
+15.10 は、最大コンテンツ長を超えるファイルやページと、Tika の抽出処理が zip 爆弾と判定した文書を、障害 URL に記録してインデックスしませんでした。15.11 は、これらをそれぞれの権限を付けてインデックスします。上限を超えるファイルやページは本文なしでインデックスするため、名前で検索できます。zip 爆弾の疑いがある文書は、テキストの先頭 1,000,000 文字を本文としてインデックスします（その範囲にテキストがない場合は本文なし）。クローラーのログには警告（前者は ``The content is over the maximum length`` 、後者は ``The extracted text is truncated because of a suspected zip bomb`` 、テキストを残さない場合は ``Could not extract a text`` ）を出力します。上限を超えるサイトマップは、引き続き失敗になります。サイズの上限の変更は、データストアクロールには影響しません。次に述べる厳しくなった zip 爆弾の判定はデータストアクロールにも適用され、データストアクロールも同じようにテキストの先頭部分を残します。 ``crawler.ignore.zip.bomb.exception=false`` または ``crawler.ignore.content.exception=false`` の場合、zip 爆弾と判定された文書は、プラグインが抽出の失敗を扱うのと同じように扱われます。
 
 - Web クロールとファイルクロールで以前のように障害 URL として記録するには、 ``fess_config.properties`` で ``crawler.ignore.max.content.length.exception=false`` または ``crawler.ignore.zip.bomb.exception=false`` を設定してください。
-- zip 爆弾の判定は厳しくなりました。15.10 は、10,000,000 文字を超えるテキストがファイルのサイズの 100 倍も超える場合にだけ zip 爆弾と判定しましたが、15.11 は 2 倍を超えるとそう判定するため、大きな通常のアーカイブや Office 文書がテキストなしでインデックスされることがあります。15.10 と同じようにテキストを取り込むには、 ``crawler.document.tika.max.compression.ratio=100`` を設定してください（クローラーのヒープがより多く必要です）。
+- zip 爆弾の判定は厳しくなりました。15.10 は、10,000,000 文字を超えるテキストがファイルのサイズの 100 倍も超える場合にだけ zip 爆弾と判定しましたが、15.11 は 2 倍を超えるとそう判定するため、大きな通常のアーカイブや Office 文書がテキストの先頭部分だけでインデックスされることがあります。15.10 と同じようにテキスト全体を取り込むには、 ``crawler.document.tika.max.compression.ratio=100`` を設定してください（クローラーのヒープがより多く必要です）。
 - これらの上限は ``fess_config.properties`` で設定できるようになりました（ :doc:`../config/crawler-basic` を参照）。 ``app/WEB-INF/classes`` の ``crawler/contentlength.xml`` 、 ``crawler_opensearch+dataService.xml`` 、 ``crawler/extractor+tikaExtractor.xml`` に独自のコピーを置いている場合は、15.11 のファイルを使い、これらのキーで値を設定してください。15.10 向けに作ったコピーは、これらのキーを読み込みません。
 - 全般画面の「障害数のしきい値」に達した URL は、引き続きスキップされます。該当するファイルを再びクロールするには、その障害 URL を削除してください。
-- 本文のない文書は、ファイルが変更されるまで再度読み込まれません。上限を変更したあとは、全般画面の「最終更新日時の確認」を無効にして一度クロールしてください。
+- インデックス済みの文書は、ファイルが変更されるまで再度読み込まれません。上限を変更したあとは、全般画面の「最終更新日時の確認」を無効にして一度クロールしてください。
 
 .. _upgrade-1511-password-change:
 
@@ -1088,7 +1088,7 @@ AI要約がレート制限された場合（LLM によるもの、または ``ap
 
 15.9 から引き継いだ ``fess_config.properties`` には古い一覧が残っており、HTTP 500 を返すページは引き続き記録されません。一覧に ``5xx`` を追加するか、15.11 のファイルと比較して、 |Fess| を再起動してください。自分で設定した一覧はアップグレードで変更されないため、これらのページを記録したい場合は、その一覧にも ``5xx`` を追加してください。15.9 以前は一覧の各項目を数値として読み、 ``5xx`` を読めないため、ロールバックする前に取り除いてください（ :ref:`ロールバック手順 <upgrade-1510-rollback-5xx>` の警告を参照）。
 
-15.10 では、Tika の抽出処理が zip 爆弾の疑いで拒否した文書も、障害 URL に記録してインデックスしないようにしました。15.11 ではそうではありません。既定の設定では、このような文書は本文なしでインデックスされ、障害 URL には記録されず、クローラーのログに警告が出力されます。 ``crawler.ignore.zip.bomb.exception=false`` または ``crawler.ignore.content.exception=false`` の場合は、障害 URL として記録され、インデックスされません。抽出したテキストが ``crawler.document.tika.max.uncompression.size`` （10,000,000 文字）を超え、かつファイルのバイト数の ``crawler.document.tika.max.compression.ratio`` （2）倍を超える文書が zip 爆弾の疑いと判定されます。この 2 つの上限は ``crawler/extractor+tikaExtractor.xml`` のプロパティではなく、 ``fess_config.properties`` のキーになりました。 :ref:`upgrade-1511-crawl-limits` を参照してください。
+15.10 では、Tika の抽出処理が zip 爆弾の疑いで拒否した文書も、障害 URL に記録してインデックスしないようにしました。15.11 ではそうではありません。既定の設定では、このような文書はテキストの先頭 1,000,000 文字を本文としてインデックスされ（その範囲にテキストがない場合は本文なし）、障害 URL には記録されず、クローラーのログに警告が出力されます。 ``crawler.ignore.zip.bomb.exception=false`` または ``crawler.ignore.content.exception=false`` の場合は、障害 URL として記録され、インデックスされません。抽出したテキストが ``crawler.document.tika.max.uncompression.size`` （10,000,000 文字）を超え、かつファイルのバイト数の ``crawler.document.tika.max.compression.ratio`` （2）倍を超える文書が zip 爆弾の疑いと判定されます。この 2 つの上限は ``crawler/extractor+tikaExtractor.xml`` のプロパティではなく、 ``fess_config.properties`` のキーになりました。 :ref:`upgrade-1511-crawl-limits` を参照してください。
 
 .. _upgrade-1510-robots-txt:
 

@@ -286,7 +286,7 @@ robots.txt Settings
      - Ignore content exceptions
      - ``true``
    * - ``crawler.ignore.zip.bomb.exception``
-     - Index a suspected zip bomb without its content
+     - Index a suspected zip bomb with the beginning of its text
      - ``true``
    * - ``crawler.ignore.max.content.length.exception``
      - Index a file or page over the maximum size without its content
@@ -307,7 +307,7 @@ Configuration Example
     crawler.ignore.content.exception=true
 
 .. note::
-   A document that the Tika extractor takes for a zip bomb is indexed without its content, and a warning is written to the crawler log. With ``crawler.ignore.zip.bomb.exception=false``, or with ``crawler.ignore.content.exception=false``, it is recorded as a failure URL and is not indexed. The extractor takes a document for a zip bomb when its text is longer than ``crawler.document.tika.max.uncompression.size`` (default: ``10000000``) characters and also longer than ``crawler.document.tika.max.compression.ratio`` (default: ``2``) times the size of the file in bytes.
+   A document that the Tika extractor takes for a zip bomb is indexed with the first 1,000,000 characters of its text, or without content when they hold none, and a warning is written to the crawler log. With ``crawler.ignore.zip.bomb.exception=false``, or with ``crawler.ignore.content.exception=false``, it is recorded as a failure URL and is not indexed. The extractor takes a document for a zip bomb when its text is longer than ``crawler.document.tika.max.uncompression.size`` (default: ``10000000``) characters and also longer than ``crawler.document.tika.max.compression.ratio`` (default: ``2``) times the size of the file in bytes.
 
    A file or page over the maximum size is also indexed without its content. With ``crawler.ignore.max.content.length.exception=false``, it is recorded as a failure URL and is not indexed (see :doc:`crawler-basic`).
 

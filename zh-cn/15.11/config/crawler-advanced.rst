@@ -285,7 +285,7 @@ robots.txt 配置
      - 忽略内容异常
      - ``true``
    * - ``crawler.ignore.zip.bomb.exception``
-     - 将疑似 zip 炸弹的文档不含内容编入索引
+     - 将疑似 zip 炸弹的文档以其开头部分的文本编入索引
      - ``true``
    * - ``crawler.ignore.max.content.length.exception``
      - 将超过最大大小的文件或页面不含内容编入索引
@@ -306,7 +306,7 @@ robots.txt 配置
     crawler.ignore.content.exception=true
 
 .. note::
-   被 Tika 提取器判定为 zip 炸弹的文档会不含内容编入索引，并在爬虫日志中输出警告。当 ``crawler.ignore.zip.bomb.exception=false`` 或 ``crawler.ignore.content.exception=false`` 时，它会被记录为失败 URL，并且不会被索引。当文本长度超过 ``crawler.document.tika.max.uncompression.size`` （默认为 ``10000000``）个字符，且超过文件字节大小的 ``crawler.document.tika.max.compression.ratio`` （默认为 ``2``）倍时，该文档会被判定为 zip 炸弹。
+   被 Tika 提取器判定为 zip 炸弹的文档会以其文本的前 1,000,000 个字符编入索引（这部分没有文本时则不含内容），并在爬虫日志中输出警告。当 ``crawler.ignore.zip.bomb.exception=false`` 或 ``crawler.ignore.content.exception=false`` 时，它会被记录为失败 URL，并且不会被索引。当文本长度超过 ``crawler.document.tika.max.uncompression.size`` （默认为 ``10000000``）个字符，且超过文件字节大小的 ``crawler.document.tika.max.compression.ratio`` （默认为 ``2``）倍时，该文档会被判定为 zip 炸弹。
 
    超过最大大小的文件或页面同样会不含内容编入索引。当 ``crawler.ignore.max.content.length.exception=false`` 时，它会被记录为失败 URL，并且不会被索引（参见 :doc:`crawler-basic` ）。
 

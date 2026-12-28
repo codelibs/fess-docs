@@ -507,7 +507,7 @@ OpenSearchは、JSONドキュメント内の50,000,000文字を超える文字�
 
        crawler.data.max.bytes=74000000
 
-4. ``crawler.document.tika.max.text.bytes``: 同じく ``fess_config.properties`` に設定します。非常に大きなExcelファイルなどは、zip 爆弾（テキストが10,000,000文字を超え、かつファイルのバイト数の2倍を超えるもの。 :doc:`crawler-advanced` を参照）と判定され、テキストがインデックスされないことがあるため、 ``crawler.document.tika.max.compression.ratio`` （デフォルトは ``2``）も引き上げてください。
+4. ``crawler.document.tika.max.text.bytes``: 同じく ``fess_config.properties`` に設定します。非常に大きなExcelファイルなどは、zip 爆弾（テキストが10,000,000文字を超え、かつファイルのバイト数の2倍を超えるもの。 :doc:`crawler-advanced` を参照）と判定され、テキストの先頭 1,000,000 文字しかインデックスされないことがあるため、 ``crawler.document.tika.max.compression.ratio`` （デフォルトは ``2``）も引き上げてください。
 
    ::
 

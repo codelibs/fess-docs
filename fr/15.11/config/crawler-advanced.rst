@@ -286,7 +286,7 @@ Configuration de robots.txt
      - Ignorer les exceptions de contenu
      - ``true``
    * - ``crawler.ignore.zip.bomb.exception``
-     - Indexer sans contenu un document suspecté d'être une bombe zip
+     - Indexer avec le début de son texte un document suspecté d'être une bombe zip
      - ``true``
    * - ``crawler.ignore.max.content.length.exception``
      - Indexer sans contenu un fichier ou une page qui dépasse la taille maximale
@@ -307,7 +307,7 @@ Exemple de configuration
     crawler.ignore.content.exception=true
 
 .. note::
-   Un document que l'extracteur Tika prend pour une bombe zip est indexé sans son contenu, et un avertissement est écrit dans le journal du robot. Avec ``crawler.ignore.zip.bomb.exception=false``, ou avec ``crawler.ignore.content.exception=false``, il est enregistré comme URL en échec et n'est pas indexé. L'extracteur prend un document pour une bombe zip lorsque son texte dépasse ``crawler.document.tika.max.uncompression.size`` (par défaut : ``10000000``) caractères et aussi ``crawler.document.tika.max.compression.ratio`` (par défaut : ``2``) fois la taille du fichier en octets.
+   Un document que l'extracteur Tika prend pour une bombe zip est indexé avec les 1 000 000 premiers caractères de son texte, ou sans contenu lorsqu'ils ne contiennent aucun texte, et un avertissement est écrit dans le journal du robot. Avec ``crawler.ignore.zip.bomb.exception=false``, ou avec ``crawler.ignore.content.exception=false``, il est enregistré comme URL en échec et n'est pas indexé. L'extracteur prend un document pour une bombe zip lorsque son texte dépasse ``crawler.document.tika.max.uncompression.size`` (par défaut : ``10000000``) caractères et aussi ``crawler.document.tika.max.compression.ratio`` (par défaut : ``2``) fois la taille du fichier en octets.
 
    Un fichier ou une page qui dépasse la taille maximale est aussi indexé sans son contenu. Avec ``crawler.ignore.max.content.length.exception=false``, il est enregistré comme URL en échec et n'est pas indexé (voir :doc:`crawler-basic`).
 

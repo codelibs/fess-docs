@@ -285,7 +285,7 @@ robots.txt-Konfiguration
      - Inhaltsausnahmen ignorieren
      - ``true``
    * - ``crawler.ignore.zip.bomb.exception``
-     - Ein als Zip-Bombe vermutetes Dokument ohne Inhalt indexieren
+     - Ein als Zip-Bombe vermutetes Dokument mit dem Anfang seines Textes indexieren
      - ``true``
    * - ``crawler.ignore.max.content.length.exception``
      - Eine Datei oder Seite über der maximalen Größe ohne Inhalt indexieren
@@ -306,7 +306,7 @@ Konfigurationsbeispiel
     crawler.ignore.content.exception=true
 
 .. note::
-   Ein Dokument, das der Tika-Extraktor für eine Zip-Bombe hält, wird ohne Inhalt indexiert, und eine Warnung wird in das Crawler-Log geschrieben. Mit ``crawler.ignore.zip.bomb.exception=false`` oder ``crawler.ignore.content.exception=false`` wird es als Fehler-URL aufgezeichnet und nicht indiziert. Der Extraktor hält ein Dokument für eine Zip-Bombe, wenn sein Text länger als ``crawler.document.tika.max.uncompression.size`` (Standard: ``10000000``) Zeichen und zugleich länger als das ``crawler.document.tika.max.compression.ratio``-Fache (Standard: ``2``) der Dateigröße in Byte ist.
+   Ein Dokument, das der Tika-Extraktor für eine Zip-Bombe hält, wird mit den ersten 1.000.000 Zeichen seines Textes indexiert, oder ohne Inhalt, wenn diese keinen Text enthalten, und eine Warnung wird in das Crawler-Log geschrieben. Mit ``crawler.ignore.zip.bomb.exception=false`` oder ``crawler.ignore.content.exception=false`` wird es als Fehler-URL aufgezeichnet und nicht indiziert. Der Extraktor hält ein Dokument für eine Zip-Bombe, wenn sein Text länger als ``crawler.document.tika.max.uncompression.size`` (Standard: ``10000000``) Zeichen und zugleich länger als das ``crawler.document.tika.max.compression.ratio``-Fache (Standard: ``2``) der Dateigröße in Byte ist.
 
    Eine Datei oder Seite über der maximalen Größe wird ebenfalls ohne Inhalt indexiert. Mit ``crawler.ignore.max.content.length.exception=false`` wird sie als Fehler-URL aufgezeichnet und nicht indiziert (siehe :doc:`crawler-basic`).
 
