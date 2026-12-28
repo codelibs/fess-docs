@@ -2003,7 +2003,7 @@ RPM/DEB 版即使重新安装旧软件包，``/usr/share/fess/app/WEB-INF/plugin
 
    **如果升级前词典目录位于 OpenSearch 配置目录之外，请回退到之前使用的 OpenSearch 版本，而不是 3.8.0 或更高版本。** 15.7 及更早版本的指南将 ``configsync.config_path`` 设在数据目录下，因此按这些指南安装的环境属于此情况，此时本流程中提到其他 OpenSearch 版本时以本条为准。OpenSearch 3.8.0 及更高版本会拒绝配置目录之外的文件，因此在这些版本上恢复后，使用词典的索引会一直为 red（``Resource path must be inside config directory``）。
 
-   如果您原样保留了升级前的 OpenSearch 及其数据目录，重新启动它即可，无需恢复。否则，请为旧版 OpenSearch（装有其对应版本的插件）使用空的数据目录，并将 ``configsync.config_path`` 设回原值。清空数据目录会删除词典文件，缺少词典时恢复的索引会一直为 red，因此请在恢复之前，从升级时移动到的位置将词典文件复制回去。RPM/DEB 版::
+   如果您原样保留了升级前的 OpenSearch 及其数据目录，重新启动它即可，无需恢复。否则，请为旧版 OpenSearch（装有其对应版本的插件）使用空的数据目录，并将 ``configsync.config_path`` 设回原值。清空数据目录会删除词典文件，缺少词典时恢复的索引会一直为 red，因此请在恢复之前，从升级时移动到的位置将词典文件复制回去。如果升级后修改过词典，请改用升级前制作的备份中的文件。RPM/DEB 版::
 
        $ sudo mkdir -p /var/lib/opensearch/data/config
        $ sudo cp -a /etc/opensearch/dictionary/. /var/lib/opensearch/data/config/
