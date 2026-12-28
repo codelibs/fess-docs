@@ -52,6 +52,12 @@ Core
   * - search_engine.heartbeat_interval
     - Interval (ms) for heartbeat checks to the search engine.
     - ``10000``
+  * - search_engine.http.connection_timeout
+    - Timeout (ms) for connecting to the search engine. 0 means no timeout.
+    - ``10000``
+  * - search_engine.http.socket_timeout
+    - Timeout (ms) for waiting for data from the search engine. 0 means no timeout. Keep it longer than the index.\*.timeout values, except index.health.timeout.
+    - ``300000``
   * - app.cipher.algorithm
     - Cipher algorithm used for encryption.
     - ``aes``
@@ -547,7 +553,7 @@ Index
     - Whether a file or page over the maximum content length is indexed by its name, without its content (true), or recorded as a failure URL (false).
     - ``true``
   * - crawler.ignore.zip.bomb.exception
-    - Whether a document that is taken for a zip bomb is indexed without its content (true) or recorded as a failure URL (false). It is not indexed without content when crawler.ignore.content.exception is false.
+    - Whether a document that is taken for a zip bomb is indexed with the first 1,000,000 characters of its text, or without content when they hold none (true), or recorded as a failure URL (false). It is also recorded as a failure URL when crawler.ignore.content.exception is false.
     - ``true``
   * - crawler.document.tika.max.compression.ratio
     - The extractor of Office documents, archives and text takes a document for a zip bomb when its text is longer than max.uncompression.size characters and than max.compression.ratio times its size in bytes.
@@ -1368,8 +1374,11 @@ Index
       | ``vi=vi``
       | ``zh-cn=zh-cn``
       | ``zh_CN=zh-cn``
+      | ``zh-sg=zh-cn``
       | ``zh-tw=zh-tw``
       | ``zh_TW=zh-tw``
+      | ``zh-hk=zh-tw``
+      | ``zh-mo=zh-tw``
       | ``zh=zh``
 
 .. list-table:: Boost

@@ -52,6 +52,12 @@ one, fill in ``properties.po`` beside this file.
   * - search_engine.heartbeat_interval
     - 검색 엔진에 대한 하트비트 확인 간격(밀리초).
     - ``10000``
+  * - search_engine.http.connection_timeout
+    - 검색 엔진에 연결할 때의 타임아웃(밀리초). 0은 타임아웃 없음을 의미합니다.
+    - ``10000``
+  * - search_engine.http.socket_timeout
+    - 검색 엔진의 데이터를 기다리는 타임아웃(밀리초). 0은 타임아웃 없음을 의미합니다. index.health.timeout을 제외한 index.\*.timeout 값보다 길게 설정하십시오.
+    - ``300000``
   * - app.cipher.algorithm
     - 암호화에 사용하는 암호 알고리즘.
     - ``aes``
@@ -547,7 +553,7 @@ HTTP
     - 최대 콘텐츠 길이를 초과하는 파일이나 페이지를 콘텐츠 없이 이름으로 색인할지(true), 장애 URL로 기록할지(false) 여부.
     - ``true``
   * - crawler.ignore.zip.bomb.exception
-    - zip 폭탄으로 판단된 문서를 콘텐츠 없이 색인할지(true), 장애 URL로 기록할지(false) 여부. crawler.ignore.content.exception이 false이면 콘텐츠 없이 색인되지 않습니다.
+    - zip 폭탄으로 판단된 문서를 텍스트의 처음 1,000,000자로 색인할지(그 안에 텍스트가 없으면 콘텐츠 없이 색인)(true), 장애 URL로 기록할지(false) 여부. crawler.ignore.content.exception이 false인 경우에도 장애 URL로 기록됩니다.
     - ``true``
   * - crawler.document.tika.max.compression.ratio
     - Office 문서, 아카이브, 텍스트의 추출기는 텍스트가 max.uncompression.size자보다 길고 문서의 바이트 크기의 max.compression.ratio배보다도 길면 해당 문서를 zip 폭탄으로 판단합니다.
@@ -1368,8 +1374,11 @@ HTTP
       | ``vi=vi``
       | ``zh-cn=zh-cn``
       | ``zh_CN=zh-cn``
+      | ``zh-sg=zh-cn``
       | ``zh-tw=zh-tw``
       | ``zh_TW=zh-tw``
+      | ``zh-hk=zh-tw``
+      | ``zh-mo=zh-tw``
       | ``zh=zh``
 
 .. list-table:: 부스트

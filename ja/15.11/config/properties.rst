@@ -52,6 +52,12 @@ one, fill in ``properties.po`` beside this file.
   * - search_engine.heartbeat_interval
     - 検索エンジンへのハートビートチェックの間隔（ミリ秒）。
     - ``10000``
+  * - search_engine.http.connection_timeout
+    - 検索エンジンへの接続のタイムアウト（ミリ秒）。0はタイムアウトなしを意味します。
+    - ``10000``
+  * - search_engine.http.socket_timeout
+    - 検索エンジンからのデータを待つ際のタイムアウト（ミリ秒）。0はタイムアウトなしを意味します。index.health.timeoutを除くindex.\*.timeoutの値より長くしてください。
+    - ``300000``
   * - app.cipher.algorithm
     - 暗号化に使用する暗号アルゴリズム。
     - ``aes``
@@ -547,7 +553,7 @@ HTTP
     - 最大コンテンツ長を超えるファイルやページを、本文なしで名前をもとにインデックスする（true）か、障害URLとして記録する（false）か。
     - ``true``
   * - crawler.ignore.zip.bomb.exception
-    - zip爆弾と判定された文書を、本文なしでインデックスする（true）か、障害URLとして記録する（false）か。crawler.ignore.content.exceptionがfalseの場合は、本文なしでインデックスされることはありません。
+    - zip爆弾と判定された文書を、テキストの先頭1,000,000文字でインデックスする（その範囲にテキストがなければ本文なし）（true）か、障害URLとして記録する（false）か。crawler.ignore.content.exceptionがfalseの場合も、障害URLとして記録されます。
     - ``true``
   * - crawler.document.tika.max.compression.ratio
     - Office文書・アーカイブ・テキストの抽出処理は、テキストがmax.uncompression.size文字より長く、かつ文書のバイト数のmax.compression.ratio倍より長い場合に、その文書をzip爆弾と判定します。
@@ -1368,8 +1374,11 @@ HTTP
       | ``vi=vi``
       | ``zh-cn=zh-cn``
       | ``zh_CN=zh-cn``
+      | ``zh-sg=zh-cn``
       | ``zh-tw=zh-tw``
       | ``zh_TW=zh-tw``
+      | ``zh-hk=zh-tw``
+      | ``zh-mo=zh-tw``
       | ``zh=zh``
 
 .. list-table:: ブースト

@@ -36,6 +36,12 @@ msgstr "用于向搜索引擎进行认证的密码。"
 msgid "Interval (ms) for heartbeat checks to the search engine."
 msgstr "对搜索引擎进行心跳检查的间隔（毫秒）。"
 
+msgid "Timeout (ms) for connecting to the search engine. 0 means no timeout."
+msgstr "连接搜索引擎的超时时间（毫秒）。0 表示不超时。"
+
+msgid "Timeout (ms) for waiting for data from the search engine. 0 means no timeout. Keep it longer than the index.*.timeout values, except index.health.timeout."
+msgstr "等待搜索引擎返回数据的超时时间（毫秒）。0 表示不超时。请使其大于除 index.health.timeout 以外的 index.*.timeout 值。"
+
 msgid "Cipher algorithm used for encryption."
 msgstr "用于加密的密码算法。"
 
@@ -378,8 +384,8 @@ msgstr "爬取时是否忽略内容异常。"
 msgid "Whether a file or page over the maximum content length is indexed by its name, without its content (true), or recorded as a failure URL (false)."
 msgstr "超过最大内容长度的文件或页面，是不含内容、按名称编入索引（true），还是记录为失败 URL（false）。"
 
-msgid "Whether a document that is taken for a zip bomb is indexed without its content (true) or recorded as a failure URL (false). It is not indexed without content when crawler.ignore.content.exception is false."
-msgstr "被判定为 zip 炸弹的文档，是不含内容编入索引（true），还是记录为失败 URL（false）。当 crawler.ignore.content.exception 为 false 时，不会在没有内容的情况下编入索引。"
+msgid "Whether a document that is taken for a zip bomb is indexed with the first 1,000,000 characters of its text, or without content when they hold none (true), or recorded as a failure URL (false). It is also recorded as a failure URL when crawler.ignore.content.exception is false."
+msgstr "被判定为 zip 炸弹的文档，是以其文本的前 1,000,000 个字符编入索引（若其中没有文本，则不含内容编入索引）（true），还是记录为失败 URL（false）。当 crawler.ignore.content.exception 为 false 时，同样记录为失败 URL。"
 
 msgid "The extractor of Office documents, archives and text takes a document for a zip bomb when its text is longer than max.uncompression.size characters and than max.compression.ratio times its size in bytes."
 msgstr "Office 文档、压缩包和文本的提取器，当文档的文本长度超过 max.uncompression.size 个字符，且超过其字节大小的 max.compression.ratio 倍时，将该文档判定为 zip 炸弹。"

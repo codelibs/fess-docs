@@ -52,6 +52,12 @@ one, fill in ``properties.po`` beside this file.
   * - search_engine.heartbeat_interval
     - 对搜索引擎进行心跳检查的间隔（毫秒）。
     - ``10000``
+  * - search_engine.http.connection_timeout
+    - 连接搜索引擎的超时时间（毫秒）。0 表示不超时。
+    - ``10000``
+  * - search_engine.http.socket_timeout
+    - 等待搜索引擎返回数据的超时时间（毫秒）。0 表示不超时。请使其大于除 index.health.timeout 以外的 index.\*.timeout 值。
+    - ``300000``
   * - app.cipher.algorithm
     - 用于加密的密码算法。
     - ``aes``
@@ -547,7 +553,7 @@ HTTP
     - 超过最大内容长度的文件或页面，是不含内容、按名称编入索引（true），还是记录为失败 URL（false）。
     - ``true``
   * - crawler.ignore.zip.bomb.exception
-    - 被判定为 zip 炸弹的文档，是不含内容编入索引（true），还是记录为失败 URL（false）。当 crawler.ignore.content.exception 为 false 时，不会在没有内容的情况下编入索引。
+    - 被判定为 zip 炸弹的文档，是以其文本的前 1,000,000 个字符编入索引（若其中没有文本，则不含内容编入索引）（true），还是记录为失败 URL（false）。当 crawler.ignore.content.exception 为 false 时，同样记录为失败 URL。
     - ``true``
   * - crawler.document.tika.max.compression.ratio
     - Office 文档、压缩包和文本的提取器，当文档的文本长度超过 max.uncompression.size 个字符，且超过其字节大小的 max.compression.ratio 倍时，将该文档判定为 zip 炸弹。
@@ -1368,8 +1374,11 @@ HTTP
       | ``vi=vi``
       | ``zh-cn=zh-cn``
       | ``zh_CN=zh-cn``
+      | ``zh-sg=zh-cn``
       | ``zh-tw=zh-tw``
       | ``zh_TW=zh-tw``
+      | ``zh-hk=zh-tw``
+      | ``zh-mo=zh-tw``
       | ``zh=zh``
 
 .. list-table:: 提升

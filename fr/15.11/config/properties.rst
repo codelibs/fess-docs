@@ -52,6 +52,12 @@ Cœur
   * - search_engine.heartbeat_interval
     - Intervalle (ms) des vérifications de heartbeat auprès du moteur de recherche.
     - ``10000``
+  * - search_engine.http.connection_timeout
+    - Délai d'attente (ms) pour la connexion au moteur de recherche. 0 signifie aucun délai d'attente.
+    - ``10000``
+  * - search_engine.http.socket_timeout
+    - Délai d'attente (ms) pour la réception des données du moteur de recherche. 0 signifie aucun délai d'attente. Gardez-le supérieur aux valeurs index.\*.timeout, sauf index.health.timeout.
+    - ``300000``
   * - app.cipher.algorithm
     - Algorithme de chiffrement utilisé pour le chiffrement.
     - ``aes``
@@ -547,7 +553,7 @@ Index
     - Indique si un fichier ou une page qui dépasse la longueur maximale du contenu est indexé par son nom, sans son contenu (true), ou enregistré comme URL d'échec (false).
     - ``true``
   * - crawler.ignore.zip.bomb.exception
-    - Indique si un document pris pour une bombe zip est indexé sans son contenu (true) ou enregistré comme URL d'échec (false). Il n'est pas indexé sans contenu lorsque crawler.ignore.content.exception vaut false.
+    - Indique si un document pris pour une bombe zip est indexé avec les 1 000 000 premiers caractères de son texte, ou sans contenu lorsqu'ils ne contiennent aucun texte (true), ou enregistré comme URL d'échec (false). Il est également enregistré comme URL d'échec lorsque crawler.ignore.content.exception vaut false.
     - ``true``
   * - crawler.document.tika.max.compression.ratio
     - L'extracteur des documents Office, des archives et du texte prend un document pour une bombe zip lorsque son texte dépasse à la fois max.uncompression.size caractères et max.compression.ratio fois sa taille en octets.
@@ -1368,8 +1374,11 @@ Index
       | ``vi=vi``
       | ``zh-cn=zh-cn``
       | ``zh_CN=zh-cn``
+      | ``zh-sg=zh-cn``
       | ``zh-tw=zh-tw``
       | ``zh_TW=zh-tw``
+      | ``zh-hk=zh-tw``
+      | ``zh-mo=zh-tw``
       | ``zh=zh``
 
 .. list-table:: Boost
