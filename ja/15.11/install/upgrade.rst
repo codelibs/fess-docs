@@ -187,7 +187,7 @@ OpenSearch のスナップショット機能を使用して、インデックス
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
-RPM/DEB 版では、復元に必要な辞書ディレクトリ（ ``configsync.config_path`` ）も ``sudo cp -a /etc/opensearch/dictionary /backup/`` などで保存してください。
+RPM/DEB 版では、復元に必要な辞書ディレクトリ（ ``configsync.config_path`` ）も ``sudo cp -a /etc/opensearch/dictionary /backup/`` などで保存してください。``configsync.config_path`` が別のディレクトリを指している場合は、そのディレクトリをコピーしてください。
 
 方法 2: ディレクトリごとバックアップ
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -203,7 +203,7 @@ RPM/DEB 版::
 
 3 つ目のコマンドはアーカイブを確認します。 ``var/lib/opensearch/nodes/`` で始まるパスが表示されない場合は、アーカイブを作り直してください。
 
-パッケージ版の OpenSearch はデータを ``/var/lib/opensearch`` の直下に置くため、このガイドが以前に示していたコマンド（ ``/var/lib/opensearch/data`` ）で作ったアーカイブには、インデックスのデータが含まれません。 ``path.data`` や ``configsync.config_path`` が異なる場合は、そのパスに置き換えてください。
+パッケージ版の OpenSearch はデータを ``/var/lib/opensearch`` の直下に置くため、このガイドが以前に示していたコマンド（ ``/var/lib/opensearch/data`` ）で作ったアーカイブには、インデックスのデータが含まれません。 ``path.data`` や ``configsync.config_path`` が異なる場合は、そのパスに置き換えてください。``/etc/opensearch/dictionary`` が存在しない場合（15.7 以前の手順で導入した場合など）は、コマンドから外してください。
 
 ZIP 版では、OpenSearch のディレクトリ（ ``bin/fess-setup`` で導入した場合は |Fess| の ``opensearch/`` の下）の ``data`` と、辞書ディレクトリ（ ``configsync.config_path`` 。``bin/fess-setup`` で導入した場合は ``config/dictionary`` ）を保存します。
 
@@ -2430,6 +2430,18 @@ RPM/DEB 版では、古いパッケージを入れ直しても ``/usr/share/fess
 
 .. warning::
 
+   **アップグレード前の辞書ディレクトリが OpenSearch の設定ディレクトリの外にあった場合は、3.8.0 以降ではなく、以前に使っていたバージョンの OpenSearch に戻してください。** 15.7 以前の手順では ``configsync.config_path`` をデータディレクトリの下に設定していたため、その手順で導入した環境が該当します。該当する場合は、このページで示すほかの OpenSearch のバージョンより、こちらを優先してください。OpenSearch 3.8.0 以降は設定ディレクトリの外のファイルを拒否するため、そのバージョンに復元すると、辞書を使うインデックスは red のままになります（``Resource path must be inside config directory``）。
+
+   アップグレード前の OpenSearch をデータディレクトリごとそのまま残してある場合は、それを起動してください。復元は不要です。それ以外の場合は、戻す OpenSearch（そのバージョンのプラグインを入れたもの）に空のデータディレクトリを使い、``configsync.config_path`` を以前の値にしてください。データディレクトリを空にすると辞書ファイルも失われ、辞書がないまま復元したインデックスは red のままになるため、復元する前に、アップグレードで移動した先から辞書ファイルをコピーして戻してください。アップグレード後に辞書を変更した場合は、代わりにアップグレード前に取得したバックアップから戻してください。RPM/DEB 版の場合::
+
+       $ sudo mkdir -p /var/lib/opensearch/data/config
+       $ sudo cp -a /etc/opensearch/dictionary/. /var/lib/opensearch/data/config/
+       $ sudo chown -R opensearch:opensearch /var/lib/opensearch/data
+
+   ZIP 版の場合は、新しい OpenSearch の ``config/dictionary/`` をコピーしてください。そのうえで、以下の手順で復元してください。
+
+.. warning::
+
    **15.10.x からアップグレードした場合は、OpenSearch を 3.10.1 のままにします。** 15.10 も OpenSearch 3.10.1 を使うため、
    OpenSearch は入れ替えず、アップグレード前に取得したバックアップを以下のとおり復元してください。
 
@@ -2468,6 +2480,10 @@ RPM/DEB 版では、古いパッケージを入れ直しても ``/usr/share/fess
        $ sudo systemctl start opensearch.service
 
    ZIP 版では、OpenSearch のディレクトリの ``bin/opensearch -d`` （Windows では ``bin\opensearch.bat`` ）で起動します。
+
+   削除する前に、スナップショットがあり、``state`` が ``SUCCESS`` であることを確認してください。リポジトリが登録されていない OpenSearch（データディレクトリが空の場合など）では、先に登録してください（「ステップ 1: データのバックアップ」を参照）::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
 
 2. スナップショットは、存在するインデックスの上には復元できません。そのため、アップグレード後に
    （再インデクシングなどで）作成されたものと、OpenSearch のプラグインが作成する ``configsync``

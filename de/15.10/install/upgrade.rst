@@ -177,7 +177,7 @@ Verwenden Sie die Snapshot-Funktion von OpenSearch für das Backup der Indizes.
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
-Sichern Sie bei der RPM/DEB-Version auch das Wörterbuchverzeichnis (``configsync.config_path``), das für eine Wiederherstellung benötigt wird: ``sudo cp -a /etc/opensearch/dictionary /backup/``.
+Sichern Sie bei der RPM/DEB-Version auch das Wörterbuchverzeichnis (``configsync.config_path``), das für eine Wiederherstellung benötigt wird: ``sudo cp -a /etc/opensearch/dictionary /backup/``. Verweist ``configsync.config_path`` auf ein anderes Verzeichnis, kopieren Sie dieses.
 
 Methode 2: Backup des gesamten Verzeichnisses
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -193,7 +193,7 @@ RPM/DEB-Version::
 
 Der dritte Befehl prüft das Archiv: Gibt er keinen Pfad aus, der mit ``var/lib/opensearch/nodes/`` beginnt, erstellen Sie das Archiv erneut.
 
-Die Pakete legen die Daten direkt in ``/var/lib/opensearch`` ab. Ein Archiv, das mit dem früher in dieser Anleitung angegebenen Befehl (``/var/lib/opensearch/data``) erstellt wurde, enthält daher keine Indexdaten. Verwenden Sie Ihre eigenen Pfade, wenn ``path.data`` oder ``configsync.config_path`` abweichen.
+Die Pakete legen die Daten direkt in ``/var/lib/opensearch`` ab. Ein Archiv, das mit dem früher in dieser Anleitung angegebenen Befehl (``/var/lib/opensearch/data``) erstellt wurde, enthält daher keine Indexdaten. Verwenden Sie Ihre eigenen Pfade, wenn ``path.data`` oder ``configsync.config_path`` abweichen. Wenn ``/etc/opensearch/dictionary`` nicht existiert (zum Beispiel bei einer Installation nach der Anleitung für 15.7 oder früher), lassen Sie das Verzeichnis im Befehl weg.
 
 Sichern Sie bei der ZIP-Version das Verzeichnis ``data`` im OpenSearch-Verzeichnis (bei einer Installation mit ``bin/fess-setup`` unter ``opensearch/`` von |Fess|) und das Wörterbuchverzeichnis (``configsync.config_path``; bei einer Installation mit ``bin/fess-setup`` ist dies ``config/dictionary``).
 
@@ -2291,6 +2291,18 @@ Schritt 3: Datenwiederherstellung
 
 .. warning::
 
+   **Lag das Wörterbuchverzeichnis vor dem Upgrade außerhalb des Konfigurationsverzeichnisses von OpenSearch, kehren Sie zur zuvor verwendeten OpenSearch-Version zurück, nicht zu 3.8.0 oder neuer.** Die Anleitungen für 15.7 und früher legten ``configsync.config_path`` unter das Datenverzeichnis; dies betrifft also nach ihnen eingerichtete Installationen und hat dann Vorrang vor jeder anderen OpenSearch-Version, die in diesem Ablauf genannt wird. OpenSearch ab 3.8.0 lehnt Dateien außerhalb seines Konfigurationsverzeichnisses ab, sodass die Indizes, die die Wörterbücher verwenden, nach einer Wiederherstellung dort rot bleiben (``Resource path must be inside config directory``).
+
+   Haben Sie das alte OpenSearch samt Datenverzeichnis unverändert aufbewahrt, starten Sie es wieder; eine Wiederherstellung ist dann nicht nötig. Andernfalls geben Sie dem älteren OpenSearch, mit den Plugins seiner Version, ein leeres Datenverzeichnis und setzen ``configsync.config_path`` auf den alten Wert. Beim Leeren des Datenverzeichnisses gehen die Wörterbuchdateien verloren, und ein ohne sie wiederhergestellter Index bleibt rot. Kopieren Sie sie deshalb vor der Wiederherstellung von dort zurück, wohin das Upgrade sie verschoben hat. Haben Sie nach dem Upgrade Wörterbücher geändert, nehmen Sie die Dateien stattdessen aus einer vor dem Upgrade erstellten Sicherung. Für die RPM/DEB-Version::
+
+       $ sudo mkdir -p /var/lib/opensearch/data/config
+       $ sudo cp -a /etc/opensearch/dictionary/. /var/lib/opensearch/data/config/
+       $ sudo chown -R opensearch:opensearch /var/lib/opensearch/data
+
+   Für die ZIP-Version kopieren Sie ``config/dictionary/`` des neueren OpenSearch. Stellen Sie dann wie unten beschrieben wieder her.
+
+.. warning::
+
    **Kehren Sie auch zu OpenSearch 3.9.x zurück; die Daten von OpenSearch 3.10.1 lassen sich nicht
    zurückführen.** OpenSearch 3.9.0 startet nicht auf einem Datenverzeichnis, das ein Knoten 3.10.1
    geöffnet hat (es endet mit ``IndexFormatTooNewException``), und ein mit 3.10.1 erstellter Snapshot
@@ -2333,6 +2345,10 @@ Wiederherstellung aus Snapshot. OpenSearch muss laufen und |Fess| gestoppt sein:
        $ sudo systemctl start opensearch.service
 
    Bei der ZIP-Version starten Sie es mit ``bin/opensearch -d`` im OpenSearch-Verzeichnis (unter Windows mit ``bin\opensearch.bat``).
+
+   Prüfen Sie vor dem Löschen, dass der Snapshot vorhanden ist und sein ``state`` ``SUCCESS`` lautet. Auf einem OpenSearch, auf dem das Repository nicht registriert ist (zum Beispiel mit leerem Datenverzeichnis), registrieren Sie es zuerst (siehe „Schritt 1: Daten-Backup“)::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
 
 2. Ein Snapshot lässt sich nicht über einen vorhandenen Index wiederherstellen. Löschen Sie daher
    zuerst jeden |Fess|-Index, auch die nach dem Upgrade (zum Beispiel durch eine Neuindizierung)

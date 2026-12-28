@@ -172,6 +172,8 @@ Back up the index using OpenSearch snapshot feature.
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
+Also save the dictionary directory, the one that ``configsync.config_path`` names. A rollback needs its files.
+
 Method 2: Backup Entire Directory
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -1557,11 +1559,27 @@ Or::
 Step 3: Restore Data
 ---------------------
 
+.. warning::
+
+   **If the dictionary directory was outside the OpenSearch configuration directory before the upgrade, go back to the OpenSearch version you used before, not to 3.8.0 or later.** The guides for 15.7 and earlier put ``configsync.config_path`` under the data directory, so this applies to installations made as they describe, and it then overrides any other OpenSearch version that this procedure names. OpenSearch 3.8.0 and later refuse files outside their configuration directory, so the indices that use the dictionaries stay red after a restore there (``Resource path must be inside config directory``).
+
+   If you kept the old OpenSearch as it was, data directory included, start it again: no restore is needed. Otherwise give the older OpenSearch, with the plugins of its own version, an empty data directory and set ``configsync.config_path`` to its old value. Emptying the data directory removes the dictionary files, and an index restored without them stays red, so before you restore, copy them back from where the upgrade moved them. If you changed dictionaries after the upgrade, take the files from a backup made before it instead. For the RPM/DEB version::
+
+       $ sudo mkdir -p /var/lib/opensearch/data/config
+       $ sudo cp -a /etc/opensearch/dictionary/. /var/lib/opensearch/data/config/
+       $ sudo chown -R opensearch:opensearch /var/lib/opensearch/data
+
+   For the ZIP version, copy ``config/dictionary/`` of the newer OpenSearch. Then restore as described below.
+
 Restore from snapshot. OpenSearch must be running and |Fess| stopped:
 
 1. Start OpenSearch::
 
        $ sudo systemctl start opensearch.service
+
+   Before you delete anything, check that the snapshot is there and that its ``state`` is ``SUCCESS``. On an OpenSearch where the repository is not registered, such as one with an empty data directory, register it first (see "Step 1: Data Backup")::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
 
 2. A snapshot cannot be restored over an index that exists, so delete every |Fess| index first,
    including the ones created after the upgrade (for example by re-indexing), and the ``configsync``

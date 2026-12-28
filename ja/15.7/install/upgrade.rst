@@ -364,6 +364,10 @@ RPM/DEB 版の場合::
 
    TAR.GZ/ZIP 版では、OpenSearch のディレクトリの ``bin/opensearch -d`` （Windows では ``bin\opensearch.bat`` ）で起動します。
 
+   削除する前に、スナップショットがあり、``state`` が ``SUCCESS`` であることを確認してください。リポジトリが登録されていない OpenSearch（データディレクトリが空の場合など）では、先に登録してください（「ステップ 1: データのバックアップ」を参照）::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
+
 2. スナップショットは、存在するインデックスの上には復元できません。そのため、アップグレード後に
    （再インデクシングなどで）作成されたものと、OpenSearch のプラグインが作成する ``configsync``
    インデックスを含め、|Fess| のインデックスをすべて先に削除します。スナップショットに含まれる
@@ -393,6 +397,14 @@ RPM/DEB 版の場合::
     $ sudo find /var/lib/opensearch -mindepth 1 -delete
     $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
+
+Docker 版では、旧バージョンの Compose ファイルに戻したうえで、ボリュームの内容を復元します::
+
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml down
+    $ PROJECT=$(basename "$(pwd)")
+    $ docker run --rm -v ${PROJECT}_search01_data:/data -v $(pwd):/backup ubuntu \
+        sh -c "rm -rf /data/* && tar xzf /backup/search01-data-backup.tar.gz -C /"
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 
 .. note::
 

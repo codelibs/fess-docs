@@ -172,6 +172,8 @@ OpenSearch의 스냅샷 기능을 사용하여 인덱스를 백업합니다.
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
+사전 디렉터리(``configsync.config_path`` 가 가리키는 디렉터리)도 저장하십시오. 롤백에는 그 파일이 필요합니다.
+
 방법 2: 디렉터리별 백업
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -1539,11 +1541,27 @@ RPM/DEB 버전의 경우::
 단계 3: 데이터 복원
 ----------------------
 
+.. warning::
+
+   **업그레이드 전에 사전 디렉터리가 OpenSearch 설정 디렉터리 밖에 있었다면, 3.8.0 이상이 아니라 이전에 사용하던 버전의 OpenSearch로 되돌리십시오.** 15.7 이전 가이드에서는 ``configsync.config_path`` 를 데이터 디렉터리 아래에 두었으므로, 그 가이드대로 설치한 환경이 해당하며, 이때는 이 절차에 나오는 다른 OpenSearch 버전보다 이 내용을 우선합니다. OpenSearch 3.8.0 이상은 설정 디렉터리 밖의 파일을 거부하므로, 그 버전에서 복원하면 사전을 사용하는 인덱스는 red 상태로 남습니다(``Resource path must be inside config directory``).
+
+   업그레이드 전의 OpenSearch를 데이터 디렉터리와 함께 그대로 보관해 두었다면 다시 시작하면 되며 복원은 필요 없습니다. 그렇지 않으면 이전 OpenSearch(해당 버전의 플러그인 포함)에 빈 데이터 디렉터리를 사용하고 ``configsync.config_path`` 를 이전 값으로 설정하십시오. 데이터 디렉터리를 비우면 사전 파일도 삭제되며 사전 없이 복원한 인덱스는 red 상태로 남으므로, 복원하기 전에 업그레이드에서 옮겨 간 위치에서 사전 파일을 다시 복사하십시오. 업그레이드 후에 사전을 변경했다면 대신 업그레이드 전에 만든 백업에서 파일을 가져오십시오. RPM/DEB 버전::
+
+       $ sudo mkdir -p /var/lib/opensearch/data/config
+       $ sudo cp -a /etc/opensearch/dictionary/. /var/lib/opensearch/data/config/
+       $ sudo chown -R opensearch:opensearch /var/lib/opensearch/data
+
+   ZIP 버전에서는 새 OpenSearch의 ``config/dictionary/`` 를 복사하십시오. 그런 다음 아래 절차대로 복원하십시오.
+
 스냅샷에서 복원합니다. OpenSearch 는 실행 중이어야 하고 |Fess| 는 중지되어 있어야 합니다.
 
 1. OpenSearch 를 시작합니다::
 
        $ sudo systemctl start opensearch.service
+
+   삭제하기 전에 스냅샷이 있고 ``state`` 가 ``SUCCESS`` 인지 확인하십시오. 리포지토리가 등록되지 않은 OpenSearch(데이터 디렉터리가 빈 경우 등)에서는 먼저 등록하십시오("단계 1: 데이터 백업" 참조)::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
 
 2. 스냅샷은 존재하는 인덱스 위에 복원할 수 없으므로, 업그레이드 후에(예를 들어 재인덱싱으로)
    생성된 것과 OpenSearch 플러그인이 생성하는 ``configsync`` 인덱스를 포함하여 |Fess| 의 인덱스를

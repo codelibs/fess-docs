@@ -177,7 +177,7 @@ Sauvegardez l'index en utilisant la fonction de snapshot d'OpenSearch.
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
-Avec la version RPM/DEB, sauvegardez aussi le répertoire des dictionnaires (``configsync.config_path``), nécessaire à une restauration : ``sudo cp -a /etc/opensearch/dictionary /backup/``.
+Avec la version RPM/DEB, sauvegardez aussi le répertoire des dictionnaires (``configsync.config_path``), nécessaire à une restauration : ``sudo cp -a /etc/opensearch/dictionary /backup/``. Si ``configsync.config_path`` désigne un autre répertoire, copiez celui-ci.
 
 Méthode 2 : Sauvegarde du répertoire entier
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -193,7 +193,7 @@ Version RPM/DEB ::
 
 La troisième commande vérifie l'archive : si elle n'affiche aucun chemin commençant par ``var/lib/opensearch/nodes/``, recréez l'archive.
 
-Les paquets placent les données directement dans ``/var/lib/opensearch`` : une archive créée avec la commande que ce guide indiquait auparavant (``/var/lib/opensearch/data``) ne contient donc aucune donnée d'index. Utilisez vos propres chemins si ``path.data`` ou ``configsync.config_path`` diffèrent.
+Les paquets placent les données directement dans ``/var/lib/opensearch`` : une archive créée avec la commande que ce guide indiquait auparavant (``/var/lib/opensearch/data``) ne contient donc aucune donnée d'index. Utilisez vos propres chemins si ``path.data`` ou ``configsync.config_path`` diffèrent. Si ``/etc/opensearch/dictionary`` n'existe pas (par exemple pour une installation faite selon le guide de la version 15.7 ou antérieure), retirez-le de la commande.
 
 Avec la version ZIP, sauvegardez ``data`` dans le répertoire d'OpenSearch (sous ``opensearch/`` de |Fess| si vous l'avez installé avec ``bin/fess-setup``) et le répertoire des dictionnaires (``configsync.config_path`` ; ``config/dictionary`` si vous l'avez installé avec ``bin/fess-setup``).
 
@@ -2292,6 +2292,18 @@ Ou ::
 
 .. warning::
 
+   **Si le répertoire des dictionnaires se trouvait hors du répertoire de configuration d'OpenSearch avant la mise à niveau, revenez à la version d'OpenSearch utilisée auparavant, et non à la 3.8.0 ou ultérieure.** Les guides des versions 15.7 et antérieures plaçaient ``configsync.config_path`` sous le répertoire de données : les installations faites en les suivant sont donc concernées, et cette consigne prime alors sur toute autre version d'OpenSearch indiquée dans cette procédure. OpenSearch 3.8.0 et ultérieur refuse les fichiers situés hors de son répertoire de configuration : les index qui utilisent les dictionnaires restent donc en rouge après une restauration sur ces versions (``Resource path must be inside config directory``).
+
+   Si vous avez conservé tel quel l'ancien OpenSearch avec son répertoire de données, redémarrez-le : aucune restauration n'est nécessaire. Sinon, donnez à l'ancien OpenSearch, avec les plugins de sa version, un répertoire de données vide et remettez ``configsync.config_path`` à son ancienne valeur. Vider le répertoire de données supprime les fichiers de dictionnaire, et un index restauré sans eux reste en rouge : avant de restaurer, recopiez-les depuis l'emplacement où la mise à niveau les a déplacés. Si vous avez modifié des dictionnaires après la mise à niveau, reprenez plutôt les fichiers d'une sauvegarde faite avant celle-ci. Pour la version RPM/DEB::
+
+       $ sudo mkdir -p /var/lib/opensearch/data/config
+       $ sudo cp -a /etc/opensearch/dictionary/. /var/lib/opensearch/data/config/
+       $ sudo chown -R opensearch:opensearch /var/lib/opensearch/data
+
+   Pour la version ZIP, copiez ``config/dictionary/`` du nouvel OpenSearch. Restaurez ensuite comme décrit ci-dessous.
+
+.. warning::
+
    **Revenez aussi à OpenSearch 3.9.x ; les données d'OpenSearch 3.10.1 ne peuvent pas être reprises en arrière.**
    OpenSearch 3.9.0 ne démarre pas sur un répertoire de données qu'un nœud 3.10.1 a ouvert (il se
    termine avec ``IndexFormatTooNewException``), et un snapshot pris sur 3.10.1 ne peut pas être
@@ -2332,6 +2344,10 @@ Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et 
        $ sudo systemctl start opensearch.service
 
    Avec la version ZIP, démarrez-le avec ``bin/opensearch -d`` dans le répertoire d'OpenSearch (``bin\opensearch.bat`` sous Windows).
+
+   Avant toute suppression, vérifiez que le snapshot est présent et que son ``state`` vaut ``SUCCESS``. Sur un OpenSearch où le dépôt n'est pas enregistré (par exemple avec un répertoire de données vide), enregistrez-le d'abord (voir « Étape 1 : Sauvegarde des données »)::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
 
 2. Un snapshot ne peut pas être restauré par-dessus un index existant ; supprimez donc d'abord tous
    les index |Fess|, y compris ceux créés après la mise à niveau (par exemple par une

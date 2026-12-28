@@ -168,7 +168,7 @@
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
-RPM/DEB 版还请保存恢复时需要的词典目录（``configsync.config_path``）：``sudo cp -a /etc/opensearch/dictionary /backup/``。
+RPM/DEB 版还请保存恢复时需要的词典目录（``configsync.config_path``）：``sudo cp -a /etc/opensearch/dictionary /backup/``。如果 ``configsync.config_path`` 指向其他目录，请复制该目录。
 
 方法 2：整体备份目录
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -184,7 +184,7 @@ RPM/DEB 版::
 
 第三条命令用于检查归档文件：如果没有输出以 ``var/lib/opensearch/nodes/`` 开头的路径，请重新创建归档文件。
 
-软件包版的 OpenSearch 直接把数据存放在 ``/var/lib/opensearch`` 中，因此用本指南以前给出的命令（``/var/lib/opensearch/data``）创建的归档文件不包含任何索引数据。如果 ``path.data`` 或 ``configsync.config_path`` 不同，请替换为实际路径。
+软件包版的 OpenSearch 直接把数据存放在 ``/var/lib/opensearch`` 中，因此用本指南以前给出的命令（``/var/lib/opensearch/data``）创建的归档文件不包含任何索引数据。如果 ``path.data`` 或 ``configsync.config_path`` 不同，请替换为实际路径。如果 ``/etc/opensearch/dictionary`` 不存在（例如按照 15.7 或更早版本的指南安装时），请从命令中去掉该路径。
 
 使用 ZIP 版时，请保存 OpenSearch 目录中的 ``data`` （如果是通过 ``bin/fess-setup`` 安装的，该目录位于 |Fess| 的 ``opensearch/`` 下）以及词典目录（``configsync.config_path``；通过 ``bin/fess-setup`` 安装时为 ``config/dictionary``）。
 
@@ -2073,6 +2073,18 @@ RPM/DEB 版即使重新安装旧软件包，``/usr/share/fess/app/WEB-INF/plugin
 
 .. warning::
 
+   **如果升级前词典目录位于 OpenSearch 配置目录之外，请回退到之前使用的 OpenSearch 版本，而不是 3.8.0 或更高版本。** 15.7 及更早版本的指南将 ``configsync.config_path`` 设在数据目录下，因此按这些指南安装的环境属于此情况，此时本流程中提到其他 OpenSearch 版本时以本条为准。OpenSearch 3.8.0 及更高版本会拒绝配置目录之外的文件，因此在这些版本上恢复后，使用词典的索引会一直为 red（``Resource path must be inside config directory``）。
+
+   如果您原样保留了升级前的 OpenSearch 及其数据目录，重新启动它即可，无需恢复。否则，请为旧版 OpenSearch（装有其对应版本的插件）使用空的数据目录，并将 ``configsync.config_path`` 设回原值。清空数据目录会删除词典文件，缺少词典时恢复的索引会一直为 red，因此请在恢复之前，从升级时移动到的位置将词典文件复制回去。如果升级后修改过词典，请改用升级前制作的备份中的文件。RPM/DEB 版::
+
+       $ sudo mkdir -p /var/lib/opensearch/data/config
+       $ sudo cp -a /etc/opensearch/dictionary/. /var/lib/opensearch/data/config/
+       $ sudo chown -R opensearch:opensearch /var/lib/opensearch/data
+
+   ZIP 版请复制新版 OpenSearch 的 ``config/dictionary/``。然后按以下步骤恢复。
+
+.. warning::
+
    **从 15.10.x 升级的情况下，请保留 OpenSearch 3.10.1。** 15.10 同样运行在 OpenSearch 3.10.1 上，因此无需更换，
    按下文所述恢复升级前创建的备份即可。
 
@@ -2109,6 +2121,10 @@ RPM/DEB 版即使重新安装旧软件包，``/usr/share/fess/app/WEB-INF/plugin
        $ sudo systemctl start opensearch.service
 
    使用 ZIP 版时，请执行 OpenSearch 目录中的 ``bin/opensearch -d`` 来启动（Windows 上为 ``bin\opensearch.bat``）。
+
+   删除之前，请确认快照存在且其 ``state`` 为 ``SUCCESS``。在未注册该仓库的 OpenSearch 上（例如数据目录为空时），请先注册（参见“步骤 1：数据备份”）::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
 
 2. 快照无法恢复到已存在的索引之上，因此请先删除所有 |Fess| 的索引，包括升级后（例如通过重新索引）创建的索引，以及 OpenSearch 插件创建的 ``configsync`` 索引。如果只删除快照中包含的索引，重新索引创建的索引会残留，``fess.search`` 会指向两个索引，15.8.0 无法启动::
 
