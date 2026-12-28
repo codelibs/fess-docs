@@ -179,7 +179,7 @@ Diffusion et API
   (``X-Frame-Options: DENY`` est toujours envoyé). Avec
   ``frame-ancestors 'none'``, les navigateurs basés sur WebKit, comme Safari,
   laissent vides les cadres qu'un thème affiche depuis une URL ``blob:``
-  (aperçu d'un PDF ou copie en cache). Videz la valeur pour les afficher.
+  (aperçu d'un fichier, d'un PDF par exemple). Videz la valeur pour les afficher.
 - La SPA du thème récupère les données telles que les résultats de recherche
   ou le chat depuis l'API ``/api/v2/*``.
 

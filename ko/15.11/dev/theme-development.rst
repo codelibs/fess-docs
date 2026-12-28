@@ -164,7 +164,7 @@
   의 ``theme.index.frame.ancestors`` (기본값: ``'none'`` )로 변경할 수 있습니다.
   값을 비우면 ``frame-ancestors`` 를 붙이지 않습니다( ``X-Frame-Options: DENY`` 는
   그대로 붙습니다). WebKit 계열 브라우저(Safari 등)는 ``frame-ancestors 'none'``
-  에서 테마가 ``blob:`` URL 로 표시하는 프레임(PDF 미리보기나 캐시 표시)을 비워 둡니다.
+  에서 테마가 ``blob:`` URL 로 표시하는 프레임(PDF 등의 파일 미리보기)을 비워 둡니다.
   이를 표시하려면 값을 비우십시오.
 
 테마 설정 읽기

@@ -186,7 +186,7 @@ Distribución y API
   (``X-Frame-Options: DENY`` se sigue enviando). Con
   ``frame-ancestors 'none'``, los navegadores basados en WebKit, como Safari,
   dejan en blanco los marcos que un tema muestra desde una URL ``blob:``
-  (la vista previa de un PDF o la copia en caché). Deje el valor vacío para
+  (la vista previa de un archivo, como un PDF). Deje el valor vacío para
   mostrarlos.
 - La SPA del tema obtiene datos como los resultados de búsqueda y el
   chat a través de la API ``/api/v2/*``.
