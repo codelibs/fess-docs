@@ -191,7 +191,7 @@ RPM/DEB 版::
 
 第三条命令用于检查归档文件：如果没有输出以 ``var/lib/opensearch/nodes/`` 开头的路径，请重新创建归档文件。
 
-软件包版的 OpenSearch 直接把数据存放在 ``/var/lib/opensearch`` 中，因此用本指南以前给出的命令（``/var/lib/opensearch/data``）创建的归档文件不包含任何索引数据。如果 ``path.data`` 或 ``configsync.config_path`` 不同，请替换为实际路径。
+软件包版的 OpenSearch 直接把数据存放在 ``/var/lib/opensearch`` 中，因此用本指南以前给出的命令（``/var/lib/opensearch/data``）创建的归档文件不包含任何索引数据。如果 ``path.data`` 或 ``configsync.config_path`` 不同，请替换为实际路径。如果 ``/etc/opensearch/dictionary`` 不存在（例如按照 15.7 或更早版本的指南安装时），请从命令中去掉该路径。
 
 使用 ZIP 版时，请保存 OpenSearch 目录中的 ``data`` （如果是通过 ``bin/fess-setup`` 安装的，该目录位于 |Fess| 的 ``opensearch/`` 下）以及词典目录（``configsync.config_path``；通过 ``bin/fess-setup`` 安装时为 ``config/dictionary``）。
 
@@ -1970,6 +1970,10 @@ RPM/DEB 版的情况::
 
 .. warning::
 
+   **如果升级时移动过词典目录，回退时请使用之前的 OpenSearch 版本，而不是 3.8.0 或更高版本。** 适用于升级前 ``configsync.config_path`` 位于 OpenSearch 配置目录之外的情况（15.7 及更早版本的指南将其设在数据目录下），此时本流程中提到其他 OpenSearch 版本时以本条为准。OpenSearch 3.8.0 及更高版本会拒绝配置目录之外的文件，因此在这些版本上恢复后，使用词典的索引会一直为 red（``Resource path must be inside config directory``）。请为旧版 OpenSearch 使用空的数据目录（如果保留了旧的 OpenSearch 目录，则使用它），将 ``configsync.config_path`` 设回原值，然后按以下步骤恢复。
+
+.. warning::
+
    **请同时回退到 OpenSearch 3.9.x；OpenSearch 3.10.1 的数据无法带回旧版本。**
    OpenSearch 3.9.0 无法在已被 3.10.1 节点打开过的数据目录上启动（它会以
    ``IndexFormatTooNewException`` 退出），并且在 3.10.1 上创建的快照无法恢复到 3.9.x
@@ -2006,6 +2010,10 @@ RPM/DEB 版的情况::
        $ sudo systemctl start opensearch.service
 
    使用 ZIP 版时，请执行 OpenSearch 目录中的 ``bin/opensearch -d`` 来启动（Windows 上为 ``bin\opensearch.bat``）。
+
+   删除之前，请确认快照存在且其 ``state`` 为 ``SUCCESS``。在未注册该仓库的 OpenSearch 上（例如数据目录为空时），请先注册（参见“步骤 1: 数据备份”）::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
 
 2. 快照无法恢复到已存在的索引之上，因此请先删除所有 |Fess| 的索引，包括升级后（例如通过重新索引）
    创建的索引，以及 OpenSearch 插件创建的 ``configsync`` 索引。如果只删除快照中包含的索引，

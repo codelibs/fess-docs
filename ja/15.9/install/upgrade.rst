@@ -1481,11 +1481,19 @@ RPM/DEB 版の場合::
 ステップ 3: データの復元
 ------------------------
 
+.. warning::
+
+   **辞書ディレクトリを移動したアップグレードを戻す場合は、3.8.0 以降ではなく、以前に使っていたバージョンの OpenSearch に戻してください。** アップグレード前の ``configsync.config_path`` が OpenSearch の設定ディレクトリの外だった場合（15.7 以前の手順ではデータディレクトリの下に設定していました）が該当します。該当する場合は、このページで示すほかの OpenSearch のバージョンより、こちらを優先してください。OpenSearch 3.8.0 以降は設定ディレクトリの外のファイルを拒否するため、そのバージョンに復元すると、辞書を使うインデックスは red のままになります（``Resource path must be inside config directory``）。戻す OpenSearch には空のデータディレクトリを使い（以前の OpenSearch のディレクトリを残してある場合は、それを使います）、``configsync.config_path`` を以前の値にしてから、以下の手順で復元してください。
+
 スナップショットから復元します。OpenSearch を起動し、 |Fess| は停止したままにしてください。
 
 1. OpenSearch を起動します::
 
        $ sudo systemctl start opensearch.service
+
+   削除する前に、スナップショットがあり、``state`` が ``SUCCESS`` であることを確認してください。リポジトリが登録されていない OpenSearch（データディレクトリが空の場合など）では、先に登録してください（「ステップ 1: データのバックアップ」を参照）::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
 
 2. スナップショットは、存在するインデックスの上には復元できません。そのため、アップグレード後に
    （再インデクシングなどで）作成されたものと、OpenSearch のプラグインが作成する ``configsync``

@@ -193,7 +193,7 @@ Versión RPM/DEB::
 
 El tercer comando comprueba el archivo: si no muestra ninguna ruta que empiece por ``var/lib/opensearch/nodes/``, vuelva a crear el archivo.
 
-Los paquetes guardan los datos directamente en ``/var/lib/opensearch``, por lo que un archivo creado con el comando que esta guía indicaba antes (``/var/lib/opensearch/data``) no contiene datos de índice. Use sus propias rutas si ``path.data`` o ``configsync.config_path`` son distintos.
+Los paquetes guardan los datos directamente en ``/var/lib/opensearch``, por lo que un archivo creado con el comando que esta guía indicaba antes (``/var/lib/opensearch/data``) no contiene datos de índice. Use sus propias rutas si ``path.data`` o ``configsync.config_path`` son distintos. Si ``/etc/opensearch/dictionary`` no existe (por ejemplo, en una instalación hecha según la guía de la 15.7 o anterior), quítelo del comando.
 
 En la versión ZIP, haga un respaldo de ``data``, dentro del directorio de OpenSearch (en ``opensearch/`` de |Fess| si lo instaló con ``bin/fess-setup``), y del directorio de diccionarios (``configsync.config_path``; ``config/dictionary`` si lo instaló con ``bin/fess-setup``).
 
@@ -2204,6 +2204,10 @@ Paso 3: Restauración de Datos
 
 .. warning::
 
+   **Tras una actualización que movió el directorio de diccionarios, vuelva a la versión de OpenSearch que usaba antes, no a la 3.8.0 o posterior.** Es el caso si antes de la actualización ``configsync.config_path`` estaba fuera del directorio de configuración de OpenSearch (las guías de la 15.7 y anteriores lo situaban bajo el directorio de datos), y entonces prevalece sobre cualquier otra versión de OpenSearch que indique este procedimiento. OpenSearch 3.8.0 y posteriores rechazan los archivos situados fuera de su directorio de configuración, por lo que los índices que usan los diccionarios quedan en rojo tras restaurarlos allí (``Resource path must be inside config directory``). Dé al OpenSearch anterior un directorio de datos vacío (o use el antiguo directorio de OpenSearch, si lo conservó), devuelva ``configsync.config_path`` a su valor anterior y restaure como se describe a continuación.
+
+.. warning::
+
    **Vuelva también a OpenSearch 3.9.x; los datos de OpenSearch 3.10.1 no se pueden llevar hacia atrás.**
    OpenSearch 3.9.0 no arranca con un directorio de datos que un nodo 3.10.1 haya abierto (termina con
    ``IndexFormatTooNewException``), y una instantánea tomada con 3.10.1 no se puede restaurar en 3.9.x
@@ -2245,6 +2249,10 @@ Restaure desde instantánea. OpenSearch debe estar en ejecución y |Fess| deteni
        $ sudo systemctl start opensearch.service
 
    En la versión ZIP, inícielo con ``bin/opensearch -d`` en el directorio de OpenSearch (``bin\opensearch.bat`` en Windows).
+
+   Antes de eliminar nada, compruebe que el snapshot existe y que su ``state`` es ``SUCCESS``. En un OpenSearch donde el repositorio no esté registrado (por ejemplo, con un directorio de datos vacío), regístrelo primero (consulte "Paso 1: Respaldo de Datos")::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
 
 2. Una instantánea no se puede restaurar sobre un índice que existe, así que elimine antes todos los
    índices de |Fess|, incluidos los creados después de la actualización (por ejemplo, con la

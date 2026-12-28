@@ -192,7 +192,7 @@ RPM/DEB 版::
 
 3 つ目のコマンドはアーカイブを確認します。 ``var/lib/opensearch/nodes/`` で始まるパスが表示されない場合は、アーカイブを作り直してください。
 
-パッケージ版の OpenSearch はデータを ``/var/lib/opensearch`` の直下に置くため、このガイドが以前に示していたコマンド（ ``/var/lib/opensearch/data`` ）で作ったアーカイブには、インデックスのデータが含まれません。 ``path.data`` や ``configsync.config_path`` が異なる場合は、そのパスに置き換えてください。
+パッケージ版の OpenSearch はデータを ``/var/lib/opensearch`` の直下に置くため、このガイドが以前に示していたコマンド（ ``/var/lib/opensearch/data`` ）で作ったアーカイブには、インデックスのデータが含まれません。 ``path.data`` や ``configsync.config_path`` が異なる場合は、そのパスに置き換えてください。``/etc/opensearch/dictionary`` が存在しない場合（15.7 以前の手順で導入した場合など）は、コマンドから外してください。
 
 ZIP 版では、OpenSearch のディレクトリ（ ``bin/fess-setup`` で導入した場合は |Fess| の ``opensearch/`` の下）の ``data`` と、辞書ディレクトリ（ ``configsync.config_path`` 。``bin/fess-setup`` で導入した場合は ``config/dictionary`` ）を保存します。
 
@@ -2079,6 +2079,10 @@ RPM/DEB 版の場合::
 
 .. warning::
 
+   **辞書ディレクトリを移動したアップグレードを戻す場合は、3.8.0 以降ではなく、以前に使っていたバージョンの OpenSearch に戻してください。** アップグレード前の ``configsync.config_path`` が OpenSearch の設定ディレクトリの外だった場合（15.7 以前の手順ではデータディレクトリの下に設定していました）が該当します。該当する場合は、このページで示すほかの OpenSearch のバージョンより、こちらを優先してください。OpenSearch 3.8.0 以降は設定ディレクトリの外のファイルを拒否するため、そのバージョンに復元すると、辞書を使うインデックスは red のままになります（``Resource path must be inside config directory``）。戻す OpenSearch には空のデータディレクトリを使い（以前の OpenSearch のディレクトリを残してある場合は、それを使います）、``configsync.config_path`` を以前の値にしてから、以下の手順で復元してください。
+
+.. warning::
+
    **OpenSearch も 3.9.x に戻してください。OpenSearch 3.10.1 のデータは持ち帰れません。**
    OpenSearch 3.9.0 は、3.10.1 のノードが一度開いたデータディレクトリでは起動せず（ ``IndexFormatTooNewException`` で終了します）、
    3.10.1 で取得したスナップショットは 3.9.x に復元できません（ ``the snapshot was created with OpenSearch version [3.10.1] which is higher than the version of
@@ -2114,6 +2118,10 @@ RPM/DEB 版の場合::
        $ sudo systemctl start opensearch.service
 
    ZIP 版では、OpenSearch のディレクトリの ``bin/opensearch -d`` （Windows では ``bin\opensearch.bat`` ）で起動します。
+
+   削除する前に、スナップショットがあり、``state`` が ``SUCCESS`` であることを確認してください。リポジトリが登録されていない OpenSearch（データディレクトリが空の場合など）では、先に登録してください（「ステップ 1: データのバックアップ」を参照）::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
 
 2. スナップショットは、存在するインデックスの上には復元できません。そのため、アップグレード後に
    （再インデクシングなどで）作成されたものと、OpenSearch のプラグインが作成する ``configsync``

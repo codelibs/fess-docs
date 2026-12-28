@@ -222,7 +222,7 @@ Version RPM/DEB :
 
 La troisième commande vérifie l'archive : si elle n'affiche aucun chemin commençant par ``var/lib/opensearch/nodes/``, recréez l'archive.
 
-Les paquets placent les données directement dans ``/var/lib/opensearch`` : une archive créée avec la commande que ce guide indiquait auparavant (``/var/lib/opensearch/data``) ne contient donc aucune donnée d'index. Utilisez vos propres chemins si ``path.data`` ou ``configsync.config_path`` diffèrent.
+Les paquets placent les données directement dans ``/var/lib/opensearch`` : une archive créée avec la commande que ce guide indiquait auparavant (``/var/lib/opensearch/data``) ne contient donc aucune donnée d'index. Utilisez vos propres chemins si ``path.data`` ou ``configsync.config_path`` diffèrent. Si ``/etc/opensearch/dictionary`` n'existe pas (par exemple pour une installation faite selon le guide de la version 15.7 ou antérieure), retirez-le de la commande.
 
 Avec la version ZIP, sauvegardez ``data`` dans le répertoire d'OpenSearch (sous ``opensearch/`` de |Fess| si vous l'avez installé avec ``bin/fess-setup``) et le répertoire des dictionnaires (``configsync.config_path`` ; ``config/dictionary`` si vous l'avez installé avec ``bin/fess-setup``).
 
@@ -2585,6 +2585,10 @@ Avec la version RPM/DEB, la réinstallation de l'ancien paquet laisse les JAR de
 
 .. warning::
 
+   **Après une mise à niveau qui a déplacé le répertoire des dictionnaires, revenez à la version d'OpenSearch utilisée auparavant, et non à la 3.8.0 ou ultérieure.** C'est le cas si ``configsync.config_path`` se trouvait hors du répertoire de configuration d'OpenSearch avant la mise à niveau (les guides des versions 15.7 et antérieures le plaçaient sous le répertoire de données) ; cette consigne prime alors sur toute autre version d'OpenSearch indiquée dans cette procédure. OpenSearch 3.8.0 et ultérieur refuse les fichiers situés hors de son répertoire de configuration : les index qui utilisent les dictionnaires restent donc en rouge après une restauration sur ces versions (``Resource path must be inside config directory``). Donnez à l'ancien OpenSearch un répertoire de données vide (ou utilisez l'ancien répertoire OpenSearch, si vous l'avez conservé), remettez ``configsync.config_path`` à son ancienne valeur, puis restaurez comme décrit ci-dessous.
+
+.. warning::
+
    **Après une mise à niveau depuis la 15.10.x, conservez OpenSearch 3.10.1**, que la 15.10 utilise aussi :
    laissez-le en place et restaurez la sauvegarde faite avant la mise à niveau comme décrit ci-dessous.
 
@@ -2632,6 +2636,10 @@ Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et 
        $ sudo systemctl start opensearch.service
 
    Avec la version ZIP, démarrez-le avec ``bin/opensearch -d`` dans le répertoire d'OpenSearch (``bin\opensearch.bat`` sous Windows).
+
+   Avant toute suppression, vérifiez que le snapshot est présent et que son ``state`` vaut ``SUCCESS``. Sur un OpenSearch où le dépôt n'est pas enregistré (par exemple avec un répertoire de données vide), enregistrez-le d'abord (voir « Étape 1 : Sauvegarde des données »)::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
 
 2. Un snapshot ne peut pas être restauré par-dessus un index existant ; supprimez donc d'abord tous
    les index |Fess|, y compris ceux créés après la mise à niveau (par exemple par une

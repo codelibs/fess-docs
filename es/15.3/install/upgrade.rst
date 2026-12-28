@@ -343,6 +343,10 @@ Restaure desde instantánea. OpenSearch debe estar en ejecución y |Fess| deteni
 
    En la versión TAR.GZ/ZIP, inícielo con ``bin/opensearch -d`` en el directorio de OpenSearch (``bin\opensearch.bat`` en Windows).
 
+   Antes de eliminar nada, compruebe que el snapshot existe y que su ``state`` es ``SUCCESS``. En un OpenSearch donde el repositorio no esté registrado (por ejemplo, con un directorio de datos vacío), regístrelo primero (consulte "Paso 1: Respaldo de Datos")::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
+
 2. Una instantánea no se puede restaurar sobre un índice que existe, así que elimine antes todos los
    índices de |Fess|, incluidos los creados después de la actualización (por ejemplo, con la
    reindexación) y el índice ``configsync`` que crea el plugin de OpenSearch. Si elimina solo los
@@ -372,6 +376,15 @@ Después, restáurelo::
     $ sudo find /var/lib/opensearch -mindepth 1 -delete
     $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
+
+En la versión Docker, vuelva al archivo Compose de la versión anterior y restaure el contenido
+de los volúmenes::
+
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml down
+    $ PROJECT=$(basename "$(pwd)")
+    $ docker run --rm -v ${PROJECT}_search01_data:/data -v $(pwd):/backup ubuntu \
+        sh -c "rm -rf /data/* && tar xzf /backup/search01-data-backup.tar.gz -C /"
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 
 Paso 4: Inicio y Verificación del Servicio
 -------------------------------------------

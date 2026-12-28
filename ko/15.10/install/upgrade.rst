@@ -191,7 +191,7 @@ RPM/DEB 버전::
 
 세 번째 명령은 아카이브를 확인합니다. ``var/lib/opensearch/nodes/`` 로 시작하는 경로가 출력되지 않으면 아카이브를 다시 만드십시오.
 
-패키지 버전의 OpenSearch는 데이터를 ``/var/lib/opensearch`` 바로 아래에 저장하므로, 이 가이드가 이전에 안내한 명령(``/var/lib/opensearch/data``)으로 만든 아카이브에는 인덱스 데이터가 들어 있지 않습니다. ``path.data`` 나 ``configsync.config_path`` 가 다른 경우에는 해당 경로로 바꾸십시오.
+패키지 버전의 OpenSearch는 데이터를 ``/var/lib/opensearch`` 바로 아래에 저장하므로, 이 가이드가 이전에 안내한 명령(``/var/lib/opensearch/data``)으로 만든 아카이브에는 인덱스 데이터가 들어 있지 않습니다. ``path.data`` 나 ``configsync.config_path`` 가 다른 경우에는 해당 경로로 바꾸십시오. ``/etc/opensearch/dictionary`` 가 없는 경우(예: 15.7 이전 가이드에 따라 설치한 경우)에는 명령에서 제외하십시오.
 
 ZIP 버전에서는 OpenSearch 디렉터리( ``bin/fess-setup`` 으로 설치한 경우에는 |Fess| 의 ``opensearch/`` 아래)의 ``data`` 와 사전 디렉터리( ``configsync.config_path``. ``bin/fess-setup`` 으로 설치한 경우에는 ``config/dictionary`` )를 저장합니다.
 
@@ -2088,6 +2088,10 @@ RPM/DEB 버전의 경우::
 
 .. warning::
 
+   **사전 디렉터리를 옮긴 업그레이드를 되돌리는 경우에는 3.8.0 이상이 아니라 이전에 사용하던 버전의 OpenSearch로 되돌리십시오.** 업그레이드 전에 ``configsync.config_path`` 가 OpenSearch 설정 디렉터리 밖에 있었던 경우(15.7 이전 가이드에서는 데이터 디렉터리 아래에 두었습니다)가 해당하며, 이때는 이 절차에 나오는 다른 OpenSearch 버전보다 이 내용을 우선합니다. OpenSearch 3.8.0 이상은 설정 디렉터리 밖의 파일을 거부하므로, 그 버전에서 복원하면 사전을 사용하는 인덱스는 red 상태로 남습니다(``Resource path must be inside config directory``). 이전 OpenSearch에는 빈 데이터 디렉터리를 사용하고(이전 OpenSearch 디렉터리를 보관해 두었다면 그것을 사용), ``configsync.config_path`` 를 이전 값으로 설정한 뒤 아래 절차대로 복원하십시오.
+
+.. warning::
+
    **OpenSearch도 3.9.x로 되돌리십시오. OpenSearch 3.10.1의 데이터는 되돌릴 수 없습니다.**
    OpenSearch 3.9.0은 3.10.1 노드가 연 적이 있는 데이터 디렉터리에서 시작되지 않으며
    (``IndexFormatTooNewException`` 으로 종료됩니다), 3.10.1에서 생성한 스냅샷은 3.9.x로 복원할 수 없습니다
@@ -2127,6 +2131,10 @@ RPM/DEB 버전의 경우::
        $ sudo systemctl start opensearch.service
 
    ZIP 버전에서는 OpenSearch 디렉터리의 ``bin/opensearch -d`` (Windows에서는 ``bin\opensearch.bat`` )로 시작합니다.
+
+   삭제하기 전에 스냅샷이 있고 ``state`` 가 ``SUCCESS`` 인지 확인하십시오. 리포지토리가 등록되지 않은 OpenSearch(데이터 디렉터리가 빈 경우 등)에서는 먼저 등록하십시오("단계 1: 데이터 백업" 참조)::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
 
 2. 스냅샷은 존재하는 인덱스 위에 복원할 수 없으므로, 업그레이드 후에(예를 들어 재인덱싱으로)
    생성된 것과 OpenSearch 플러그인이 생성하는 ``configsync`` 인덱스를 포함하여 |Fess| 의 인덱스를

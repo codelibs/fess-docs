@@ -684,6 +684,10 @@ RPM/DEB 版的情况::
 步骤 3: 恢复数据
 ----------------------
 
+.. warning::
+
+   **如果升级时移动过词典目录，回退时请使用之前的 OpenSearch 版本，而不是 3.8.0 或更高版本。** 适用于升级前 ``configsync.config_path`` 位于 OpenSearch 配置目录之外的情况（15.7 及更早版本的指南将其设在数据目录下），此时本流程中提到其他 OpenSearch 版本时以本条为准。OpenSearch 3.8.0 及更高版本会拒绝配置目录之外的文件，因此在这些版本上恢复后，使用词典的索引会一直为 red（``Resource path must be inside config directory``）。请为旧版 OpenSearch 使用空的数据目录（如果保留了旧的 OpenSearch 目录，则使用它），将 ``configsync.config_path`` 设回原值，然后按以下步骤恢复。
+
 从快照恢复。请保持 OpenSearch 运行，|Fess| 停止：
 
 1. 启动 OpenSearch::
@@ -691,6 +695,10 @@ RPM/DEB 版的情况::
        $ sudo systemctl start opensearch.service
 
    使用 TAR.GZ/ZIP 版时，请执行 OpenSearch 目录中的 ``bin/opensearch -d`` 来启动（Windows 上为 ``bin\opensearch.bat``）。
+
+   删除之前，请确认快照存在且其 ``state`` 为 ``SUCCESS``。在未注册该仓库的 OpenSearch 上（例如数据目录为空时），请先注册（参见“步骤 1: 数据备份”）::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
 
 2. 快照无法恢复到已存在的索引之上，因此请先删除所有 |Fess| 的索引，包括升级后（例如通过重新索引）
    创建的索引，以及 OpenSearch 插件创建的 ``configsync`` 索引。如果只删除快照中包含的索引，

@@ -364,6 +364,10 @@ Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et 
 
    Avec la version TAR.GZ/ZIP, démarrez-le avec ``bin/opensearch -d`` dans le répertoire d'OpenSearch (``bin\opensearch.bat`` sous Windows).
 
+   Avant toute suppression, vérifiez que le snapshot est présent et que son ``state`` vaut ``SUCCESS``. Sur un OpenSearch où le dépôt n'est pas enregistré (par exemple avec un répertoire de données vide), enregistrez-le d'abord (voir « Étape 1 : Sauvegarde des données »)::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
+
 2. Un snapshot ne peut pas être restauré par-dessus un index existant ; supprimez donc d'abord tous
    les index |Fess|, y compris ceux créés après la mise à niveau (par exemple par une
    réindexation), ainsi que l'index ``configsync`` que crée le plugin OpenSearch. Si vous ne
@@ -393,6 +397,15 @@ Restaurez-la ensuite ::
     $ sudo find /var/lib/opensearch -mindepth 1 -delete
     $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
+
+Pour la version Docker, revenez au fichier Compose de l'ancienne version, puis restaurez le
+contenu du volume ::
+
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml down
+    $ PROJECT=$(basename "$(pwd)")
+    $ docker run --rm -v ${PROJECT}_search01_data:/data -v $(pwd):/backup ubuntu \
+        sh -c "rm -rf /data/* && tar xzf /backup/search01-data-backup.tar.gz -C /"
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 
 .. note::
 

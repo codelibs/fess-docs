@@ -341,6 +341,10 @@ Restore from snapshot. OpenSearch must be running and |Fess| stopped:
 
    With the TAR.GZ/ZIP version, start it with ``bin/opensearch -d`` in the OpenSearch directory (``bin\opensearch.bat`` on Windows).
 
+   Before you delete anything, check that the snapshot is there and that its ``state`` is ``SUCCESS``. On an OpenSearch where the repository is not registered, such as one with an empty data directory, register it first (see "Step 1: Data Backup")::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
+
 2. A snapshot cannot be restored over an index that exists, so delete every |Fess| index first,
    including the ones created after the upgrade (for example by re-indexing), and the ``configsync``
    index that the OpenSearch plugin creates. If you delete only the indices that are in the
@@ -370,6 +374,15 @@ Then restore it::
     $ sudo find /var/lib/opensearch -mindepth 1 -delete
     $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
+
+For the Docker version, revert to the old version's Compose files, then restore the volume
+contents::
+
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml down
+    $ PROJECT=$(basename "$(pwd)")
+    $ docker run --rm -v ${PROJECT}_search01_data:/data -v $(pwd):/backup ubuntu \
+        sh -c "rm -rf /data/* && tar xzf /backup/search01-data-backup.tar.gz -C /"
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 
 Step 4: Start and Verify Service
 ---------------------------------

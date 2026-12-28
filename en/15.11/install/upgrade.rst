@@ -202,7 +202,7 @@ RPM/DEB version::
 
 The third command checks the archive: if it prints no path that starts with ``var/lib/opensearch/nodes/``, make the archive again.
 
-The packages keep the data directly in ``/var/lib/opensearch``, so an archive made with the command that this guide gave before (``/var/lib/opensearch/data``) holds no index data. Use your own paths if ``path.data`` or ``configsync.config_path`` differ.
+The packages keep the data directly in ``/var/lib/opensearch``, so an archive made with the command that this guide gave before (``/var/lib/opensearch/data``) holds no index data. Use your own paths if ``path.data`` or ``configsync.config_path`` differ. If ``/etc/opensearch/dictionary`` does not exist (for example, on an installation made as the guide for 15.7 or earlier describes), leave it out of the command.
 
 With the ZIP version, save ``data`` in the OpenSearch directory (under ``opensearch/`` of |Fess| if you installed it with ``bin/fess-setup``) and the dictionary directory (``configsync.config_path``; ``config/dictionary`` if you installed it with ``bin/fess-setup``).
 
@@ -2400,6 +2400,10 @@ Step 3: Restore Data
 
 .. warning::
 
+   **After an upgrade that moved the dictionary directory, go back to the OpenSearch version you used before, not to 3.8.0 or later.** This applies if ``configsync.config_path`` was outside the OpenSearch configuration directory before the upgrade (the guides for 15.7 and earlier put it under the data directory), and it then overrides any other OpenSearch version that this procedure names. OpenSearch 3.8.0 and later refuse files outside their configuration directory, so the indices that use the dictionaries stay red after a restore there (``Resource path must be inside config directory``). Give the older OpenSearch an empty data directory (or use the old OpenSearch directory, if you kept it), set ``configsync.config_path`` to its old value, and then restore as described below.
+
+.. warning::
+
    **After an upgrade from 15.10.x, keep OpenSearch 3.10.1**, which 15.10 also runs on: leave it in
    place and restore the backup you took before the upgrade as described below.
 
@@ -2443,6 +2447,10 @@ Restore from snapshot. OpenSearch must be running and |Fess| stopped:
        $ sudo systemctl start opensearch.service
 
    With the ZIP version, start it with ``bin/opensearch -d`` in the OpenSearch directory (``bin\opensearch.bat`` on Windows).
+
+   Before you delete anything, check that the snapshot is there and that its ``state`` is ``SUCCESS``. On an OpenSearch where the repository is not registered, such as one with an empty data directory, register it first (see "Step 1: Data Backup")::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
 
 2. A snapshot cannot be restored over an index that exists, so delete every |Fess| index first,
    including the ones created after the upgrade (for example by re-indexing), and the ``configsync``

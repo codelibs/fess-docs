@@ -1561,11 +1561,19 @@ O::
 Paso 3: Restauración de Datos
 ------------------------------
 
+.. warning::
+
+   **Tras una actualización que movió el directorio de diccionarios, vuelva a la versión de OpenSearch que usaba antes, no a la 3.8.0 o posterior.** Es el caso si antes de la actualización ``configsync.config_path`` estaba fuera del directorio de configuración de OpenSearch (las guías de la 15.7 y anteriores lo situaban bajo el directorio de datos), y entonces prevalece sobre cualquier otra versión de OpenSearch que indique este procedimiento. OpenSearch 3.8.0 y posteriores rechazan los archivos situados fuera de su directorio de configuración, por lo que los índices que usan los diccionarios quedan en rojo tras restaurarlos allí (``Resource path must be inside config directory``). Dé al OpenSearch anterior un directorio de datos vacío (o use el antiguo directorio de OpenSearch, si lo conservó), devuelva ``configsync.config_path`` a su valor anterior y restaure como se describe a continuación.
+
 Restaure desde instantánea. OpenSearch debe estar en ejecución y |Fess| detenido:
 
 1. Inicie OpenSearch::
 
        $ sudo systemctl start opensearch.service
+
+   Antes de eliminar nada, compruebe que el snapshot existe y que su ``state`` es ``SUCCESS``. En un OpenSearch donde el repositorio no esté registrado (por ejemplo, con un directorio de datos vacío), regístrelo primero (consulte "Paso 1: Respaldo de Datos")::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
 
 2. Una instantánea no se puede restaurar sobre un índice que existe, así que elimine antes todos los
    índices de |Fess|, incluidos los creados después de la actualización (por ejemplo, con la

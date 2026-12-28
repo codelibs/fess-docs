@@ -745,6 +745,10 @@ Ou ::
 Étape 3 : Restauration des données
 ------------------------------------
 
+.. warning::
+
+   **Après une mise à niveau qui a déplacé le répertoire des dictionnaires, revenez à la version d'OpenSearch utilisée auparavant, et non à la 3.8.0 ou ultérieure.** C'est le cas si ``configsync.config_path`` se trouvait hors du répertoire de configuration d'OpenSearch avant la mise à niveau (les guides des versions 15.7 et antérieures le plaçaient sous le répertoire de données) ; cette consigne prime alors sur toute autre version d'OpenSearch indiquée dans cette procédure. OpenSearch 3.8.0 et ultérieur refuse les fichiers situés hors de son répertoire de configuration : les index qui utilisent les dictionnaires restent donc en rouge après une restauration sur ces versions (``Resource path must be inside config directory``). Donnez à l'ancien OpenSearch un répertoire de données vide (ou utilisez l'ancien répertoire OpenSearch, si vous l'avez conservé), remettez ``configsync.config_path`` à son ancienne valeur, puis restaurez comme décrit ci-dessous.
+
 Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et |Fess| arrêté :
 
 1. Démarrez OpenSearch ::
@@ -752,6 +756,10 @@ Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et 
        $ sudo systemctl start opensearch.service
 
    Avec la version TAR.GZ/ZIP, démarrez-le avec ``bin/opensearch -d`` dans le répertoire d'OpenSearch (``bin\opensearch.bat`` sous Windows).
+
+   Avant toute suppression, vérifiez que le snapshot est présent et que son ``state`` vaut ``SUCCESS``. Sur un OpenSearch où le dépôt n'est pas enregistré (par exemple avec un répertoire de données vide), enregistrez-le d'abord (voir « Étape 1 : Sauvegarde des données »)::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
 
 2. Un snapshot ne peut pas être restauré par-dessus un index existant ; supprimez donc d'abord tous
    les index |Fess|, y compris ceux créés après la mise à niveau (par exemple par une

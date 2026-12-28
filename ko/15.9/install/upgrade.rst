@@ -1467,11 +1467,19 @@ RPM/DEB 버전의 경우::
 단계 3: 데이터 복원
 ----------------------
 
+.. warning::
+
+   **사전 디렉터리를 옮긴 업그레이드를 되돌리는 경우에는 3.8.0 이상이 아니라 이전에 사용하던 버전의 OpenSearch로 되돌리십시오.** 업그레이드 전에 ``configsync.config_path`` 가 OpenSearch 설정 디렉터리 밖에 있었던 경우(15.7 이전 가이드에서는 데이터 디렉터리 아래에 두었습니다)가 해당하며, 이때는 이 절차에 나오는 다른 OpenSearch 버전보다 이 내용을 우선합니다. OpenSearch 3.8.0 이상은 설정 디렉터리 밖의 파일을 거부하므로, 그 버전에서 복원하면 사전을 사용하는 인덱스는 red 상태로 남습니다(``Resource path must be inside config directory``). 이전 OpenSearch에는 빈 데이터 디렉터리를 사용하고(이전 OpenSearch 디렉터리를 보관해 두었다면 그것을 사용), ``configsync.config_path`` 를 이전 값으로 설정한 뒤 아래 절차대로 복원하십시오.
+
 스냅샷에서 복원합니다. OpenSearch 는 실행 중이어야 하고 |Fess| 는 중지되어 있어야 합니다.
 
 1. OpenSearch 를 시작합니다::
 
        $ sudo systemctl start opensearch.service
+
+   삭제하기 전에 스냅샷이 있고 ``state`` 가 ``SUCCESS`` 인지 확인하십시오. 리포지토리가 등록되지 않은 OpenSearch(데이터 디렉터리가 빈 경우 등)에서는 먼저 등록하십시오("단계 1: 데이터 백업" 참조)::
+
+       $ curl "http://localhost:9200/_snapshot/fess_backup/snapshot_1?pretty"
 
 2. 스냅샷은 존재하는 인덱스 위에 복원할 수 없으므로, 업그레이드 후에(예를 들어 재인덱싱으로)
    생성된 것과 OpenSearch 플러그인이 생성하는 ``configsync`` 인덱스를 포함하여 |Fess| 의 인덱스를
