@@ -882,13 +882,12 @@ Permissions and Access Control
 How Drive Permissions Become |Fess| Roles
 -----------------------------------------
 
-The ACL of a document is resolved in three steps, so that the number of extra API calls
-stays proportional to the number of shared drives rather than to the number of files:
+The ACL of a document is resolved in three steps:
 
 1. the inline permissions returned by the file listing, which cost nothing extra;
 2. for an item of a shared drive, whose inline permissions the Drive API does not populate,
    the ACL of the shared drive itself. It is fetched once per drive with domain
-   administrator access and cached;
+   administrator access and cached. Under a folder with limited access, the permissions of that folder are used instead (see below);
 3. for an item that carries its own additional permissions, those permissions.
 
 Each Drive permission becomes a |Fess| search role:
@@ -913,6 +912,17 @@ Each Drive permission becomes a |Fess| search role:
 When the result is empty, ``default_permissions`` is used instead -- as a fallback, not as
 an addition. When ``default_permissions`` is unset too, the document is skipped.
 A document that this data store configuration indexed earlier for such a file is removed from the index, in a full crawl as well as an incremental one. It is not removed when the file is skipped because the crawling account was refused the permissions of its shared drive.
+
+Folders with Limited Access
+---------------------------
+
+A shared drive item in or under a folder with `limited access <https://developers.google.com/workspace/drive/api/guides/limited-expansive-access>`__ (the folder itself included) gets the roles of the nearest such folder instead of those of the shared drive, plus its own direct permissions. A permission that only shows such a folder without its content (``view=metadata``) grants no role. To find these folders, the crawl calls ``files.get`` once for every folder above the crawled items, and ``permissions.list`` once for every folder with limited access. If you set ``fields`` yourself and it lists ``permissions(...)``, include ``view`` inside it.
+
+If one of these folders cannot be read, the items under it are not indexed, and ``default_permissions`` is not used for them. If Drive refuses the request, their indexed documents are deleted as well.
+
+If Drive does not show a parent folder, for example for an item shared with a non-member, only the direct permissions of the item are used. When no role is left, ``default_permissions`` applies, and without it the item is skipped and its indexed document is deleted.
+
+A direct share on a folder between the folder with limited access and the file is not picked up. A changed restriction applies to search results only after the next full crawl.
 
 Reflect Google Drive Sharing Permissions
 ----------------------------------------

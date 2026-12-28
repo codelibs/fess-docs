@@ -850,13 +850,12 @@ Permissions and Access Control
 How Drive Permissions Become |Fess| Roles
 -----------------------------------------
 
-The ACL of a document is resolved in three steps, so that the number of extra API calls
-stays proportional to the number of shared drives rather than to the number of files:
+The ACL of a document is resolved in three steps:
 
 1. the inline permissions returned by the file listing, which cost nothing extra;
 2. for an item of a shared drive, whose inline permissions the Drive API does not populate,
    the ACL of the shared drive itself. It is fetched once per drive with domain
-   administrator access and cached;
+   administrator access and cached. Under a folder with limited access, the permissions of that folder are used instead (see below);
 3. for an item that carries its own additional permissions, those permissions.
 
 Each Drive permission becomes a |Fess| search role:
@@ -880,6 +879,19 @@ Each Drive permission becomes a |Fess| search role:
 
 When the result is empty, ``default_permissions`` is used instead -- as a fallback, not as
 an addition. When ``default_permissions`` is unset too, the document is skipped.
+
+Folders with Limited Access
+---------------------------
+
+Since plugin 15.10.2, a shared drive item in or under a folder with `limited access <https://developers.google.com/workspace/drive/api/guides/limited-expansive-access>`__ (the folder itself included) gets the roles of the nearest such folder instead of those of the shared drive, plus its own direct permissions. A permission that only shows such a folder without its content (``view=metadata``) grants no role. To find these folders, the crawl calls ``files.get`` once for every folder above the crawled items, and ``permissions.list`` once for every folder with limited access. If you set ``fields`` yourself and it lists ``permissions(...)``, include ``view`` inside it.
+
+If one of these folders cannot be read, the items under it are not indexed, and ``default_permissions`` is not used for them.
+
+If Drive does not show a parent folder, for example for an item shared with a non-member, only the direct permissions of the item are used. When no role is left, ``default_permissions`` applies, and without it the item is skipped.
+
+A direct share on a folder between the folder with limited access and the file is not picked up. A changed restriction applies to search results only after the next full crawl.
+
+Plugin 15.10.1 and earlier gave the files under a folder with limited access the roles of the whole shared drive. Run a full crawl after upgrading. If ``incremental=true`` and ``full_walk_interval_hours`` is ``0``, delete the ``last_full_walk`` line once. To delete the earlier document of an item that the crawl now skips, remove a ``delete_old_docs=false`` line if there is one, and run the configuration once with ``incremental=false`` and ``keep_expires_docs=false``. Without this run, the document stays until it expires; with an incremental configuration it has no expiration date and stays. If you crawl incrementally, afterwards remove the ``keep_expires_docs`` line, set ``incremental=true`` again and delete the ``last_full_walk`` line.
 
 Reflect Google Drive Sharing Permissions
 ----------------------------------------
