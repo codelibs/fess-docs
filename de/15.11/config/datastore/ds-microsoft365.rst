@@ -367,6 +367,11 @@ Felder der obersten Ebene (nur bei Kanalnachrichten gesetzt):
 - ``channel`` - Kanal (``Channel``-Objekt aus Microsoft Graph)
 - ``parent`` - Übergeordnete Nachricht (bei Antwortnachrichten gesetzt)
 
+Mitglieder und Berechtigungen:
+
+- Die Rollen eines freigegebenen Kanals stammen von allen seinen Mitgliedern (``allMembers``), einschließlich derer der Teams, mit denen er geteilt ist, und Mitgliedern anderer Mandanten.
+- Ein Chat wird als ein Dokument indiziert; ein Mitglied erhält daher nur dann eine Rolle, wenn der mit ihm geteilte Verlauf (``visibleHistoryStartDateTime``) bis zur ersten Nachricht zurückreicht, Systemereignisse ausgenommen. Wer nur mit einem Teil des Verlaufs hinzugefügt wurde, findet den Chat nicht.
+
 SharePoint Document Libraries
 ------------------------------
 
@@ -447,6 +452,10 @@ Verfügbare Felder:
 - ``page.site_url`` - Site-URL
 - ``page.promotion_state`` - Promotionsstatus
 - ``page.roles`` - Zugriffsberechtigungen
+
+Nicht veröffentlichte Seiten: Indiziert wird nur eine Seite, deren ``publishingState.level`` ``published`` ist oder für die Graph keine Stufe meldet.
+Eine ausgecheckte Seite (ein Entwurf oder eine veröffentlichte Seite mit unveröffentlichten Änderungen) wird übersprungen, weil Graph die neueste Version liefert und die veröffentlichte nicht lesbar ist.
+Ein Dokument aus einem früheren Crawl bleibt bis zu seinem Ablaufdatum erhalten. Mit ``keep_expires_docs=false`` in den Parametern wird es nach dem nächsten erfolgreichen Crawl gelöscht.
 
 Outlook-E-Mail
 --------------

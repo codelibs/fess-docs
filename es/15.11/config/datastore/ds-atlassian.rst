@@ -151,6 +151,18 @@ Lista de Parámetros
    * - ``pat.token``
      - Para autenticación PAT
      - Token de acceso personal (``auth_type=pat``, solo Data Center)
+   * - ``user_name``
+     - Para la sincronización de permisos
+     - Cómo se identifica a un usuario de |Fess|. Cloud: ``email`` o ``account_id``. Data Center: ``username`` o ``email``. Consulte «Sincronización de permisos (Experimental)»
+   * - ``default_permissions``
+     - No
+     - Sincronización de permisos: permisos que se añaden a todos los documentos (por ejemplo, ``{role}admin``)
+   * - ``public_permissions``
+     - No
+     - Sincronización de permisos de Jira: permisos que se añaden a los documentos de incidencias que cualquiera, incluidos los usuarios anónimos, puede ver (por ejemplo, ``{role}guest``)
+   * - ``max_permissions``
+     - No
+     - Sincronización de permisos en Cloud: máximo de usuarios y grupos de una incidencia con nivel de seguridad o de un contenido restringido (predeterminado: ``1000``)
    * - ``jira.jql``
      - No
      - JQL (solo Jira, condiciones de búsqueda avanzadas). Si no se especifica, se procesan todas las incidencias (``created is not empty``).
@@ -217,6 +229,7 @@ Campos disponibles:
 - ``issue.description`` - Descripción de la incidencia
 - ``issue.comments`` - Comentarios de la incidencia
 - ``issue.last_modified`` - Fecha de última modificación
+- ``issue.roles`` - Roles de quienes pueden leer la incidencia (consulte «Sincronización de permisos (Experimental)»)
 
 Para Confluence
 ~~~~~~~~~~~~~~~
@@ -235,9 +248,115 @@ Campos disponibles:
 - ``content.body`` - Cuerpo de la página
 - ``content.comments`` - Comentarios de la página
 - ``content.last_modified`` - Fecha de última modificación
+- ``content.roles`` - Roles de quienes pueden leer el contenido (solo Cloud; consulte «Sincronización de permisos (Experimental)»)
 
 .. note::
    El conector de Confluence recupera tanto páginas regulares (page) como entradas de blog (blogpost).
+
+Sincronización de permisos (Experimental)
+=========================================
+
+``JiraDataStore`` puede dar a cada documento los permisos de su incidencia, y ``ConfluenceDataStore`` los permisos de visualización de su página o entrada de blog.
+Se activa cuando un script hace referencia a ``issue.roles`` o ``content.roles``; no hay ningún parámetro para activarla.
+Sin esa referencia, el comportamiento no cambia.
+La sincronización de permisos de Confluence solo funciona en Cloud: en Data Center, un rastreo cuyo script use ``content.roles`` falla.
+
+Parámetros:
+
+::
+
+    user_name=email
+    default_permissions={role}admin
+    public_permissions={role}guest
+
+Script (para Jira; para Confluence, ``role=content.roles``):
+
+::
+
+    role=issue.roles
+
+``public_permissions`` solo lo usa Jira.
+
+.. warning::
+
+   Elimine ``{role}guest`` del campo «Permisos» de la configuración del almacén de datos. Una configuración nueva lo trae rellenado;
+   si lo conserva, todas las incidencias y contenidos aparecen también en las búsquedas de usuarios que no han iniciado sesión.
+
+``default_permissions`` y el valor del campo «Permisos» se añaden a los permisos del origen.
+Los nombres de grupo se usan tal como están en Atlassian, por lo que los usuarios de |Fess| necesitan grupos con los mismos nombres (por ejemplo, de LDAP o de un proveedor SSO).
+Atlassian Cloud suele ocultar las direcciones de correo. Con ``user_name=email``, un usuario cuya dirección no se puede leer se omite y se registra;
+``account_id`` no depende de ella.
+
+Los permisos son los del momento del rastreo; rastree con regularidad para aplicar los cambios.
+Cuando un script usa los roles, se aplica ``keep_expires_docs=false`` salvo que usted establezca el parámetro, y un rastreo correcto
+elimina los documentos que no leyó.
+
+Permisos de Jira
+----------------
+
+``issue.roles`` contiene a quienes tienen **Explorar proyectos** (Browse Projects) en el esquema de permisos del proyecto.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Titular del permiso
+     - Se añade al documento
+   * - Grupo
+     - El grupo
+   * - Usuario, responsable del proyecto, informador, responsable actual de la incidencia
+     - El usuario
+   * - Rol de proyecto
+     - Los usuarios y grupos del rol en el proyecto
+   * - Acceso a aplicación
+     - Los grupos de la aplicación, o de todas las aplicaciones para «cualquier usuario conectado»
+   * - Cualquiera (anyone)
+     - ``public_permissions``
+   * - Campo personalizado, cliente de un proyecto de servicio (portal)
+     - Nada
+
+En Cloud, una incidencia con nivel de seguridad la pueden leer quienes pueden explorar el proyecto y además están en el nivel.
+El documento recibe los grupos que ambos nombran y los usuarios presentes en ambos una vez expandidos los grupos a sus miembros.
+``public_permissions`` solo se añade cuando cualquiera puede hacer ambas cosas.
+Los miembros de un grupo presente en ambos se listan además como usuarios, por lo que un grupo grande puede superar ``max_permissions``.
+Una incidencia que supera ``max_permissions``, o cuyo nivel está oculto para el usuario de rastreo, se trata como una cuyos permisos no se pueden leer.
+
+No se indexa lo siguiente, y se elimina si un rastreo anterior lo indexó:
+
+- En Data Center, las incidencias con nivel de seguridad
+- Las incidencias de proyectos gestionados por el equipo (next-gen), cuyos permisos no se pueden leer. Cada proyecto se registra una vez
+- Las incidencias que nadie puede leer, cuando ``default_permissions`` y el campo «Permisos» están vacíos
+
+Cuando Jira deniega los permisos de un proyecto o de una incidencia (403 o 404, por ejemplo) o responde algo inesperado, sus documentos reciben solo ``default_permissions`` y no se indexan si está vacío.
+Un fallo transitorio (un error de red, o 401, 408, 429 o 5xx tras los reintentos) y una lista truncada de incidencias, miembros de grupo o miembros de un nivel de seguridad hacen fallar el rastreo, de modo que no se elimina ningún documento por ello.
+Los comentarios restringidos a un grupo o rol y los comentarios internos de proyectos de servicio no se incluyen en ``issue.comments``.
+En Data Center, un comentario de un proyecto de servicio solo se incluye si está marcado como público.
+
+El usuario de rastreo necesita el permiso global **Administrar Jira** y poder ver las incidencias.
+Con OAuth 2.0 se necesitan los ámbitos ``read:jira-work``, ``read:jira-user`` y ``manage:jira-configuration``.
+El rastreo falla antes de guardar nada cuando los endpoints de permisos están prohibidos o no se pueden leer los miembros de un nivel de seguridad.
+
+Permisos de Confluence (Cloud)
+------------------------------
+
+Un contenido lo pueden leer quienes pueden ver su espacio y están nombrados en todas las restricciones de visualización que le afectan:
+la propia y, en una página, las de todas las páginas, carpetas, pizarras y bases de datos superiores. Una entrada de blog no hereda ninguna.
+Una restricción de visualización nombra a quienes pueden ver y a quienes pueden editar; una restricción solo de edición no reduce quién puede ver.
+Con una sola capa que limite, el documento recibe sus usuarios y grupos.
+Con varias, recibe los grupos que todas nombran y los usuarios presentes en todas una vez expandidos los grupos a sus miembros.
+
+- Solo se leen los usuarios y grupos con el permiso de espacio para ver. El acceso dado a otra cosa, como un rol de espacio o una clase de usuarios (todos los usuarios con licencia, usuarios anónimos), no concede nada; por ello no se detecta el acceso anónimo y no se usa ``public_permissions``.
+- Cuando no se puede leer una capa (por ejemplo, debajo de una inserción (Smart Link)), o un contenido restringido tiene más de ``max_permissions`` usuarios y grupos, el documento recibe solo ``default_permissions``.
+- Un contenido sin roles no se indexa, y se elimina si un rastreo anterior lo indexó.
+- El rastreo falla cuando una lista de contenidos, restricciones, contenidos superiores, permisos de espacio o miembros de grupo está truncada, o cuando la lectura de un permiso falla de forma transitoria (un error de red, o 401, 408, 429 o 5xx tras los reintentos), de modo que no se elimina ningún documento por ello.
+- El cuerpo y los comentarios se generan a partir del formato de almacenamiento y no de la página renderizada, por lo que no se indexa el texto que macros como *Include Page* y *Excerpt Include* toman de otro contenido.
+- Los comentarios no se pueden restringir por separado, así que se incluyen todos.
+
+El usuario de rastreo necesita poder ver los espacios y contenidos que se van a indexar.
+Con OAuth 2.0, además de los ámbitos de la búsqueda de contenido, se necesitan: ``read:space:confluence``, ``read:page:confluence``,
+``read:content.metadata:confluence``, ``read:folder:confluence``, ``read:whiteboard:confluence``, ``read:database:confluence``,
+``read:confluence-groups`` y ``read:confluence-user``.
+Cuando no se pueden leer los permisos en absoluto, el rastreo falla antes de guardar nada.
 
 Configuración de Autenticación OAuth 2.0
 ========================================
@@ -251,6 +370,7 @@ Para la Versión Cloud (Recomendado)
 
    - Jira: ``read:jira-work``, ``read:jira-user``
    - Confluence: ``read:confluence-content.all``, ``read:confluence-user``
+   - La sincronización de permisos requiere ámbitos adicionales (consulte «Sincronización de permisos (Experimental)»)
 
 4. Obtenga tokens de acceso y actualización
 

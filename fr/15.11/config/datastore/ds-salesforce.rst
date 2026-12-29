@@ -227,7 +227,7 @@ Liste des paramètres
      - Nombre de threads de traitement parallèle (par défaut : 1)
    * - ``ignore_error``
      - Non
-     - Comportement lorsqu'un lot ou une demande d'état d'un lot échoue (par défaut : true). Avec ``true``, l'objet est ignoré, une URL en échec (``SalesforceDataStore:<nom de l'objet>``) est enregistrée et l'exploration continue ; avec ``false``, elle s'arrête immédiatement. Dans les deux cas l'exploration échoue et les documents des explorations précédentes ne sont pas supprimés comme obsolètes (ceux qui ont une date d'expiration expirent toujours)
+     - Comportement lorsqu'un lot ou une demande d'état d'un lot échoue (par défaut : true). Avec ``true``, l'objet est ignoré, une URL en échec (``SalesforceDataStore:<nom de l'objet>``) est enregistrée et l'exploration continue ; avec ``false``, elle s'arrête immédiatement. Dans les deux cas l'exploration échoue et les documents des explorations précédentes ne sont pas supprimés comme obsolètes (ceux qui ont une date d'expiration expirent toujours). Un lot que Salesforce marque ``NotProcessed`` est considéré comme en échec
    * - ``custom``
      - Non
      - Noms des objets personnalisés (séparés par des virgules)
@@ -306,6 +306,8 @@ Champs disponibles
      - URL de l'objet
    * - ``object.thumbnail``
      - URL de la miniature
+
+Les scripts peuvent aussi lire les paramètres du magasin de données, à l'exception de ``password``, ``security_token``, ``client_secret`` et ``private_key``.
 
 Configuration de l'application connectée Salesforce
 ===================================================
@@ -434,6 +436,8 @@ Règles de mapping des champs
 - ``<nom_objet>.contents`` - Champs à utiliser pour le contenu (plusieurs séparés par des virgules)
 - ``<nom_objet>.descriptions`` - Champs à utiliser pour la description (plusieurs séparés par des virgules)
 - ``<nom_objet>.thumbnail`` - Champ à utiliser pour la miniature (champ unique)
+
+Les noms de champ ne sont pas sensibles à la casse. Un champ qui vaut ``null`` ou que l'enregistrement n'a pas (par exemple un champ de relation comme ``Owner.Name``) reste vide.
 
 .. note::
 

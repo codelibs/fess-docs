@@ -583,6 +583,8 @@ Par défaut, les fichiers d'un dossier d'équipe reçoivent uniquement les rôle
 - Un dossier d'équipe dont les membres ne peuvent pas être listés n'est pas indexé et l'exploration échoue. Les documents des explorations précédentes sont conservés.
 - Si aucun membre de l'équipe n'est membre du dossier d'équipe lui-même (par exemple lorsque les membres ne sont ajoutés qu'à des dossiers qu'il contient), ses fichiers ne reçoivent aucun rôle de membre et ne peuvent être trouvés que via ``default_permissions``. Un avertissement est journalisé.
 - Les membres sont ceux du dossier d'équipe lui-même. Un dossier intérieur qui a ses propres membres reçoit les membres du dossier d'équipe.
+- Seuls les dossiers d'équipe actifs sont explorés. Un dossier d'équipe archivé, ou en cours d'archivage, est ignoré. Les documents des explorations précédentes restent jusqu'à leur expiration.
+- Dans une équipe avec une racine d'équipe partagée (shared team root), un dossier au premier niveau de cette racine qui porte le nom affiché d'un membre de l'équipe est considéré comme le dossier de ce membre et n'est pas exploré comme dossier d'équipe. Dans les autres dossiers d'équipe, tous les dossiers sont explorés.
 
 Informations de référence
 ==========================

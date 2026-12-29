@@ -220,6 +220,8 @@ Alcance del Rastreo
   de modo que las subpáginas de una página excluida se rastrean igualmente y se indexan bajo sus propias URL.
   Para excluir un subárbol completo, el patrón debe coincidir con todas las URL que cuelgan de él, no solo con la raíz.
 - Una página o fila de base de datos que está en la papelera de Notion se omite.
+- Notion devuelve como máximo 10.000 resultados por consulta de un origen de datos. Las filas se consultan en orden de ``created_time`` y, superado el límite, se vuelve a consultar desde donde terminó la consulta anterior.
+  No se pueden superar más de 10.000 filas creadas en el mismo minuto (``created_time`` se redondea al minuto), por ejemplo tras una importación masiva: el rastreo falla y las filas restantes de ese origen de datos no se indexan.
 
 Permisos
 ========

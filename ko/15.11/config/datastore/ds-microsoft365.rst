@@ -368,6 +368,11 @@ Teams
 - ``channel`` - 채널(Microsoft Graph의 ``Channel`` 오브젝트)
 - ``parent`` - 상위 메시지(답장 메시지인 경우에 설정)
 
+구성원과 권한:
+
+- 공유 채널의 역할은 공유된 팀의 구성원과 다른 테넌트의 구성원을 포함한 모든 구성원(``allMembers``)에서 부여합니다.
+- 채팅은 하나의 문서로 색인하므로, 공유된 기록(``visibleHistoryStartDateTime``)이 첫 메시지(시스템 이벤트 제외)까지 미치는 구성원에게만 역할이 부여됩니다. 기록의 일부만 공유받아 추가된 구성원은 그 채팅을 검색할 수 없습니다.
+
 SharePoint Document Libraries
 ------------------------------
 
@@ -448,6 +453,10 @@ SharePoint Pages
 - ``page.site_url`` - 사이트 URL
 - ``page.promotion_state`` - 프로모션 상태
 - ``page.roles`` - 액세스 권한
+
+게시되지 않은 페이지: ``publishingState.level`` 이 ``published`` 인 페이지와 Graph가 수준을 알려주지 않는 페이지만 색인합니다.
+체크아웃된 페이지(초안 또는 게시되지 않은 변경이 있는 게시 페이지)는 Graph가 최신 버전을 반환하고 게시 버전을 읽을 방법이 없으므로 건너뜁니다.
+이전 크롤링에서 색인한 문서는 만료될 때까지 남습니다. 매개변수에 ``keep_expires_docs=false`` 를 지정하면 다음에 크롤링이 성공한 후 삭제됩니다.
 
 Outlook 메일
 ------------

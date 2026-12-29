@@ -369,6 +369,11 @@ Top-level fields (set only for channel messages):
 - ``channel`` - Channel (Microsoft Graph ``Channel`` object)
 - ``parent`` - Parent message (set when the message is a reply)
 
+Members and permissions:
+
+- The roles of a shared channel come from all of its members (``allMembers``), including those of the teams it is shared with and members from other tenants.
+- A chat is indexed as one document, so a member gets a role on it only when the history shared with them (``visibleHistoryStartDateTime``) reaches back to its first message, system events aside. A member who was added with only part of the history cannot find the chat.
+
 SharePoint Document Libraries
 ------------------------------
 
@@ -449,6 +454,10 @@ Available fields:
 - ``page.site_url`` - Site URL
 - ``page.promotion_state`` - Promotion state
 - ``page.roles`` - Access permissions
+
+Unpublished pages: only a page whose ``publishingState.level`` is ``published``, or for which Graph reports no level, is indexed.
+A checked out page (a draft, or a published page with unpublished changes) is skipped, because Graph returns its latest version and offers no way to read the published one.
+A document indexed by an earlier crawl stays until it expires. With ``keep_expires_docs=false`` in the parameters, the next successful crawl deletes it.
 
 Outlook Mail
 ------------

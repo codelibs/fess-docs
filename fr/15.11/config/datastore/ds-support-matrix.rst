@@ -50,7 +50,7 @@ Ces connecteurs peuvent appliquer aux documents les autorisations de la source.
 
        `Issues <https://github.com/codelibs/fess-ds-gsuite/issues>`__
      - ``file.roles``
-     - Propriétaires, utilisateurs, groupes (adresse e-mail), domaines et accès public trouvable par recherche (invité). Un fichier sans autorisation reçoit ``default_permissions``, ou n'est pas indexé si ce paramètre est absent
+     - Propriétaires, utilisateurs, groupes (adresse e-mail), domaines et accès public trouvable par recherche (invité). Un fichier sans autorisation reçoit ``default_permissions``, ou n'est pas indexé si ce paramètre est absent. Un fichier de Mon Drive qu'aucun utilisateur exploré ne peut partager ne reçoit que ses propriétaires et les utilisateurs explorés qui l'ont listé
      - Développement des membres des groupes, partages que seules les personnes disposant du lien peuvent ouvrir
      - Remplacé
    * - :doc:`OneDrive <ds-microsoft365>`
@@ -71,7 +71,7 @@ Ces connecteurs peuvent appliquer aux documents les autorisations de la source.
 
        `Issues <https://github.com/codelibs/fess-ds-microsoft365/issues>`__
      - ``message.roles``
-     - Membres du canal (membres de la conversation avec ``chat_id``)
+     - Membres du canal (pour un canal partagé, y compris ceux des équipes avec lesquelles il est partagé). Avec ``chat_id``, les membres de la conversation qui voient tout l'historique indexé
      - Autorisations propres aux pièces jointes (celles du message sont utilisées)
      - Fusionné
    * - :doc:`Bibliothèques de documents SharePoint <ds-microsoft365>`
@@ -99,8 +99,8 @@ Ces connecteurs peuvent appliquer aux documents les autorisations de la source.
 
        `Issues <https://github.com/codelibs/fess-ds-sharepoint/issues>`__
      - Automatique (``role=`` inutile)
-     - Utilisateurs et groupes de chaque élément de liste et fichier (les groupes SharePoint sont développés)
-     - Attributions sans niveau d'autorisation intégré de lecture ou supérieur (accès limité, par exemple), revendications autres que Windows et ``membership``
+     - Utilisateurs et groupes de chaque élément de liste et fichier (les groupes SharePoint sont développés). Aussi les niveaux d'autorisation personnalisés incluant « Afficher les éléments »
+     - Attributions dont le niveau d'autorisation ne permet pas de lire les éléments (accès limité seul, par exemple), revendications autres que Windows et ``membership``
      - Fusionné
    * - :doc:`Slack <ds-slack>`
 
@@ -110,6 +110,15 @@ Ces connecteurs peuvent appliquer aux documents les autorisations de la source.
        Nécessite ``permission_sync=true``
      - Membres des canaux privés (adresse e-mail). Les canaux privés sont explorés avec ``include_private=true``
      - Membres des canaux publics (ceux-ci ne reçoivent que le champ « Autorisations » et ``default_permissions``), groupes d'utilisateurs, membres sans adresse e-mail
+     - Fusionné
+   * - :doc:`Confluence et Jira <ds-atlassian>`
+
+       `Issues <https://github.com/codelibs/fess-ds-atlassian/issues>`__
+     - ``issue.roles``, ``content.roles``
+
+       Experimental ; Confluence sur Cloud uniquement
+     - Jira : l'autorisation de parcourir le projet (sur Cloud, aussi les niveaux de sécurité). Confluence Cloud : l'autorisation de consultation de l'espace et les restrictions de consultation
+     - Toutes les autorisations si ni ``issue.roles`` ni ``content.roles`` n'est utilisé ; les autorisations de Confluence Data Center ; les rôles d'espace et l'accès anonyme ; dans Jira, les attributions à des champs personnalisés et aux clients du portail. Les tickets Data Center avec niveau de sécurité et ceux des projets gérés par l'équipe ne sont pas indexés
      - Fusionné
    * - :doc:`Backlog <ds-backlog>`
 
@@ -190,10 +199,6 @@ Les connecteurs suivants n'appliquent pas les autorisations de la source : les d
 
    * - Connecteur
      - Non repris
-   * - :doc:`Confluence et Jira <ds-atlassian>`
-
-       `Issues <https://github.com/codelibs/fess-ds-atlassian/issues>`__
-     - Autorisations d'espace et de projet, restrictions de page, niveaux de sécurité des tickets, visibilité des commentaires (tous les commentaires lisibles par le compte d'exploration sont indexés)
    * - :doc:`Notion <ds-notion>`
 
        `Issues <https://github.com/codelibs/fess-ds-notion/issues>`__
@@ -230,7 +235,11 @@ En 15.11, une exploration qui échoue ou qui est arrêtée ne supprime pas les d
      - Exploration incrémentale
      - Prise en compte des suppressions et révocations
      - Experimental
-   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Microsoft 365 (hors Outlook) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Confluence et Jira <ds-atlassian>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`Base de données <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
+   * - :doc:`Confluence et Jira <ds-atlassian>`
+     - Non (lit tout)
+     - Après une exploration réussie si une valeur quelconque du script utilise ``issue.roles`` ou ``content.roles``, sinon expiration
+     - —
+   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Microsoft 365 (hors Outlook) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`Base de données <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
      - Non (lit tout)
      - Expiration
      - —

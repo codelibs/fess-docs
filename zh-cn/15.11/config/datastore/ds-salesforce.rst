@@ -230,7 +230,7 @@ OAuth Password认证（Salesforce即将停用）：
      - 并行处理线程数（默认：1）
    * - ``ignore_error``
      - 否
-     - 批处理或批处理状态查询失败时的行为（默认：true）。为 ``true`` 时跳过该对象，记录失败URL（``SalesforceDataStore:<对象名>``）后继续；为 ``false`` 时立即中止。两种情况下爬取都会判定为失败，之前爬取登记的文档不会作为旧文档删除（设有过期时间的文档仍会到期删除）
+     - 批处理或批处理状态查询失败时的行为（默认：true）。为 ``true`` 时跳过该对象，记录失败URL（``SalesforceDataStore:<对象名>``）后继续；为 ``false`` 时立即中止。两种情况下爬取都会判定为失败，之前爬取登记的文档不会作为旧文档删除（设有过期时间的文档仍会到期删除）。被Salesforce标记为 ``NotProcessed`` 的批处理也按失败处理
    * - ``custom``
      - 否
      - 自定义对象名（逗号分隔）
@@ -309,6 +309,8 @@ OAuth Password认证（Salesforce即将停用）：
      - 对象的URL
    * - ``object.thumbnail``
      - 缩略图URL
+
+脚本还可以读取数据存储参数，但 ``password``、``security_token``、``client_secret`` 和 ``private_key`` 除外。
 
 Salesforce Connected App设置
 ====================================
@@ -436,6 +438,8 @@ Salesforce Connected App设置
 - ``<对象名>.contents`` - 用于内容的字段（可用逗号分隔指定多个）
 - ``<对象名>.descriptions`` - 用于描述的字段（可用逗号分隔指定多个）
 - ``<对象名>.thumbnail`` - 用于缩略图的字段
+
+字段名不区分大小写。值为 ``null`` 或记录中不存在的字段（例如 ``Owner.Name`` 这样的关联字段）会留空。
 
 .. note::
 

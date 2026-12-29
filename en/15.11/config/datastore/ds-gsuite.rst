@@ -913,6 +913,8 @@ When the result is empty, ``default_permissions`` is used instead -- as a fallba
 an addition. When ``default_permissions`` is unset too, the document is skipped.
 A document that this data store configuration indexed earlier for such a file is removed from the index, in a full crawl as well as an incremental one. It is not removed when the file is skipped because the crawling account was refused the permissions of its shared drive.
 
+With ``crawl_target=users`` or ``both``, Drive gives the permissions of a My Drive file only to a user who can share it, so the roles are taken from the copy of such a user. A file that no crawled user can share gets the roles of its owners and of the crawled users who listed it; readers through a group, a domain or anyone with the link are not known for it. In an incremental crawl, only the users whose change feeds report the file count, until the next full walk.
+
 Folders with Limited Access
 ---------------------------
 
@@ -957,10 +959,9 @@ Script:
 Limitations
 ===========
 
-- Drive's "removed" change signal covers a loss of access as well as a deletion. With
-  ``crawl_target=users`` or ``both``, revoking one user's access to a document drops it
-  from the index even though another user can still read it. It comes back on the next
-  change to that file, or on the next full crawl.
+- A change feed reports a file as removed also when only that user lost access to it.
+  Such a removal deletes the document unless, in the same run, another user or shared drive reports the file as it is now and it is indexed again.
+  A file which others can still read but which did not change is deleted as well, and comes back with its next change or the next full walk.
 - When a scope falls back to a full crawl during an incremental run, the stale document
   sweep stays suppressed, so documents that were deleted from Drive while a scope was
   unanchored remain in the index. The remedy is to run this configuration once with

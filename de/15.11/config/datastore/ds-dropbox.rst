@@ -582,6 +582,8 @@ Standardmäßig erhalten die Dateien eines Teamordners nur die Rollen derjenigen
 - Ein Teamordner, dessen Mitglieder nicht aufgelistet werden können, wird nicht indexiert, und der Crawl schlägt fehl. Die Dokumente früherer Crawls bleiben erhalten.
 - Ist kein Teammitglied Mitglied des Teamordners selbst (zum Beispiel, wenn Mitglieder nur zu Unterordnern hinzugefügt wurden), erhalten seine Dateien keine Mitgliederrolle und sind nur über ``default_permissions`` auffindbar. Es wird eine Warnung protokolliert.
 - Die Mitglieder werden vom Teamordner selbst übernommen. Ein Unterordner mit eigenen Mitgliedern erhält die Mitglieder des Teamordners.
+- Nur aktive Teamordner werden gecrawlt. Archivierte oder gerade archivierte Teamordner werden übersprungen. Dokumente früherer Crawls bleiben bis zu ihrem Ablauf erhalten.
+- In einem Team mit gemeinsamem Teamstammordner (shared team root) gilt ein Ordner an dessen oberster Ebene, der wie der Anzeigename eines Teammitglieds heißt, als Ordner dieses Mitglieds und wird nicht als Teamordner gecrawlt. In anderen Teamordnern werden alle Ordner gecrawlt.
 
 Weiterführende Informationen
 ============================

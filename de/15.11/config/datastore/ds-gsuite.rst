@@ -933,6 +933,8 @@ Rückfallwert, nicht als Ergänzung. Ist auch ``default_permissions`` nicht gese
 Dokument übersprungen.
 Ein Dokument, das diese Datenspeicher-Konfiguration früher für eine solche Datei indiziert hat, wird aus dem Index entfernt, bei einem vollständigen ebenso wie bei einem inkrementellen Crawl. Es wird nicht entfernt, wenn die Datei übersprungen wird, weil dem crawlenden Konto die Berechtigungen ihrer geteilten Ablage verweigert wurden.
 
+Mit ``crawl_target=users`` oder ``both`` gibt Drive die Berechtigungen einer Datei in „Meine Ablage“ nur an Benutzer, die sie freigeben können; die Rollen werden daher aus der Kopie eines solchen Benutzers übernommen. Eine Datei, die kein gecrawlter Benutzer freigeben kann, erhält die Rollen ihrer Besitzer und der gecrawlten Benutzer, die sie aufgelistet haben; Leser über eine Gruppe, eine Domäne oder „jeder mit dem Link“ sind dafür nicht bekannt. In einem inkrementellen Crawl zählen bis zum nächsten vollständigen Durchlauf nur die Benutzer, deren Änderungsfeeds die Datei melden.
+
 Ordner mit eingeschränktem Zugriff
 ----------------------------------
 
@@ -977,11 +979,9 @@ Skript:
 Einschränkungen
 ===============
 
-- Das Signal „entfernt“ von Drive umfasst neben einer Löschung auch den Verlust des
-  Zugriffs. Mit ``crawl_target=users`` oder ``both`` führt der Entzug des Zugriffs eines
-  Benutzers dazu, dass das Dokument aus dem Index entfernt wird, obwohl ein anderer
-  Benutzer es weiterhin lesen kann. Es kehrt bei der nächsten Änderung dieser Datei oder
-  beim nächsten vollständigen Crawl zurück.
+- Ein Änderungsfeed meldet eine Datei auch dann als entfernt, wenn nur dieser Benutzer den Zugriff verloren hat.
+  Eine solche Meldung löscht das Dokument, sofern nicht im selben Lauf ein anderer Benutzer oder eine geteilte Ablage den aktuellen Stand der Datei meldet und sie erneut indiziert wird.
+  Auch eine Datei, die andere noch lesen können, sich aber nicht geändert hat, wird gelöscht und kehrt mit der nächsten Änderung oder dem nächsten vollständigen Durchlauf zurück.
 - Fällt ein Bereich während eines inkrementellen Laufs auf einen vollständigen Crawl
   zurück, bleibt das Entfernen veralteter Dokumente weiterhin unterdrückt. Dokumente, die
   aus Drive gelöscht wurden, während ein Bereich nicht verankert war, bleiben daher im

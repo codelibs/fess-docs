@@ -928,6 +928,8 @@ Cuando el resultado está vacío se utiliza ``default_permissions``, como valor 
 no como añadido. Si ``default_permissions`` tampoco está definido, el documento se omite.
 El documento que esta configuración de almacén de datos hubiera indexado antes para un archivo así se elimina del índice, tanto en un rastreo completo como en uno incremental. No se elimina cuando el archivo se omite porque a la cuenta de rastreo se le denegaron los permisos de su unidad compartida.
 
+Con ``crawl_target=users`` o ``both``, Drive solo da los permisos de un archivo de Mi unidad a un usuario que puede compartirlo, así que los roles se toman de la copia de ese usuario. Un archivo que ningún usuario rastreado puede compartir recibe los roles de sus propietarios y de los usuarios rastreados que lo listaron; no se conocen los lectores a través de un grupo, un dominio o cualquiera con el enlace. En un rastreo incremental, hasta el siguiente recorrido completo, solo cuentan los usuarios cuyos feeds de cambios informan del archivo.
+
 Carpetas de acceso limitado
 ---------------------------
 
@@ -972,10 +974,9 @@ Script:
 Limitaciones
 ============
 
-- La señal de "eliminado" de Drive abarca tanto la pérdida de acceso como el borrado. Con
-  ``crawl_target=users`` o ``both``, revocar el acceso de un usuario a un documento lo
-  elimina del índice aunque otro usuario todavía pueda leerlo. Vuelve con el siguiente
-  cambio de ese archivo, o en el siguiente rastreo completo.
+- Un feed de cambios informa de un archivo como eliminado también cuando solo ese usuario perdió el acceso.
+  Esa eliminación borra el documento salvo que, en la misma ejecución, otro usuario o unidad compartida informe del estado actual del archivo y se vuelva a indexar.
+  También se borra un archivo que otros aún pueden leer pero que no cambió, y vuelve con su siguiente cambio o el siguiente recorrido completo.
 - Cuando un ámbito recae en un rastreo completo durante una ejecución incremental, la
   de Drive mientras un ámbito no estaba anclado permanecen en el índice. El remedio es
   ejecutar una vez esta configuración con ``incremental=false``, como se describe en

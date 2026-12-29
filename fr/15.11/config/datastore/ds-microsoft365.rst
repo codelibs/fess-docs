@@ -368,6 +368,11 @@ Champs de premier niveau (définis uniquement pour les messages de canal) :
 - ``channel`` - Canal (objet ``Channel`` de Microsoft Graph)
 - ``parent`` - Message parent (défini pour les messages de réponse)
 
+Membres et autorisations :
+
+- Les rôles d'un canal partagé proviennent de tous ses membres (``allMembers``), y compris ceux des équipes avec lesquelles il est partagé et les membres d'autres locataires.
+- Une conversation est indexée en un seul document : un membre ne reçoit un rôle que si l'historique partagé avec lui (``visibleHistoryStartDateTime``) remonte à son premier message, hors événements système. Un membre ajouté avec une partie seulement de l'historique ne peut pas trouver la conversation.
+
 SharePoint Document Libraries
 ------------------------------
 
@@ -448,6 +453,10 @@ Champs disponibles :
 - ``page.site_url`` - URL du site
 - ``page.promotion_state`` - État de promotion
 - ``page.roles`` - Permissions d'accès
+
+Pages non publiées : seule une page dont le ``publishingState.level`` est ``published``, ou pour laquelle Graph n'indique aucun niveau, est indexée.
+Une page extraite (un brouillon, ou une page publiée avec des modifications non publiées) est ignorée, car Graph renvoie sa dernière version et ne permet pas de lire la version publiée.
+Un document indexé par une exploration précédente reste jusqu'à son expiration. Avec ``keep_expires_docs=false`` dans les paramètres, il est supprimé après la prochaine exploration réussie.
 
 Courrier Outlook
 ----------------

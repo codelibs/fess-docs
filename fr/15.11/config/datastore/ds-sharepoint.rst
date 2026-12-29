@@ -645,6 +645,8 @@ SharePoint propres à SharePoint sont développés et mappés vers les rôles de
   groupes déjà visités pour arrêter la récursion infinie entre des groupes qui se
   contiennent mutuellement.
 
+Seuls les principaux dont le niveau d'autorisation permet de lire les éléments reçoivent un rôle : les niveaux intégrés et les niveaux personnalisés incluant « Afficher les éléments » (View Items). L'accès limité (Limited Access) seul ne donne aucun rôle.
+
 ``default_permissions`` (séparés par des virgules) est fusionné **après** tout ce qui
 précède, et s'applique même lorsque SharePoint n'a renvoyé aucun rôle pour l'élément -
 le cas produit aussi bien par ``role.skip=true`` que par « SharePoint n'a rien

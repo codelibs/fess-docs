@@ -151,6 +151,18 @@ Server 버전(OAuth 1.0a) 예:
    * - ``pat.token``
      - PAT 인증의 경우
      - 개인 액세스 토큰 (``auth_type=pat``, Data Center만)
+   * - ``user_name``
+     - 권한 동기화 시
+     - |Fess| 사용자를 나타내는 값. Cloud는 ``email`` 또는 ``account_id``, Data Center는 ``username`` 또는 ``email``. "권한 동기화(Experimental)" 참조
+   * - ``default_permissions``
+     - 아니오
+     - 권한 동기화에서 모든 문서에 추가하는 권한(예: ``{role}admin``)
+   * - ``public_permissions``
+     - 아니오
+     - Jira 권한 동기화에서 익명 사용자를 포함해 누구나 볼 수 있는 이슈의 문서에 추가하는 권한(예: ``{role}guest``)
+   * - ``max_permissions``
+     - 아니오
+     - Cloud 권한 동기화에서 보안 수준이 있는 이슈나 열람 제한이 있는 콘텐츠에 붙는 사용자와 그룹의 상한(기본값: ``1000``)
    * - ``jira.jql``
      - 아니오
      - JQL (Jira만, 고급 검색 조건). 지정하지 않으면 모든 이슈(``created is not empty``)가 대상이 됩니다
@@ -217,6 +229,7 @@ Jira의 경우
 - ``issue.description`` - 이슈 설명
 - ``issue.comments`` - 이슈 코멘트
 - ``issue.last_modified`` - 최종 갱신 일시
+- ``issue.roles`` - 이슈를 읽을 수 있는 사용자의 역할("권한 동기화(Experimental)" 참조)
 
 Confluence의 경우
 ~~~~~~~~~~~~~~~~~
@@ -235,9 +248,115 @@ Confluence의 경우
 - ``content.body`` - 페이지 본문
 - ``content.comments`` - 페이지 코멘트
 - ``content.last_modified`` - 최종 갱신 일시
+- ``content.roles`` - 콘텐츠를 읽을 수 있는 사용자의 역할(Cloud 전용. "권한 동기화(Experimental)" 참조)
 
 .. note::
    Confluence 커넥터는 일반 페이지(page)와 블로그 게시물(blogpost) 모두를 가져옵니다.
+
+권한 동기화(Experimental)
+=========================
+
+``JiraDataStore`` 는 이슈의 권한을, ``ConfluenceDataStore`` 는 페이지와 블로그 게시물의 열람 권한을 문서에 부여할 수 있습니다.
+스크립트에서 ``issue.roles`` 또는 ``content.roles`` 를 참조하면 활성화됩니다. 활성화하는 파라미터는 없습니다.
+참조하지 않으면 동작은 바뀌지 않습니다.
+Confluence 권한 동기화는 Cloud에서만 동작합니다. Data Center에서 스크립트가 ``content.roles`` 를 사용하면 크롤링이 실패합니다.
+
+파라미터:
+
+::
+
+    user_name=email
+    default_permissions={role}admin
+    public_permissions={role}guest
+
+스크립트(Jira의 경우. Confluence의 경우 ``role=content.roles``):
+
+::
+
+    role=issue.roles
+
+``public_permissions`` 는 Jira에서만 사용합니다.
+
+.. warning::
+
+   데이터 스토어 설정의 "권한" 필드에서 ``{role}guest`` 를 삭제하십시오. 새 설정에는 이 값이 미리 입력되어 있으며,
+   남겨 두면 모든 이슈와 콘텐츠가 로그인하지 않은 사용자의 검색에도 표시됩니다.
+
+``default_permissions`` 와 "권한" 필드의 값은 원본 권한에 더해집니다.
+그룹 이름은 Atlassian의 이름을 그대로 사용하므로, |Fess| 사용자에게 같은 이름의 그룹이 필요합니다(LDAP이나 SSO 등에서 가져옵니다).
+Atlassian Cloud는 메일 주소를 숨기는 경우가 많습니다. ``user_name=email`` 이면 주소를 읽을 수 없는 사용자는 제외하고 로그에 기록합니다.
+``account_id`` 는 메일 주소에 의존하지 않습니다.
+
+권한은 크롤링 시점의 것이므로, 변경을 반영하려면 정기적으로 크롤링하십시오.
+스크립트에서 역할을 참조하면, 파라미터를 지정하지 않는 한 ``keep_expires_docs=false`` 가 되며, 크롤링이 성공하면
+그 크롤링에서 읽지 못한 문서를 삭제합니다.
+
+Jira 권한
+---------
+
+``issue.roles`` 에는 프로젝트의 권한 스킴에서 **프로젝트 찾아보기** (Browse Projects) 권한을 가진 대상이 들어갑니다.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - 권한 대상
+     - 문서에 추가되는 것
+   * - 그룹
+     - 해당 그룹
+   * - 사용자, 프로젝트 리드, 보고자, 현재 담당자
+     - 해당 사용자
+   * - 프로젝트 역할
+     - 프로젝트에서 그 역할에 속한 사용자와 그룹
+   * - 애플리케이션 액세스
+     - 애플리케이션의 그룹("로그인한 모든 사용자"는 모든 애플리케이션의 그룹)
+   * - 누구나(anyone)
+     - ``public_permissions``
+   * - 사용자 정의 필드, 서비스 프로젝트 고객(포털)
+     - 없음
+
+Cloud에서 보안 수준이 있는 이슈는 프로젝트를 찾아볼 수 있으면서 보안 수준에 포함된 사용자가 읽을 수 있습니다.
+문서에는 양쪽에서 지정한 그룹과, 그룹을 구성원으로 전개했을 때 양쪽에 모두 있는 사용자가 붙습니다.
+``public_permissions`` 는 누구나 양쪽을 모두 충족하는 경우에만 추가합니다.
+양쪽에 있는 그룹의 구성원은 사용자로도 나열되므로, 큰 그룹은 ``max_permissions`` 를 초과할 수 있습니다.
+``max_permissions`` 를 초과하거나 크롤링 사용자에게 보안 수준이 보이지 않는 이슈는 권한을 읽을 수 없는 이슈로 취급합니다.
+
+다음은 색인하지 않으며, 이전 크롤링에서 색인했다면 삭제합니다.
+
+- Data Center의 보안 수준이 있는 이슈
+- 팀 관리형(next-gen) 프로젝트의 이슈(권한을 읽을 수 없음). 프로젝트마다 한 번 로그에 기록합니다
+- ``default_permissions`` 와 "권한" 필드가 비어 있을 때, 아무도 읽을 수 없는 이슈
+
+Jira가 프로젝트나 이슈의 권한 조회를 거부하거나(403, 404 등) 예상치 못한 응답을 반환하면, 그 문서에는 ``default_permissions`` 만 붙고, 비어 있으면 색인하지 않습니다.
+일시적인 실패(네트워크 오류, 재시도 후의 401, 408, 429, 5xx)와 이슈, 그룹 구성원, 보안 수준 구성원 목록이 중간에 잘린 경우에는 크롤링이 실패하며, 이 때문에 문서가 삭제되지는 않습니다.
+그룹이나 역할로 제한된 댓글과 서비스 프로젝트의 내부 댓글은 ``issue.comments`` 에 포함하지 않습니다.
+Data Center에서는 서비스 프로젝트의 댓글은 공개로 표시된 경우에만 포함합니다.
+
+크롤링 사용자에게는 **Jira 관리** (Administer Jira) 전역 권한과 이슈를 볼 수 있는 권한이 필요합니다.
+OAuth 2.0에서는 ``read:jira-work``, ``read:jira-user``, ``manage:jira-configuration`` 스코프가 필요합니다.
+권한 API가 거부되거나 보안 수준의 구성원을 읽을 수 없으면, 아무것도 저장하지 않고 크롤링이 실패합니다.
+
+Confluence 권한(Cloud)
+----------------------
+
+콘텐츠는 그 스페이스를 볼 수 있고, 적용되는 모든 열람 제한에 지정된 사용자가 읽을 수 있습니다.
+열람 제한은 콘텐츠 자체의 것과, 페이지의 경우 상위의 모든 페이지, 폴더, 화이트보드, 데이터베이스의 것입니다. 블로그 게시물은 아무것도 상속하지 않습니다.
+열람 제한에는 볼 수 있는 사용자와 편집할 수 있는 사용자가 지정됩니다. 편집 제한만으로는 볼 수 있는 사용자가 좁혀지지 않습니다.
+제한하는 계층이 하나이면 그 계층의 사용자와 그룹이 붙습니다.
+여러 개이면 모든 계층에서 지정한 그룹과, 그룹을 구성원으로 전개했을 때 모든 계층에 있는 사용자가 붙습니다.
+
+- 스페이스 보기 권한이 있는 사용자와 그룹만 읽습니다. 스페이스 역할이나 사용자 분류(모든 라이선스 사용자, 익명 사용자) 등 그 밖의 대상에 준 권한은 반영되지 않으므로, 익명 액세스는 감지할 수 없고 ``public_permissions`` 는 사용하지 않습니다.
+- 읽을 수 없는 계층이 있거나(임베드(Smart Link) 아래 등), 제한된 콘텐츠의 사용자와 그룹이 ``max_permissions`` 를 초과하면 ``default_permissions`` 만 붙습니다.
+- 역할이 없는 콘텐츠는 색인하지 않으며, 이전 크롤링에서 색인했다면 삭제합니다.
+- 콘텐츠, 제한, 상위 콘텐츠, 스페이스 권한, 그룹 구성원 목록이 중간에 잘리거나 권한 읽기가 일시적으로 실패하면(네트워크 오류, 재시도 후의 401, 408, 429, 5xx) 크롤링이 실패하며, 이 때문에 문서가 삭제되지는 않습니다.
+- 본문과 댓글은 렌더링된 페이지가 아니라 저장 형식에서 만들므로, *Include Page* 나 *Excerpt Include* 같은 매크로가 다른 콘텐츠에서 가져오는 텍스트는 색인하지 않습니다.
+- 댓글은 개별적으로 제한할 수 없으므로 모두 포함합니다.
+
+크롤링 사용자는 색인할 스페이스와 콘텐츠를 볼 수 있어야 합니다.
+OAuth 2.0에서는 콘텐츠 검색 스코프에 더해 ``read:space:confluence``, ``read:page:confluence``,
+``read:content.metadata:confluence``, ``read:folder:confluence``, ``read:whiteboard:confluence``, ``read:database:confluence``,
+``read:confluence-groups``, ``read:confluence-user`` 가 필요합니다.
+권한을 전혀 읽을 수 없으면, 아무것도 저장하지 않고 크롤링이 실패합니다.
 
 OAuth 2.0 인증 설정
 ===================
@@ -251,6 +370,7 @@ Cloud 버전의 경우(권장)
 
    - Jira: ``read:jira-work``, ``read:jira-user``
    - Confluence: ``read:confluence-content.all``, ``read:confluence-user``
+   - 권한 동기화를 사용하려면 추가 스코프가 필요합니다("권한 동기화(Experimental)" 참조)
 
 4. 액세스 토큰 및 리프레시 토큰 발급
 

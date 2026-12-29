@@ -220,6 +220,8 @@ Crawl-Umfang
   sodass auch die Unterseiten einer ausgeschlossenen Seite weiterhin gecrawlt und unter ihren eigenen URLs indexiert werden.
   Um einen ganzen Teilbaum auszuschließen, muss das Muster auf jede URL darunter passen, nicht nur auf die Wurzel.
 - Eine Seite oder Datenbankzeile im Papierkorb von Notion wird übersprungen.
+- Notion liefert höchstens 10.000 Ergebnisse für eine Abfrage einer Datenquelle. Die Zeilen werden in der Reihenfolge von ``created_time`` abgefragt; jenseits dieser Grenze beginnt eine neue Abfrage dort, wo die vorherige endete.
+  Mehr als 10.000 in derselben Minute erstellte Zeilen (``created_time`` wird auf die Minute gerundet), etwa nach einem Massenimport, lassen sich so nicht überwinden: Der Crawl schlägt dann fehl, und die übrigen Zeilen dieser Datenquelle werden nicht indiziert.
 
 Berechtigungen
 ==============

@@ -151,6 +151,18 @@ Parameter List
    * - ``pat.token``
      - For PAT auth
      - Personal access token (``auth_type=pat``, Data Center only)
+   * - ``user_name``
+     - For permission sync
+     - What a |Fess| user is called. Cloud: ``email`` or ``account_id``. Data Center: ``username`` or ``email``. See "Permission Sync (Experimental)"
+   * - ``default_permissions``
+     - No
+     - Permission sync: permissions added to every document (for example, ``{role}admin``)
+   * - ``public_permissions``
+     - No
+     - Jira permission sync: permissions added to the documents of issues that anyone, including anonymous users, may browse (for example, ``{role}guest``)
+   * - ``max_permissions``
+     - No
+     - Cloud permission sync: the most users and groups that an issue with a security level or a restricted content may have (default: ``1000``)
    * - ``jira.jql``
      - No
      - JQL (Jira only, advanced search conditions). If not specified, all issues (``created is not empty``) are targeted.
@@ -217,6 +229,7 @@ Available fields:
 - ``issue.description`` - Issue description
 - ``issue.comments`` - Issue comments
 - ``issue.last_modified`` - Last modified date
+- ``issue.roles`` - Roles of those who may read the issue (see "Permission Sync (Experimental)")
 
 For Confluence
 ~~~~~~~~~~~~~~
@@ -235,9 +248,115 @@ Available fields:
 - ``content.body`` - Page body
 - ``content.comments`` - Page comments
 - ``content.last_modified`` - Last modified date
+- ``content.roles`` - Roles of those who may read the content (Cloud only; see "Permission Sync (Experimental)")
 
 .. note::
    The Confluence connector retrieves both regular pages (page) and blog posts (blogpost).
+
+Permission Sync (Experimental)
+==============================
+
+``JiraDataStore`` can give each document the permissions of its issue, and ``ConfluenceDataStore`` the view permissions of its page or blog post.
+It is enabled when a script refers to ``issue.roles`` or ``content.roles``; there is no parameter to switch it on.
+Without that reference, the behavior is unchanged.
+Confluence permission sync works on Cloud only: on Data Center, a crawl whose script uses ``content.roles`` fails.
+
+Parameters:
+
+::
+
+    user_name=email
+    default_permissions={role}admin
+    public_permissions={role}guest
+
+Script (for Jira; for Confluence, ``role=content.roles``):
+
+::
+
+    role=issue.roles
+
+``public_permissions`` is used by Jira only.
+
+.. warning::
+
+   Remove ``{role}guest`` from the "Permissions" field of the data store setting. A new setting is prefilled with it,
+   and if you keep it, every issue and content also appears in searches by users who are not logged in.
+
+``default_permissions`` and the value of the "Permissions" field are added to the source permissions.
+Group names are used as they are in Atlassian, so |Fess| users need groups of the same names (from LDAP or an SSO provider, for example).
+Atlassian Cloud often hides email addresses. With ``user_name=email``, a user whose address cannot be read is left out and logged;
+``account_id`` does not depend on it.
+
+Permissions are those at the time of the crawl, so crawl regularly to apply changes.
+When a script refers to the roles, ``keep_expires_docs=false`` applies unless you set the parameter, and a successful crawl
+removes the documents it did not read.
+
+Jira Permissions
+----------------
+
+``issue.roles`` holds those who have **Browse Projects** in the permission scheme of the project.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Holder
+     - Added to the document
+   * - Group
+     - The group
+   * - User, project lead, reporter, current assignee
+     - The user
+   * - Project role
+     - The users and groups of the role in the project
+   * - Application access
+     - The groups of the application, or of every application for "any logged in user"
+   * - Anyone
+     - ``public_permissions``
+   * - Custom field, service project customer (portal)
+     - Nothing
+
+On Cloud, an issue with a security level may be read by those who both may browse the project and are in the level.
+The document gets the groups named by both, and the users who are in both once the groups are expanded to their members.
+``public_permissions`` is added only when anyone may do both.
+The members of a group that is in both are also listed as users, so a large group there can exceed ``max_permissions``.
+An issue over ``max_permissions``, or whose level is hidden from the crawl user, counts as one whose permissions cannot be read.
+
+The following are not indexed, and are removed if an earlier crawl indexed them:
+
+- On Data Center, issues that have a security level
+- Issues of team-managed (next-gen) projects, whose permissions cannot be read. Each project is logged once
+- Issues that nobody may read, when ``default_permissions`` and the "Permissions" field are empty
+
+When Jira refuses the permissions of a project or an issue (403 or 404, for example) or answers with something unexpected, its documents get only ``default_permissions``, and are not indexed if it is empty.
+A transient failure (a network error, or 401, 408, 429 or 5xx after retries), and a listing of issues, group members or security level members that is cut short, fail the crawl, so that no document is removed for it.
+Comments restricted to a group or role, and internal comments of service projects, are not included in ``issue.comments``.
+On Data Center, a comment of a service project is included only when it is marked as public.
+
+The crawl user needs the **Administer Jira** global permission and needs to be able to browse the issues.
+With OAuth 2.0, the scopes ``read:jira-work``, ``read:jira-user`` and ``manage:jira-configuration`` are needed.
+The crawl fails before anything is stored when the permission endpoints are forbidden or the members of a security level cannot be read.
+
+Confluence Permissions (Cloud)
+------------------------------
+
+A content may be read by those who may view its space and who are named by every view restriction that applies to it:
+its own and, for a page, those of every page, folder, whiteboard and database above it. A blog post inherits none.
+A view restriction names those who may view and those who may edit; an edit restriction alone does not narrow who may view.
+With one limiting layer, the document gets its users and groups.
+With several, it gets the groups named by all of them, and the users who are in all of them once the groups are expanded to their members.
+
+- Only users and groups with the space permission to view are read. Access given to anything else, such as a space role or a class of users (all licensed users, anonymous users), grants nothing, so anonymous access cannot be detected and ``public_permissions`` is not used.
+- When a layer cannot be read (for example, below an embed (Smart Link)), or a restricted content has more than ``max_permissions`` users and groups, the document gets only ``default_permissions``.
+- A content with no roles is not indexed, and is removed if an earlier crawl indexed it.
+- The crawl fails when a list of contents, restrictions, ancestors, space permissions or group members is cut short, or when reading a permission fails transiently (a network error, or 401, 408, 429 or 5xx after retries), so that no document is removed for it.
+- The body and comments are made from the storage format instead of the rendered page, so text that macros such as *Include Page* and *Excerpt Include* take from other content is not indexed.
+- Comments cannot be restricted on their own, so all of them are included.
+
+The crawl user needs to be able to view the spaces and content to be indexed.
+With OAuth 2.0, the following scopes are needed in addition to those of the content search: ``read:space:confluence``, ``read:page:confluence``,
+``read:content.metadata:confluence``, ``read:folder:confluence``, ``read:whiteboard:confluence``, ``read:database:confluence``,
+``read:confluence-groups`` and ``read:confluence-user``.
+When the permissions cannot be read at all, the crawl fails before anything is stored.
 
 OAuth 2.0 Authentication Setup
 ==============================
@@ -251,6 +370,7 @@ For Cloud Version (Recommended)
 
    - Jira: ``read:jira-work``, ``read:jira-user``
    - Confluence: ``read:confluence-content.all``, ``read:confluence-user``
+   - Permission sync needs additional scopes (see "Permission Sync (Experimental)")
 
 4. Obtain access token and refresh token
 

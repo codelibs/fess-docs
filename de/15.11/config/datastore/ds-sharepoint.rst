@@ -583,6 +583,8 @@ SharePoint-Gruppen expandiert und auf |Fess|-Suchrollen abgebildet:
   gegen bereits besuchte Gruppen unendliche Rekursion zwischen Gruppen verhindert, die sich
   gegenseitig enthalten.
 
+Eine Rolle erhalten nur Prinzipale, deren Berechtigungsstufe das Lesen von Elementen erlaubt: die integrierten Stufen und benutzerdefinierte Stufen, die „Elemente anzeigen“ (View Items) enthalten. Beschränkter Zugriff (Limited Access) allein ergibt keine Rolle.
+
 ``default_permissions`` (kommagetrennt) wird **nach** all dem Vorstehenden eingemischt und gilt
 selbst dann, wenn SharePoint für das Element überhaupt keine Rolle zurückgegeben hat – der Fall,
 den sowohl ``role.skip=true`` als auch „SharePoint hat nichts zurückgegeben“ erzeugen. Die

@@ -50,7 +50,7 @@
 
        `Issues <https://github.com/codelibs/fess-ds-gsuite/issues>`__
      - ``file.roles``
-     - 所有者、ユーザー、グループ（メールアドレス）、ドメイン、検索で見つけられる一般公開（ゲスト）。権限がないファイルは ``default_permissions`` を使い、未指定なら索引しない
+     - 所有者、ユーザー、グループ（メールアドレス）、ドメイン、検索で見つけられる一般公開（ゲスト）。権限がないファイルは ``default_permissions`` を使い、未指定なら索引しない。共有できるユーザーがクロール対象にいないマイドライブのファイルは、所有者とそのファイルを一覧したユーザーのみ
      - グループのメンバーへの展開、リンクを知っている人だけが開ける共有
      - 置換
    * - :doc:`OneDrive <ds-microsoft365>`
@@ -71,7 +71,7 @@
 
        `Issues <https://github.com/codelibs/fess-ds-microsoft365/issues>`__
      - ``message.roles``
-     - チャネルのメンバー（ ``chat_id`` はチャットのメンバー）
+     - チャネルのメンバー（共有チャネルは共有先チームのメンバーを含む）。 ``chat_id`` は、索引する履歴の最初から参照できるチャットのメンバー
      - 添付ファイル自体の権限（メッセージの権限を使う）
      - 合流
    * - :doc:`SharePointドキュメントライブラリ <ds-microsoft365>`
@@ -99,8 +99,8 @@
 
        `Issues <https://github.com/codelibs/fess-ds-sharepoint/issues>`__
      - 自動（ ``role=`` は不要）
-     - リストアイテムやファイルごとのユーザーとグループ（SharePointグループは展開）
-     - 閲覧以上の組み込み権限レベルを含まない割り当て（制限付きアクセスなど）、Windows認証と ``membership`` 以外のクレーム
+     - リストアイテムやファイルごとのユーザーとグループ（SharePointグループは展開）。「アイテムの表示」を含むカスタム権限レベルも反映
+     - アイテムを閲覧できない権限レベルだけの割り当て（制限付きアクセスなど）、Windows認証と ``membership`` 以外のクレーム
      - 合流
    * - :doc:`Slack <ds-slack>`
 
@@ -110,6 +110,15 @@
        ``permission_sync=true`` が必要
      - プライベートチャンネルのメンバー（メールアドレス）。 ``include_private=true`` で対象になる
      - 公開チャンネルのメンバー（公開チャンネルは「パーミッション」欄と ``default_permissions`` のみ）、ユーザーグループ、メールアドレスのないメンバー
+     - 合流
+   * - :doc:`Confluence・Jira <ds-atlassian>`
+
+       `Issues <https://github.com/codelibs/fess-ds-atlassian/issues>`__
+     - ``issue.roles``, ``content.roles``
+
+       Experimental。ConfluenceはCloudのみ
+     - Jiraはプロジェクトの参照権限（Cloudはセキュリティレベルも反映）、Confluence Cloudはスペースの閲覧権限と閲覧制限
+     - ``issue.roles``・``content.roles`` を使わない場合のすべての権限、Confluence Data Centerの権限、スペースロールや匿名アクセス、Jiraのカスタムフィールドと顧客（ポータル）への付与。Data Centerのセキュリティレベルのある課題と、チーム管理対象プロジェクトの課題は索引しない
      - 合流
    * - :doc:`Backlog <ds-backlog>`
 
@@ -190,10 +199,6 @@
 
    * - コネクタ
      - 反映されないもの
-   * - :doc:`Confluence・Jira <ds-atlassian>`
-
-       `Issues <https://github.com/codelibs/fess-ds-atlassian/issues>`__
-     - スペースやプロジェクトの権限、ページの閲覧制限、課題のセキュリティレベル、コメントの公開範囲（クロールに使うアカウントが読めるコメントを索引）
    * - :doc:`Notion <ds-notion>`
 
        `Issues <https://github.com/codelibs/fess-ds-notion/issues>`__
@@ -230,7 +235,11 @@
      - 増分クロール
      - 削除と権限取り消しの反映
      - Experimental
-   * - :doc:`Box <ds-box>`、:doc:`Dropbox <ds-dropbox>`、:doc:`Microsoft 365（Outlook以外） <ds-microsoft365>`、:doc:`SharePoint Server <ds-sharepoint>`、:doc:`Confluence・Jira <ds-atlassian>`、:doc:`Slack <ds-slack>`、:doc:`Salesforce <ds-salesforce>`、:doc:`データベース <ds-database>`、:doc:`CSV <ds-csv>`、:doc:`Wikipedia <ds-wikipedia>`
+   * - :doc:`Confluence・Jira <ds-atlassian>`
+     - なし（毎回全件）
+     - スクリプトのいずれかの値で ``issue.roles`` または ``content.roles`` を参照する場合はクロール成功時、それ以外は有効期限
+     - —
+   * - :doc:`Box <ds-box>`、:doc:`Dropbox <ds-dropbox>`、:doc:`Microsoft 365（Outlook以外） <ds-microsoft365>`、:doc:`SharePoint Server <ds-sharepoint>`、:doc:`Slack <ds-slack>`、:doc:`Salesforce <ds-salesforce>`、:doc:`データベース <ds-database>`、:doc:`CSV <ds-csv>`、:doc:`Wikipedia <ds-wikipedia>`
      - なし（毎回全件）
      - 有効期限
      - —

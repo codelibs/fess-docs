@@ -50,7 +50,7 @@
 
        `Issues <https://github.com/codelibs/fess-ds-gsuite/issues>`__
      - ``file.roles``
-     - 소유자, 사용자, 그룹 (메일 주소), 도메인, 검색으로 찾을 수 있는 전체 공개 (게스트). 권한이 없는 파일은 ``default_permissions`` 를 사용하고, 지정하지 않으면 색인하지 않음
+     - 소유자, 사용자, 그룹 (메일 주소), 도메인, 검색으로 찾을 수 있는 전체 공개 (게스트). 권한이 없는 파일은 ``default_permissions`` 를 사용하고, 지정하지 않으면 색인하지 않음. 크롤링 대상 중 공유할 수 있는 사용자가 없는 내 드라이브 파일은 소유자와 그 파일을 나열한 사용자만 부여
      - 그룹 구성원으로의 전개, 링크를 아는 사람만 열 수 있는 공유
      - 대체
    * - :doc:`OneDrive <ds-microsoft365>`
@@ -71,7 +71,7 @@
 
        `Issues <https://github.com/codelibs/fess-ds-microsoft365/issues>`__
      - ``message.roles``
-     - 채널 구성원 (``chat_id`` 는 채팅 구성원)
+     - 채널 구성원 (공유 채널은 공유된 팀의 구성원 포함). ``chat_id`` 는 색인하는 기록 전체를 볼 수 있는 채팅 구성원
      - 첨부 파일 자체의 권한 (메시지의 권한을 사용)
      - 합류
    * - :doc:`SharePoint 문서 라이브러리 <ds-microsoft365>`
@@ -99,8 +99,8 @@
 
        `Issues <https://github.com/codelibs/fess-ds-sharepoint/issues>`__
      - 자동 (``role=`` 불필요)
-     - 목록 항목과 파일별 사용자와 그룹 (SharePoint 그룹은 전개)
-     - 읽기 이상의 기본 제공 권한 수준이 없는 할당 (제한된 액세스 등), Windows와 ``membership`` 이외의 클레임
+     - 목록 항목과 파일별 사용자와 그룹 (SharePoint 그룹은 전개). "항목 보기"를 포함하는 사용자 지정 권한 수준도 반영
+     - 항목을 읽을 수 없는 권한 수준만 있는 할당 (제한된 액세스만 있는 경우 등), Windows와 ``membership`` 이외의 클레임
      - 합류
    * - :doc:`Slack <ds-slack>`
 
@@ -110,6 +110,15 @@
        ``permission_sync=true`` 필요
      - 비공개 채널의 구성원 (메일 주소). ``include_private=true`` 일 때 대상이 됨
      - 공개 채널의 구성원 (공개 채널은 "권한" 항목과 ``default_permissions`` 만), 사용자 그룹, 메일 주소가 없는 구성원
+     - 합류
+   * - :doc:`Confluence 및 Jira <ds-atlassian>`
+
+       `Issues <https://github.com/codelibs/fess-ds-atlassian/issues>`__
+     - ``issue.roles``, ``content.roles``
+
+       Experimental. Confluence는 Cloud만
+     - Jira는 프로젝트 찾아보기 권한(Cloud는 보안 수준 포함), Confluence Cloud는 스페이스 보기 권한과 열람 제한
+     - ``issue.roles``·``content.roles`` 를 사용하지 않을 때의 모든 권한, Confluence Data Center 권한, 스페이스 역할과 익명 액세스, Jira의 사용자 정의 필드와 포털 고객에 대한 부여. Data Center의 보안 수준이 있는 이슈와 팀 관리형 프로젝트의 이슈는 색인하지 않음
      - 합류
    * - :doc:`Backlog <ds-backlog>`
 
@@ -190,10 +199,6 @@
 
    * - 커넥터
      - 반영되지 않는 것
-   * - :doc:`Confluence 및 Jira <ds-atlassian>`
-
-       `Issues <https://github.com/codelibs/fess-ds-atlassian/issues>`__
-     - 스페이스와 프로젝트의 권한, 페이지 열람 제한, 이슈 보안 수준, 댓글 공개 범위 (크롤링 계정이 읽을 수 있는 댓글을 색인)
    * - :doc:`Notion <ds-notion>`
 
        `Issues <https://github.com/codelibs/fess-ds-notion/issues>`__
@@ -230,7 +235,11 @@
      - 증분 크롤링
      - 삭제와 권한 회수의 반영
      - Experimental
-   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Microsoft 365 (Outlook 제외) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Confluence 및 Jira <ds-atlassian>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`데이터베이스 <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
+   * - :doc:`Confluence 및 Jira <ds-atlassian>`
+     - 없음 (매번 전체)
+     - 스크립트의 어느 값에서든 ``issue.roles`` 또는 ``content.roles`` 를 참조하면 크롤링 성공 시, 그 외에는 유효 기간
+     - —
+   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Microsoft 365 (Outlook 제외) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`데이터베이스 <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
      - 없음 (매번 전체)
      - 유효 기간
      - —

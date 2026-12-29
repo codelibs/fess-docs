@@ -220,6 +220,8 @@ Crawl Scope
   so the children of an excluded page are still crawled and indexed under their own URLs.
   To exclude a whole subtree, the pattern must match every URL under it, not just its root.
 - A page or database row that is in Notion's trash is skipped.
+- Notion returns at most 10,000 results for one data source query. Rows are queried in ``created_time`` order, and past that limit they are queried again from where the previous query stopped.
+  This cannot get past more than 10,000 rows created within the same minute (``created_time`` is rounded to the minute), for example after a bulk import: the crawl then fails, and the remaining rows of that data source are not indexed.
 
 Permissions
 ===========

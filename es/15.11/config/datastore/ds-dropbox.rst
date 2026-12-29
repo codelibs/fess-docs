@@ -586,6 +586,8 @@ De forma predeterminada, los archivos de una carpeta de equipo reciben solo los 
 - Una carpeta de equipo cuyos miembros no se pueden listar no se indexa y el rastreo falla. Los documentos de rastreos anteriores se conservan.
 - Si ningún miembro del equipo es miembro de la propia carpeta de equipo (por ejemplo, cuando los miembros se añaden solo a carpetas situadas dentro de ella), sus archivos no reciben ningún rol de miembro y solo se pueden encontrar mediante ``default_permissions``. Se registra una advertencia.
 - Los miembros se toman de la propia carpeta de equipo. Una carpeta interior con miembros propios recibe los miembros de la carpeta de equipo.
+- Solo se rastrean las carpetas de equipo activas. Las archivadas o en proceso de archivado se omiten. Los documentos de rastreos anteriores permanecen hasta que caducan.
+- En un equipo con raíz de equipo compartida (shared team root), una carpeta del primer nivel de esa raíz cuyo nombre es el nombre visible de un miembro del equipo se considera la carpeta de ese miembro y no se rastrea como carpeta de equipo. En las demás carpetas de equipo se rastrean todas las carpetas.
 
 Información de Referencia
 ==========================

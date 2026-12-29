@@ -50,7 +50,7 @@ Estos conectores pueden aplicar a los documentos los permisos del origen.
 
        `Issues <https://github.com/codelibs/fess-ds-gsuite/issues>`__
      - ``file.roles``
-     - Propietarios, usuarios, grupos (dirección de correo), dominios y acceso público localizable por búsqueda (invitado). Un archivo sin permisos recibe ``default_permissions`` o no se indexa si no está definido
+     - Propietarios, usuarios, grupos (dirección de correo), dominios y acceso público localizable por búsqueda (invitado). Un archivo sin permisos recibe ``default_permissions`` o no se indexa si no está definido. Un archivo de Mi unidad que ningún usuario rastreado puede compartir recibe solo sus propietarios y los usuarios rastreados que lo listaron
      - Expansión de los miembros de los grupos, uso compartido que solo abre quien tiene el enlace
      - Se sustituye
    * - :doc:`OneDrive <ds-microsoft365>`
@@ -71,7 +71,7 @@ Estos conectores pueden aplicar a los documentos los permisos del origen.
 
        `Issues <https://github.com/codelibs/fess-ds-microsoft365/issues>`__
      - ``message.roles``
-     - Miembros del canal (miembros del chat con ``chat_id``)
+     - Miembros del canal (en un canal compartido, incluidos los de los equipos con los que se comparte). Con ``chat_id``, los miembros del chat que pueden ver todo el historial indexado
      - Permisos propios de los archivos adjuntos (se usan los del mensaje)
      - Se combina
    * - :doc:`Bibliotecas de documentos de SharePoint <ds-microsoft365>`
@@ -99,8 +99,8 @@ Estos conectores pueden aplicar a los documentos los permisos del origen.
 
        `Issues <https://github.com/codelibs/fess-ds-sharepoint/issues>`__
      - Automática (no requiere ``role=``)
-     - Usuarios y grupos de cada elemento de lista y archivo (los grupos de SharePoint se expanden)
-     - Asignaciones sin un nivel de permiso integrado de lectura o superior (como el acceso limitado), notificaciones distintas de Windows y ``membership``
+     - Usuarios y grupos de cada elemento de lista y archivo (los grupos de SharePoint se expanden). También los niveles de permiso personalizados que incluyen «Ver elementos»
+     - Asignaciones cuyo nivel de permiso no permite leer elementos (como solo el acceso limitado), notificaciones distintas de Windows y ``membership``
      - Se combina
    * - :doc:`Slack <ds-slack>`
 
@@ -110,6 +110,15 @@ Estos conectores pueden aplicar a los documentos los permisos del origen.
        Requiere ``permission_sync=true``
      - Miembros de los canales privados (dirección de correo). Los canales privados se rastrean con ``include_private=true``
      - Miembros de los canales públicos (solo reciben el campo "Permisos" y ``default_permissions``), grupos de usuarios, miembros sin dirección de correo
+     - Se combina
+   * - :doc:`Confluence y Jira <ds-atlassian>`
+
+       `Issues <https://github.com/codelibs/fess-ds-atlassian/issues>`__
+     - ``issue.roles``, ``content.roles``
+
+       Experimental; Confluence solo en Cloud
+     - Jira: el permiso para explorar el proyecto (en Cloud, también los niveles de seguridad). Confluence Cloud: el permiso de visualización del espacio y las restricciones de visualización
+     - Todos los permisos si no se usa ``issue.roles`` ni ``content.roles``; los permisos de Confluence Data Center; roles de espacio y acceso anónimo; en Jira, las concesiones a campos personalizados y clientes del portal. No se indexan las incidencias con nivel de seguridad de Data Center ni las de proyectos gestionados por el equipo
      - Se combina
    * - :doc:`Backlog <ds-backlog>`
 
@@ -190,10 +199,6 @@ Los siguientes conectores no aplican los permisos del origen, por lo que los doc
 
    * - Conector
      - No se refleja
-   * - :doc:`Confluence y Jira <ds-atlassian>`
-
-       `Issues <https://github.com/codelibs/fess-ds-atlassian/issues>`__
-     - Permisos de espacios y proyectos, restricciones de página, niveles de seguridad de incidencias, visibilidad de comentarios (se indexan todos los comentarios que puede leer la cuenta de rastreo)
    * - :doc:`Notion <ds-notion>`
 
        `Issues <https://github.com/codelibs/fess-ds-notion/issues>`__
@@ -230,7 +235,11 @@ En 15.11, un rastreo que falla o se detiene no elimina los documentos que no ha 
      - Rastreo incremental
      - Cómo se reflejan la eliminación y la revocación
      - Experimental
-   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Microsoft 365 (salvo Outlook) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Confluence y Jira <ds-atlassian>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`Base de datos <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
+   * - :doc:`Confluence y Jira <ds-atlassian>`
+     - No (lee todo)
+     - Al terminar con éxito si algún valor del script usa ``issue.roles`` o ``content.roles``; en caso contrario, caducidad
+     - —
+   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Microsoft 365 (salvo Outlook) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`Base de datos <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
      - No (lee todo)
      - Caducidad
      - —
