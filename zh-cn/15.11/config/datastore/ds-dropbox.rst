@@ -2,6 +2,10 @@
 Dropbox连接器
 ==================================
 
+.. note::
+
+   此连接器为实验性功能。自改用版本 8 的 Dropbox Java SDK 以来，尚未使用 Dropbox 账户进行验证。今后可能进行不兼容的更改（ :doc:`../experimental-features` ）。
+
 概述
 ====
 

@@ -2,6 +2,12 @@
 Conector de Box
 ===========================
 
+.. note::
+
+   Este conector es experimental. No se ha comprobado con una cuenta de Box. Puede cambiar de forma incompatible (:doc:`../experimental-features`).
+
+   El plugin de la 15.11 utiliza Box Java SDK 10. Al actualizar desde una versión anterior, hay que reescribir los scripts que nombren una clase de ``com.box.sdk``. Consulte `UPGRADING.md <https://github.com/codelibs/fess-ds-box/blob/main/UPGRADING.md>`__.
+
 Descripción general
 ===================
 

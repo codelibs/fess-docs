@@ -2,6 +2,10 @@
 Connecteur Dropbox
 ==================================
 
+.. note::
+
+   Ce connecteur est expérimental. Depuis le passage à la version 8 du SDK Java de Dropbox, il n'a pas été vérifié avec un compte Dropbox. Il peut changer de manière incompatible (:doc:`../experimental-features`).
+
 Aperçu
 ======
 

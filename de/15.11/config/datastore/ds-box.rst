@@ -2,6 +2,12 @@
 Box-Konnektor
 ==================================
 
+.. note::
+
+   Dieser Konnektor ist experimentell. Er wurde nicht mit einem Box-Konto geprüft. Er kann inkompatibel geändert werden (:doc:`../experimental-features`).
+
+   Das Plugin für 15.11 verwendet das Box Java SDK 10. Beim Upgrade von einer früheren Version muss ein Skript, das eine Klasse aus ``com.box.sdk`` nennt, umgeschrieben werden. Siehe `UPGRADING.md <https://github.com/codelibs/fess-ds-box/blob/main/UPGRADING.md>`__.
+
 Übersicht
 =========
 

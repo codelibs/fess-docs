@@ -2,6 +2,12 @@
 Box连接器
 ==================================
 
+.. note::
+
+   此连接器为实验性功能。尚未使用 Box 账户进行验证。今后可能进行不兼容的更改（ :doc:`../experimental-features` ）。
+
+   15.11 的插件使用 Box Java SDK 10。从更早版本升级时，引用了 ``com.box.sdk`` 类的脚本需要改写。详情请参阅 `UPGRADING.md <https://github.com/codelibs/fess-ds-box/blob/main/UPGRADING.md>`__ 。
+
 概述
 ====
 

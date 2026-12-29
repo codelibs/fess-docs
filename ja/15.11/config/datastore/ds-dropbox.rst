@@ -2,6 +2,10 @@
 Dropboxコネクタ
 ==================================
 
+.. note::
+
+   このコネクタは Experimental です。Dropbox の Java SDK をバージョン 8 に更新してから、実際の Dropbox アカウントでの動作を確認していません。今後、非互換な変更を行う可能性があります（ :doc:`../experimental-features` ）。
+
 概要
 ====
 

@@ -2,6 +2,10 @@
 Salesforce 커넥터
 ==================================
 
+.. note::
+
+   ``auth_type=oauth_client_credentials`` 는 Experimental 입니다. 실제 Salesforce 조직에서 확인하지 않았습니다( :doc:`../experimental-features` ).
+
 개요
 ====
 

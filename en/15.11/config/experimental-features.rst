@@ -67,6 +67,8 @@ Experimental Features in This Version
 
 A plugin that uses semantic search, such as ``fess-webapp-multimodal``, uses an experimental feature.
 
+Some data store connectors are experimental too: :doc:`datastore/ds-box`, :doc:`datastore/ds-dropbox`, and ``auth_type=oauth_client_credentials`` of :doc:`datastore/ds-salesforce`. None of them has been verified with a real account. They log no warning at startup.
+
 Rank fusion in the search engine, which was experimental up to 15.10 (``rank.fusion.engine.enabled``), is no longer experimental: it is ``rank.fusion.mode=hybrid`` (see :ref:`rank-fusion-mode`).
 
 Log at Startup

@@ -2,6 +2,12 @@
 Box Connector
 ==================================
 
+.. note::
+
+   This connector is experimental. It has not been verified with a Box account. It may change incompatibly (:doc:`../experimental-features`).
+
+   The 15.11 plugin uses Box Java SDK 10. When upgrading from an earlier version, a script that names a ``com.box.sdk`` class has to be rewritten. See `UPGRADING.md <https://github.com/codelibs/fess-ds-box/blob/main/UPGRADING.md>`__.
+
 Overview
 ========
 

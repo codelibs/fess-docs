@@ -2,6 +2,10 @@
 Salesforce连接器
 ==================================
 
+.. note::
+
+   ``auth_type=oauth_client_credentials`` 为实验性功能。尚未使用 Salesforce 组织进行验证（ :doc:`../experimental-features` ）。
+
 概述
 ====
 
