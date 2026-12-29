@@ -34,6 +34,10 @@ Instale desde la consola de administración en "Sistema" -> "Plugins":
 
 O consulte :doc:`../../admin/plugin-guide` para más detalles.
 
+.. note::
+
+   El SDK de Dropbox incluido en el plugin 15.10.2 y anteriores falla en la negociación TLS con la API de Dropbox (``SSLHandshakeException``), por lo que los rastreos fallan. Use el plugin 15.10.3 o posterior.
+
 Método de Configuración
 =======================
 
@@ -291,7 +295,7 @@ En la pestaña "Settings":
 2. Haga clic en el botón "Generate"
 3. Copie el token generado (este token se muestra solo una vez)
 
-Un token generado en App Console es de corta duración y caduca al cabo de unas cuatro horas. Para rastreos programados, use un token de actualización (plugin 15.10.2 o posterior; véase "Autenticación con token de actualización"). El plugin 15.10.1 y anteriores solo leen ``access_token``, por lo que con ellos, una vez caducado el token, genere y configure uno nuevo antes del siguiente rastreo. Los tokens emitidos anteriormente como de larga duración siguen funcionando.
+Un token generado en App Console es de corta duración y caduca al cabo de unas cuatro horas. Para rastreos programados, use un token de actualización (plugin 15.10.2 o posterior; véase "Autenticación con token de actualización"). Los tokens emitidos anteriormente como de larga duración siguen funcionando.
 
 .. warning::
    Guarde el token de acceso de forma segura. Con este token,
@@ -587,6 +591,7 @@ Miembros de las carpetas de equipo
 De forma predeterminada, los archivos de una carpeta de equipo reciben solo los roles de quienes son miembros de esa carpeta, directamente o a través de un grupo. Con ``use_team_folder_members=false``, reciben los roles de todos los miembros del equipo (solo ``DropboxDataStore`` con una cuenta de equipo).
 
 - Requiere el plugin 15.10.1 o posterior. Con 15.10.0, todos los miembros del equipo pueden encontrar los archivos de las carpetas de equipo.
+- Con el plugin 15.10.3 o posterior, las carpetas de equipo archivadas, o en proceso de archivado, no se rastrean. Los documentos indexados anteriormente permanecen hasta que expiran.
 - Para listar los miembros de una carpeta y de un grupo se requieren los permisos ``sharing.read`` y ``groups.read``. Sin ellos, el rastreo falla. Un token no recibe un permiso añadido a la aplicación después de su emisión, así que obtenga uno nuevo.
 - Los scripts necesitan ``role=file.roles``. Sin ello, ni los roles de los miembros ni ``default_permissions`` llegan a los documentos.
 - Una carpeta de equipo cuyos miembros no se pueden listar no se indexa y el rastreo falla. Los documentos de rastreos anteriores permanecen hasta que expiran. Sin embargo, si no tienen fecha de expiración («Eliminar documentos anteriores» de General está en ``-1``) o con ``keep_expires_docs=false``, |Fess| 15.10 los elimina aunque el rastreo falle.

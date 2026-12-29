@@ -34,6 +34,10 @@ Install from the admin console under "System" -> "Plugins":
 
 Or refer to :doc:`../../admin/plugin-guide` for details.
 
+.. note::
+
+   The Dropbox SDK included in plugin 15.10.2 and earlier fails the TLS handshake with the Dropbox API (``SSLHandshakeException``), so crawls fail. Use plugin 15.10.3 or later.
+
 Configuration
 =============
 
@@ -289,7 +293,7 @@ In the "Settings" tab:
 2. Click the "Generate" button
 3. Copy the generated token (this token is only displayed once)
 
-A token generated in the App Console is short-lived and expires after about four hours. For scheduled crawls, use a refresh token (plugin 15.10.2 or later; see "Refresh Token Authentication"). Plugin 15.10.1 and earlier read only ``access_token``, so with them, once the token has expired, generate and set a new one before the next crawl. Tokens issued earlier as long-lived tokens keep working.
+A token generated in the App Console is short-lived and expires after about four hours. For scheduled crawls, use a refresh token (plugin 15.10.2 or later; see "Refresh Token Authentication"). Tokens issued earlier as long-lived tokens keep working.
 
 .. warning::
    Keep your access token secure. Anyone with this token can
@@ -584,6 +588,7 @@ Team Folder Members
 By default, the files of a team folder get only the roles of those who are members of that folder, directly or through a group. With ``use_team_folder_members=false``, they get the roles of every team member (``DropboxDataStore`` with a team account only).
 
 - This requires plugin 15.10.1 or later. With 15.10.0, every team member can find the files of team folders.
+- With plugin 15.10.3 or later, archived team folders, and those being archived, are not crawled. Documents indexed earlier stay until they expire.
 - The ``sharing.read`` and ``groups.read`` permissions are required to list the members of a folder and of a group. Without them the crawl fails. A token does not get a permission which was added to the app after the token was issued, so get a new one.
 - The scripts need ``role=file.roles``. Without it, neither the member roles nor ``default_permissions`` reach the documents.
 - A team folder whose members cannot be listed is not indexed and the crawl fails. The documents of earlier crawls stay until they expire. However, when they have no expiration date ("Delete old documents" of General is ``-1``) or with ``keep_expires_docs=false``, |Fess| 15.10 deletes them even though the crawl fails.

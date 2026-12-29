@@ -34,6 +34,10 @@ Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugins
 
 Weitere Details finden Sie unter :doc:`../../admin/plugin-guide`.
 
+.. note::
+
+   Das in Plugin 15.10.2 und älter enthaltene Dropbox SDK scheitert beim TLS-Handshake mit der Dropbox-API (``SSLHandshakeException``), sodass Crawls fehlschlagen. Verwenden Sie Plugin 15.10.3 oder höher.
+
 Konfiguration
 =============
 
@@ -289,7 +293,7 @@ Im Tab "Settings":
 2. Klicken Sie auf die Schaltfläche "Generate"
 3. Kopieren Sie das generierte Token (dieses Token wird nur einmal angezeigt)
 
-Ein in der App Console generiertes Token ist kurzlebig und läuft nach etwa vier Stunden ab. Verwenden Sie für geplante Crawls ein Refresh-Token (ab Plugin 15.10.2, siehe „Authentifizierung mit Refresh-Token“). Plugin 15.10.1 und älter liest nur ``access_token``; generieren und setzen Sie damit nach Ablauf des Tokens vor dem nächsten Crawl ein neues. Früher als langlebig ausgestellte Tokens funktionieren weiterhin.
+Ein in der App Console generiertes Token ist kurzlebig und läuft nach etwa vier Stunden ab. Verwenden Sie für geplante Crawls ein Refresh-Token (ab Plugin 15.10.2, siehe „Authentifizierung mit Refresh-Token“). Früher als langlebig ausgestellte Tokens funktionieren weiterhin.
 
 .. warning::
    Bewahren Sie das Zugriffstoken sicher auf. Mit diesem Token kann auf das Dropbox-Konto zugegriffen werden.
@@ -583,6 +587,7 @@ Mitglieder von Teamordnern
 Standardmäßig erhalten die Dateien eines Teamordners nur die Rollen derjenigen, die direkt oder über eine Gruppe Mitglied dieses Ordners sind. Mit ``use_team_folder_members=false`` erhalten sie die Rollen aller Teammitglieder (nur ``DropboxDataStore`` mit Teamkonto).
 
 - Dies erfordert Plugin 15.10.1 oder höher. Mit 15.10.0 kann jedes Teammitglied die Dateien der Teamordner finden.
+- Ab Plugin 15.10.3 werden archivierte Teamordner und solche, die gerade archiviert werden, nicht gecrawlt. Zuvor indizierte Dokumente bleiben bis zu ihrem Ablauf erhalten.
 - Zum Auflisten der Mitglieder eines Ordners und einer Gruppe sind die Berechtigungen ``sharing.read`` und ``groups.read`` erforderlich. Ohne sie schlägt der Crawl fehl. Ein Token erhält keine Berechtigung, die der App erst nach seiner Ausstellung hinzugefügt wurde; beziehen Sie daher ein neues.
 - Die Skripte benötigen ``role=file.roles``. Ohne diese Zeile gelangen weder die Mitgliederrollen noch ``default_permissions`` in die Dokumente.
 - Ein Teamordner, dessen Mitglieder nicht aufgelistet werden können, wird nicht indexiert, und der Crawl schlägt fehl. Die Dokumente früherer Crawls bleiben bis zu ihrem Ablauf erhalten. Haben sie jedoch kein Ablaufdatum („Alte Dokumente löschen“ unter „Allgemein“ ist ``-1``) oder ist ``keep_expires_docs=false`` gesetzt, löscht |Fess| 15.10 sie, obwohl der Crawl fehlschlägt.

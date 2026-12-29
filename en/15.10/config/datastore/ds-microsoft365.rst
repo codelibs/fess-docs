@@ -358,6 +358,10 @@ Top-level fields (set only for channel messages):
 - ``channel`` - Channel (Microsoft Graph ``Channel`` object)
 - ``parent`` - Parent message (set when the message is a reply)
 
+.. note::
+
+   With plugin 15.10.1 or later, a chat gives a role only to members whose shared history reaches back to the first indexed message. Members who have only part of the history cannot find the chat. Crawl again after upgrading.
+
 SharePoint Document Libraries
 ------------------------------
 
@@ -438,6 +442,10 @@ Available fields:
 - ``page.site_url`` - Site URL
 - ``page.promotion_state`` - Promotion state
 - ``page.roles`` - Access permissions
+
+.. note::
+
+   With plugin 15.10.1 or later, pages which are not published (drafts and checked out pages, including published pages with unpublished changes) are not indexed. Documents indexed earlier stay until they expire. With ``keep_expires_docs=false``, the next successful crawl deletes them.
 
 Additional Parameters by Data Store
 =====================================
