@@ -642,7 +642,7 @@ Limitaciones del correo de Outlook
 ----------------------------------
 
 - No hay límite de fechas ni rastreo incremental: cada ejecución lee e indexa todos los mensajes, y los cambios y eliminaciones se reflejan en la siguiente ejecución.
-- Un rastreo en el que falla un buzón o un mensaje termina con un error, registra una URL con fallos y no elimina ningún documento antiguo. Mientras algo siga fallando, el correo eliminado, los buzones retirados y los lectores retirados siguen pudiendo buscarse hasta que un rastreo tenga éxito: corrija la entrada o elimínela.
+- Un rastreo en el que falla un buzón o un mensaje termina con un error, registra una URL con fallos y no elimina ningún documento antiguo. Mientras algo siga fallando, el correo eliminado, los buzones retirados y los lectores retirados siguen pudiendo buscarse hasta que un rastreo tenga éxito o caduquen sus documentos: corrija la entrada o elimínela.
 - Los lectores son los del último rastreo con éxito. Un nombre principal de usuario que más tarde se asigne a otra persona coincide hasta entonces con los documentos antiguos.
 - Un mensaje que se mueva o elimine mientras se enumera su buzón puede hacer que se omita otro hasta la siguiente ejecución.
 - Solo se indexa el cuerpo del mensaje, no los adjuntos. El correo cifrado o protegido con derechos puede no tener texto legible.

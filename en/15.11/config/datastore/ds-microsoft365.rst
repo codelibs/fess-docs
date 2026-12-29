@@ -642,7 +642,7 @@ Limitations of Outlook Mail
 ---------------------------
 
 - There is no date limit and no incremental crawl: every run reads and indexes every message, and changes and deletions show up at the next run.
-- A crawl in which a mailbox or a message fails ends with an error, records a failure URL and deletes no old documents. While something keeps failing, deleted mail, removed mailboxes and removed readers stay searchable until one crawl succeeds: fix the entry or remove it.
+- A crawl in which a mailbox or a message fails ends with an error, records a failure URL and deletes no old documents. While something keeps failing, deleted mail, removed mailboxes and removed readers stay searchable until one crawl succeeds or their documents expire: fix the entry or remove it.
 - Readers are those of the last successful crawl. A user principal name which is later given to another person matches the old documents until then.
 - A message which is moved or deleted while its mailbox is being listed can make another one be missed until the next run.
 - Only the message body is indexed, not attachments. Encrypted or rights-protected mail may have no readable text.
