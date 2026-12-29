@@ -66,9 +66,11 @@ JDBC 드라이버는 플러그인에 포함되어 있지 않습니다. 연결 �
 ::
 
     # 예: MySQL 드라이버
-    cp mysql-connector-j-9.x.x.jar $FESS_HOME/app/WEB-INF/lib/
+    cp mysql-connector-j-X.X.X.jar $FESS_HOME/app/WEB-INF/lib/
     # 또는
-    cp mysql-connector-j-9.x.x.jar /usr/share/fess/app/WEB-INF/lib/
+    cp mysql-connector-j-X.X.X.jar /usr/share/fess/app/WEB-INF/lib/
+
+주요 JDBC 드라이버는 "시스템" → "플러그인"의 설치 화면에서도 설치할 수 있습니다. 이 경우 ``app/WEB-INF/plugin/`` 에 저장되며, 이 디렉터리도 크롤러 프로세스의 클래스패스에 포함됩니다.
 
 JDBC 드라이버를 배치한 후 |Fess| 를 재시작하여 로드합니다.
 

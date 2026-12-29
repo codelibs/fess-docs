@@ -1,25 +1,98 @@
-# MySQL
-- name: mysql-connector-java
-  version: 8.0.17
-  url: https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.17/mysql-connector-java-8.0.17.jar
-- name: mysql-connector-java
-  version: 6.0.6
-  url: https://repo1.maven.org/maven2/mysql/mysql-connector-java/6.0.6/mysql-connector-java-6.0.6.jar
-- name: mysql-connector-java
-  version: 5.1.48
-  url: https://repo1.maven.org/maven2/mysql/mysql-connector-java/5.1.48/mysql-connector-java-5.1.48.jar
-# Postgresql
+# Jar files offered on System > Plugin. Fess downloads one jar per entry and saves it as
+# <name>-<version>.jar in WEB-INF/plugin without resolving dependencies, so list only
+# self-contained jars. Installing a version removes the other versions of the same name.
+# Keep versions quoted.
+
+# MySQL: 26.x supports MySQL 8.4 or later, 8.4.0 also supports 8.0
+- name: mysql-connector-j
+  version: '26.10.0'
+  url: https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/26.10.0/mysql-connector-j-26.10.0.jar
+- name: mysql-connector-j
+  version: '8.4.0'
+  url: https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.4.0/mysql-connector-j-8.4.0.jar
+# MariaDB: 4.x needs Java 17 and verifies TLS unless sslMode says otherwise
+- name: mariadb-java-client
+  version: '4.0.0'
+  url: https://repo1.maven.org/maven2/org/mariadb/jdbc/mariadb-java-client/4.0.0/mariadb-java-client-4.0.0.jar
+- name: mariadb-java-client
+  version: '3.5.11'
+  url: https://repo1.maven.org/maven2/org/mariadb/jdbc/mariadb-java-client/3.5.11/mariadb-java-client-3.5.11.jar
+# PostgreSQL
 - name: postgresql
-  version: 42.2.6
-  url: https://repo1.maven.org/maven2/org/postgresql/postgresql/42.2.6/postgresql-42.2.6.jar
-# Oracle
-- name: ojdbc14
-  version: 10.2.0.4.0
-  url: https://repo1.maven.org/maven2/com/oracle/ojdbc14/10.2.0.4.0/ojdbc14-10.2.0.4.0.jar
-- name: ojdbc14
-  version: 9.0.2.0.0
-  url: https://repo1.maven.org/maven2/com/oracle/ojdbc14/9.0.2.0.0/ojdbc14-9.0.2.0.0.jar
-# MS SQL Server
+  version: '42.7.15'
+  url: https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.15/postgresql-42.7.15.jar
+# Microsoft SQL Server
 - name: mssql-jdbc
-  version: 7.4.1.jre12
-  url: https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/7.4.1.jre12/mssql-jdbc-7.4.1.jre12.jar
+  version: '13.6.3.jre11'
+  url: https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/13.6.3.jre11/mssql-jdbc-13.6.3.jre11.jar
+# Oracle: ojdbc17 is for Database 19c or later, ojdbc8 19.x for 11.2.0.4 and 12.x.
+# Add orai18n of the same version for database character sets such as JA16SJIS or JA16EUC.
+- name: ojdbc17
+  version: '23.26.4.0.0'
+  url: https://repo1.maven.org/maven2/com/oracle/database/jdbc/ojdbc17/23.26.4.0.0/ojdbc17-23.26.4.0.0.jar
+- name: ojdbc8
+  version: '19.33.0.0'
+  url: https://repo1.maven.org/maven2/com/oracle/database/jdbc/ojdbc8/19.33.0.0/ojdbc8-19.33.0.0.jar
+- name: orai18n
+  version: '23.26.4.0.0'
+  url: https://repo1.maven.org/maven2/com/oracle/database/nls/orai18n/23.26.4.0.0/orai18n-23.26.4.0.0.jar
+- name: orai18n
+  version: '19.33.0.0'
+  url: https://repo1.maven.org/maven2/com/oracle/database/nls/orai18n/19.33.0.0/orai18n-19.33.0.0.jar
+# IBM Db2
+- name: jcc
+  version: '12.1.5.0'
+  url: https://repo1.maven.org/maven2/com/ibm/db2/jcc/12.1.5.0/jcc-12.1.5.0.jar
+# SAP HANA
+- name: ngdbc
+  version: '2.31.8'
+  url: https://repo1.maven.org/maven2/com/sap/cloud/db/jdbc/ngdbc/2.31.8/ngdbc-2.31.8.jar
+# Amazon Redshift
+- name: redshift-jdbc42
+  version: '2.3.1'
+  url: https://repo1.maven.org/maven2/com/amazon/redshift/redshift-jdbc42/2.3.1/redshift-jdbc42-2.3.1.jar
+# Snowflake: to read results, add --add-opens=java.base/java.nio=ALL-UNNAMED to
+# jvm.crawler.options, or set info.JDBC_QUERY_RESULT_FORMAT=JSON in the data store parameters
+- name: snowflake-jdbc
+  version: '4.4.2'
+  url: https://repo1.maven.org/maven2/net/snowflake/snowflake-jdbc/4.4.2/snowflake-jdbc-4.4.2.jar
+# Trino
+- name: trino-jdbc
+  version: '484'
+  url: https://repo1.maven.org/maven2/io/trino/trino-jdbc/484/trino-jdbc-484.jar
+# Presto
+- name: presto-jdbc
+  version: '0.300'
+  url: https://repo1.maven.org/maven2/com/facebook/presto/presto-jdbc/0.300/presto-jdbc-0.300.jar
+# ClickHouse
+- name: clickhouse-jdbc
+  version: '0.11.3-all'
+  url: https://repo1.maven.org/maven2/com/clickhouse/clickhouse-jdbc/0.11.3/clickhouse-jdbc-0.11.3-all.jar
+# Firebird
+- name: jaybird
+  version: '6.0.7'
+  url: https://repo1.maven.org/maven2/org/firebirdsql/jdbc/jaybird/6.0.7/jaybird-6.0.7.jar
+# Vertica
+- name: vertica-jdbc
+  version: '25.3.0-0'
+  url: https://repo1.maven.org/maven2/com/vertica/jdbc/vertica-jdbc/25.3.0-0/vertica-jdbc-25.3.0-0.jar
+# Teradata
+- name: terajdbc
+  version: '20.00.00.65'
+  url: https://repo1.maven.org/maven2/com/teradata/jdbc/terajdbc/20.00.00.65/terajdbc-20.00.00.65.jar
+# SQLite
+- name: sqlite-jdbc
+  version: '3.55.0.0'
+  url: https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.55.0.0/sqlite-jdbc-3.55.0.0.jar
+# H2
+- name: h2
+  version: '2.6.260'
+  url: https://repo1.maven.org/maven2/com/h2database/h2/2.6.260/h2-2.6.260.jar
+# HSQLDB
+- name: hsqldb
+  version: '2.7.4'
+  url: https://repo1.maven.org/maven2/org/hsqldb/hsqldb/2.7.4/hsqldb-2.7.4.jar
+# DuckDB
+- name: duckdb_jdbc
+  version: '2.0.1.0'
+  url: https://repo1.maven.org/maven2/org/duckdb/duckdb_jdbc/2.0.1.0/duckdb_jdbc-2.0.1.0.jar

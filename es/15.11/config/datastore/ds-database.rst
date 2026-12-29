@@ -66,9 +66,11 @@ El rastreo del almacén de datos se ejecuta en el proceso del rastreador, por lo
 ::
 
     # Ejemplo: Controlador MySQL
-    cp mysql-connector-j-9.x.x.jar $FESS_HOME/app/WEB-INF/lib/
+    cp mysql-connector-j-X.X.X.jar $FESS_HOME/app/WEB-INF/lib/
     # o bien
-    cp mysql-connector-j-9.x.x.jar /usr/share/fess/app/WEB-INF/lib/
+    cp mysql-connector-j-X.X.X.jar /usr/share/fess/app/WEB-INF/lib/
+
+Los controladores JDBC habituales también se pueden instalar desde la página de instalación de "Sistema" -> "Plugin". Se guardan en ``app/WEB-INF/plugin/``, que también está en el classpath del proceso del rastreador.
 
 Después de colocar el controlador JDBC, reinicie |Fess| para cargarlo.
 

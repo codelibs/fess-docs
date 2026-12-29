@@ -81,7 +81,7 @@ Docker イメージでも、|Fess| は ``/usr/share/fess/`` に置かれてい�
 .. code-block:: yaml
 
     volumes:
-      - ./postgresql-42.7.4.jar:/usr/share/fess/app/WEB-INF/env/crawler/lib/postgresql.jar:ro
+      - ./postgresql-42.7.15.jar:/usr/share/fess/app/WEB-INF/env/crawler/lib/postgresql.jar:ro
 
 ディレクトリごとマウントすると、イメージがそのディレクトリに置いている jar が見えなくなり、クローラーが起動できなくなります。
 必ずファイル単位でマウントしてください。
