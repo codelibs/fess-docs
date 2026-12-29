@@ -583,6 +583,8 @@ By default, the files of a team folder get only the roles of those who are membe
 - A team folder whose members cannot be listed is not indexed and the crawl fails. The documents of earlier crawls are kept.
 - If no team member is a member of the team folder itself (for example, when members are added only to folders inside it), its files get no member role and can be found only through ``default_permissions``. A warning is logged.
 - The members are taken from the team folder itself. A folder inside it with its own members gets the members of the team folder.
+- Only active team folders are crawled. A team folder that is archived, or being archived, is skipped. Documents from earlier crawls stay until they expire.
+- In a team with a shared team root, a folder at the top of that root whose name is the display name of a team member is taken as the folder of that member and is not crawled as a team folder. In other team folders, every folder is crawled.
 
 Reference Information
 =====================

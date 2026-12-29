@@ -211,7 +211,7 @@ Lista de parámetros
      - Número de hilos de procesamiento paralelo (predeterminado: 1)
    * - ``ignore_error``
      - No
-     - Qué hacer cuando falla un lote o una consulta del estado de un lote (predeterminado: true). Con ``true``, se omite ese objeto, se registra una URL fallida (``SalesforceDataStore:<nombre del objeto>``) y el rastreo continúa; con ``false``, se detiene de inmediato. En ambos casos el rastreo falla y los documentos de rastreos anteriores no se eliminan como obsoletos (los que tienen fecha de caducidad siguen caducando)
+     - Qué hacer cuando falla un lote o una consulta del estado de un lote (predeterminado: true). Con ``true``, se omite ese objeto, se registra una URL fallida (``SalesforceDataStore:<nombre del objeto>``) y el rastreo continúa; con ``false``, se detiene de inmediato. En ambos casos el rastreo falla y los documentos de rastreos anteriores no se eliminan como obsoletos (los que tienen fecha de caducidad siguen caducando). Un lote que Salesforce marca como ``NotProcessed`` se trata como fallido
    * - ``custom``
      - No
      - Nombres de objetos personalizados (separados por comas)
@@ -290,6 +290,8 @@ Campos disponibles
      - URL del objeto
    * - ``object.thumbnail``
      - URL de la miniatura
+
+Los scripts también pueden leer los parámetros del almacén de datos, excepto ``password``, ``security_token``, ``client_secret`` y ``private_key``.
 
 Configuración de aplicación conectada de Salesforce
 ===================================================
@@ -402,6 +404,8 @@ Reglas de mapeo de campos
 - ``<nombre_objeto>.contents`` - Campos a usar para el contenido (múltiples separados por comas)
 - ``<nombre_objeto>.descriptions`` - Campos a usar para la descripción (múltiples separados por comas)
 - ``<nombre_objeto>.thumbnail`` - Campo a usar para la miniatura (campo único)
+
+Los nombres de campo no distinguen mayúsculas de minúsculas. Un campo que es ``null`` o que el registro no tiene (por ejemplo, un campo de relación como ``Owner.Name``) queda vacío.
 
 .. note::
 

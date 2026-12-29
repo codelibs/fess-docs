@@ -928,6 +928,8 @@ de repli, et non comme ajout. Lorsque ``default_permissions`` n'est pas défini 
 document est ignoré.
 Un document que cette configuration de magasin de données avait indexé auparavant pour un tel fichier est supprimé de l'index, lors d'une exploration complète comme d'une exploration incrémentale. Il n'est pas supprimé lorsque le fichier est ignoré parce que les autorisations de son Drive partagé ont été refusées au compte d'exploration.
 
+Avec ``crawl_target=users`` ou ``both``, Drive ne fournit les autorisations d'un fichier de Mon Drive qu'à un utilisateur qui peut le partager ; les rôles sont donc pris dans la copie d'un tel utilisateur. Un fichier qu'aucun utilisateur exploré ne peut partager reçoit les rôles de ses propriétaires et des utilisateurs explorés qui l'ont listé ; les lecteurs passant par un groupe, un domaine ou « toute personne disposant du lien » ne sont pas connus. Lors d'une exploration incrémentale, jusqu'au prochain parcours complet, seuls comptent les utilisateurs dont le flux de modifications signale le fichier.
+
 Dossiers à accès limité
 -----------------------
 
@@ -972,10 +974,9 @@ Script :
 Limitations
 ===========
 
-- Le signal « supprimé » de Drive couvre aussi bien la perte d'accès que la suppression.
-  Avec ``crawl_target=users`` ou ``both``, révoquer l'accès d'un utilisateur retire le
-  document de l'index alors même qu'un autre utilisateur peut encore le lire. Il revient à
-  la modification suivante de ce fichier, ou à la prochaine exploration complète.
+- Un flux de modifications signale un fichier comme supprimé aussi lorsque seul cet utilisateur en a perdu l'accès.
+  Une telle suppression efface le document, sauf si, dans la même exécution, un autre utilisateur ou Drive partagé signale l'état actuel du fichier et qu'il est de nouveau indexé.
+  Un fichier que d'autres peuvent encore lire mais qui n'a pas changé est aussi supprimé, et revient avec sa prochaine modification ou le prochain parcours complet.
 - Lorsqu'une portée retombe sur une exploration complète pendant une exécution incrémentale, la
   pendant qu'une portée n'était pas ancrée restent donc dans l'index. Le remède est
   d'exécuter une fois cette configuration avec ``incremental=false``, comme décrit

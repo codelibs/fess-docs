@@ -50,7 +50,7 @@
 
        `Issues <https://github.com/codelibs/fess-ds-gsuite/issues>`__
      - ``file.roles``
-     - 所有者、用户、组（邮箱地址）、域，以及可通过搜索找到的公开访问（访客）。没有权限的文件使用 ``default_permissions`` ，未指定时不索引
+     - 所有者、用户、组（邮箱地址）、域，以及可通过搜索找到的公开访问（访客）。没有权限的文件使用 ``default_permissions`` ，未指定时不索引。没有任何爬取用户可以共享的“我的云端硬盘”文件，只赋予所有者和列出过它的爬取用户
      - 组成员展开、仅持有链接者可打开的共享
      - 替换
    * - :doc:`OneDrive <ds-microsoft365>`
@@ -71,7 +71,7 @@
 
        `Issues <https://github.com/codelibs/fess-ds-microsoft365/issues>`__
      - ``message.roles``
-     - 频道成员（ ``chat_id`` 时为聊天成员）
+     - 频道成员（共享频道包括共享到的团队的成员）。 ``chat_id`` 时为能查看全部被索引历史的聊天成员
      - 附件自身的权限（使用消息的权限）
      - 合并
    * - :doc:`SharePoint 文档库 <ds-microsoft365>`
@@ -99,8 +99,8 @@
 
        `Issues <https://github.com/codelibs/fess-ds-sharepoint/issues>`__
      - 自动（无需 ``role=`` ）
-     - 每个列表项和文件的用户和组（SharePoint 组会展开）
-     - 不含读取及以上内置权限级别的分配（如受限访问）、Windows 和 ``membership`` 以外的声明
+     - 每个列表项和文件的用户和组（SharePoint 组会展开）。包含“查看项目”的自定义权限级别也会反映
+     - 仅有无法读取项目的权限级别的分配（如仅受限访问）、Windows 和 ``membership`` 以外的声明
      - 合并
    * - :doc:`Slack <ds-slack>`
 
@@ -110,6 +110,15 @@
        需要 ``permission_sync=true``
      - 私有频道的成员（邮箱地址）。指定 ``include_private=true`` 时爬取私有频道
      - 公开频道的成员（公开频道只使用“权限”栏和 ``default_permissions`` ）、用户组、没有邮箱地址的成员
+     - 合并
+   * - :doc:`Confluence 与 Jira <ds-atlassian>`
+
+       `Issues <https://github.com/codelibs/fess-ds-atlassian/issues>`__
+     - ``issue.roles``, ``content.roles``
+
+       Experimental；Confluence仅Cloud
+     - Jira为浏览项目的权限（Cloud还反映安全级别），Confluence Cloud为空间查看权限和查看限制
+     - 未使用 ``issue.roles``、``content.roles`` 时的所有权限、Confluence Data Center的权限、空间角色和匿名访问、Jira中授予自定义字段和门户客户的权限。Data Center中带安全级别的问题和团队管理型项目的问题不建立索引
      - 合并
    * - :doc:`Backlog <ds-backlog>`
 
@@ -190,10 +199,6 @@
 
    * - 连接器
      - 不反映的内容
-   * - :doc:`Confluence 与 Jira <ds-atlassian>`
-
-       `Issues <https://github.com/codelibs/fess-ds-atlassian/issues>`__
-     - 空间和项目的权限、页面查看限制、问题安全级别、评论的可见范围（索引爬取账号可读取的评论）
    * - :doc:`Notion <ds-notion>`
 
        `Issues <https://github.com/codelibs/fess-ds-notion/issues>`__
@@ -230,7 +235,11 @@
      - 增量爬取
      - 删除与权限撤销的反映
      - Experimental
-   * - :doc:`Box <ds-box>`、:doc:`Dropbox <ds-dropbox>`、:doc:`Microsoft 365（Outlook 除外） <ds-microsoft365>`、:doc:`SharePoint Server <ds-sharepoint>`、:doc:`Confluence 与 Jira <ds-atlassian>`、:doc:`Slack <ds-slack>`、:doc:`Salesforce <ds-salesforce>`、:doc:`数据库 <ds-database>`、:doc:`CSV <ds-csv>`、:doc:`Wikipedia <ds-wikipedia>`
+   * - :doc:`Confluence 与 Jira <ds-atlassian>`
+     - 无（每次全量）
+     - 脚本中任意一个值引用 ``issue.roles`` 或 ``content.roles`` 时为爬取成功时，否则为有效期限
+     - —
+   * - :doc:`Box <ds-box>`、:doc:`Dropbox <ds-dropbox>`、:doc:`Microsoft 365（Outlook 除外） <ds-microsoft365>`、:doc:`SharePoint Server <ds-sharepoint>`、:doc:`Slack <ds-slack>`、:doc:`Salesforce <ds-salesforce>`、:doc:`数据库 <ds-database>`、:doc:`CSV <ds-csv>`、:doc:`Wikipedia <ds-wikipedia>`
      - 无（每次全量）
      - 有效期限
      - —

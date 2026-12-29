@@ -368,6 +368,11 @@ Teams
 - ``channel`` - 频道（Microsoft Graph的 ``Channel`` 对象）
 - ``parent`` - 父消息（回复消息时设置）
 
+成员与权限：
+
+- 共享频道的角色来自其全部成员（``allMembers``），包括共享到的团队的成员和其他租户的成员。
+- 聊天作为一个文档建立索引，因此只有当向成员共享的历史记录（``visibleHistoryStartDateTime``）追溯到第一条消息（系统事件除外）时，该成员才获得角色。仅获得部分历史记录的成员无法搜索到该聊天。
+
 SharePoint Document Libraries
 ------------------------------
 
@@ -448,6 +453,10 @@ SharePoint Pages
 - ``page.site_url`` - 站点URL
 - ``page.promotion_state`` - 推广状态
 - ``page.roles`` - 访问权限
+
+未发布的页面：只为 ``publishingState.level`` 为 ``published`` 的页面，或Graph未报告级别的页面建立索引。
+已签出的页面（草稿，或带有未发布更改的已发布页面）会被跳过，因为Graph返回其最新版本，且无法读取已发布版本。
+之前爬取建立索引的文档会在下一次爬取成功后删除。
 
 Outlook邮件
 -----------

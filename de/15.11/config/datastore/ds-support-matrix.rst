@@ -50,7 +50,7 @@ Diese Konnektoren können Berechtigungen der Datenquelle auf die Dokumente über
 
        `Issues <https://github.com/codelibs/fess-ds-gsuite/issues>`__
      - ``file.roles``
-     - Besitzer, Benutzer, Gruppen (E-Mail-Adresse), Domänen und per Suche auffindbare öffentliche Freigaben (Gast). Eine Datei ohne Berechtigungen erhält ``default_permissions`` oder wird nicht indiziert, wenn dieser Parameter fehlt
+     - Besitzer, Benutzer, Gruppen (E-Mail-Adresse), Domänen und per Suche auffindbare öffentliche Freigaben (Gast). Eine Datei ohne Berechtigungen erhält ``default_permissions`` oder wird nicht indiziert, wenn dieser Parameter fehlt. Eine Datei in „Meine Ablage“, die kein gecrawlter Benutzer freigeben kann, erhält nur ihre Besitzer und die gecrawlten Benutzer, die sie aufgelistet haben
      - Auflösung von Gruppenmitgliedern, Freigaben, die nur mit dem Link geöffnet werden können
      - Ersetzt
    * - :doc:`OneDrive <ds-microsoft365>`
@@ -71,7 +71,7 @@ Diese Konnektoren können Berechtigungen der Datenquelle auf die Dokumente über
 
        `Issues <https://github.com/codelibs/fess-ds-microsoft365/issues>`__
      - ``message.roles``
-     - Kanalmitglieder (bei ``chat_id`` die Chatmitglieder)
+     - Kanalmitglieder (bei einem freigegebenen Kanal einschließlich der Mitglieder der Teams, mit denen er geteilt ist). Bei ``chat_id`` die Chatmitglieder, die den gesamten indizierten Verlauf sehen können
      - Eigene Berechtigungen angehängter Dateien (es gelten die der Nachricht)
      - Ergänzt
    * - :doc:`SharePoint-Dokumentbibliotheken <ds-microsoft365>`
@@ -99,8 +99,8 @@ Diese Konnektoren können Berechtigungen der Datenquelle auf die Dokumente über
 
        `Issues <https://github.com/codelibs/fess-ds-sharepoint/issues>`__
      - Automatisch (kein ``role=`` nötig)
-     - Benutzer und Gruppen jedes Listenelements und jeder Datei (SharePoint-Gruppen werden aufgelöst)
-     - Zuweisungen ohne integrierte Berechtigungsstufe ab Lesen (etwa beschränkter Zugriff), andere Claims als Windows und ``membership``
+     - Benutzer und Gruppen jedes Listenelements und jeder Datei (SharePoint-Gruppen werden aufgelöst). Auch benutzerdefinierte Berechtigungsstufen mit „Elemente anzeigen“
+     - Zuweisungen, deren Berechtigungsstufe das Lesen von Elementen nicht erlaubt (etwa nur beschränkter Zugriff), andere Claims als Windows und ``membership``
      - Ergänzt
    * - :doc:`Slack <ds-slack>`
 
@@ -110,6 +110,15 @@ Diese Konnektoren können Berechtigungen der Datenquelle auf die Dokumente über
        Erfordert ``permission_sync=true``
      - Mitglieder privater Kanäle (E-Mail-Adresse). Private Kanäle werden mit ``include_private=true`` gecrawlt
      - Mitglieder öffentlicher Kanäle (dort gelten nur das Feld "Berechtigungen" und ``default_permissions``), Benutzergruppen, Mitglieder ohne E-Mail-Adresse
+     - Ergänzt
+   * - :doc:`Confluence und Jira <ds-atlassian>`
+
+       `Issues <https://github.com/codelibs/fess-ds-atlassian/issues>`__
+     - ``issue.roles``, ``content.roles``
+
+       Experimental; Confluence nur in der Cloud
+     - Jira: die Berechtigung zum Durchsuchen des Projekts (in der Cloud auch Sicherheitsstufen). Confluence Cloud: Ansichtsberechtigung des Bereichs und Ansichtseinschränkungen
+     - Alle Berechtigungen, wenn weder ``issue.roles`` noch ``content.roles`` verwendet wird; Berechtigungen von Confluence Data Center; Bereichsrollen und anonymer Zugriff; in Jira Zuweisungen an benutzerdefinierte Felder und Portalkunden. Vorgänge mit Sicherheitsstufe unter Data Center und Vorgänge teamverwalteter Projekte werden nicht indiziert
      - Ergänzt
    * - :doc:`Backlog <ds-backlog>`
 
@@ -190,10 +199,6 @@ Die folgenden Konnektoren übernehmen keine Berechtigungen der Datenquelle; die 
 
    * - Konnektor
      - Nicht übernommen
-   * - :doc:`Confluence und Jira <ds-atlassian>`
-
-       `Issues <https://github.com/codelibs/fess-ds-atlassian/issues>`__
-     - Bereichs- und Projektberechtigungen, Seiteneinschränkungen, Vorgangssicherheitsstufen, Sichtbarkeit von Kommentaren (alle für das Crawling-Konto lesbaren Kommentare werden indiziert)
    * - :doc:`Notion <ds-notion>`
 
        `Issues <https://github.com/codelibs/fess-ds-notion/issues>`__
@@ -230,7 +235,11 @@ In 15.11 entfernt ein fehlgeschlagener oder abgebrochener Crawl keine nicht gele
      - Inkrementelles Crawling
      - Wirkung von Löschung und Rechteentzug
      - Experimental
-   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Microsoft 365 (außer Outlook) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Confluence und Jira <ds-atlassian>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`Datenbank <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
+   * - :doc:`Confluence und Jira <ds-atlassian>`
+     - Nein (liest alles)
+     - Bei erfolgreichem Crawl, wenn irgendein Skriptwert ``issue.roles`` oder ``content.roles`` verwendet, sonst Ablaufdatum
+     - —
+   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Microsoft 365 (außer Outlook) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`Datenbank <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
      - Nein (liest alles)
      - Ablaufdatum
      - —

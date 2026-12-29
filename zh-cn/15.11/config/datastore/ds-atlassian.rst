@@ -150,6 +150,18 @@ Server版（OAuth 1.0a）示例：
    * - ``pat.token``
      - PAT认证时
      - 个人访问令牌（``auth_type=pat``，仅Data Center）
+   * - ``user_name``
+     - 权限同步时
+     - 用什么值表示 |Fess| 用户。Cloud为 ``email`` 或 ``account_id``，Data Center为 ``username`` 或 ``email``。请参阅“权限同步（Experimental）”
+   * - ``default_permissions``
+     - 否
+     - 权限同步时添加到所有文档的权限（例如 ``{role}admin``）
+   * - ``public_permissions``
+     - 否
+     - Jira权限同步时，添加到包括匿名用户在内任何人都可浏览的问题文档上的权限（例如 ``{role}guest``）
+   * - ``max_permissions``
+     - 否
+     - Cloud权限同步时，带安全级别的问题或受查看限制的内容最多可带的用户和组数量（默认：``1000``）
    * - ``jira.jql``
      - 否
      - JQL（仅Jira，高级搜索条件）。未指定时，以所有问题（``created is not empty``）为处理对象。
@@ -216,6 +228,7 @@ Jira的情况
 - ``issue.description`` - 问题描述
 - ``issue.comments`` - 问题评论
 - ``issue.last_modified`` - 最后更新时间
+- ``issue.roles`` - 可阅读该问题的用户的角色（请参阅“权限同步（Experimental）”）
 
 Confluence的情况
 ~~~~~~~~~~~~~~~~
@@ -234,9 +247,113 @@ Confluence的情况
 - ``content.body`` - 页面正文
 - ``content.comments`` - 页面评论
 - ``content.last_modified`` - 最后更新时间
+- ``content.roles`` - 可阅读该内容的用户的角色（仅Cloud；请参阅“权限同步（Experimental）”）
 
 .. note::
    Confluence连接器会同时获取普通页面（page）和博客文章（blogpost）。
+
+权限同步（Experimental）
+========================
+
+``JiraDataStore`` 可以把问题的权限赋给文档，``ConfluenceDataStore`` 可以把页面或博客文章的查看权限赋给文档。
+当脚本引用 ``issue.roles`` 或 ``content.roles`` 时启用，没有用于开启的参数。
+未引用时行为不变。
+Confluence的权限同步仅支持Cloud：在Data Center上，脚本使用 ``content.roles`` 时爬取失败。
+
+参数：
+
+::
+
+    user_name=email
+    default_permissions={role}admin
+    public_permissions={role}guest
+
+脚本（Jira；Confluence为 ``role=content.roles``）：
+
+::
+
+    role=issue.roles
+
+``public_permissions`` 仅用于Jira。
+
+.. warning::
+
+   请从数据存储配置的“权限”字段中删除 ``{role}guest``。新建的配置会预先填入该值；
+   如果保留，所有问题和内容也会出现在未登录用户的搜索结果中。
+
+``default_permissions`` 和“权限”字段的值会附加到来源权限上。
+组名按Atlassian中的名称原样使用，因此 |Fess| 用户需要有同名的组（例如来自LDAP或SSO提供方）。
+Atlassian Cloud经常隐藏邮箱地址。使用 ``user_name=email`` 时，无法读取地址的用户会被排除并记录到日志；
+``account_id`` 不依赖邮箱地址。
+
+权限以爬取时为准，请定期爬取以反映变更。
+脚本引用角色时，除非设置了该参数，否则 ``keep_expires_docs=false``，爬取成功后会删除本次爬取中未读取到的文档。
+
+Jira权限
+--------
+
+``issue.roles`` 包含在项目权限方案中拥有 **浏览项目** （Browse Projects）权限的对象。
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - 权限持有者
+     - 添加到文档的内容
+   * - 组
+     - 该组
+   * - 用户、项目负责人、报告人、当前经办人
+     - 该用户
+   * - 项目角色
+     - 项目中该角色的用户和组
+   * - 应用程序访问权限
+     - 应用程序的组（“任何已登录用户”为所有应用程序的组）
+   * - 任何人（anyone）
+     - ``public_permissions``
+   * - 自定义字段、服务项目客户（门户）
+     - 无
+
+在Cloud上，带安全级别的问题只有既能浏览项目又属于该级别的用户可以阅读。
+文档会带上两者都指定的组，以及将组展开为成员后同时属于两者的用户。
+仅当任何人都能同时满足两者时才添加 ``public_permissions``。
+同时出现在两者中的组，其成员也会作为用户列出，因此大型组可能超过 ``max_permissions``。
+超过 ``max_permissions`` 或爬取用户看不到安全级别的问题，视为权限无法读取的问题。
+
+以下内容不建立索引；如果之前的爬取已建立索引，则删除：
+
+- Data Center中带安全级别的问题
+- 团队管理型（next-gen）项目的问题（无法读取权限）。每个项目记录一次日志
+- ``default_permissions`` 和“权限”字段为空时，任何人都无法阅读的问题
+
+当Jira拒绝返回项目或问题的权限（如403、404）或返回意外的响应时，其文档只带 ``default_permissions``；若该值为空则不建立索引。
+临时性失败（网络错误，或重试后的401、408、429、5xx），以及问题、组成员或安全级别成员的列表被截断时，爬取失败，因此不会为此删除任何文档。
+限定给组或角色的评论，以及服务项目的内部评论，不会包含在 ``issue.comments`` 中。
+在Data Center上，服务项目的评论仅在标记为公开时包含。
+
+爬取用户需要 **管理Jira** （Administer Jira）全局权限，并能浏览问题。
+使用OAuth 2.0时需要范围 ``read:jira-work``、``read:jira-user`` 和 ``manage:jira-configuration``。
+当权限接口被拒绝或无法读取安全级别的成员时，爬取在保存任何内容之前失败。
+
+Confluence权限（Cloud）
+-----------------------
+
+能够查看内容所在空间，并且被适用于该内容的所有查看限制指定的用户可以阅读。
+限制包括内容自身的限制，对页面还包括其上层所有页面、文件夹、白板和数据库的限制。博客文章不继承任何限制。
+只有一层限制时，文档带该层的用户和组。
+有多层时，带所有层都指定的组，以及将组展开为成员后属于所有层的用户。
+
+- 只读取拥有空间查看权限的用户和组。授予其他对象（如空间角色或用户类别：所有许可用户、匿名用户）的访问权限不产生任何角色，因此无法检测匿名访问，也不使用 ``public_permissions``。
+- 某一层无法读取时（例如位于嵌入内容（Smart Link）之下），或受限内容的用户和组超过 ``max_permissions`` 时，文档只带 ``default_permissions``。
+- 没有任何角色的内容不建立索引；如果之前的爬取已建立索引，则删除。
+- 内容、限制、上层内容、空间权限或组成员的列表被截断，或读取权限发生临时性失败（网络错误，或重试后的401、408、429、5xx）时，爬取失败，因此不会为此删除任何文档。
+- 正文和评论由存储格式而非渲染后的页面生成，因此 *Include Page*、*Excerpt Include* 等宏从其他内容引入的文本不会建立索引。
+- 评论无法单独设置限制，因此全部包含。
+
+爬取用户需要能够查看要建立索引的空间和内容。
+使用OAuth 2.0时，除内容搜索所需的范围外，还需要 ``read:space:confluence``、``read:page:confluence``、
+``read:content.metadata:confluence``、``read:folder:confluence``、``read:whiteboard:confluence``、``read:database:confluence``、
+``read:confluence-groups`` 和 ``read:confluence-user``。
+完全无法读取权限时，爬取在保存任何内容之前失败。
 
 OAuth 2.0认证设置
 ===================
@@ -250,6 +367,7 @@ Cloud版的情况（推荐）
 
    - Jira：``read:jira-work``、``read:jira-user``
    - Confluence：``read:confluence-content.all``、``read:confluence-user``
+   - 使用权限同步需要额外的范围（请参阅“权限同步（Experimental）”）
 
 4. 获取访问令牌和刷新令牌
 

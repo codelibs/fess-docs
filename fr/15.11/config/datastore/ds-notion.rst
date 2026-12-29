@@ -220,6 +220,8 @@ Périmètre de l'exploration
   de sorte que les sous-pages d'une page exclue sont quand même explorées et indexées sous leurs propres URL.
   Pour exclure un sous-arbre entier, le motif doit correspondre à toutes les URL situées en dessous, et pas seulement à sa racine.
 - Une page ou une ligne de base de données qui se trouve dans la corbeille de Notion est ignorée.
+- Notion renvoie au plus 10 000 résultats pour une requête d'une source de données. Les lignes sont interrogées par ordre de ``created_time`` et, au-delà de cette limite, une nouvelle requête reprend là où la précédente s'est arrêtée.
+  Il est impossible de dépasser plus de 10 000 lignes créées dans la même minute (``created_time`` est arrondi à la minute), par exemple après un import massif : l'exploration échoue et les lignes restantes de cette source de données ne sont pas indexées.
 
 Autorisations
 =============

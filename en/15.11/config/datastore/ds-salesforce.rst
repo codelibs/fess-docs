@@ -211,7 +211,7 @@ Parameter List
      - Number of parallel processing threads (default: 1)
    * - ``ignore_error``
      - No
-     - What to do when a batch or a batch status request fails (default: true). With ``true``, that object is skipped, a failure URL (``SalesforceDataStore:<object name>``) is recorded and the crawl goes on; with ``false``, it stops at once. Either way the crawl fails, and the documents of earlier crawls are not deleted as stale (documents with an expiry date still expire)
+     - What to do when a batch or a batch status request fails (default: true). With ``true``, that object is skipped, a failure URL (``SalesforceDataStore:<object name>``) is recorded and the crawl goes on; with ``false``, it stops at once. Either way the crawl fails, and the documents of earlier crawls are not deleted as stale (documents with an expiry date still expire). A batch that Salesforce marks as ``NotProcessed`` is treated as failed
    * - ``custom``
      - No
      - Custom object names (comma-separated)
@@ -290,6 +290,8 @@ Available Fields
      - Object URL
    * - ``object.thumbnail``
      - Thumbnail URL
+
+Scripts can also read the data store parameters, except ``password``, ``security_token``, ``client_secret`` and ``private_key``.
 
 Salesforce Connected App Configuration
 ======================================
@@ -402,6 +404,8 @@ Field Mapping Rules
 - ``<object_name>.contents`` - Fields to use for content (comma-separated for multiple)
 - ``<object_name>.descriptions`` - Fields to use for description (comma-separated for multiple)
 - ``<object_name>.thumbnail`` - Field to use for thumbnail (single field)
+
+Field names are not case-sensitive. A field which is ``null`` or which a record does not have (for example, a relationship field such as ``Owner.Name``) is left empty.
 
 .. note::
 

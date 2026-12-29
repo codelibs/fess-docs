@@ -539,6 +539,8 @@ expanded and mapped to |Fess| search roles:
   recursively, with a visited-group guard to stop infinite recursion between groups that contain
   each other.
 
+Only principals whose permission level lets them read items get a role: the built-in levels, and a custom permission level that includes "View Items". Limited Access on its own gives no role.
+
 ``default_permissions`` (comma-separated) is merged in **after** all of the above, and applies
 even when SharePoint returned no role for the item at all - the case both ``role.skip=true`` and
 "SharePoint returned nothing" produce. The final role list is the union of the data config's

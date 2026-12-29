@@ -538,6 +538,8 @@ expanden y se asignan a roles de búsqueda de |Fess|:
   anidados) expandida de forma recursiva, con una protección de grupos visitados para detener la
   recursión infinita entre grupos que se contienen mutuamente.
 
+Solo reciben un rol las entidades cuyo nivel de permiso permite leer elementos: los niveles integrados y los personalizados que incluyen «Ver elementos» (View Items). El acceso limitado (Limited Access) por sí solo no da ningún rol.
+
 ``default_permissions`` (separado por comas) se combina **después** de todo lo anterior, y se aplica
 incluso cuando SharePoint no devolvió ningún rol para el elemento, el caso que producen tanto
 ``role.skip=true`` como «SharePoint no devolvió nada». La lista final de roles es la unión, sin

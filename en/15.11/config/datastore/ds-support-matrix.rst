@@ -50,7 +50,7 @@ These connectors can apply source permissions to documents.
 
        `Issues <https://github.com/codelibs/fess-ds-gsuite/issues>`__
      - ``file.roles``
-     - Owners, users, groups (email address), domains, and public access that can be found by search (guest). A file without permissions gets ``default_permissions``, or is not indexed if that is not set
+     - Owners, users, groups (email address), domains, and public access that can be found by search (guest). A file without permissions gets ``default_permissions``, or is not indexed if that is not set. A My Drive file that no crawled user can share gets only its owners and the crawled users who listed it
      - Expansion of group members, sharing that only people with the link can open
      - Replaced
    * - :doc:`OneDrive <ds-microsoft365>`
@@ -71,7 +71,7 @@ These connectors can apply source permissions to documents.
 
        `Issues <https://github.com/codelibs/fess-ds-microsoft365/issues>`__
      - ``message.roles``
-     - Channel members (chat members with ``chat_id``)
+     - Channel members (for a shared channel, including members of the teams it is shared with). With ``chat_id``, the chat members who can see the whole indexed history
      - Permissions of attached files themselves (they use those of the message)
      - Merged
    * - :doc:`SharePoint document libraries <ds-microsoft365>`
@@ -99,8 +99,8 @@ These connectors can apply source permissions to documents.
 
        `Issues <https://github.com/codelibs/fess-ds-sharepoint/issues>`__
      - Automatic (no ``role=`` needed)
-     - Users and groups of each list item and file (SharePoint groups are expanded)
-     - Assignments without a built-in permission level of read or higher (such as Limited Access), claims other than Windows and ``membership``
+     - Users and groups of each list item and file (SharePoint groups are expanded). Custom permission levels that include "View Items" too
+     - Assignments whose permission level does not allow reading items (such as Limited Access alone), claims other than Windows and ``membership``
      - Merged
    * - :doc:`Slack <ds-slack>`
 
@@ -110,6 +110,15 @@ These connectors can apply source permissions to documents.
        Requires ``permission_sync=true``
      - Members of private channels (email address). Private channels are crawled with ``include_private=true``
      - Members of public channels (these get the "Permissions" field and ``default_permissions`` only), user groups, members without an email address
+     - Merged
+   * - :doc:`Confluence and Jira <ds-atlassian>`
+
+       `Issues <https://github.com/codelibs/fess-ds-atlassian/issues>`__
+     - ``issue.roles``, ``content.roles``
+
+       Experimental; Confluence on Cloud only
+     - Jira: the permission to browse the project (and, on Cloud, security levels). Confluence Cloud: the space view permission and view restrictions
+     - All permissions when neither ``issue.roles`` nor ``content.roles`` is used; Confluence Data Center permissions; space roles and anonymous access; Jira grants to custom fields and portal customers. Data Center issues with a security level and issues of team-managed projects are not indexed
      - Merged
    * - :doc:`Backlog <ds-backlog>`
 
@@ -190,10 +199,6 @@ The following connectors do not apply source permissions, so documents get the v
 
    * - Connector
      - Not reflected
-   * - :doc:`Confluence and Jira <ds-atlassian>`
-
-       `Issues <https://github.com/codelibs/fess-ds-atlassian/issues>`__
-     - Space and project permissions, page restrictions, issue security levels, comment visibility (every comment the crawling account can read is indexed)
    * - :doc:`Notion <ds-notion>`
 
        `Issues <https://github.com/codelibs/fess-ds-notion/issues>`__
@@ -230,7 +235,11 @@ In 15.11, a crawl that fails or is stopped does not remove the documents it did 
      - Incremental crawl
      - How deletion and revocation apply
      - Experimental
-   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Microsoft 365 (except Outlook) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Confluence and Jira <ds-atlassian>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`Database <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
+   * - :doc:`Confluence and Jira <ds-atlassian>`
+     - No (reads everything)
+     - On successful crawl when any script value refers to ``issue.roles`` or ``content.roles``, otherwise expiry
+     - —
+   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Microsoft 365 (except Outlook) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`Database <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
      - No (reads everything)
      - Expiry
      - —

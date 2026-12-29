@@ -369,6 +369,11 @@ Campos de nivel superior (se establecen únicamente para mensajes de canal):
 - ``channel`` - Canal (objeto ``Channel`` de Microsoft Graph)
 - ``parent`` - Mensaje padre (se establece cuando es un mensaje de respuesta)
 
+Miembros y permisos:
+
+- Los roles de un canal compartido proceden de todos sus miembros (``allMembers``), incluidos los de los equipos con los que se comparte y los de otros inquilinos.
+- Un chat se indexa como un solo documento, por lo que un miembro recibe un rol únicamente si el historial compartido con él (``visibleHistoryStartDateTime``) llega hasta el primer mensaje, sin contar los eventos del sistema. Quien se añadió con solo parte del historial no puede encontrar el chat.
+
 SharePoint Document Libraries
 ------------------------------
 
@@ -449,6 +454,10 @@ Campos disponibles:
 - ``page.site_url`` - URL del sitio
 - ``page.promotion_state`` - Estado de promoción
 - ``page.roles`` - Permisos de acceso
+
+Páginas sin publicar: solo se indexa una página cuyo ``publishingState.level`` es ``published`` o para la que Graph no informa ningún nivel.
+Una página desprotegida (un borrador, o una página publicada con cambios sin publicar) se omite, porque Graph devuelve su última versión y no permite leer la publicada.
+Un documento indexado por un rastreo anterior se elimina después del siguiente rastreo correcto.
 
 Correo de Outlook
 -----------------

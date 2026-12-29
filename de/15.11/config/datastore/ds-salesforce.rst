@@ -210,7 +210,7 @@ Parameterliste
      - Anzahl paralleler Verarbeitungs-Threads (Standard: 1)
    * - ``ignore_error``
      - Nein
-     - Verhalten, wenn ein Batch oder eine Batch-Statusabfrage fehlschlägt (Standard: true). Bei ``true`` wird das Objekt übersprungen, eine Fehler-URL (``SalesforceDataStore:<Objektname>``) erfasst und der Crawl fortgesetzt; bei ``false`` wird sofort abgebrochen. In beiden Fällen schlägt der Crawl fehl, und die Dokumente früherer Crawls werden nicht als veraltet gelöscht (Dokumente mit Ablaufdatum laufen weiterhin ab)
+     - Verhalten, wenn ein Batch oder eine Batch-Statusabfrage fehlschlägt (Standard: true). Bei ``true`` wird das Objekt übersprungen, eine Fehler-URL (``SalesforceDataStore:<Objektname>``) erfasst und der Crawl fortgesetzt; bei ``false`` wird sofort abgebrochen. In beiden Fällen schlägt der Crawl fehl, und die Dokumente früherer Crawls werden nicht als veraltet gelöscht (Dokumente mit Ablaufdatum laufen weiterhin ab). Ein Batch, den Salesforce als ``NotProcessed`` kennzeichnet, gilt als fehlgeschlagen
    * - ``custom``
      - Nein
      - Namen benutzerdefinierter Objekte (kommagetrennt)
@@ -289,6 +289,8 @@ Verfügbare Felder
      - URL des Objekts
    * - ``object.thumbnail``
      - Thumbnail-URL
+
+Skripte können außerdem die Parameter des Datenspeichers lesen, mit Ausnahme von ``password``, ``security_token``, ``client_secret`` und ``private_key``.
 
 Salesforce Connected App konfigurieren
 ======================================
@@ -400,6 +402,8 @@ Feldmapping-Regeln
 - ``<Objektname>.contents`` - Felder für Inhalt (mehrere kommagetrennt)
 - ``<Objektname>.descriptions`` - Felder für Beschreibung (mehrere kommagetrennt)
 - ``<Objektname>.thumbnail`` - Feld für Thumbnail
+
+Bei Feldnamen wird nicht zwischen Groß- und Kleinschreibung unterschieden. Ein Feld, das ``null`` ist oder im Datensatz fehlt (etwa ein Beziehungsfeld wie ``Owner.Name``), bleibt leer.
 
 .. note::
 

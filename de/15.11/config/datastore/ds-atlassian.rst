@@ -150,6 +150,18 @@ Parameterliste
    * - ``pat.token``
      - Bei PAT-Authentifizierung
      - Persönliches Zugriffstoken (``auth_type=pat``, nur Data Center)
+   * - ``user_name``
+     - Für die Rechtesynchronisation
+     - Womit ein |Fess|-Benutzer bezeichnet wird. Cloud: ``email`` oder ``account_id``. Data Center: ``username`` oder ``email``. Siehe „Synchronisation der Berechtigungen (Experimental)“
+   * - ``default_permissions``
+     - Nein
+     - Rechtesynchronisation: Berechtigungen, die jedem Dokument hinzugefügt werden (z. B. ``{role}admin``)
+   * - ``public_permissions``
+     - Nein
+     - Rechtesynchronisation für Jira: Berechtigungen für die Dokumente von Vorgängen, die jeder einschließlich anonymer Benutzer ansehen darf (z. B. ``{role}guest``)
+   * - ``max_permissions``
+     - Nein
+     - Rechtesynchronisation in der Cloud: höchste Zahl von Benutzern und Gruppen für einen Vorgang mit Sicherheitsstufe oder einen eingeschränkten Inhalt (Standard: ``1000``)
    * - ``jira.jql``
      - Nein
      - JQL (nur Jira, erweiterte Suchbedingungen). Wenn nicht angegeben, werden alle Issues (``created is not empty``) berücksichtigt.
@@ -216,6 +228,7 @@ Verfügbare Felder:
 - ``issue.description`` - Issue-Beschreibung
 - ``issue.comments`` - Issue-Kommentare
 - ``issue.last_modified`` - Letztes Änderungsdatum
+- ``issue.roles`` - Rollen derer, die den Vorgang lesen dürfen (siehe „Synchronisation der Berechtigungen (Experimental)“)
 
 Für Confluence
 ~~~~~~~~~~~~~~
@@ -234,9 +247,114 @@ Verfügbare Felder:
 - ``content.body`` - Seiteninhalt
 - ``content.comments`` - Seitenkommentare
 - ``content.last_modified`` - Letztes Änderungsdatum
+- ``content.roles`` - Rollen derer, die den Inhalt lesen dürfen (nur Cloud; siehe „Synchronisation der Berechtigungen (Experimental)“)
 
 .. note::
    Der Confluence-Konnektor ruft sowohl reguläre Seiten (page) als auch Blog-Beiträge (blogpost) ab.
+
+Synchronisation der Berechtigungen (Experimental)
+=================================================
+
+``JiraDataStore`` kann jedem Dokument die Berechtigungen seines Vorgangs geben, ``ConfluenceDataStore`` die Ansichtsberechtigungen der Seite oder des Blogbeitrags.
+Die Funktion ist aktiv, sobald ein Skript ``issue.roles`` oder ``content.roles`` verwendet; einen Parameter zum Einschalten gibt es nicht.
+Ohne diese Verwendung bleibt das Verhalten unverändert.
+Die Rechtesynchronisation für Confluence gibt es nur für die Cloud: Verwendet ein Skript unter Data Center ``content.roles``, schlägt der Crawl fehl.
+
+Parameter:
+
+::
+
+    user_name=email
+    default_permissions={role}admin
+    public_permissions={role}guest
+
+Skript (für Jira; für Confluence ``role=content.roles``):
+
+::
+
+    role=issue.roles
+
+``public_permissions`` wird nur von Jira verwendet.
+
+.. warning::
+
+   Entfernen Sie ``{role}guest`` aus dem Feld „Berechtigungen“ der Datenspeicherkonfiguration. Eine neue Konfiguration ist damit vorbelegt;
+   bleibt der Wert stehen, erscheinen alle Vorgänge und Inhalte auch in Suchen nicht angemeldeter Benutzer.
+
+``default_permissions`` und der Wert des Felds „Berechtigungen“ werden zu den Berechtigungen der Quelle hinzugefügt.
+Gruppennamen werden wie in Atlassian verwendet, die |Fess|-Benutzer brauchen also Gruppen mit denselben Namen (etwa aus LDAP oder einem SSO-Anbieter).
+Atlassian Cloud verbirgt E-Mail-Adressen häufig. Mit ``user_name=email`` wird ein Benutzer, dessen Adresse nicht lesbar ist, ausgelassen und protokolliert;
+``account_id`` hängt davon nicht ab.
+
+Es gelten die Berechtigungen zum Zeitpunkt des Crawls; crawlen Sie regelmäßig, damit Änderungen wirksam werden.
+Verwendet ein Skript die Rollen, gilt ``keep_expires_docs=false``, sofern Sie den Parameter nicht selbst setzen, und ein erfolgreicher Crawl
+löscht die Dokumente, die er nicht gelesen hat.
+
+Berechtigungen in Jira
+----------------------
+
+``issue.roles`` enthält diejenigen, die im Berechtigungsschema des Projekts **Projekte durchsuchen** (Browse Projects) haben.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Berechtigungsinhaber
+     - Zum Dokument hinzugefügt
+   * - Gruppe
+     - Die Gruppe
+   * - Benutzer, Projektleitung, Autor, aktueller Bearbeiter
+     - Der Benutzer
+   * - Projektrolle
+     - Die Benutzer und Gruppen der Rolle im Projekt
+   * - Anwendungszugriff
+     - Die Gruppen der Anwendung bzw. aller Anwendungen bei „jeder angemeldete Benutzer“
+   * - Jeder (anyone)
+     - ``public_permissions``
+   * - Benutzerdefiniertes Feld, Kunde eines Serviceprojekts (Portal)
+     - Nichts
+
+In der Cloud darf einen Vorgang mit Sicherheitsstufe lesen, wer sowohl das Projekt durchsuchen darf als auch in der Stufe ist.
+Das Dokument erhält die Gruppen, die beide nennen, sowie die Benutzer, die nach Auflösung der Gruppen in Mitglieder in beiden enthalten sind.
+``public_permissions`` wird nur hinzugefügt, wenn jeder beides darf.
+Die Mitglieder einer Gruppe, die in beiden steht, werden zusätzlich als Benutzer aufgeführt, sodass eine große Gruppe ``max_permissions`` überschreiten kann.
+Ein Vorgang über ``max_permissions`` oder mit einer für den Crawl-Benutzer verborgenen Stufe gilt als Vorgang mit nicht lesbaren Berechtigungen.
+
+Folgendes wird nicht indiziert und entfernt, falls ein früherer Crawl es indiziert hat:
+
+- unter Data Center: Vorgänge mit Sicherheitsstufe
+- Vorgänge teamverwalteter Projekte (Next-Gen), deren Berechtigungen nicht lesbar sind. Jedes Projekt wird einmal protokolliert
+- Vorgänge, die niemand lesen darf, wenn ``default_permissions`` und das Feld „Berechtigungen“ leer sind
+
+Verweigert Jira die Berechtigungen eines Projekts oder Vorgangs (etwa mit 403 oder 404) oder antwortet es unerwartet, erhalten dessen Dokumente nur ``default_permissions``; ist dieser leer, werden sie nicht indiziert.
+Ein vorübergehender Fehler (Netzwerkfehler oder 401, 408, 429 bzw. 5xx nach den Wiederholungen) sowie eine abgeschnittene Liste von Vorgängen, Gruppenmitgliedern oder Mitgliedern einer Sicherheitsstufe lassen den Crawl fehlschlagen, sodass deswegen kein Dokument entfernt wird.
+Auf eine Gruppe oder Rolle beschränkte Kommentare und interne Kommentare von Serviceprojekten sind nicht in ``issue.comments`` enthalten.
+Unter Data Center ist ein Kommentar eines Serviceprojekts nur enthalten, wenn er als öffentlich markiert ist.
+
+Der Crawl-Benutzer benötigt die globale Berechtigung **Jira verwalten** (Administer Jira) und muss die Vorgänge ansehen können.
+Mit OAuth 2.0 sind die Scopes ``read:jira-work``, ``read:jira-user`` und ``manage:jira-configuration`` erforderlich.
+Sind die Berechtigungs-Endpunkte gesperrt oder die Mitglieder einer Sicherheitsstufe nicht lesbar, schlägt der Crawl fehl, bevor etwas gespeichert wird.
+
+Berechtigungen in Confluence (Cloud)
+------------------------------------
+
+Einen Inhalt darf lesen, wer seinen Bereich ansehen darf und in jeder Ansichtseinschränkung genannt ist, die für ihn gilt:
+die eigene und bei Seiten die aller übergeordneten Seiten, Ordner, Whiteboards und Datenbanken. Ein Blogbeitrag erbt nichts.
+Gibt es nur eine einschränkende Ebene, erhält das Dokument deren Benutzer und Gruppen.
+Bei mehreren erhält es die Gruppen, die alle nennen, und die Benutzer, die nach Auflösung der Gruppen in Mitglieder in allen enthalten sind.
+
+- Gelesen werden nur Benutzer und Gruppen mit der Bereichsberechtigung zum Ansehen. Zugriff für anderes, etwa eine Bereichsrolle oder eine Benutzerklasse (alle lizenzierten Benutzer, anonyme Benutzer), gewährt nichts; anonymer Zugriff ist daher nicht erkennbar und ``public_permissions`` wird nicht verwendet.
+- Ist eine Ebene nicht lesbar (etwa unterhalb einer Einbettung (Smart Link)) oder hat ein eingeschränkter Inhalt mehr als ``max_permissions`` Benutzer und Gruppen, erhält das Dokument nur ``default_permissions``.
+- Ein Inhalt ohne Rollen wird nicht indiziert und entfernt, falls ein früherer Crawl ihn indiziert hat.
+- Der Crawl schlägt fehl, wenn eine Liste von Inhalten, Einschränkungen, übergeordneten Inhalten, Bereichsberechtigungen oder Gruppenmitgliedern abgeschnitten ist oder das Lesen einer Berechtigung vorübergehend fehlschlägt (Netzwerkfehler oder 401, 408, 429 bzw. 5xx nach den Wiederholungen), sodass deswegen kein Dokument entfernt wird.
+- Text und Kommentare werden aus dem Speicherformat statt aus der gerenderten Seite erzeugt; Text, den Makros wie *Include Page* oder *Excerpt Include* aus anderen Inhalten übernehmen, wird daher nicht indiziert.
+- Kommentare lassen sich nicht einzeln einschränken und sind daher alle enthalten.
+
+Der Crawl-Benutzer muss die zu indizierenden Bereiche und Inhalte ansehen können.
+Mit OAuth 2.0 sind zusätzlich zu den Scopes der Inhaltssuche folgende erforderlich: ``read:space:confluence``, ``read:page:confluence``,
+``read:content.metadata:confluence``, ``read:folder:confluence``, ``read:whiteboard:confluence``, ``read:database:confluence``,
+``read:confluence-groups`` und ``read:confluence-user``.
+Sind die Berechtigungen überhaupt nicht lesbar, schlägt der Crawl fehl, bevor etwas gespeichert wird.
 
 OAuth 2.0-Authentifizierung einrichten
 ======================================
@@ -250,6 +368,7 @@ Für Cloud-Version (empfohlen)
 
    - Jira: ``read:jira-work``, ``read:jira-user``
    - Confluence: ``read:confluence-content.all``, ``read:confluence-user``
+   - Die Rechtesynchronisation benötigt zusätzliche Scopes (siehe „Synchronisation der Berechtigungen (Experimental)“)
 
 4. Erhalten Sie Zugriffstoken und Aktualisierungstoken
 
