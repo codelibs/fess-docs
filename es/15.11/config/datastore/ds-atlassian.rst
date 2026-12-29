@@ -369,7 +369,7 @@ Para la Versión Cloud (Recomendado)
 3. Configure los ámbitos requeridos:
 
    - Jira: ``read:jira-work``, ``read:jira-user``
-   - Confluence: ``read:confluence-content.all``, ``read:confluence-user``
+   - Confluence: ``search:confluence``, ``read:confluence-content.all``, ``read:confluence-user``
    - La sincronización de permisos requiere ámbitos adicionales (consulte «Sincronización de permisos (Experimental)»)
 
 4. Obtenga tokens de acceso y actualización

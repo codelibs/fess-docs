@@ -249,7 +249,7 @@ Pour la version Cloud (recommandé)
 3. Configurez les scopes nécessaires :
 
    - Jira : ``read:jira-work``, ``read:jira-user``
-   - Confluence : ``read:confluence-content.all``, ``read:confluence-user``
+   - Confluence : ``search:confluence``, ``read:confluence-content.all``, ``read:confluence-user``
 
 4. Obtenez le token d'accès et le token de rafraîchissement
 

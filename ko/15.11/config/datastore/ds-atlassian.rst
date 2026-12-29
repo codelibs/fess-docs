@@ -369,7 +369,7 @@ Cloud 버전의 경우(권장)
 3. 필요한 스코프 설정:
 
    - Jira: ``read:jira-work``, ``read:jira-user``
-   - Confluence: ``read:confluence-content.all``, ``read:confluence-user``
+   - Confluence: ``search:confluence``, ``read:confluence-content.all``, ``read:confluence-user``
    - 권한 동기화를 사용하려면 추가 스코프가 필요합니다("권한 동기화(Experimental)" 참조)
 
 4. 액세스 토큰 및 리프레시 토큰 발급
