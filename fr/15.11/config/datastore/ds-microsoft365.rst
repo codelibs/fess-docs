@@ -641,7 +641,7 @@ Limitations du courrier Outlook
 -------------------------------
 
 - Il n'y a ni limite de date ni exploration incrémentale : chaque exécution lit et indexe tous les messages, et les modifications et suppressions apparaissent à l'exécution suivante.
-- Une exploration dans laquelle une boîte aux lettres ou un message échoue se termine en erreur, enregistre une URL en échec et ne supprime aucun ancien document. Tant qu'un échec persiste, le courrier supprimé, les boîtes retirées et les lecteurs retirés restent consultables jusqu'à ce qu'une exploration réussisse : corrigez l'entrée ou supprimez-la.
+- Une exploration dans laquelle une boîte aux lettres ou un message échoue se termine en erreur, enregistre une URL en échec et ne supprime aucun ancien document. Tant qu'un échec persiste, le courrier supprimé, les boîtes retirées et les lecteurs retirés restent consultables jusqu'à ce qu'une exploration réussisse ou que leurs documents expirent : corrigez l'entrée ou supprimez-la.
 - Les lecteurs sont ceux de la dernière exploration réussie. Un nom d'utilisateur principal attribué ensuite à une autre personne correspond jusque-là aux anciens documents.
 - Un message déplacé ou supprimé pendant le parcours de sa boîte aux lettres peut faire manquer un autre message jusqu'à l'exécution suivante.
 - Seul le corps du message est indexé, pas les pièces jointes. Un courrier chiffré ou protégé par des droits peut ne pas avoir de texte lisible.

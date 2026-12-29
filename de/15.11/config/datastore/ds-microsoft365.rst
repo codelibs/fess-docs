@@ -640,7 +640,7 @@ Einschränkungen bei Outlook-E-Mail
 ----------------------------------
 
 - Es gibt weder eine Datumsbeschränkung noch ein inkrementelles Crawling: Jeder Lauf liest und indexiert alle Nachrichten; Änderungen und Löschungen erscheinen beim nächsten Lauf.
-- Ein Crawl, bei dem ein Postfach oder eine Nachricht fehlschlägt, endet mit einem Fehler, verzeichnet eine Fehler-URL und löscht keine alten Dokumente. Solange etwas fehlschlägt, bleiben gelöschte E-Mails, entfernte Postfächer und entfernte Leser durchsuchbar, bis ein Crawl erfolgreich ist: Korrigieren Sie den Eintrag oder entfernen Sie ihn.
+- Ein Crawl, bei dem ein Postfach oder eine Nachricht fehlschlägt, endet mit einem Fehler, verzeichnet eine Fehler-URL und löscht keine alten Dokumente. Solange etwas fehlschlägt, bleiben gelöschte E-Mails, entfernte Postfächer und entfernte Leser durchsuchbar, bis ein Crawl erfolgreich ist oder ihre Dokumente ablaufen: Korrigieren Sie den Eintrag oder entfernen Sie ihn.
 - Als Leser gelten die des letzten erfolgreichen Crawls. Ein Benutzerprinzipalname, der später an eine andere Person vergeben wird, passt bis dahin zu den alten Dokumenten.
 - Wird eine Nachricht verschoben oder gelöscht, während ihr Postfach aufgelistet wird, kann eine andere bis zum nächsten Lauf fehlen.
 - Es wird nur der Nachrichtentext indexiert, keine Anhänge. Verschlüsselte oder rechtegeschützte E-Mails haben möglicherweise keinen lesbaren Text.
