@@ -141,8 +141,8 @@ Clients werden über die dynamische Client-Registrierung (RFC 7591) automatisch 
 .. warning::
 
    Weisen Sie die Benutzer an, nur eine Verbindung zu erlauben, die sie selbst begonnen haben.
-   Wer einen von einer anderen Person geschickten Link genehmigt, ermöglicht dieser Person möglicherweise, mit den eigenen Berechtigungen zu suchen.
-   Auch der Freigabebildschirm weist darauf hin.
+   Wer einen von einer anderen Person geschickten Link genehmigt, ermöglicht dieser Person möglicherweise, mit den Berechtigungen des Benutzers zu suchen.
+   Auch die Freigabeseite weist darauf hin.
 
 Einen Reverse-Proxy konfigurieren
 =================================

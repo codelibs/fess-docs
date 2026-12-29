@@ -142,7 +142,7 @@ El cliente se registra automáticamente mediante el registro dinámico de client
 
    Indique a los usuarios que autoricen solo una conexión que hayan iniciado ellos mismos.
    Autorizar un enlace enviado por otra persona podría permitirle buscar con los permisos del usuario.
-   La pantalla de autorización también muestra esta advertencia.
+   La pantalla de consentimiento también muestra esta advertencia.
 
 Configurar un proxy inverso
 ===========================

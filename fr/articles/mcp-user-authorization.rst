@@ -141,8 +141,8 @@ Le client s'enregistre automatiquement par l'enregistrement dynamique de clients
 .. warning::
 
    Demandez aux utilisateurs de n'autoriser qu'une connexion qu'ils ont eux-mêmes lancée.
-   Autoriser un lien envoyé par quelqu'un d'autre pourrait permettre à cette personne de rechercher avec leurs permissions.
-   L'écran d'autorisation affiche également cet avertissement.
+   Autoriser un lien envoyé par quelqu'un d'autre pourrait permettre à cette personne de rechercher avec les autorisations de l'utilisateur.
+   L'écran de consentement affiche également cet avertissement.
 
 Configurer un proxy inverse
 ===========================
