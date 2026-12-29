@@ -340,6 +340,7 @@ Berechtigungen in Confluence (Cloud)
 
 Einen Inhalt darf lesen, wer seinen Bereich ansehen darf und in jeder Ansichtseinschränkung genannt ist, die für ihn gilt:
 die eigene und bei Seiten die aller übergeordneten Seiten, Ordner, Whiteboards und Datenbanken. Ein Blogbeitrag erbt nichts.
+Eine Ansichtseinschränkung nennt, wer ansehen und wer bearbeiten darf; eine reine Bearbeitungseinschränkung engt nicht ein, wer ansehen darf.
 Gibt es nur eine einschränkende Ebene, erhält das Dokument deren Benutzer und Gruppen.
 Bei mehreren erhält es die Gruppen, die alle nennen, und die Benutzer, die nach Auflösung der Gruppen in Mitglieder in allen enthalten sind.
 

@@ -341,6 +341,7 @@ Permisos de Confluence (Cloud)
 
 Un contenido lo pueden leer quienes pueden ver su espacio y están nombrados en todas las restricciones de visualización que le afectan:
 la propia y, en una página, las de todas las páginas, carpetas, pizarras y bases de datos superiores. Una entrada de blog no hereda ninguna.
+Una restricción de visualización nombra a quienes pueden ver y a quienes pueden editar; una restricción solo de edición no reduce quién puede ver.
 Con una sola capa que limite, el documento recibe sus usuarios y grupos.
 Con varias, recibe los grupos que todas nombran y los usuarios presentes en todas una vez expandidos los grupos a sus miembros.
 

@@ -340,6 +340,7 @@ Autorisations Confluence (Cloud)
 
 Un contenu peut être lu par ceux qui peuvent consulter son espace et sont nommés par chaque restriction de consultation qui s'y applique :
 la sienne et, pour une page, celles de toutes les pages, dossiers, tableaux blancs et bases de données au-dessus. Un billet de blog n'en hérite aucune.
+Une restriction de consultation nomme ceux qui peuvent consulter et ceux qui peuvent modifier ; une restriction de modification seule ne réduit pas qui peut consulter.
 Avec une seule couche limitante, le document reçoit ses utilisateurs et groupes.
 Avec plusieurs, il reçoit les groupes nommés par toutes, et les utilisateurs présents dans toutes une fois les groupes développés en leurs membres.
 

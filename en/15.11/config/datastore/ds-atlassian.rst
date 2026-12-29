@@ -341,6 +341,7 @@ Confluence Permissions (Cloud)
 
 A content may be read by those who may view its space and who are named by every view restriction that applies to it:
 its own and, for a page, those of every page, folder, whiteboard and database above it. A blog post inherits none.
+A view restriction names those who may view and those who may edit; an edit restriction alone does not narrow who may view.
 With one limiting layer, the document gets its users and groups.
 With several, it gets the groups named by all of them, and the users who are in all of them once the groups are expanded to their members.
 
