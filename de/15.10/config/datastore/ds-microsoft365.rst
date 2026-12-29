@@ -350,6 +350,10 @@ Felder der obersten Ebene (nur bei Kanalnachrichten gesetzt):
 - ``channel`` - Kanal (``Channel``-Objekt aus Microsoft Graph)
 - ``parent`` - Übergeordnete Nachricht (bei Antwortnachrichten gesetzt)
 
+.. note::
+
+   Ab Plugin 15.10.1 erhalten bei einem Chat nur die Mitglieder eine Rolle, deren freigegebener Verlauf bis zur ersten indizierten Nachricht zurückreicht. Mitglieder mit nur einem Teil des Verlaufs können den Chat nicht finden. Crawlen Sie nach dem Upgrade erneut.
+
 SharePoint Document Libraries
 ------------------------------
 
@@ -430,6 +434,10 @@ Verfügbare Felder:
 - ``page.site_url`` - Site-URL
 - ``page.promotion_state`` - Promotionsstatus
 - ``page.roles`` - Zugriffsberechtigungen
+
+.. note::
+
+   Ab Plugin 15.10.1 werden nicht veröffentlichte Seiten (Entwürfe und ausgecheckte Seiten, auch veröffentlichte Seiten mit unveröffentlichten Änderungen) nicht indiziert. Zuvor indizierte Dokumente bleiben bis zu ihrem Ablauf erhalten. Mit ``keep_expires_docs=false`` löscht sie der nächste erfolgreiche Crawl.
 
 Zusätzliche Parameter nach Datenspeicher
 ========================================

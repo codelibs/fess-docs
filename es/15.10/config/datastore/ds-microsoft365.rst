@@ -352,6 +352,10 @@ Campos de nivel superior (se establecen únicamente para mensajes de canal):
 - ``channel`` - Canal (objeto ``Channel`` de Microsoft Graph)
 - ``parent`` - Mensaje padre (se establece cuando es un mensaje de respuesta)
 
+.. note::
+
+   Con el plugin 15.10.1 o posterior, un chat solo otorga un rol a los miembros cuyo historial compartido se remonta hasta el primer mensaje indexado. Los miembros que solo tienen parte del historial no pueden encontrar el chat. Vuelva a rastrear después de actualizar.
+
 SharePoint Document Libraries
 ------------------------------
 
@@ -432,6 +436,10 @@ Campos disponibles:
 - ``page.site_url`` - URL del sitio
 - ``page.promotion_state`` - Estado de promoción
 - ``page.roles`` - Permisos de acceso
+
+.. note::
+
+   Con el plugin 15.10.1 o posterior, las páginas no publicadas (borradores y páginas desprotegidas, incluidas las páginas publicadas con cambios sin publicar) no se indexan. Los documentos indexados anteriormente permanecen hasta que expiran. Con ``keep_expires_docs=false``, el siguiente rastreo correcto los elimina.
 
 Parámetros adicionales por almacén de datos
 ============================================

@@ -351,6 +351,10 @@ Champs de premier niveau (définis uniquement pour les messages de canal) :
 - ``channel`` - Canal (objet ``Channel`` de Microsoft Graph)
 - ``parent`` - Message parent (défini pour les messages de réponse)
 
+.. note::
+
+   Avec le plugin 15.10.1 ou ultérieur, une discussion n'attribue un rôle qu'aux membres dont l'historique partagé remonte jusqu'au premier message indexé. Les membres qui n'ont qu'une partie de l'historique ne peuvent pas trouver la discussion. Relancez l'exploration après la mise à jour.
+
 SharePoint Document Libraries
 ------------------------------
 
@@ -431,6 +435,10 @@ Champs disponibles :
 - ``page.site_url`` - URL du site
 - ``page.promotion_state`` - État de promotion
 - ``page.roles`` - Permissions d'accès
+
+.. note::
+
+   Avec le plugin 15.10.1 ou ultérieur, les pages non publiées (brouillons et pages extraites, y compris les pages publiées comportant des modifications non publiées) ne sont pas indexées. Les documents indexés auparavant restent jusqu'à leur expiration. Avec ``keep_expires_docs=false``, la prochaine exploration réussie les supprime.
 
 Paramètres supplémentaires par Data Store
 ==========================================

@@ -34,6 +34,10 @@ Installez depuis l'interface d'administration sous « Système » → « Plugins
 
 Ou consultez :doc:`../../admin/plugin-guide` pour plus de détails.
 
+.. note::
+
+   Le SDK Dropbox inclus dans le plugin 15.10.2 et les versions antérieures échoue lors de la négociation TLS avec l'API Dropbox (``SSLHandshakeException``), de sorte que les explorations échouent. Utilisez le plugin 15.10.3 ou ultérieur.
+
 Méthode de configuration
 ========================
 
@@ -289,7 +293,7 @@ Dans l'onglet « Settings » :
 2. Cliquez sur le bouton « Generate »
 3. Copiez le token généré (ce token ne s'affiche qu'une seule fois)
 
-Un jeton généré dans l'App Console est de courte durée et expire au bout d'environ quatre heures. Pour les explorations planifiées, utilisez un jeton d'actualisation (plugin 15.10.2 ou ultérieur ; voir « Authentification par jeton d'actualisation »). Le plugin 15.10.1 et les versions antérieures lisent uniquement ``access_token`` : avec eux, une fois le jeton expiré, générez-en un nouveau et définissez-le avant l'exploration suivante. Les jetons émis auparavant comme jetons de longue durée continuent de fonctionner.
+Un jeton généré dans l'App Console est de courte durée et expire au bout d'environ quatre heures. Pour les explorations planifiées, utilisez un jeton d'actualisation (plugin 15.10.2 ou ultérieur ; voir « Authentification par jeton d'actualisation »). Les jetons émis auparavant comme jetons de longue durée continuent de fonctionner.
 
 .. warning::
    Conservez le token d'accès en sécurité. Ce token permet d'accéder à votre compte Dropbox.
@@ -584,6 +588,7 @@ Membres des dossiers d'équipe
 Par défaut, les fichiers d'un dossier d'équipe reçoivent uniquement les rôles des membres de ce dossier, directement ou via un groupe. Avec ``use_team_folder_members=false``, ils reçoivent les rôles de tous les membres de l'équipe (``DropboxDataStore`` avec un compte d'équipe uniquement).
 
 - Le plugin 15.10.1 ou ultérieur est nécessaire. Avec la version 15.10.0, tous les membres de l'équipe peuvent trouver les fichiers des dossiers d'équipe.
+- Avec le plugin 15.10.3 ou ultérieur, les dossiers d'équipe archivés ou en cours d'archivage ne sont pas explorés. Les documents indexés auparavant restent jusqu'à leur expiration.
 - Les permissions ``sharing.read`` et ``groups.read`` sont nécessaires pour lister les membres d'un dossier et d'un groupe. Sans elles, l'exploration échoue. Un jeton ne reçoit pas une permission ajoutée à l'application après son émission : obtenez-en un nouveau.
 - Les scripts doivent contenir ``role=file.roles``. Sans cette ligne, ni les rôles des membres ni ``default_permissions`` n'atteignent les documents.
 - Un dossier d'équipe dont les membres ne peuvent pas être listés n'est pas indexé et l'exploration échoue. Les documents des explorations précédentes restent jusqu'à leur expiration. Toutefois, s'ils n'ont pas de date d'expiration (« Supprimer les anciens documents » de Général vaut ``-1``) ou avec ``keep_expires_docs=false``, |Fess| 15.10 les supprime même si l'exploration échoue.
