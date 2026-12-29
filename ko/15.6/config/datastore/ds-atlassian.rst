@@ -226,7 +226,7 @@ Cloud 버전의 경우(권장)
 3. 필요한 스코프 설정:
 
    - Jira: ``read:jira-work``, ``read:jira-user``
-   - Confluence: ``read:confluence-content.all``, ``read:confluence-user``
+   - Confluence: ``search:confluence``, ``read:confluence-content.all``, ``read:confluence-user``
 
 4. 액세스 토큰 및 리프레시 토큰 취득
 
