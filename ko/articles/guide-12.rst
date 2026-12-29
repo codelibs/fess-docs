@@ -81,7 +81,7 @@ Docker 이미지에서도 |Fess|\ 는 ``/usr/share/fess/``\ 에 있습니다.
 .. code-block:: yaml
 
     volumes:
-      - ./postgresql-42.7.4.jar:/usr/share/fess/app/WEB-INF/env/crawler/lib/postgresql.jar:ro
+      - ./postgresql-42.7.15.jar:/usr/share/fess/app/WEB-INF/env/crawler/lib/postgresql.jar:ro
 
 디렉터리째 마운트하면 이미지가 그 디렉터리에 둔 jar가 보이지 않게 되어 크롤러가 시작되지 않습니다.
 반드시 파일 단위로 마운트하십시오.

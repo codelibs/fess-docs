@@ -66,9 +66,11 @@ JDBCドライバーはプラグインに含まれていません。接続先デ�
 ::
 
     # 例: MySQLドライバー
-    cp mysql-connector-j-9.x.x.jar $FESS_HOME/app/WEB-INF/lib/
+    cp mysql-connector-j-X.X.X.jar $FESS_HOME/app/WEB-INF/lib/
     # または
-    cp mysql-connector-j-9.x.x.jar /usr/share/fess/app/WEB-INF/lib/
+    cp mysql-connector-j-X.X.X.jar /usr/share/fess/app/WEB-INF/lib/
+
+主な JDBC ドライバーは、管理画面の「システム」→「プラグイン」のインストール画面からも入れられます。この場合は ``app/WEB-INF/plugin/`` に保存され、このディレクトリもクローラープロセスのクラスパスに含まれます。
 
 JDBCドライバーを配置したら |Fess| を再起動して読み込みます。
 

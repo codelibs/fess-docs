@@ -161,7 +161,7 @@ Un ejemplo de configuración de parámetros sería el siguiente.
 
 ::
 
-    driver=com.mysql.jdbc.Driver
+    driver=com.mysql.cj.jdbc.Driver
     url=jdbc:mysql://localhost:3306/testdb?useUnicode=true&characterEncoding=UTF-8
     username=hoge
     password=fuga

@@ -81,7 +81,7 @@ A jar copied into the container disappears when the container is recreated, so m
 .. code-block:: yaml
 
     volumes:
-      - ./postgresql-42.7.4.jar:/usr/share/fess/app/WEB-INF/env/crawler/lib/postgresql.jar:ro
+      - ./postgresql-42.7.15.jar:/usr/share/fess/app/WEB-INF/env/crawler/lib/postgresql.jar:ro
 
 If you mount the whole directory, the jars that the image places in it become invisible, and the crawler can no longer start.
 Always mount individual files.

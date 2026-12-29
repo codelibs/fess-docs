@@ -65,9 +65,11 @@ JDBC驱动程序未包含在插件中。请另行获取对应连接数据库的�
 ::
 
     # 示例：MySQL驱动程序
-    cp mysql-connector-j-9.x.x.jar $FESS_HOME/app/WEB-INF/lib/
+    cp mysql-connector-j-X.X.X.jar $FESS_HOME/app/WEB-INF/lib/
     # 或
-    cp mysql-connector-j-9.x.x.jar /usr/share/fess/app/WEB-INF/lib/
+    cp mysql-connector-j-X.X.X.jar /usr/share/fess/app/WEB-INF/lib/
+
+常用的JDBC驱动程序也可以从“系统”→“插件”的安装页面安装。驱动程序保存在 ``app/WEB-INF/plugin/`` 中，该目录同样位于爬虫进程的类路径中。
 
 放置JDBC驱动程序后，重启 |Fess| 以加载驱动程序。
 

@@ -65,9 +65,11 @@ Das Datenspeicher-Crawling läuft im Crawler-Prozess, daher muss der Treiber im 
 ::
 
     # Beispiel: MySQL-Treiber
-    cp mysql-connector-j-9.x.x.jar $FESS_HOME/app/WEB-INF/lib/
+    cp mysql-connector-j-X.X.X.jar $FESS_HOME/app/WEB-INF/lib/
     # oder
-    cp mysql-connector-j-9.x.x.jar /usr/share/fess/app/WEB-INF/lib/
+    cp mysql-connector-j-X.X.X.jar /usr/share/fess/app/WEB-INF/lib/
+
+Gängige JDBC-Treiber lassen sich auch über die Installationsseite unter „System“ → „Plugin“ installieren. Sie werden in ``app/WEB-INF/plugin/`` gespeichert, das ebenfalls im Classpath des Crawler-Prozesses liegt.
 
 Starten Sie |Fess| neu, um den Treiber zu laden.
 

@@ -66,9 +66,11 @@ L'exploration de magasin de données s'exécute dans le processus du robot d'exp
 ::
 
     # Exemple : pilote MySQL
-    cp mysql-connector-j-9.x.x.jar $FESS_HOME/app/WEB-INF/lib/
+    cp mysql-connector-j-X.X.X.jar $FESS_HOME/app/WEB-INF/lib/
     # ou
-    cp mysql-connector-j-9.x.x.jar /usr/share/fess/app/WEB-INF/lib/
+    cp mysql-connector-j-X.X.X.jar /usr/share/fess/app/WEB-INF/lib/
+
+Les pilotes JDBC courants peuvent aussi être installés depuis la page d'installation de « Système » → « Plugin ». Ils sont enregistrés dans ``app/WEB-INF/plugin/``, qui fait également partie du classpath du processus du robot d'exploration.
 
 Une fois le pilote JDBC déposé, redémarrez |Fess| pour le charger.
 

@@ -81,7 +81,7 @@ ZIP 包位于 |Fess| 解压目录下，RPM / DEB 则位于 ``/usr/share/fess/`` 
 .. code-block:: yaml
 
     volumes:
-      - ./postgresql-42.7.4.jar:/usr/share/fess/app/WEB-INF/env/crawler/lib/postgresql.jar:ro
+      - ./postgresql-42.7.15.jar:/usr/share/fess/app/WEB-INF/env/crawler/lib/postgresql.jar:ro
 
 如果挂载整个目录，镜像放在该目录中的 jar 将不可见，爬虫也就无法启动。
 请务必按文件挂载。

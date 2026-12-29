@@ -81,7 +81,7 @@ Un jar copiado dentro del contenedor desaparece cuando se vuelve a crear el cont
 .. code-block:: yaml
 
     volumes:
-      - ./postgresql-42.7.4.jar:/usr/share/fess/app/WEB-INF/env/crawler/lib/postgresql.jar:ro
+      - ./postgresql-42.7.15.jar:/usr/share/fess/app/WEB-INF/env/crawler/lib/postgresql.jar:ro
 
 Si monta el directorio completo, los jar que la imagen coloca en él dejan de verse y el rastreador no puede arrancar.
 Monte siempre archivos individuales.

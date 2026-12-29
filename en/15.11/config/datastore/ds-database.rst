@@ -66,9 +66,11 @@ Data store crawling runs in the crawler process, so the driver has to be on the 
 ::
 
     # Example: MySQL driver
-    cp mysql-connector-j-9.x.x.jar $FESS_HOME/app/WEB-INF/lib/
+    cp mysql-connector-j-X.X.X.jar $FESS_HOME/app/WEB-INF/lib/
     # or
-    cp mysql-connector-j-9.x.x.jar /usr/share/fess/app/WEB-INF/lib/
+    cp mysql-connector-j-X.X.X.jar /usr/share/fess/app/WEB-INF/lib/
+
+Common JDBC drivers can also be installed from the install page of "System" -> "Plugin". They are saved in ``app/WEB-INF/plugin/``, which is on the crawler process classpath too.
 
 After placing the JDBC driver, restart |Fess| to load it.
 

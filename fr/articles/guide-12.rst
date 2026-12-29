@@ -81,7 +81,7 @@ Un fichier jar copié dans le conteneur disparaît lorsque le conteneur est recr
 .. code-block:: yaml
 
     volumes:
-      - ./postgresql-42.7.4.jar:/usr/share/fess/app/WEB-INF/env/crawler/lib/postgresql.jar:ro
+      - ./postgresql-42.7.15.jar:/usr/share/fess/app/WEB-INF/env/crawler/lib/postgresql.jar:ro
 
 Si vous montez le répertoire entier, les fichiers jar que l'image y place deviennent invisibles et le robot d'exploration ne peut plus démarrer.
 Montez toujours des fichiers individuels.

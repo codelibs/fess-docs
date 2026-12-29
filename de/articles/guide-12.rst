@@ -81,7 +81,7 @@ Eine in den Container kopierte JAR-Datei geht verloren, wenn der Container neu e
 .. code-block:: yaml
 
     volumes:
-      - ./postgresql-42.7.4.jar:/usr/share/fess/app/WEB-INF/env/crawler/lib/postgresql.jar:ro
+      - ./postgresql-42.7.15.jar:/usr/share/fess/app/WEB-INF/env/crawler/lib/postgresql.jar:ro
 
 Wenn Sie das ganze Verzeichnis mounten, werden die JAR-Dateien, die das Image dort ablegt, unsichtbar, und der Crawler kann nicht mehr starten.
 Mounten Sie immer einzelne Dateien.
