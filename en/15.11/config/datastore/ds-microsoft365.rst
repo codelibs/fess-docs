@@ -457,7 +457,7 @@ Available fields:
 
 Unpublished pages: only a page whose ``publishingState.level`` is ``published``, or for which Graph reports no level, is indexed.
 A checked out page (a draft, or a published page with unpublished changes) is skipped, because Graph returns its latest version and offers no way to read the published one.
-A document indexed by an earlier crawl is deleted after the next successful crawl.
+A document indexed by an earlier crawl stays until it expires. With ``keep_expires_docs=false`` in the parameters, the next successful crawl deletes it.
 
 Outlook Mail
 ------------

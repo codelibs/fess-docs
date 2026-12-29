@@ -457,7 +457,7 @@ Campos disponibles:
 
 Páginas sin publicar: solo se indexa una página cuyo ``publishingState.level`` es ``published`` o para la que Graph no informa ningún nivel.
 Una página desprotegida (un borrador, o una página publicada con cambios sin publicar) se omite, porque Graph devuelve su última versión y no permite leer la publicada.
-Un documento indexado por un rastreo anterior se elimina después del siguiente rastreo correcto.
+Un documento indexado por un rastreo anterior permanece hasta que caduca. Con ``keep_expires_docs=false`` en los parámetros, se elimina después del siguiente rastreo correcto.
 
 Correo de Outlook
 -----------------

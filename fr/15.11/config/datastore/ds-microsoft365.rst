@@ -456,7 +456,7 @@ Champs disponibles :
 
 Pages non publiées : seule une page dont le ``publishingState.level`` est ``published``, ou pour laquelle Graph n'indique aucun niveau, est indexée.
 Une page extraite (un brouillon, ou une page publiée avec des modifications non publiées) est ignorée, car Graph renvoie sa dernière version et ne permet pas de lire la version publiée.
-Un document indexé par une exploration précédente est supprimé après la prochaine exploration réussie.
+Un document indexé par une exploration précédente reste jusqu'à son expiration. Avec ``keep_expires_docs=false`` dans les paramètres, il est supprimé après la prochaine exploration réussie.
 
 Courrier Outlook
 ----------------

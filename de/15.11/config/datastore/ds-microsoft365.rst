@@ -455,7 +455,7 @@ Verfügbare Felder:
 
 Nicht veröffentlichte Seiten: Indiziert wird nur eine Seite, deren ``publishingState.level`` ``published`` ist oder für die Graph keine Stufe meldet.
 Eine ausgecheckte Seite (ein Entwurf oder eine veröffentlichte Seite mit unveröffentlichten Änderungen) wird übersprungen, weil Graph die neueste Version liefert und die veröffentlichte nicht lesbar ist.
-Ein Dokument aus einem früheren Crawl wird nach dem nächsten erfolgreichen Crawl gelöscht.
+Ein Dokument aus einem früheren Crawl bleibt bis zu seinem Ablaufdatum erhalten. Mit ``keep_expires_docs=false`` in den Parametern wird es nach dem nächsten erfolgreichen Crawl gelöscht.
 
 Outlook-E-Mail
 --------------
