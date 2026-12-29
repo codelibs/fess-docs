@@ -250,7 +250,7 @@ Cloud版の場合（推奨）
 3. 必要なスコープを設定:
 
    - Jira: ``read:jira-work``、``read:jira-user``
-   - Confluence: ``read:confluence-content.all``、``read:confluence-user``
+   - Confluence: ``search:confluence``、``read:confluence-content.all``、``read:confluence-user``
 
 4. アクセストークンとリフレッシュトークンを取得
 

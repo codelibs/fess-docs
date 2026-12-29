@@ -368,7 +368,7 @@ Pour la version Cloud (recommandé)
 3. Configurez les scopes nécessaires :
 
    - Jira : ``read:jira-work``, ``read:jira-user``
-   - Confluence : ``read:confluence-content.all``, ``read:confluence-user``
+   - Confluence : ``search:confluence``, ``read:confluence-content.all``, ``read:confluence-user``
    - La synchronisation des autorisations nécessite des portées supplémentaires (voir « Synchronisation des autorisations (Experimental) »)
 
 4. Obtenez le jeton d'accès et le jeton d'actualisation

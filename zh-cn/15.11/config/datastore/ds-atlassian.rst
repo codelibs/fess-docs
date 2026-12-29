@@ -367,7 +367,7 @@ Cloud版的情况（推荐）
 3. 设置所需范围：
 
    - Jira：``read:jira-work``、``read:jira-user``
-   - Confluence：``read:confluence-content.all``、``read:confluence-user``
+   - Confluence：``search:confluence``、``read:confluence-content.all``、``read:confluence-user``
    - 使用权限同步需要额外的范围（请参阅“权限同步（Experimental）”）
 
 4. 获取访问令牌和刷新令牌

@@ -250,7 +250,7 @@ Para la Versión Cloud (Recomendado)
 3. Configure los alcances requeridos:
 
    - Jira: ``read:jira-work``, ``read:jira-user``
-   - Confluence: ``read:confluence-content.all``, ``read:confluence-user``
+   - Confluence: ``search:confluence``, ``read:confluence-content.all``, ``read:confluence-user``
 
 4. Obtenga tokens de acceso y actualización
 
