@@ -67,9 +67,9 @@ Avec la version Docker, indiquez les paramètres dans ``compose.yaml``, comme va
 ::
 
     environment:
-      FESS_PLUGINS: "fess-webapp-mcp:15.10.1"
-      FESS_SYSTEM_MCP_AUTH_MODE: "fess_oauth"
-      FESS_SYSTEM_MCP_OAUTH_SERVER_ISSUER: "https://fess.example.com"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
+      - "FESS_SYSTEM_MCP_AUTH_MODE=fess_oauth"
+      - "FESS_SYSTEM_MCP_OAUTH_SERVER_ISSUER=https://fess.example.com"
 
 Vérifier la configuration
 -------------------------
@@ -138,6 +138,12 @@ Le client s'enregistre automatiquement par l'enregistrement dynamique de clients
    * - ChatGPT (Experimental)
      - Ajoutez-le comme serveur MCP personnalisé utilisant OAuth. Les espaces de travail Business, Enterprise et Edu sont concernés
 
+.. warning::
+
+   Demandez aux utilisateurs de n'autoriser qu'une connexion qu'ils ont eux-mêmes lancée.
+   Autoriser un lien envoyé par quelqu'un d'autre pourrait permettre à cette personne de rechercher avec leurs permissions.
+   L'écran d'autorisation affiche également cet avertissement.
+
 Configurer un proxy inverse
 ===========================
 
@@ -153,7 +159,7 @@ Si |Fess| fonctionne derrière un proxy inverse, définissez les valeurs suivant
    * - Clé
      - Valeur
    * - ``rate.limit.trusted.proxies``
-     - Ajoutez l'adresse IP du proxy à la valeur initiale ``127.0.0.1,::1``. Sinon, tous les utilisateurs partagent la même limite de nombre d'appels
+     - Ajoutez l'adresse IP du proxy à la valeur initiale ``127.0.0.1,::1``. Sinon, tous les utilisateurs partagent les limites de connexion (enregistrement des clients et demandes de jetons), comptées par adresse IP
    * - ``session.cookie.secure``
      - ``true``
 
@@ -179,7 +185,7 @@ Si vous utilisez un chemin de contexte
 --------------------------------------
 
 Les clients recherchent les métadonnées directement à la racine de l'hôte.
-Si |Fess| est publié à l'adresse ``https://fess.example.com/fess``, configurez les redirections suivantes dans le proxy.
+Si |Fess| est publié à l'adresse ``https://fess.example.com/fess``, configurez les transferts suivants dans le proxy.
 
 .. list-table::
    :header-rows: 1

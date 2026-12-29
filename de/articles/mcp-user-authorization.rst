@@ -67,9 +67,9 @@ Geben Sie bei der Docker-Version die Einstellungen in ``compose.yaml`` als Umgeb
 ::
 
     environment:
-      FESS_PLUGINS: "fess-webapp-mcp:15.10.1"
-      FESS_SYSTEM_MCP_AUTH_MODE: "fess_oauth"
-      FESS_SYSTEM_MCP_OAUTH_SERVER_ISSUER: "https://fess.example.com"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
+      - "FESS_SYSTEM_MCP_AUTH_MODE=fess_oauth"
+      - "FESS_SYSTEM_MCP_OAUTH_SERVER_ISSUER=https://fess.example.com"
 
 Die Einstellungen prüfen
 ------------------------
@@ -138,6 +138,12 @@ Clients werden über die dynamische Client-Registrierung (RFC 7591) automatisch 
    * - ChatGPT (Experimental)
      - Fügen Sie ihn als benutzerdefinierten MCP-Server mit OAuth hinzu. Verfügbar für Workspaces der Pläne Business, Enterprise und Edu
 
+.. warning::
+
+   Weisen Sie die Benutzer an, nur eine Verbindung zu erlauben, die sie selbst begonnen haben.
+   Wer einen von einer anderen Person geschickten Link genehmigt, ermöglicht dieser Person möglicherweise, mit den eigenen Berechtigungen zu suchen.
+   Auch der Freigabebildschirm weist darauf hin.
+
 Einen Reverse-Proxy konfigurieren
 =================================
 
@@ -153,7 +159,7 @@ Wenn |Fess| hinter einem Reverse-Proxy läuft, legen Sie in ``fess_config.proper
    * - Schlüssel
      - Wert
    * - ``rate.limit.trusted.proxies``
-     - Fügen Sie die IP-Adresse des Proxys zum Standardwert ``127.0.0.1,::1`` hinzu. Ohne diese Ergänzung teilen sich alle Benutzer dieselbe Obergrenze für die Anzahl der Aufrufe
+     - Fügen Sie die IP-Adresse des Proxys zum Standardwert ``127.0.0.1,::1`` hinzu. Ohne diese Ergänzung teilen sich alle Benutzer die Obergrenzen für die Anmeldung (Client-Registrierung und Token-Anfragen), die je IP-Adresse gezählt werden
    * - ``session.cookie.secure``
      - ``true``
 

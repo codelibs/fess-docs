@@ -67,9 +67,9 @@ Docker 版では、``compose.yaml`` の ``fess01`` に環境変数で指定し�
 ::
 
     environment:
-      FESS_PLUGINS: "fess-webapp-mcp:15.10.1"
-      FESS_SYSTEM_MCP_AUTH_MODE: "fess_oauth"
-      FESS_SYSTEM_MCP_OAUTH_SERVER_ISSUER: "https://fess.example.com"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
+      - "FESS_SYSTEM_MCP_AUTH_MODE=fess_oauth"
+      - "FESS_SYSTEM_MCP_OAUTH_SERVER_ISSUER=https://fess.example.com"
 
 設定を確かめる
 --------------
@@ -138,6 +138,12 @@ claude.ai のような Web サービスを使う場合は、そのサービス�
    * - ChatGPT（Experimental）
      - OAuth を使うカスタム MCP サーバーとして追加します。Business、Enterprise、Edu のワークスペースが対象です
 
+.. warning::
+
+   利用者には、自分で始めた接続だけを許可するように伝えてください。
+   他人から送られたリンクを許可すると、その人が利用者のパーミッションで検索できるようになるおそれがあります。
+   許可の画面にも、この注意が表示されます。
+
 リバースプロキシを構成する
 ==========================
 
@@ -153,7 +159,7 @@ claude.ai のような Web サービスを使う場合は、そのサービス�
    * - キー
      - 設定値
    * - ``rate.limit.trusted.proxies``
-     - プロキシの IP アドレスを、初期値 ``127.0.0.1,::1`` に追加します。追加しないと、すべての利用者が同じ呼び出し回数の上限を共有します
+     - プロキシの IP アドレスを、初期値 ``127.0.0.1,::1`` に追加します。追加しないと、IP アドレス単位で数えるサインイン（クライアントの登録とトークンの要求）の上限を、すべての利用者が共有します
    * - ``session.cookie.secure``
      - ``true``
 

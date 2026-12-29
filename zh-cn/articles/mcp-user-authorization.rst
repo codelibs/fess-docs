@@ -67,9 +67,9 @@ Docker 版中，在 ``compose.yaml`` 的 ``fess01`` 中以环境变量指定，�
 ::
 
     environment:
-      FESS_PLUGINS: "fess-webapp-mcp:15.10.1"
-      FESS_SYSTEM_MCP_AUTH_MODE: "fess_oauth"
-      FESS_SYSTEM_MCP_OAUTH_SERVER_ISSUER: "https://fess.example.com"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
+      - "FESS_SYSTEM_MCP_AUTH_MODE=fess_oauth"
+      - "FESS_SYSTEM_MCP_OAUTH_SERVER_ISSUER=https://fess.example.com"
 
 确认设置
 --------
@@ -138,6 +138,12 @@ Docker 版中，在 ``compose.yaml`` 的 ``fess01`` 中以环境变量指定，�
    * - ChatGPT（Experimental）
      - 作为使用 OAuth 的自定义 MCP 服务器添加。适用于 Business、Enterprise、Edu 的工作区
 
+.. warning::
+
+   请告知用户，只批准自己发起的连接。
+   如果批准了他人发来的链接，对方可能会以该用户的权限进行搜索。
+   授权页面上也会显示此提醒。
+
 配置反向代理
 ============
 
@@ -153,7 +159,7 @@ Docker 版中，在 ``compose.yaml`` 的 ``fess01`` 中以环境变量指定，�
    * - 键
      - 设置值
    * - ``rate.limit.trusted.proxies``
-     - 将代理的 IP 地址添加到默认值 ``127.0.0.1,::1`` 中。不添加的话，所有用户会共享同一个调用次数上限
+     - 将代理的 IP 地址添加到默认值 ``127.0.0.1,::1`` 中。不添加的话，按 IP 地址统计的登录上限（客户端注册和令牌请求）将由所有用户共享
    * - ``session.cookie.secure``
      - ``true``
 

@@ -67,9 +67,9 @@ En la versión Docker, especifique los ajustes en ``compose.yaml``, como variabl
 ::
 
     environment:
-      FESS_PLUGINS: "fess-webapp-mcp:15.10.1"
-      FESS_SYSTEM_MCP_AUTH_MODE: "fess_oauth"
-      FESS_SYSTEM_MCP_OAUTH_SERVER_ISSUER: "https://fess.example.com"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
+      - "FESS_SYSTEM_MCP_AUTH_MODE=fess_oauth"
+      - "FESS_SYSTEM_MCP_OAUTH_SERVER_ISSUER=https://fess.example.com"
 
 Comprobar la configuración
 --------------------------
@@ -138,6 +138,12 @@ El cliente se registra automáticamente mediante el registro dinámico de client
    * - ChatGPT (Experimental)
      - Añádalo como servidor MCP personalizado que usa OAuth. Está disponible en los espacios de trabajo Business, Enterprise y Edu
 
+.. warning::
+
+   Indique a los usuarios que autoricen solo una conexión que hayan iniciado ellos mismos.
+   Autorizar un enlace enviado por otra persona podría permitirle buscar con los permisos del usuario.
+   La pantalla de autorización también muestra esta advertencia.
+
 Configurar un proxy inverso
 ===========================
 
@@ -153,7 +159,7 @@ Si |Fess| funciona detrás de un proxy inverso, configure los valores siguientes
    * - Clave
      - Valor
    * - ``rate.limit.trusted.proxies``
-     - Añada la dirección IP del proxy al valor inicial ``127.0.0.1,::1``. Si no la añade, todos los usuarios comparten el mismo límite de número de llamadas
+     - Añada la dirección IP del proxy al valor inicial ``127.0.0.1,::1``. Si no la añade, todos los usuarios comparten los límites de inicio de sesión (registro de clientes y solicitudes de token), que se cuentan por dirección IP
    * - ``session.cookie.secure``
      - ``true``
 

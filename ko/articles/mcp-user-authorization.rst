@@ -67,9 +67,9 @@ Docker 버전에서는 ``compose.yaml``\ 의 ``fess01``\ 에 환경 변수로 �
 ::
 
     environment:
-      FESS_PLUGINS: "fess-webapp-mcp:15.10.1"
-      FESS_SYSTEM_MCP_AUTH_MODE: "fess_oauth"
-      FESS_SYSTEM_MCP_OAUTH_SERVER_ISSUER: "https://fess.example.com"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
+      - "FESS_SYSTEM_MCP_AUTH_MODE=fess_oauth"
+      - "FESS_SYSTEM_MCP_OAUTH_SERVER_ISSUER=https://fess.example.com"
 
 설정 확인하기
 -------------
@@ -138,6 +138,12 @@ claude.ai 같은 웹 서비스를 사용하는 경우에는 그 서비스의 리
    * - ChatGPT(Experimental)
      - OAuth를 사용하는 커스텀 MCP 서버로 추가합니다. Business, Enterprise, Edu 워크스페이스가 대상입니다
 
+.. warning::
+
+   사용자에게 본인이 시작한 연결만 허가하도록 안내하세요.
+   다른 사람이 보낸 링크를 허가하면 그 사람이 사용자의 권한으로 검색할 수 있게 될 수 있습니다.
+   허가 화면에도 이 주의 사항이 표시됩니다.
+
 리버스 프록시 구성하기
 ======================
 
@@ -153,7 +159,7 @@ claude.ai 같은 웹 서비스를 사용하는 경우에는 그 서비스의 리
    * - 키
      - 설정값
    * - ``rate.limit.trusted.proxies``
-     - 프록시의 IP 주소를 기본값 ``127.0.0.1,::1``\ 에 추가합니다. 추가하지 않으면 모든 사용자가 같은 호출 횟수 상한을 공유합니다
+     - 프록시의 IP 주소를 기본값 ``127.0.0.1,::1``\ 에 추가합니다. 추가하지 않으면 IP 주소별로 세는 로그인(클라이언트 등록과 토큰 요청) 상한을 모든 사용자가 공유합니다
    * - ``session.cookie.secure``
      - ``true``
 
