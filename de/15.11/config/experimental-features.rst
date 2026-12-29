@@ -67,7 +67,7 @@ Experimentelle Funktionen dieser Version
 
 Ein Plugin, das die semantische Suche verwendet, etwa ``fess-webapp-multimodal``, verwendet eine experimentelle Funktion.
 
-Auch einige Datenspeicher-Konnektoren sind experimentell: :doc:`datastore/ds-box`, :doc:`datastore/ds-dropbox` und ``auth_type=oauth_client_credentials`` beim :doc:`datastore/ds-salesforce`. Keiner davon wurde mit einem echten Konto geprüft. Sie geben beim Start keine Warnung aus.
+Auch einige Datenspeicher-Konnektoren sind experimentell: siehe die Spalte „Experimental“ der Tabelle in :doc:`datastore/ds-support-matrix`. Ebenfalls experimentell sind ``auth_type=oauth_client_credentials`` beim :doc:`datastore/ds-salesforce` und die Berechtigungssynchronisation beim :doc:`datastore/ds-atlassian`. Sie geben beim Start keine Warnung aus.
 
 Rank Fusion in der Suchmaschine, bis 15.10 experimentell (``rank.fusion.engine.enabled``), ist nicht mehr experimentell: Es ist ``rank.fusion.mode=hybrid`` (siehe :ref:`rank-fusion-mode`).
 

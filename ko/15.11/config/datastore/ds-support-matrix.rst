@@ -239,11 +239,11 @@
      - 없음 (매번 전체)
      - 스크립트의 어느 값에서든 ``issue.roles`` 또는 ``content.roles`` 를 참조하면 크롤링 성공 시, 그 외에는 유효 기간
      - —
-   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Microsoft 365 (Outlook 제외) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`데이터베이스 <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
+   * - :doc:`Microsoft 365 (Outlook 제외) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`데이터베이스 <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
      - 없음 (매번 전체)
      - 유효 기간
      - —
-   * - :doc:`Notion <ds-notion>`, :doc:`Backlog <ds-backlog>`
+   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Notion <ds-notion>`, :doc:`Backlog <ds-backlog>`
      - 없음 (매번 전체)
      - 유효 기간
      - Experimental

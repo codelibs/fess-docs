@@ -239,11 +239,11 @@ En 15.11, un rastreo que falla o se detiene no elimina los documentos que no ha 
      - No (lee todo)
      - Al terminar con éxito si algún valor del script usa ``issue.roles`` o ``content.roles``; en caso contrario, caducidad
      - —
-   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Microsoft 365 (salvo Outlook) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`Base de datos <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
+   * - :doc:`Microsoft 365 (salvo Outlook) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`Base de datos <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
      - No (lee todo)
      - Caducidad
      - —
-   * - :doc:`Notion <ds-notion>`, :doc:`Backlog <ds-backlog>`
+   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Notion <ds-notion>`, :doc:`Backlog <ds-backlog>`
      - No (lee todo)
      - Caducidad
      - Experimental

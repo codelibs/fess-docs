@@ -123,7 +123,7 @@ compat 모드와 strict 모드
      - ``@임의의 클래스@메서드(...)`` 로 모든 클래스에 접근할 수 있습니다
      - ``script.ognl.allowed.classes`` 에 포함된 클래스에만 접근할 수 있습니다
    * - 멤버
-     - 제한 없음
+     - 제한 없음. 단, ``Runtime`` , ``ClassLoader`` , ``ProcessBuilder`` , ``Method`` , ``Field`` , ``Constructor`` 등의 객체 메서드는 OGNL 자체가 호출을 거부합니다
      - ``script.ognl.denied.packages`` 의 클래스가 선언한 멤버는 호출할 수 없습니다.
        public이 아닌 멤버는 항상 거부됩니다
 

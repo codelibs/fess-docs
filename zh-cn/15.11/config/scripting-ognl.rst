@@ -117,7 +117,7 @@ compat模式和strict模式
      - 可通过 ``@任意类@方法(...)`` 访问任意类
      - 只能访问 ``script.ognl.allowed.classes`` 中的类
    * - 成员
-     - 无限制
+     - 无限制。但 OGNL 本身会拒绝调用 ``Runtime`` 、 ``ClassLoader`` 、 ``ProcessBuilder`` 、 ``Method`` 、 ``Field`` 、 ``Constructor`` 等对象的方法
      - 无法调用由 ``script.ognl.denied.packages`` 中的类声明的成员。
        非public成员始终被拒绝
 

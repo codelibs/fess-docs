@@ -127,7 +127,8 @@ compat and strict Modes
      - ``@any.Class@method(...)`` can reach any class
      - Only classes in ``script.ognl.allowed.classes`` can be reached
    * - Members
-     - No restriction
+     - No restriction, except that OGNL itself refuses to call the methods of objects such as
+       ``Runtime``, ``ClassLoader``, ``ProcessBuilder``, ``Method``, ``Field`` and ``Constructor``
      - Members declared by a class in ``script.ognl.denied.packages`` cannot be called. Members
        that are not public are always refused
 

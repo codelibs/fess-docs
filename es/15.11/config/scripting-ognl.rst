@@ -130,7 +130,8 @@ Los modos compat y strict
      - ``@cualquier.Clase@método(...)`` alcanza cualquier clase
      - Solo se pueden alcanzar las clases de ``script.ognl.allowed.classes``
    * - Miembros
-     - Sin restricción
+     - Sin restricción, salvo que el propio OGNL rechaza las llamadas a métodos de objetos como
+       ``Runtime``, ``ClassLoader``, ``ProcessBuilder``, ``Method``, ``Field`` y ``Constructor``
      - No se pueden llamar los miembros declarados por una clase de
        ``script.ognl.denied.packages``. Los miembros que no son públicos siempre se rechazan
 

@@ -239,11 +239,11 @@ In 15.11 entfernt ein fehlgeschlagener oder abgebrochener Crawl keine nicht gele
      - Nein (liest alles)
      - Bei erfolgreichem Crawl, wenn irgendein Skriptwert ``issue.roles`` oder ``content.roles`` verwendet, sonst Ablaufdatum
      - —
-   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Microsoft 365 (außer Outlook) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`Datenbank <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
+   * - :doc:`Microsoft 365 (außer Outlook) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`Datenbank <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
      - Nein (liest alles)
      - Ablaufdatum
      - —
-   * - :doc:`Notion <ds-notion>`, :doc:`Backlog <ds-backlog>`
+   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Notion <ds-notion>`, :doc:`Backlog <ds-backlog>`
      - Nein (liest alles)
      - Ablaufdatum
      - Experimental

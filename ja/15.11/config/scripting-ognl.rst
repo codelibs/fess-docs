@@ -123,7 +123,7 @@ compatモードとstrictモード
      - ``@任意のクラス@メソッド(...)`` で任意のクラスに到達できます
      - ``script.ognl.allowed.classes`` に含まれるクラスにのみ到達できます
    * - メンバー
-     - 制限なし
+     - 制限なし。ただし、 ``Runtime`` 、 ``ClassLoader`` 、 ``ProcessBuilder`` 、 ``Method`` 、 ``Field`` 、 ``Constructor`` などのオブジェクトのメソッドは、OGNL自体が呼び出しを拒否します
      - ``script.ognl.denied.packages`` のクラスが宣言するメンバーは呼び出せません。
        public でないメンバーは常に拒否されます
 

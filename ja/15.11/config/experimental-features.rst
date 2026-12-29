@@ -67,7 +67,7 @@ Experimental の機能は、今後、非互換な変更や削除を行う可能�
 
 セマンティック検索を利用するプラグイン（ ``fess-webapp-multimodal`` など）は、Experimental の機能を利用することになります。
 
-データストアコネクタにも Experimental のものがあります。 :doc:`datastore/ds-box` 、 :doc:`datastore/ds-dropbox` 、および :doc:`datastore/ds-salesforce` の ``auth_type=oauth_client_credentials`` です。いずれも実際のアカウントでの動作を確認していません。これらは起動時の警告を出力しません。
+データストアコネクタにも Experimental のものがあります。 :doc:`datastore/ds-support-matrix` の表の「Experimental」の列を参照してください。 :doc:`datastore/ds-salesforce` の ``auth_type=oauth_client_credentials`` と、 :doc:`datastore/ds-atlassian` の権限の同期も Experimental です。これらは起動時の警告を出力しません。
 
 15.10 まで Experimental だった検索エンジン側でのランクフュージョン（ ``rank.fusion.engine.enabled`` ）は、Experimental ではなくなりました。 ``rank.fusion.mode=hybrid`` です（ :ref:`rank-fusion-mode` を参照）。
 

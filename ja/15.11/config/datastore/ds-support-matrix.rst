@@ -239,11 +239,11 @@
      - なし（毎回全件）
      - スクリプトのいずれかの値で ``issue.roles`` または ``content.roles`` を参照する場合はクロール成功時、それ以外は有効期限
      - —
-   * - :doc:`Box <ds-box>`、:doc:`Dropbox <ds-dropbox>`、:doc:`Microsoft 365（Outlook以外） <ds-microsoft365>`、:doc:`SharePoint Server <ds-sharepoint>`、:doc:`Slack <ds-slack>`、:doc:`Salesforce <ds-salesforce>`、:doc:`データベース <ds-database>`、:doc:`CSV <ds-csv>`、:doc:`Wikipedia <ds-wikipedia>`
+   * - :doc:`Microsoft 365（Outlook以外） <ds-microsoft365>`、:doc:`SharePoint Server <ds-sharepoint>`、:doc:`Slack <ds-slack>`、:doc:`Salesforce <ds-salesforce>`、:doc:`データベース <ds-database>`、:doc:`CSV <ds-csv>`、:doc:`Wikipedia <ds-wikipedia>`
      - なし（毎回全件）
      - 有効期限
      - —
-   * - :doc:`Notion <ds-notion>`、:doc:`Backlog <ds-backlog>`
+   * - :doc:`Box <ds-box>`、:doc:`Dropbox <ds-dropbox>`、:doc:`Notion <ds-notion>`、:doc:`Backlog <ds-backlog>`
      - なし（毎回全件）
      - 有効期限
      - Experimental
