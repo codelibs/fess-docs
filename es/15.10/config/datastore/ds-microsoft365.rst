@@ -354,7 +354,7 @@ Campos de nivel superior (se establecen únicamente para mensajes de canal):
 
 .. note::
 
-   Con el plugin 15.10.1 o posterior, un chat solo otorga un rol a los miembros cuyo historial compartido se remonta hasta el primer mensaje indexado. Los miembros que solo tienen parte del historial no pueden encontrar el chat. Vuelva a rastrear después de actualizar.
+   Con el plugin 15.10.1 o posterior, un chat solo otorga un rol a los miembros cuyo historial compartido se remonta hasta el primer mensaje indexado. Los miembros que solo tienen parte del historial no pueden encontrar el chat. Para aplicar el cambio inmediatamente después de actualizar, vuelva a rastrear.
 
 SharePoint Document Libraries
 ------------------------------

@@ -352,7 +352,7 @@ Felder der obersten Ebene (nur bei Kanalnachrichten gesetzt):
 
 .. note::
 
-   Ab Plugin 15.10.1 erhalten bei einem Chat nur die Mitglieder eine Rolle, deren freigegebener Verlauf bis zur ersten indizierten Nachricht zurückreicht. Mitglieder mit nur einem Teil des Verlaufs können den Chat nicht finden. Crawlen Sie nach dem Upgrade erneut.
+   Ab Plugin 15.10.1 erhalten bei einem Chat nur die Mitglieder eine Rolle, deren freigegebener Verlauf bis zur ersten indizierten Nachricht zurückreicht. Mitglieder mit nur einem Teil des Verlaufs können den Chat nicht finden. Soll dies nach dem Upgrade sofort wirksam werden, crawlen Sie erneut.
 
 SharePoint Document Libraries
 ------------------------------

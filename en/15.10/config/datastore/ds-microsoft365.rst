@@ -360,7 +360,7 @@ Top-level fields (set only for channel messages):
 
 .. note::
 
-   With plugin 15.10.1 or later, a chat gives a role only to members whose shared history reaches back to the first indexed message. Members who have only part of the history cannot find the chat. Crawl again after upgrading.
+   With plugin 15.10.1 or later, a chat gives a role only to members whose shared history reaches back to the first indexed message. Members who have only part of the history cannot find the chat. To apply this immediately after upgrading, crawl again.
 
 SharePoint Document Libraries
 ------------------------------
