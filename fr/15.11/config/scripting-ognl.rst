@@ -65,8 +65,8 @@ script :
 
 - Il n'y a ni ``return``, ni instruction, ni ``if`` / ``for``. Utilisez l'opérateur ternaire
   ``cond ? a : b``.
-- L'opérateur Elvis ``?:`` et l'opérateur de navigation sûre ``?.`` ne sont pas pris en charge.
-  Écrivez ``a != null ? a.b : null``.
+- L'opérateur Elvis ``?:`` n'est pas pris en charge. Écrivez ``a != null ? a : b``.
+- Une propriété de ``null`` vaut ``null``, l'opérateur de navigation sûre ``?.`` est donc rarement nécessaire. Pour appeler une méthode sur une valeur qui peut être ``null``, placez ``?.`` à la dernière étape de la chaîne (``a.b?.toString()`` fonctionne, ``a?.toString().length()`` non).
 - ``"x${id}"`` n'est pas une erreur et n'est pas interpolé. L'expression vaut la chaîne littérale
   ``x${id}``, et le champ est donc indexé avec un texte erroné. Concaténez plutôt avec ``+``.
 
@@ -133,7 +133,8 @@ Les modes compat et strict
      - ``@n.importe.Classe@methode(...)`` atteint n'importe quelle classe
      - Seules les classes de ``script.ognl.allowed.classes`` sont accessibles
    * - Membres
-     - Aucune restriction
+     - Aucune restriction, si ce n'est qu'OGNL lui-même refuse d'appeler les méthodes d'objets tels que
+       ``Runtime``, ``ClassLoader``, ``ProcessBuilder``, ``Method``, ``Field`` et ``Constructor``
      - Les membres déclarés par une classe de ``script.ognl.denied.packages`` ne peuvent pas être
        appelés. Les membres non publics sont toujours refusés
 

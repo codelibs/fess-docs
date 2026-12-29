@@ -2,6 +2,10 @@
 Dropbox 커넥터
 ==================================
 
+.. note::
+
+   이 커넥터는 Experimental 입니다. Dropbox Java SDK를 버전 8로 변경한 이후 실제 Dropbox 계정에서 확인하지 않았습니다. 호환되지 않게 변경될 수 있습니다( :doc:`../experimental-features` ).
+
 개요
 ====
 

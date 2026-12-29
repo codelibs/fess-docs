@@ -239,11 +239,11 @@ In 15.11, a crawl that fails or is stopped does not remove the documents it did 
      - No (reads everything)
      - On successful crawl when any script value refers to ``issue.roles`` or ``content.roles``, otherwise expiry
      - —
-   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Microsoft 365 (except Outlook) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`Database <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
+   * - :doc:`Microsoft 365 (except Outlook) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`Database <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
      - No (reads everything)
      - Expiry
      - —
-   * - :doc:`Notion <ds-notion>`, :doc:`Backlog <ds-backlog>`
+   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Notion <ds-notion>`, :doc:`Backlog <ds-backlog>`
      - No (reads everything)
      - Expiry
      - Experimental

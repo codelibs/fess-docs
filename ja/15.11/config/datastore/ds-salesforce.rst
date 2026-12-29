@@ -2,6 +2,10 @@
 Salesforceコネクタ
 ==================================
 
+.. note::
+
+   ``auth_type=oauth_client_credentials`` は Experimental です。実際の Salesforce 組織での動作を確認していません（ :doc:`../experimental-features` ）。
+
 概要
 ====
 

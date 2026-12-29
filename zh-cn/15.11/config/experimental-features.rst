@@ -67,6 +67,8 @@
 
 使用语义搜索的插件（如 ``fess-webapp-multimodal`` ）会用到实验性功能。
 
+部分数据存储连接器也是实验性功能，请参阅 :doc:`datastore/ds-support-matrix` 表格中的“Experimental”列。 :doc:`datastore/ds-salesforce` 的 ``auth_type=oauth_client_credentials`` 以及 :doc:`datastore/ds-atlassian` 的权限同步也是实验性功能。启动时不会输出警告。
+
 在搜索引擎中执行 Rank Fusion（ ``rank.fusion.engine.enabled`` ）在 15.10 及以前是实验性功能，现在不再是实验性功能：它即 ``rank.fusion.mode=hybrid`` （请参阅 :ref:`rank-fusion-mode` ）。
 
 启动时的日志

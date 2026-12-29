@@ -2,6 +2,12 @@
 Boxコネクタ
 ==================================
 
+.. note::
+
+   このコネクタは Experimental です。実際の Box アカウントでの動作を確認していません。今後、非互換な変更を行う可能性があります（ :doc:`../experimental-features` ）。
+
+   15.11 のプラグインは Box Java SDK 10 を使用します。以前のバージョンから更新する場合、スクリプトで ``com.box.sdk`` のクラスを参照しているときは書き換えが必要です。詳しくは `UPGRADING.md <https://github.com/codelibs/fess-ds-box/blob/main/UPGRADING.md>`__ を参照してください。
+
 概要
 ====
 

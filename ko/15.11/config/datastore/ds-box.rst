@@ -2,6 +2,12 @@
 Box 커넥터
 ==================================
 
+.. note::
+
+   이 커넥터는 Experimental 입니다. 실제 Box 계정에서 확인하지 않았습니다. 호환되지 않게 변경될 수 있습니다( :doc:`../experimental-features` ).
+
+   15.11 플러그인은 Box Java SDK 10을 사용합니다. 이전 버전에서 업그레이드할 때 스크립트가 ``com.box.sdk`` 클래스를 참조하면 다시 작성해야 합니다. 자세한 내용은 `UPGRADING.md <https://github.com/codelibs/fess-ds-box/blob/main/UPGRADING.md>`__ 를 참조하십시오.
+
 개요
 ====
 

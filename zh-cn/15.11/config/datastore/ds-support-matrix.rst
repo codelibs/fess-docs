@@ -239,11 +239,11 @@
      - 无（每次全量）
      - 脚本中任意一个值引用 ``issue.roles`` 或 ``content.roles`` 时为爬取成功时，否则为有效期限
      - —
-   * - :doc:`Box <ds-box>`、:doc:`Dropbox <ds-dropbox>`、:doc:`Microsoft 365（Outlook 除外） <ds-microsoft365>`、:doc:`SharePoint Server <ds-sharepoint>`、:doc:`Slack <ds-slack>`、:doc:`Salesforce <ds-salesforce>`、:doc:`数据库 <ds-database>`、:doc:`CSV <ds-csv>`、:doc:`Wikipedia <ds-wikipedia>`
+   * - :doc:`Microsoft 365（Outlook 除外） <ds-microsoft365>`、:doc:`SharePoint Server <ds-sharepoint>`、:doc:`Slack <ds-slack>`、:doc:`Salesforce <ds-salesforce>`、:doc:`数据库 <ds-database>`、:doc:`CSV <ds-csv>`、:doc:`Wikipedia <ds-wikipedia>`
      - 无（每次全量）
      - 有效期限
      - —
-   * - :doc:`Notion <ds-notion>`、:doc:`Backlog <ds-backlog>`
+   * - :doc:`Box <ds-box>`、:doc:`Dropbox <ds-dropbox>`、:doc:`Notion <ds-notion>`、:doc:`Backlog <ds-backlog>`
      - 无（每次全量）
      - 有效期限
      - Experimental

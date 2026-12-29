@@ -67,6 +67,8 @@ Funciones experimentales de esta versión
 
 Un plugin que utilice la búsqueda semántica, como ``fess-webapp-multimodal``, utiliza una función experimental.
 
+Algunos conectores de almacenes de datos también son experimentales: consulte la columna «Experimental» de la tabla de :doc:`datastore/ds-support-matrix`. También son experimentales ``auth_type=oauth_client_credentials`` del :doc:`datastore/ds-salesforce` y la sincronización de permisos del :doc:`datastore/ds-atlassian`. No registran ninguna advertencia al arrancar.
+
 Rank Fusion en el motor de búsqueda, que era experimental hasta la 15.10 (``rank.fusion.engine.enabled``), ya no es experimental: es ``rank.fusion.mode=hybrid`` (consulte :ref:`rank-fusion-mode`).
 
 Registro al arrancar

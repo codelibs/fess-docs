@@ -2,6 +2,10 @@
 Salesforce-Konnektor
 ==================================
 
+.. note::
+
+   ``auth_type=oauth_client_credentials`` ist experimentell. Es wurde nicht mit einer Salesforce-Organisation geprüft (:doc:`../experimental-features`).
+
 Übersicht
 =========
 

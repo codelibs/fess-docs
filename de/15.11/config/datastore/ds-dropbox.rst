@@ -2,6 +2,10 @@
 Dropbox-Konnektor
 ==================================
 
+.. note::
+
+   Dieser Konnektor ist experimentell. Seit der Umstellung auf Version 8 des Dropbox Java SDK wurde er nicht mit einem Dropbox-Konto geprüft. Er kann inkompatibel geändert werden (:doc:`../experimental-features`).
+
 Übersicht
 =========
 

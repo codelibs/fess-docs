@@ -56,7 +56,8 @@ OGNL脚本是单个取值表达式，例如 ``title + " - " + siteName`` 或 ``c
 OGNL不是Groovy的子集。迁移脚本时请注意以下几点。
 
 - 没有 ``return``、语句以及 ``if`` / ``for``。请使用三元运算符 ``cond ? a : b``。
-- 不支持Elvis运算符 ``?:`` 和安全导航运算符 ``?.``。请写成 ``a != null ? a.b : null``。
+- 不支持Elvis运算符 ``?:``。请写成 ``a != null ? a : b``。
+- ``null`` 值的属性结果为 ``null``，因此通常不需要安全导航运算符 ``?.``。对可能为 ``null`` 的值调用方法时，请将 ``?.`` 写在链的最后一步（ ``a.b?.toString()`` 可以执行，``a?.toString().length()`` 不能执行）。
 - ``"x${id}"`` 不会报错，也不会被展开。它会作为字面字符串 ``x${id}`` 求值，
   因此字段会被索引为错误的文本。拼接请使用 ``+``。
 
@@ -116,7 +117,7 @@ compat模式和strict模式
      - 可通过 ``@任意类@方法(...)`` 访问任意类
      - 只能访问 ``script.ognl.allowed.classes`` 中的类
    * - 成员
-     - 无限制
+     - 无限制。但 OGNL 本身会拒绝调用 ``Runtime`` 、 ``ClassLoader`` 、 ``ProcessBuilder`` 、 ``Method`` 、 ``Field`` 、 ``Constructor`` 等对象的方法
      - 无法调用由 ``script.ognl.denied.packages`` 中的类声明的成员。
        非public成员始终被拒绝
 

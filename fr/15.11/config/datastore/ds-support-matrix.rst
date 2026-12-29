@@ -239,11 +239,11 @@ En 15.11, une exploration qui échoue ou qui est arrêtée ne supprime pas les d
      - Non (lit tout)
      - Après une exploration réussie si une valeur quelconque du script utilise ``issue.roles`` ou ``content.roles``, sinon expiration
      - —
-   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Microsoft 365 (hors Outlook) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`Base de données <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
+   * - :doc:`Microsoft 365 (hors Outlook) <ds-microsoft365>`, :doc:`SharePoint Server <ds-sharepoint>`, :doc:`Slack <ds-slack>`, :doc:`Salesforce <ds-salesforce>`, :doc:`Base de données <ds-database>`, :doc:`CSV <ds-csv>`, :doc:`Wikipedia <ds-wikipedia>`
      - Non (lit tout)
      - Expiration
      - —
-   * - :doc:`Notion <ds-notion>`, :doc:`Backlog <ds-backlog>`
+   * - :doc:`Box <ds-box>`, :doc:`Dropbox <ds-dropbox>`, :doc:`Notion <ds-notion>`, :doc:`Backlog <ds-backlog>`
      - Non (lit tout)
      - Expiration
      - Experimental

@@ -67,6 +67,8 @@ Experimental 기능은 향후 호환되지 않게 변경되거나 제거될 수 
 
 시맨틱 검색을 사용하는 플러그인( ``fess-webapp-multimodal`` 등)은 Experimental 기능을 사용하게 됩니다.
 
+데이터 스토어 커넥터 중에도 Experimental 인 것이 있습니다. :doc:`datastore/ds-support-matrix` 표의 "Experimental" 열을 참조하십시오. :doc:`datastore/ds-salesforce` 의 ``auth_type=oauth_client_credentials`` 와 :doc:`datastore/ds-atlassian` 의 권한 동기화도 Experimental 입니다. 이들은 시작 시 경고를 출력하지 않습니다.
+
 15.10까지 Experimental이었던 검색 엔진 측에서의 Rank Fusion( ``rank.fusion.engine.enabled`` )은 더 이상 Experimental이 아닙니다. ``rank.fusion.mode=hybrid`` 입니다(:ref:`rank-fusion-mode` 참조).
 
 시작 시 로그

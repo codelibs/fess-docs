@@ -62,8 +62,8 @@ OGNL ist keine Teilmenge von Groovy. Beachten Sie beim Übertragen eines Skripts
 
 - Es gibt kein ``return``, keine Anweisungen und kein ``if`` / ``for``. Verwenden Sie den
   ternären Operator ``cond ? a : b``.
-- Der Elvis-Operator ``?:`` und der Safe-Navigation-Operator ``?.`` werden nicht unterstützt.
-  Schreiben Sie ``a != null ? a.b : null``.
+- Der Elvis-Operator ``?:`` wird nicht unterstützt. Schreiben Sie ``a != null ? a : b``.
+- Eine Eigenschaft von ``null`` ist ``null``, daher wird der Safe-Navigation-Operator ``?.`` selten benötigt. Um eine Methode auf einem Wert aufzurufen, der ``null`` sein kann, setzen Sie ``?.`` an den letzten Schritt der Kette (``a.b?.toString()`` funktioniert, ``a?.toString().length()`` nicht).
 - ``"x${id}"`` ist kein Fehler und wird nicht interpoliert. Der Ausdruck ergibt die literale
   Zeichenkette ``x${id}``, sodass das Feld mit falschem Text indexiert wird. Verketten Sie
   stattdessen mit ``+``.
@@ -129,7 +129,8 @@ Die Modi compat und strict
      - ``@beliebige.Klasse@methode(...)`` erreicht jede Klasse
      - Nur Klassen aus ``script.ognl.allowed.classes`` sind erreichbar
    * - Member
-     - Keine Einschränkung
+     - Keine Einschränkung, außer dass OGNL selbst den Aufruf von Methoden von Objekten wie
+       ``Runtime``, ``ClassLoader``, ``ProcessBuilder``, ``Method``, ``Field`` und ``Constructor`` ablehnt
      - Member, die von einer Klasse aus ``script.ognl.denied.packages`` deklariert werden,
        können nicht aufgerufen werden. Nicht öffentliche Member werden immer abgelehnt
 

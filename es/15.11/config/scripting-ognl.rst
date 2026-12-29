@@ -64,8 +64,8 @@ OGNL no es un subconjunto de Groovy. Tenga en cuenta lo siguiente al portar un s
 
 - No hay ``return``, ni sentencias, ni ``if`` / ``for``. Use el operador ternario
   ``cond ? a : b``.
-- El operador Elvis ``?:`` y el operador de navegación segura ``?.`` no son compatibles. Escriba
-  ``a != null ? a.b : null``.
+- El operador Elvis ``?:`` no es compatible. Escriba ``a != null ? a : b``.
+- Una propiedad de ``null`` es ``null``, por lo que el operador de navegación segura ``?.`` rara vez es necesario. Para llamar a un método sobre un valor que puede ser ``null``, coloque ``?.`` en el último paso de la cadena (``a.b?.toString()`` funciona, ``a?.toString().length()`` no).
 - ``"x${id}"`` no es un error y no se interpola. Se evalúa como la cadena literal ``x${id}``, por
   lo que el campo se indexa con un texto incorrecto. Concatene con ``+`` en su lugar.
 
@@ -130,7 +130,8 @@ Los modos compat y strict
      - ``@cualquier.Clase@método(...)`` alcanza cualquier clase
      - Solo se pueden alcanzar las clases de ``script.ognl.allowed.classes``
    * - Miembros
-     - Sin restricción
+     - Sin restricción, salvo que el propio OGNL rechaza las llamadas a métodos de objetos como
+       ``Runtime``, ``ClassLoader``, ``ProcessBuilder``, ``Method``, ``Field`` y ``Constructor``
      - No se pueden llamar los miembros declarados por una clase de
        ``script.ognl.denied.packages``. Los miembros que no son públicos siempre se rechazan
 
