@@ -69,7 +69,7 @@ JDBC driver installation
 --------------------------
 
 After starting |Fess|, press "Install" in "System in Management Screen"> "Plugins" to display the plugin installation screen.
-Select "mysql-connector-java-8.0.17" on the remote tab and click "Install" to install the MySQL JDBC driver.
+Select "mysql-connector-j-8.4.0" on the remote tab and click "Install" to install the MySQL JDBC driver.
 
 |image0|
 
