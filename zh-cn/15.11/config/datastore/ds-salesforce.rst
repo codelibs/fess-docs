@@ -109,7 +109,7 @@ Salesforce连接器提供从Salesforce对象（标准对象、自定义对象）
 ========
 
 1. 需要安装插件
-2. 需要创建Salesforce Connected App（连接应用程序）
+2. 需要创建Salesforce外部客户端应用程序（External Client App）或Connected App（连接应用程序）
 3. 需要设置OAuth认证
 4. 需要对象的读取访问权限
 
@@ -161,7 +161,23 @@ OAuth Token认证（推荐）：
     CustomProduct.title=Product_Name__c
     CustomProduct.contents=Product_Name__c,Product_Description__c
 
-OAuth Password认证：
+OAuth Client Credentials认证：
+
+::
+
+    base_url=https://MyDomainName.my.salesforce.com
+    auth_type=oauth_client_credentials
+    client_id=3MVG9...
+    client_secret=...
+    number_of_threads=1
+    ignore_error=true
+
+OAuth Password认证（Salesforce即将停用）：
+
+.. warning::
+
+   Salesforce将于2027年2月20日停用Connected App的OAuth 2.0用户名密码流，外部客户端应用程序不支持该流。
+   请改用 ``oauth_client_credentials`` 或 ``oauth_token``。
 
 ::
 
@@ -186,26 +202,26 @@ OAuth Password认证：
      - 必需
      - 说明
    * - ``base_url``
-     - 否
-     - Salesforce的URL（默认：``https://login.salesforce.com``，沙盒：``https://test.salesforce.com``）
+     - oauth_client_credentials时
+     - Salesforce的URL（默认：``https://login.salesforce.com``，沙盒：``https://test.salesforce.com``）。使用 ``oauth_client_credentials`` 时，请指定组织的My Domain URL，不能使用这两个URL
    * - ``auth_type``
      - 是
-     - 认证类型（``oauth_token`` 或 ``oauth_password``）
+     - 认证类型（``oauth_client_credentials``、``oauth_token`` 或 ``oauth_password``）
    * - ``username``
-     - 是
+     - oauth_token、oauth_password时
      - Salesforce用户名
    * - ``password``
      - oauth_password时
      - Salesforce密码
    * - ``client_id``
      - 是
-     - Connected App的Consumer Key
+     - 外部客户端应用程序或Connected App的Consumer Key
    * - ``private_key``
      - oauth_token时
      - 私钥（PEM格式，换行使用 ``\n``）
    * - ``client_secret``
-     - oauth_password时
-     - Connected App的Consumer Secret
+     - oauth_client_credentials、oauth_password时
+     - 外部客户端应用程序或Connected App的Consumer Secret
    * - ``security_token``
      - oauth_password时
      - 用户的安全令牌
@@ -226,7 +242,7 @@ OAuth Password认证：
      - URL过滤器排除模式（正则表达式）
    * - ``refresh_token_interval``
      - 否
-     - 令牌刷新间隔（秒，默认：3540）
+     - ``oauth_client_credentials`` 和 ``oauth_token`` 的令牌刷新间隔（秒，默认：3540）。请设置得短于在Salesforce中配置的会话超时时间
    * - ``proxy_host``
      - 否
      - HTTP代理主机名
@@ -312,6 +328,10 @@ Salesforce Connected App设置
 
 4. 勾选“启用API（启用OAuth设置）”
 
+.. note::
+
+   自Spring '26起，Salesforce限制新建Connected App，并推荐使用外部客户端应用程序。现有的Connected App仍可继续使用。
+
 2. OAuth Token认证设置（推荐）
 --------------------------------
 
@@ -342,7 +362,19 @@ Salesforce Connected App设置
 
 将证书（certificate.crt）上传到Salesforce，将私钥（private_key.pem）的内容设置到参数。
 
-3. OAuth Password认证设置
+3. OAuth Client Credentials认证设置
+-----------------------------------
+
+在外部客户端应用程序或Connected App中：
+
+1. 添加OAuth范围“Manage user data via APIs (api)”
+2. 启用客户端凭据流（Client Credentials Flow）
+3. 设置运行身份用户（“Run As”）。爬取以该用户的身份读取Salesforce，因此请授予其对要建立索引的对象的访问权限
+4. 复制Consumer Key和Consumer Secret
+
+``base_url`` 请指定组织的My Domain URL（可在Setup的“My Domain”中确认）。该流不支持 ``https://login.salesforce.com`` 和 ``https://test.salesforce.com``。
+
+4. OAuth Password认证设置
 ---------------------------
 
 在OAuth设置中：
@@ -362,7 +394,7 @@ Salesforce Connected App设置
 2. 点击“重置我的安全令牌”
 3. 复制通过邮件发送的令牌
 
-4. 授权Connected App
+5. 授权Connected App
 -----------------------------
 
 在“管理”→“管理Connected App”中：
@@ -478,13 +510,10 @@ Salesforce Connected App设置
 
 ::
 
-    base_url=https://test.salesforce.com
-    auth_type=oauth_password
-    username=admin@example.com.sandbox
-    password=YourPassword
+    base_url=https://MyDomainName--SandboxName.sandbox.my.salesforce.com
+    auth_type=oauth_client_credentials
     client_id=3MVG9A2kN3Bn17hvOLkjEo7GFdC...
     client_secret=1234567890ABCDEF1234567890ABCDEF
-    security_token=AbCdEfGhIjKlMnOpQrStUvWxYz
     number_of_threads=1
     ignore_error=true
 
@@ -520,7 +549,13 @@ Salesforce Connected App设置
    - 确认安全令牌是否正确
    - 确认是否没有将密码和安全令牌拼接在一起（需分别设置）
 
-3. 通用：
+3. OAuth Client Credentials认证时：
+
+   - 确认 ``base_url`` 是否为组织的My Domain URL
+   - 确认是否已启用客户端凭据流并设置了“Run As”用户
+   - 确认Consumer Key和Consumer Secret是否正确
+
+4. 通用：
 
    - 确认base_url是否正确（生产环境还是沙盒环境）
    - 确认Connected App是否已授权
@@ -616,4 +651,5 @@ API速率限制
 - :doc:`../../admin/dataconfig-guide` - 数据存储设置指南
 - `Salesforce REST API <https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/>`_
 - `Salesforce OAuth 2.0 JWT Bearer Flow <https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_jwt_flow.htm>`_
+- `Salesforce OAuth 2.0 Client Credentials Flow <https://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_client_credentials_flow.htm&type=5>`_
 - `Salesforce Connected Apps <https://help.salesforce.com/s/articleView?id=sf.connected_app_overview.htm>`_

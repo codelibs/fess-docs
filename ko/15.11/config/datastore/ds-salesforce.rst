@@ -109,7 +109,7 @@ Salesforce 커넥터는 Salesforce의 오브젝트(표준 오브젝트, 사용�
 ========
 
 1. 플러그인 설치가 필요합니다
-2. Salesforce Connected App 생성이 필요합니다
+2. Salesforce 외부 클라이언트 앱(External Client App) 또는 Connected App 생성이 필요합니다
 3. OAuth 인증 설정이 필요합니다
 4. 오브젝트에 대한 읽기 액세스 권한이 필요합니다
 
@@ -161,7 +161,23 @@ OAuth Token 인증(권장):
     CustomProduct.title=Product_Name__c
     CustomProduct.contents=Product_Name__c,Product_Description__c
 
-OAuth Password 인증:
+OAuth Client Credentials 인증:
+
+::
+
+    base_url=https://MyDomainName.my.salesforce.com
+    auth_type=oauth_client_credentials
+    client_id=3MVG9...
+    client_secret=...
+    number_of_threads=1
+    ignore_error=true
+
+OAuth Password 인증(Salesforce에서 폐지 예정):
+
+.. warning::
+
+   Salesforce는 2027년 2월 20일에 Connected App의 OAuth 2.0 사용자명-비밀번호 플로를 폐지하며, 외부 클라이언트 앱은 이 플로를 지원하지 않습니다.
+   ``oauth_client_credentials`` 또는 ``oauth_token``\ 으로 전환하십시오.
 
 ::
 
@@ -186,26 +202,26 @@ OAuth Password 인증:
      - 필수
      - 설명
    * - ``base_url``
-     - 아니오
-     - Salesforce URL(기본값: ``https://login.salesforce.com``, Sandbox: ``https://test.salesforce.com``)
+     - oauth_client_credentials인 경우
+     - Salesforce URL(기본값: ``https://login.salesforce.com``, Sandbox: ``https://test.salesforce.com``). ``oauth_client_credentials``\ 에서는 조직의 내 도메인(My Domain) URL을 지정합니다. 이 두 URL은 사용할 수 없습니다
    * - ``auth_type``
      - 예
-     - 인증 타입(``oauth_token`` 또는 ``oauth_password``)
+     - 인증 타입(``oauth_client_credentials``, ``oauth_token`` 또는 ``oauth_password``)
    * - ``username``
-     - 예
+     - oauth_token, oauth_password인 경우
      - Salesforce 사용자명
    * - ``password``
      - oauth_password인 경우
      - Salesforce 비밀번호
    * - ``client_id``
      - 예
-     - Connected App의 Consumer Key
+     - 외부 클라이언트 앱 또는 Connected App의 Consumer Key
    * - ``private_key``
      - oauth_token인 경우
      - 비밀 키(PEM 형식, 줄바꿈은 ``\n``)
    * - ``client_secret``
-     - oauth_password인 경우
-     - Connected App의 Consumer Secret
+     - oauth_client_credentials, oauth_password인 경우
+     - 외부 클라이언트 앱 또는 Connected App의 Consumer Secret
    * - ``security_token``
      - oauth_password인 경우
      - 사용자의 보안 토큰
@@ -226,7 +242,7 @@ OAuth Password 인증:
      - URL 필터 제외 패턴 (정규식)
    * - ``refresh_token_interval``
      - 아니오
-     - 토큰 갱신 간격(초, 기본값: 3540)
+     - ``oauth_client_credentials``\ 와 ``oauth_token``\ 의 토큰 갱신 간격(초, 기본값: 3540). Salesforce에 설정한 세션 타임아웃보다 짧게 지정하십시오
    * - ``proxy_host``
      - 아니오
      - HTTP 프록시 호스트명
@@ -312,6 +328,10 @@ Salesforce Setup에서:
 
 4. "API 활성화(OAuth 설정 활성화)" 체크
 
+.. note::
+
+   Spring '26부터 Salesforce는 새 Connected App 생성을 제한하며 외부 클라이언트 앱을 권장합니다. 기존 Connected App은 계속 사용할 수 있습니다.
+
 2. OAuth Token 인증 설정(권장)
 --------------------------------
 
@@ -343,7 +363,19 @@ OAuth 설정에서:
 인증서(certificate.crt)를 Salesforce에 업로드하고,
 비밀 키(private_key.pem) 내용을 파라미터에 설정합니다.
 
-3. OAuth Password 인증 설정
+3. OAuth Client Credentials 인증 설정
+-------------------------------------
+
+외부 클라이언트 앱 또는 Connected App에서:
+
+1. OAuth 범위 "Manage user data via APIs (api)" 추가
+2. 클라이언트 자격 증명 플로(Client Credentials Flow) 활성화
+3. 실행 사용자("Run As") 설정. 크롤링은 이 사용자로 Salesforce를 조회하므로 인덱싱할 오브젝트에 대한 액세스 권한을 부여하십시오
+4. Consumer Key와 Consumer Secret 복사
+
+``base_url``\ 에는 조직의 내 도메인(My Domain) URL을 지정합니다(Setup의 "My Domain"에서 확인). 이 플로에서는 ``https://login.salesforce.com``\ 과 ``https://test.salesforce.com``\ 을 사용할 수 없습니다.
+
+4. OAuth Password 인증 설정
 ---------------------------
 
 OAuth 설정에서:
@@ -363,7 +395,7 @@ OAuth 설정에서:
 2. "내 보안 토큰 재설정" 클릭
 3. 이메일로 전송된 토큰 복사
 
-4. Connected App 승인
+5. Connected App 승인
 -----------------------------
 
 "관리" → "Connected App 관리"에서:
@@ -479,13 +511,10 @@ Sandbox 환경 크롤링
 
 ::
 
-    base_url=https://test.salesforce.com
-    auth_type=oauth_password
-    username=admin@example.com.sandbox
-    password=YourPassword
+    base_url=https://MyDomainName--SandboxName.sandbox.my.salesforce.com
+    auth_type=oauth_client_credentials
     client_id=3MVG9A2kN3Bn17hvOLkjEo7GFdC...
     client_secret=1234567890ABCDEF1234567890ABCDEF
-    security_token=AbCdEfGhIjKlMnOpQrStUvWxYz
     number_of_threads=1
     ignore_error=true
 
@@ -521,7 +550,13 @@ Sandbox 환경 크롤링
    - 보안 토큰이 올바른지 확인
    - 비밀번호와 보안 토큰을 연결하지 않았는지 확인(별도로 설정)
 
-3. 공통:
+3. OAuth Client Credentials 인증인 경우:
+
+   - ``base_url``\ 이 조직의 내 도메인(My Domain) URL인지 확인
+   - 클라이언트 자격 증명 플로가 활성화되어 있고 "Run As" 사용자가 설정되어 있는지 확인
+   - Consumer Key와 Consumer Secret이 올바른지 확인
+
+4. 공통:
 
    - base_url이 올바른지 확인(프로덕션 환경인지 Sandbox 환경인지)
    - Connected App이 승인되었는지 확인
@@ -617,4 +652,5 @@ API 속도 제한
 - :doc:`../../admin/dataconfig-guide` - 데이터 스토어 설정 가이드
 - `Salesforce REST API <https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/>`_
 - `Salesforce OAuth 2.0 JWT Bearer Flow <https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_jwt_flow.htm>`_
+- `Salesforce OAuth 2.0 Client Credentials Flow <https://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_client_credentials_flow.htm&type=5>`_
 - `Salesforce Connected Apps <https://help.salesforce.com/s/articleView?id=sf.connected_app_overview.htm>`_
