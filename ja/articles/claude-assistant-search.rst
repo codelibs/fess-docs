@@ -135,6 +135,8 @@ URL が表示されるまで 3〜4 分かかります。
 4. ［Connect］をクリックし、|Fess| の画面で ``sales-user`` としてサインインします
 5. 接続先と、許可する内容を確かめて許可します
 
+.. TODO(image): screenshot of the custom connector form (sign-in method and OAuth client), and of the Fess consent page. Hide the URL and account names.
+
 Free プランで追加できるカスタムコネクタは 1 つです。
 Team プランと Enterprise プランでは、組織のオーナーがコネクタを追加し、その後に各利用者が接続します。
 
@@ -152,6 +154,8 @@ Claude は質問から検索語を考え、必要に応じて検索式も組み�
 
     大阪オフィス 計画
     (大阪 AND (オフィス OR 拠点 OR 支社 OR 開設 OR 移転))
+
+.. TODO(image): screenshot of the answer for sales-user. Hide the account name.
 
 見つかったのは、営業計画と、全社向けの開設のお知らせです。
 人事部限りの人員計画は、検索結果に含まれません。
