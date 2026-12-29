@@ -68,6 +68,7 @@ Enhancing Search with AI
 - :doc:`articles/guide-18` - Use vector search and rank fusion so that documents are found even when worded differently
 - :doc:`articles/guide-19` - Connect an LLM and use AI search mode, which answers based on internal documents
 - :doc:`articles/guide-20` - Let AI agents search |Fess| through the MCP server plugin
+- :doc:`articles/mcp-user-authorization` - Authenticate the users of MCP clients with |Fess| and let them search with their own permissions
 - :doc:`articles/guide-21` - Build multimodal search that searches images and text together
 
 Planning a Company-Wide Rollout
@@ -111,6 +112,7 @@ Use Cases and Comparisons
    articles/guide-18
    articles/guide-19
    articles/guide-20
+   articles/mcp-user-authorization
    articles/guide-21
    articles/guide-23
    articles/use-cases

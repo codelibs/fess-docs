@@ -130,7 +130,7 @@ Docker로 기동하여 크롤링하고 검색하기까지의 일련의 조작은
 
 - 관리 화면의 [시스템] > [플러그인]에서 [설치]를 클릭하고 목록에서 선택한다
 - 명령줄에서 ``bin/fess-setup install plugin <플러그인 이름>:<버전>``\ 을 실행한다
-- Docker에서는 환경 변수 ``FESS_PLUGINS``\ 에 ``fess-ds-slack:15.10.0 fess-webapp-mcp:15.10.0``\ 처럼 공백으로 구분하여 지정한다
+- Docker에서는 환경 변수 ``FESS_PLUGINS``\ 에 ``fess-ds-slack:15.10.0 fess-webapp-mcp:15.10.1``\ 처럼 공백으로 구분하여 지정한다
 
 데이터 저장소 플러그인의 사용법은 :doc:`datastore-basics`\ 에서, 플러그인을 직접 만드는 방법은 :doc:`guide-17`\ 에서 설명합니다.
 

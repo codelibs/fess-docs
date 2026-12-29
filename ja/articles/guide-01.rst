@@ -130,7 +130,7 @@ Docker での起動からクロール、検索までの一連の操作は、:doc
 
 - 管理画面の［システム］>［プラグイン］で［インストール］をクリックし、一覧から選ぶ
 - コマンドラインで ``bin/fess-setup install plugin <プラグイン名>:<バージョン>`` を実行する
-- Docker では、環境変数 ``FESS_PLUGINS`` に ``fess-ds-slack:15.10.0 fess-webapp-mcp:15.10.0`` のように空白区切りで指定する
+- Docker では、環境変数 ``FESS_PLUGINS`` に ``fess-ds-slack:15.10.0 fess-webapp-mcp:15.10.1`` のように空白区切りで指定する
 
 データストアプラグインの使い方は :doc:`datastore-basics`\ 、プラグインを自作する方法は :doc:`guide-17` で説明しています。
 

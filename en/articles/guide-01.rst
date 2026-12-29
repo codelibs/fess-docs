@@ -130,7 +130,7 @@ Match the plugin version to the |Fess| version (15.10.x for |Fess| 15.10).
 
 - In the admin console, open [System] > [Plugin], click [Install], and choose from the list
 - On the command line, run ``bin/fess-setup install plugin <plugin-name>:<version>``
-- With Docker, set the environment variable ``FESS_PLUGINS`` to a space-separated list such as ``fess-ds-slack:15.10.0 fess-webapp-mcp:15.10.0``
+- With Docker, set the environment variable ``FESS_PLUGINS`` to a space-separated list such as ``fess-ds-slack:15.10.0 fess-webapp-mcp:15.10.1``
 
 How to use data store plugins is explained in :doc:`datastore-basics`, and how to write your own plugin in :doc:`guide-17`.
 

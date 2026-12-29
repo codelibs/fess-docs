@@ -68,6 +68,7 @@ Mejorar la búsqueda con IA
 - :doc:`articles/guide-18` - Usar la búsqueda vectorial y la fusión de rankings para encontrar documentos aunque estén redactados de otra forma
 - :doc:`articles/guide-19` - Conectar un LLM y usar el modo de búsqueda con IA, que responde basándose en los documentos internos
 - :doc:`articles/guide-20` - Permitir que agentes de IA busquen en |Fess| mediante el plugin de servidor MCP
+- :doc:`articles/mcp-user-authorization` - Autenticar en |Fess| a los usuarios de clientes MCP y buscar con los permisos de cada usuario
 - :doc:`articles/guide-21` - Crear una búsqueda multimodal que busque imágenes y texto a la vez
 
 Planificar el despliegue en toda la empresa
@@ -111,6 +112,7 @@ Casos de uso y comparaciones
    articles/guide-18
    articles/guide-19
    articles/guide-20
+   articles/mcp-user-authorization
    articles/guide-21
    articles/guide-23
    articles/use-cases

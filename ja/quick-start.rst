@@ -305,7 +305,7 @@ Claude Code などの AI エージェントが、インデックスに登録し�
 
 .. code-block:: yaml
 
-    - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+    - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
 
 もう一度 ``up -d`` のコマンドを実行し、|Fess| の起動を待ちます。
 これで |Fess| のコンテナが作り直されるため、**全般** のページで保存した設定はリセットされます。

@@ -68,6 +68,7 @@ Die Suche mit KI erweitern
 - :doc:`articles/guide-18` - Mit Vektorsuche und Rangfusion Dokumente auch bei abweichender Formulierung finden
 - :doc:`articles/guide-19` - Ein LLM anbinden und den KI-Suchmodus nutzen, der auf Grundlage interner Dokumente antwortet
 - :doc:`articles/guide-20` - KI-Agenten über das MCP-Server-Plugin in |Fess| suchen lassen
+- :doc:`articles/mcp-user-authorization` - Die Benutzer von MCP-Clients mit |Fess| authentifizieren und mit ihren jeweiligen Berechtigungen suchen lassen
 - :doc:`articles/guide-21` - Eine multimodale Suche aufbauen, die Bilder und Text gemeinsam durchsucht
 
 Den unternehmensweiten Rollout planen
@@ -111,6 +112,7 @@ Anwendungsfälle und Vergleiche
    articles/guide-18
    articles/guide-19
    articles/guide-20
+   articles/mcp-user-authorization
    articles/guide-21
    articles/guide-23
    articles/use-cases

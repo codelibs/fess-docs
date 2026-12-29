@@ -278,7 +278,7 @@ LDAP と SSO の利用者には、ログインした時点のパーミッショ�
    * - ``/mcp`` が認証なしで応答する
      - プラグインが 15.10.1 より古いか、``mcp.auth.mode`` が反映されていません。管理画面の［システム］>［プラグイン］でバージョンを確認します
    * - ``/mcp`` が HTTP 503 を返す
-     - ``mcp.oauth.server.issuer`` が空か、``localhost`` 以外の ``http`` の URL です。``mcp.auth.mode`` の値の誤りでも発生します
+     - ``mcp.oauth.server.issuer`` が空か、「要件」に合わない ``http`` の URL です。``mcp.auth.mode`` の値の誤りでも発生します
    * - クライアントの登録が ``invalid_redirect_uri`` で失敗する
      - サービスのリダイレクト URI が ``mcp.oauth.server.allowed.redirect.uris`` にありません
    * - 別の利用者として接続される

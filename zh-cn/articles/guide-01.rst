@@ -130,7 +130,7 @@
 
 - 在管理页面的 [系统] > [插件] 中点击 [安装]，然后从列表中选择
 - 在命令行中执行 ``bin/fess-setup install plugin <插件名>:<版本>``
-- 在 Docker 中，在环境变量 ``FESS_PLUGINS`` 中以空格分隔指定，例如 ``fess-ds-slack:15.10.0 fess-webapp-mcp:15.10.0``
+- 在 Docker 中，在环境变量 ``FESS_PLUGINS`` 中以空格分隔指定，例如 ``fess-ds-slack:15.10.0 fess-webapp-mcp:15.10.1``
 
 数据存储插件的用法在 :doc:`datastore-basics` 中介绍，自行开发插件的方法在 :doc:`guide-17` 中介绍。
 

@@ -68,6 +68,7 @@
 - :doc:`articles/guide-18` - 借助向量搜索和排名融合，即使措辞不同也能找到文档
 - :doc:`articles/guide-19` - 连接 LLM，使用以企业内部文档为依据进行回答的 AI 搜索模式
 - :doc:`articles/guide-20` - 通过 MCP 服务器插件，让 AI 代理搜索 |Fess|
+- :doc:`articles/mcp-user-authorization` - 用 |Fess| 认证 MCP 客户端的用户，让其以各用户的权限进行搜索
 - :doc:`articles/guide-21` - 构建可同时搜索图像和文本的多模态搜索
 
 规划全公司推广
@@ -111,6 +112,7 @@
    articles/guide-18
    articles/guide-19
    articles/guide-20
+   articles/mcp-user-authorization
    articles/guide-21
    articles/guide-23
    articles/use-cases

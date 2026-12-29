@@ -73,13 +73,13 @@ Claude Code などの AI エージェントに社内文書を調べさせたい�
 次のいずれかの方法で導入し、導入後は |Fess| を再起動します。
 
 - 管理画面: ［システム］>［プラグイン］で［インストール］をクリックし、［リモート］タブで ``fess-webapp-mcp`` を選んでインストールします
-- コマンドライン: ``bin/fess-setup install plugin fess-webapp-mcp:15.10.0``
+- コマンドライン: ``bin/fess-setup install plugin fess-webapp-mcp:15.10.1``
 - Docker: ``compose.yaml`` の ``fess01`` の ``environment`` に ``FESS_PLUGINS`` を追加します。Docker イメージにはこのプラグインは同梱されていません
 
 ::
 
     environment:
-      - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
 
 Docker 版で名前やバージョンの指定が誤っていると、そのプラグインは読み飛ばされ、コンテナはそのまま起動します。
 追加した後は起動ログでプラグインの取得を確かめてください。
@@ -175,7 +175,7 @@ Docker 版の ``fess01`` コンテナにはボリュームがなく、コンテ�
 ::
 
     environment:
-      - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
       - "FESS_JAVA_OPTS=-Dfess.system.mcp.auth.mode=fess_token"
 
 ``FESS_PLUGINS`` と ``FESS_JAVA_OPTS`` は、コンテナを作り直したときに反映されます。
@@ -366,7 +366,7 @@ stdio でしか MCP サーバーを起動できないデスクトップ向けク
 参考資料
 ========
 
-- `fess-webapp-mcp README（15.10.0） <https://github.com/codelibs/fess-webapp-mcp/blob/fess-webapp-mcp-15.10.0/README.md>`__
+- `fess-webapp-mcp README（15.10.1） <https://github.com/codelibs/fess-webapp-mcp/blob/fess-webapp-mcp-15.10.1/README.md>`__
 - `プラグイン <https://fess.codelibs.org/ja/stable/admin/plugin-guide.html>`__
 - `アクセストークン <https://fess.codelibs.org/ja/stable/admin/accesstoken-guide.html>`__
 - `Docker でのインストール (詳細) <https://fess.codelibs.org/ja/stable/install/install-docker.html>`__

@@ -302,7 +302,7 @@ Avec la configuration Docker ci-dessus, ajoutez cette ligne sous ``environment``
 
 .. code-block:: yaml
 
-    - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+    - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
 
 Exécutez de nouveau la commande ``up -d`` et attendez que |Fess| démarre.
 Cela recrée le conteneur |Fess|, ce qui réinitialise les paramètres enregistrés dans la page **Général** :

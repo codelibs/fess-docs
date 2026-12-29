@@ -73,13 +73,13 @@
 通过以下任一方式安装，安装后重启 |Fess|。
 
 - 管理界面：在 [系统] > [插件] 中点击 [安装]，在 [远程] 选项卡中选择 ``fess-webapp-mcp`` 并安装
-- 命令行：``bin/fess-setup install plugin fess-webapp-mcp:15.10.0``
+- 命令行：``bin/fess-setup install plugin fess-webapp-mcp:15.10.1``
 - Docker：在 ``compose.yaml`` 中 ``fess01`` 的 ``environment`` 里添加 ``FESS_PLUGINS``。Docker 镜像中不包含此插件
 
 ::
 
     environment:
-      - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
 
 在 Docker 版中，如果名称或版本写错，该插件会被跳过，容器仍会照常启动。
 添加后，请在启动日志中确认插件已被获取。
@@ -175,7 +175,7 @@ Docker 版的 ``fess01`` 容器没有卷，写在容器内文件中的设置会�
 ::
 
     environment:
-      - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
       - "FESS_JAVA_OPTS=-Dfess.system.mcp.auth.mode=fess_token"
 
 ``FESS_PLUGINS`` 和 ``FESS_JAVA_OPTS`` 会在重新创建容器时生效。
@@ -357,6 +357,7 @@ OpenCode、Codex CLI、Gemini CLI 等通过旧版（``initialize``）连接的�
 ========
 
 - 想按角色区分通过 MCP 公开的文档：:doc:`guide-05`
+- 想让 claude.ai 和 Claude Code 以各用户的权限进行搜索：:doc:`mcp-user-authorization`
 - 想让 |Fess| 自身用 LLM 回答：:doc:`guide-19`
 - 想在关键词不一致时也能找到含义相近的文档：:doc:`guide-18`
 - 想在业务系统中使用搜索 API，或想按用途分别使用访问令牌：:doc:`guide-11`
@@ -365,7 +366,7 @@ OpenCode、Codex CLI、Gemini CLI 等通过旧版（``initialize``）连接的�
 参考资料
 ========
 
-- `fess-webapp-mcp README（15.10.0） <https://github.com/codelibs/fess-webapp-mcp/blob/fess-webapp-mcp-15.10.0/README.md>`__
+- `fess-webapp-mcp README（15.10.1） <https://github.com/codelibs/fess-webapp-mcp/blob/fess-webapp-mcp-15.10.1/README.md>`__
 - `插件 <https://fess.codelibs.org/zh-cn/stable/admin/plugin-guide.html>`__
 - `访问令牌 <https://fess.codelibs.org/zh-cn/stable/admin/accesstoken-guide.html>`__
 - `使用 Docker 安装（详细） <https://fess.codelibs.org/zh-cn/stable/install/install-docker.html>`__

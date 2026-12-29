@@ -304,7 +304,7 @@ Claude Code 等 AI 代理可以搜索并读取您已建立索引的文档。
 
 .. code-block:: yaml
 
-    - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+    - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
 
 再次运行 ``up -d`` 命令，并等待 |Fess| 启动。
 这会重新创建 |Fess| 容器，从而重置在 **通用** 页面中保存的设置：

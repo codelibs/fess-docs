@@ -73,13 +73,13 @@ Para |Fess| 15.10, use ``fess-webapp-mcp`` 15.10.x.
 Instálelo con uno de los métodos siguientes y, después, reinicie |Fess|.
 
 - Consola de administración: en [Sistema] > [Plugin], haga clic en [Instalar], seleccione ``fess-webapp-mcp`` en la pestaña [Remoto] e instálelo
-- Línea de comandos: ``bin/fess-setup install plugin fess-webapp-mcp:15.10.0``
+- Línea de comandos: ``bin/fess-setup install plugin fess-webapp-mcp:15.10.1``
 - Docker: añada ``FESS_PLUGINS`` a ``environment`` de ``fess01`` en ``compose.yaml``. La imagen de Docker no incluye este plugin
 
 ::
 
     environment:
-      - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
 
 En la versión Docker, si el nombre o la versión son incorrectos, ese plugin se omite y el contenedor arranca igualmente.
 Después de añadirlo, compruebe en el registro de arranque que el plugin se ha descargado.
@@ -175,7 +175,7 @@ Especifique el ajuste en ``FESS_JAVA_OPTS`` de ``compose.yaml`` con el prefijo `
 ::
 
     environment:
-      - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
       - "FESS_JAVA_OPTS=-Dfess.system.mcp.auth.mode=fess_token"
 
 ``FESS_PLUGINS`` y ``FESS_JAVA_OPTS`` se aplican cuando se vuelve a crear el contenedor.
@@ -357,6 +357,7 @@ Artículos relacionados
 ======================
 
 - Separar por rol los documentos que se muestran a través de MCP: :doc:`guide-05`
+- Buscar desde claude.ai o Claude Code con los permisos de cada usuario: :doc:`mcp-user-authorization`
 - Que el propio |Fess| responda con un LLM: :doc:`guide-19`
 - Encontrar documentos de significado similar aunque no coincidan las palabras clave: :doc:`guide-18`
 - Usar la API de búsqueda desde sistemas de negocio o separar los tokens de acceso según el uso: :doc:`guide-11`
@@ -365,7 +366,7 @@ Artículos relacionados
 Referencias
 ===========
 
-- `fess-webapp-mcp README (15.10.0) <https://github.com/codelibs/fess-webapp-mcp/blob/fess-webapp-mcp-15.10.0/README.md>`__
+- `fess-webapp-mcp README (15.10.1) <https://github.com/codelibs/fess-webapp-mcp/blob/fess-webapp-mcp-15.10.1/README.md>`__
 - `Complemento <https://fess.codelibs.org/es/stable/admin/plugin-guide.html>`__
 - `Token de Acceso <https://fess.codelibs.org/es/stable/admin/accesstoken-guide.html>`__
 - `Instalación con Docker (Detalles) <https://fess.codelibs.org/es/stable/install/install-docker.html>`__
