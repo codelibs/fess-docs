@@ -109,7 +109,7 @@ Salesforceコネクタは、Salesforceのオブジェクト（標準オブジェ
 ========
 
 1. プラグインのインストールが必要です
-2. Salesforce接続アプリケーション（Connected App）の作成が必要です
+2. Salesforceの外部クライアントアプリケーション（External Client App）または接続アプリケーション（Connected App）の作成が必要です
 3. OAuth認証の設定が必要です
 4. オブジェクトへの読み取りアクセス権が必要です
 
@@ -161,7 +161,23 @@ OAuth Token認証（推奨）:
     CustomProduct.title=Product_Name__c
     CustomProduct.contents=Product_Name__c,Product_Description__c
 
-OAuth Password認証:
+OAuth Client Credentials認証:
+
+::
+
+    base_url=https://MyDomainName.my.salesforce.com
+    auth_type=oauth_client_credentials
+    client_id=3MVG9...
+    client_secret=...
+    number_of_threads=1
+    ignore_error=true
+
+OAuth Password認証（Salesforceが廃止予定）:
+
+.. warning::
+
+   SalesforceはOAuth 2.0のユーザー名パスワードフローを、接続アプリケーションについて2027年2月20日に廃止します。外部クライアントアプリケーションはこのフローに対応していません。
+   ``oauth_client_credentials`` または ``oauth_token`` に移行してください。
 
 ::
 
@@ -186,26 +202,26 @@ OAuth Password認証:
      - 必須
      - 説明
    * - ``base_url``
-     - いいえ
-     - SalesforceのURL（デフォルト: ``https://login.salesforce.com``、Sandbox: ``https://test.salesforce.com``）
+     - oauth_client_credentialsの場合
+     - SalesforceのURL（デフォルト: ``https://login.salesforce.com``、Sandbox: ``https://test.salesforce.com``）。 ``oauth_client_credentials`` では組織の私のドメイン（My Domain）のURLを指定します。この2つのURLは使用できません
    * - ``auth_type``
      - はい
-     - 認証タイプ（``oauth_token`` または ``oauth_password``）
+     - 認証タイプ（``oauth_client_credentials`` 、 ``oauth_token`` または ``oauth_password``）
    * - ``username``
-     - はい
+     - oauth_token、oauth_passwordの場合
      - Salesforceユーザー名
    * - ``password``
      - oauth_passwordの場合
      - Salesforceパスワード
    * - ``client_id``
      - はい
-     - 接続アプリケーションのConsumer Key
+     - 外部クライアントアプリケーションまたは接続アプリケーションのConsumer Key
    * - ``private_key``
      - oauth_tokenの場合
      - 秘密鍵（PEM形式、改行は ``\n``）
    * - ``client_secret``
-     - oauth_passwordの場合
-     - 接続アプリケーションのConsumer Secret
+     - oauth_client_credentials、oauth_passwordの場合
+     - 外部クライアントアプリケーションまたは接続アプリケーションのConsumer Secret
    * - ``security_token``
      - oauth_passwordの場合
      - ユーザーのセキュリティトークン
@@ -226,7 +242,7 @@ OAuth Password認証:
      - URLフィルターの除外パターン（正規表現）
    * - ``refresh_token_interval``
      - いいえ
-     - トークン更新間隔（秒、デフォルト: 3540）
+     - ``oauth_client_credentials`` と ``oauth_token`` のトークン更新間隔（秒、デフォルト: 3540）。Salesforceで設定したセッションタイムアウトより短くしてください
    * - ``proxy_host``
      - いいえ
      - HTTPプロキシホスト名
@@ -312,6 +328,10 @@ Salesforce Setupで:
 
 4. 「APIの有効化（OAuth設定の有効化）」にチェック
 
+.. note::
+
+   Spring '26以降、Salesforceでは接続アプリケーションの新規作成が制限されており、外部クライアントアプリケーションが推奨されています。既存の接続アプリケーションは引き続き使用できます。
+
 2. OAuth Token認証の設定（推奨）
 --------------------------------
 
@@ -343,7 +363,19 @@ OAuth設定で:
 証明書（certificate.crt）をSalesforceにアップロードし、
 秘密鍵（private_key.pem）の内容をパラメーターに設定します。
 
-3. OAuth Password認証の設定
+3. OAuth Client Credentials認証の設定
+-------------------------------------
+
+外部クライアントアプリケーションまたは接続アプリケーションで:
+
+1. OAuthスコープ「Manage user data via APIs (api)」を追加
+2. クライアントログイン情報フロー（Client Credentials Flow）を有効化
+3. 実行ユーザー（Run As）を設定。クロールはこのユーザーとしてSalesforceを参照するため、インデックス対象のオブジェクトへのアクセス権を付与してください
+4. Consumer KeyとConsumer Secretをコピー
+
+``base_url`` には組織の私のドメイン（My Domain）のURLを指定します（Setupの「私のドメイン」で確認できます）。このフローでは ``https://login.salesforce.com`` と ``https://test.salesforce.com`` は使用できません。
+
+4. OAuth Password認証の設定
 ---------------------------
 
 OAuth設定で:
@@ -363,7 +395,7 @@ OAuth設定で:
 2. 「私のセキュリティトークンのリセット」をクリック
 3. メールで送信されるトークンをコピー
 
-4. 接続アプリケーションの承認
+5. 接続アプリケーションの承認
 -----------------------------
 
 「管理」→「接続アプリケーションを管理する」で:
@@ -479,13 +511,10 @@ Sandbox環境のクロール
 
 ::
 
-    base_url=https://test.salesforce.com
-    auth_type=oauth_password
-    username=admin@example.com.sandbox
-    password=YourPassword
+    base_url=https://MyDomainName--SandboxName.sandbox.my.salesforce.com
+    auth_type=oauth_client_credentials
     client_id=3MVG9A2kN3Bn17hvOLkjEo7GFdC...
     client_secret=1234567890ABCDEF1234567890ABCDEF
-    security_token=AbCdEfGhIjKlMnOpQrStUvWxYz
     number_of_threads=1
     ignore_error=true
 
@@ -521,7 +550,13 @@ Sandbox環境のクロール
    - セキュリティトークンが正しいか確認
    - パスワードとセキュリティトークンを連結していないか確認（別々に設定）
 
-3. 共通:
+3. OAuth Client Credentials認証の場合:
+
+   - ``base_url`` が組織の私のドメイン（My Domain）のURLか確認
+   - クライアントログイン情報フローが有効で、実行ユーザー（Run As）が設定されているか確認
+   - Consumer KeyとConsumer Secretが正しいか確認
+
+4. 共通:
 
    - base_urlが正しいか確認（本番環境かSandbox環境か）
    - 接続アプリケーションが承認されているか確認
@@ -617,4 +652,5 @@ APIレート制限
 - :doc:`../../admin/dataconfig-guide` - データストア設定ガイド
 - `Salesforce REST API <https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/>`_
 - `Salesforce OAuth 2.0 JWT Bearer Flow <https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_jwt_flow.htm>`_
+- `Salesforce OAuth 2.0 Client Credentials Flow <https://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_client_credentials_flow.htm&type=5>`_
 - `Salesforce Connected Apps <https://help.salesforce.com/s/articleView?id=sf.connected_app_overview.htm>`_

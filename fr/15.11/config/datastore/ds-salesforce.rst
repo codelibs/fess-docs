@@ -106,7 +106,7 @@ Prérequis
 =========
 
 1. L'installation du plugin est requise
-2. La création d'une application connectée (Connected App) Salesforce est nécessaire
+2. La création d'une application cliente externe (External Client App) ou d'une application connectée (Connected App) Salesforce est nécessaire
 3. La configuration de l'authentification OAuth est nécessaire
 4. L'accès en lecture aux objets est requis
 
@@ -158,7 +158,23 @@ Authentification OAuth Token (recommandée) :
     CustomProduct.title=Product_Name__c
     CustomProduct.contents=Product_Name__c,Product_Description__c
 
-Authentification OAuth Password :
+Authentification OAuth Client Credentials :
+
+::
+
+    base_url=https://MyDomainName.my.salesforce.com
+    auth_type=oauth_client_credentials
+    client_id=3MVG9...
+    client_secret=...
+    number_of_threads=1
+    ignore_error=true
+
+Authentification OAuth Password (en cours de retrait par Salesforce) :
+
+.. warning::
+
+   Salesforce retire le flux OAuth 2.0 nom d'utilisateur-mot de passe pour les applications connectées le 20 février 2027, et les applications clientes externes ne le prennent pas en charge.
+   Passez à ``oauth_client_credentials`` ou ``oauth_token``.
 
 ::
 
@@ -183,26 +199,26 @@ Liste des paramètres
      - Requis
      - Description
    * - ``base_url``
-     - Non
-     - URL Salesforce (par défaut : ``https://login.salesforce.com``, Sandbox : ``https://test.salesforce.com``)
+     - Pour oauth_client_credentials
+     - URL Salesforce (par défaut : ``https://login.salesforce.com``, Sandbox : ``https://test.salesforce.com``). Avec ``oauth_client_credentials``, indiquez l'URL Mon domaine (My Domain) de l'organisation ; ces deux URL ne sont pas prises en charge
    * - ``auth_type``
      - Oui
-     - Type d'authentification (``oauth_token`` ou ``oauth_password``)
+     - Type d'authentification (``oauth_client_credentials``, ``oauth_token`` ou ``oauth_password``)
    * - ``username``
-     - Oui
+     - Pour oauth_token et oauth_password
      - Nom d'utilisateur Salesforce
    * - ``password``
      - Pour oauth_password
      - Mot de passe Salesforce
    * - ``client_id``
      - Oui
-     - Consumer Key de l'application connectée
+     - Consumer Key de l'application cliente externe ou connectée
    * - ``private_key``
      - Pour oauth_token
      - Clé privée (format PEM, sauts de ligne en ``\n``)
    * - ``client_secret``
-     - Pour oauth_password
-     - Consumer Secret de l'application connectée
+     - Pour oauth_client_credentials et oauth_password
+     - Consumer Secret de l'application cliente externe ou connectée
    * - ``security_token``
      - Pour oauth_password
      - Jeton de sécurité de l'utilisateur
@@ -235,7 +251,7 @@ Liste des paramètres
      - Modèle d'exclusion du filtre URL (regex)
    * - ``refresh_token_interval``
      - Non
-     - Intervalle d'actualisation du jeton en secondes (par défaut : 3540)
+     - Intervalle d'actualisation du jeton en secondes pour ``oauth_client_credentials`` et ``oauth_token`` (par défaut : 3540). Il doit être inférieur au délai d'expiration de session défini dans Salesforce
    * - ``proxy_host``
      - Non
      - Nom d'hôte du proxy HTTP
@@ -309,6 +325,10 @@ Dans Salesforce Setup :
 
 4. Cochez « Activer l'API (Activer les paramètres OAuth) »
 
+.. note::
+
+   Depuis Spring '26, Salesforce restreint la création de nouvelles applications connectées et recommande les applications clientes externes. Les applications connectées existantes restent utilisables.
+
 2. Configuration de l'authentification OAuth Token (recommandée)
 ----------------------------------------------------------------
 
@@ -340,7 +360,19 @@ Création du certificat :
 Téléversez le certificat (certificate.crt) sur Salesforce et
 configurez le contenu de la clé privée (private_key.pem) dans les paramètres.
 
-3. Configuration de l'authentification OAuth Password
+3. Configuration de l'authentification OAuth Client Credentials
+---------------------------------------------------------------
+
+Dans une application cliente externe ou une application connectée :
+
+1. Ajoutez le scope OAuth « Manage user data via APIs (api) »
+2. Activez le flux Identifiants client (Client Credentials Flow)
+3. Définissez l'utilisateur d'exécution (« Run As »). L'exploration lit Salesforce en tant que cet utilisateur : donnez-lui accès aux objets à indexer
+4. Copiez la Consumer Key et la Consumer Secret
+
+Indiquez dans ``base_url`` l'URL Mon domaine de l'organisation (voir « My Domain » dans Setup). Ce flux ne prend pas en charge ``https://login.salesforce.com`` ni ``https://test.salesforce.com``.
+
+4. Configuration de l'authentification OAuth Password
 -----------------------------------------------------
 
 Dans les paramètres OAuth :
@@ -360,7 +392,7 @@ Obtention du jeton de sécurité :
 2. Cliquez sur « Réinitialiser mon jeton de sécurité »
 3. Copiez le jeton envoyé par email
 
-4. Autorisation de l'application connectée
+5. Autorisation de l'application connectée
 ------------------------------------------
 
 Dans « Administration » → « Gérer les applications connectées » :
@@ -476,13 +508,10 @@ Paramètres :
 
 ::
 
-    base_url=https://test.salesforce.com
-    auth_type=oauth_password
-    username=admin@example.com.sandbox
-    password=YourPassword
+    base_url=https://MyDomainName--SandboxName.sandbox.my.salesforce.com
+    auth_type=oauth_client_credentials
     client_id=3MVG9A2kN3Bn17hvOLkjEo7GFdC...
     client_secret=1234567890ABCDEF1234567890ABCDEF
-    security_token=AbCdEfGhIjKlMnOpQrStUvWxYz
     number_of_threads=1
     ignore_error=true
 
@@ -518,7 +547,13 @@ Erreur d'authentification
    - Vérifier si le jeton de sécurité est correct
    - Vérifier que le mot de passe et le jeton de sécurité ne sont pas concaténés (configurer séparément)
 
-3. Commun :
+3. Pour l'authentification OAuth Client Credentials :
+
+   - Vérifier que ``base_url`` est l'URL Mon domaine de l'organisation
+   - Vérifier que le flux Identifiants client est activé et qu'un utilisateur « Run As » est défini
+   - Vérifier si la Consumer Key et la Consumer Secret sont correctes
+
+4. Commun :
 
    - Vérifier si base_url est correct (environnement de production ou Sandbox)
    - Vérifier si l'application connectée est autorisée
@@ -614,4 +649,5 @@ Informations de référence
 - :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - `Salesforce REST API <https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/>`_
 - `Salesforce OAuth 2.0 JWT Bearer Flow <https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_jwt_flow.htm>`_
+- `Salesforce OAuth 2.0 Client Credentials Flow <https://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_client_credentials_flow.htm&type=5>`_
 - `Salesforce Connected Apps <https://help.salesforce.com/s/articleView?id=sf.connected_app_overview.htm>`_

@@ -106,7 +106,7 @@ Requisitos previos
 ==================
 
 1. Es necesario instalar el plugin
-2. Es necesario crear una aplicación conectada (Connected App) en Salesforce
+2. Es necesario crear en Salesforce una aplicación cliente externa (External Client App) o una aplicación conectada (Connected App)
 3. Es necesario configurar la autenticación OAuth
 4. Se requiere acceso de lectura a los objetos
 
@@ -158,7 +158,23 @@ Autenticación OAuth Token (recomendada):
     CustomProduct.title=Product_Name__c
     CustomProduct.contents=Product_Name__c,Product_Description__c
 
-Autenticación OAuth Password:
+Autenticación OAuth Client Credentials:
+
+::
+
+    base_url=https://MyDomainName.my.salesforce.com
+    auth_type=oauth_client_credentials
+    client_id=3MVG9...
+    client_secret=...
+    number_of_threads=1
+    ignore_error=true
+
+Autenticación OAuth Password (Salesforce la va a retirar):
+
+.. warning::
+
+   Salesforce retira el flujo de nombre de usuario y contraseña de OAuth 2.0 para las aplicaciones conectadas el 20 de febrero de 2027, y las aplicaciones cliente externas no lo admiten.
+   Cambie a ``oauth_client_credentials`` u ``oauth_token``.
 
 ::
 
@@ -183,26 +199,26 @@ Lista de parámetros
      - Requerido
      - Descripción
    * - ``base_url``
-     - No
-     - URL de Salesforce (predeterminado: ``https://login.salesforce.com``; Sandbox: ``https://test.salesforce.com``)
+     - Para oauth_client_credentials
+     - URL de Salesforce (predeterminado: ``https://login.salesforce.com``; Sandbox: ``https://test.salesforce.com``). Con ``oauth_client_credentials``, indique la URL de Mi dominio (My Domain) de la organización; estas dos URL no se admiten
    * - ``auth_type``
      - Sí
-     - Tipo de autenticación (``oauth_token`` o ``oauth_password``)
+     - Tipo de autenticación (``oauth_client_credentials``, ``oauth_token`` u ``oauth_password``)
    * - ``username``
-     - Sí
+     - Para oauth_token y oauth_password
      - Nombre de usuario de Salesforce
    * - ``password``
      - Para oauth_password
      - Contraseña de Salesforce
    * - ``client_id``
      - Sí
-     - Consumer Key de la aplicación conectada
+     - Consumer Key de la aplicación cliente externa o conectada
    * - ``private_key``
      - Para oauth_token
      - Clave privada (formato PEM, saltos de línea como ``\n``)
    * - ``client_secret``
-     - Para oauth_password
-     - Consumer Secret de la aplicación conectada
+     - Para oauth_client_credentials y oauth_password
+     - Consumer Secret de la aplicación cliente externa o conectada
    * - ``security_token``
      - Para oauth_password
      - Token de seguridad del usuario
@@ -223,7 +239,7 @@ Lista de parámetros
      - Patrón de exclusión del filtro URL (regex)
    * - ``refresh_token_interval``
      - No
-     - Intervalo de actualización del token en segundos (predeterminado: 3540)
+     - Intervalo de actualización del token en segundos para ``oauth_client_credentials`` y ``oauth_token`` (predeterminado: 3540). Debe ser menor que el tiempo de espera de sesión configurado en Salesforce
    * - ``proxy_host``
      - No
      - Nombre del host del proxy HTTP
@@ -309,6 +325,10 @@ En Salesforce Setup:
 
 4. Marcar "Enable OAuth Settings"
 
+.. note::
+
+   Desde Spring '26, Salesforce restringe la creación de nuevas aplicaciones conectadas y recomienda las aplicaciones cliente externas. Las aplicaciones conectadas existentes se pueden seguir usando.
+
 2. Configuración de autenticación OAuth Token (recomendada)
 -----------------------------------------------------------
 
@@ -340,7 +360,19 @@ Creación del certificado:
 Suba el certificado (certificate.crt) a Salesforce y
 configure el contenido de la clave privada (private_key.pem) en los parámetros.
 
-3. Configuración de autenticación OAuth Password
+3. Configuración de autenticación OAuth Client Credentials
+----------------------------------------------------------
+
+En una aplicación cliente externa o una aplicación conectada:
+
+1. Agregar el OAuth Scope "Manage user data via APIs (api)"
+2. Habilitar el flujo de credenciales de cliente (Client Credentials Flow)
+3. Establecer el usuario de ejecución ("Run As"). El rastreo lee Salesforce como este usuario, así que concédale acceso a los objetos que se van a indexar
+4. Copiar Consumer Key y Consumer Secret
+
+Indique en ``base_url`` la URL de Mi dominio de la organización (consulte "My Domain" en Setup). Este flujo no admite ``https://login.salesforce.com`` ni ``https://test.salesforce.com``.
+
+4. Configuración de autenticación OAuth Password
 ------------------------------------------------
 
 En configuración OAuth:
@@ -360,7 +392,7 @@ Obtener el token de seguridad:
 2. Hacer clic en "Reset My Security Token"
 3. Copiar el token enviado por email
 
-4. Aprobación de aplicación conectada
+5. Aprobación de aplicación conectada
 -------------------------------------
 
 En "Manage" -> "Manage Connected Apps":
@@ -476,13 +508,10 @@ Parámetros:
 
 ::
 
-    base_url=https://test.salesforce.com
-    auth_type=oauth_password
-    username=admin@example.com.sandbox
-    password=YourPassword
+    base_url=https://MyDomainName--SandboxName.sandbox.my.salesforce.com
+    auth_type=oauth_client_credentials
     client_id=3MVG9A2kN3Bn17hvOLkjEo7GFdC...
     client_secret=1234567890ABCDEF1234567890ABCDEF
-    security_token=AbCdEfGhIjKlMnOpQrStUvWxYz
     number_of_threads=1
     ignore_error=true
 
@@ -518,7 +547,13 @@ Error de autenticación
    - Verificar que el token de seguridad sea correcto
    - Confirmar que la contraseña y el token de seguridad no estén concatenados (configurar por separado)
 
-3. Común:
+3. Para autenticación OAuth Client Credentials:
+
+   - Verificar que ``base_url`` sea la URL de Mi dominio de la organización
+   - Confirmar que el flujo de credenciales de cliente esté habilitado y que haya un usuario "Run As"
+   - Verificar que Consumer Key y Consumer Secret sean correctos
+
+4. Común:
 
    - Verificar que base_url sea correcta (entorno de producción o Sandbox)
    - Confirmar que la aplicación conectada esté aprobada
@@ -614,4 +649,5 @@ Información de referencia
 - :doc:`../../admin/dataconfig-guide` - Guía de configuración de almacén de datos
 - `Salesforce REST API <https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/>`_
 - `Salesforce OAuth 2.0 JWT Bearer Flow <https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_jwt_flow.htm>`_
+- `Salesforce OAuth 2.0 Client Credentials Flow <https://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_client_credentials_flow.htm&type=5>`_
 - `Salesforce Connected Apps <https://help.salesforce.com/s/articleView?id=sf.connected_app_overview.htm>`_

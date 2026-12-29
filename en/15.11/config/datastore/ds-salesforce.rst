@@ -106,7 +106,7 @@ Prerequisites
 =============
 
 1. Plugin installation is required
-2. A Salesforce Connected App must be created
+2. A Salesforce external client app or connected app must be created
 3. OAuth authentication must be configured
 4. Read access to objects is required
 
@@ -158,7 +158,23 @@ OAuth Token authentication (recommended):
     CustomProduct.title=Product_Name__c
     CustomProduct.contents=Product_Name__c,Product_Description__c
 
-OAuth Password authentication:
+OAuth Client Credentials authentication:
+
+::
+
+    base_url=https://MyDomainName.my.salesforce.com
+    auth_type=oauth_client_credentials
+    client_id=3MVG9...
+    client_secret=...
+    number_of_threads=1
+    ignore_error=true
+
+OAuth Password authentication (being retired by Salesforce):
+
+.. warning::
+
+   Salesforce retires the OAuth 2.0 username-password flow for connected apps on February 20, 2027, and external client apps do not support it.
+   Move to ``oauth_client_credentials`` or ``oauth_token``.
 
 ::
 
@@ -183,23 +199,23 @@ Parameter List
      - Required
      - Description
    * - ``base_url``
-     - No
-     - Salesforce URL (default: ``https://login.salesforce.com``, Sandbox: ``https://test.salesforce.com``)
+     - For oauth_client_credentials
+     - Salesforce URL (default: ``https://login.salesforce.com``, Sandbox: ``https://test.salesforce.com``). For ``oauth_client_credentials``, set the My Domain URL of the org; these two URLs are not supported
    * - ``auth_type``
      - Yes
-     - Authentication type (``oauth_token`` or ``oauth_password``)
+     - Authentication type (``oauth_client_credentials``, ``oauth_token`` or ``oauth_password``)
    * - ``username``
-     - Yes
+     - For oauth_token and oauth_password
      - Salesforce username
    * - ``client_id``
      - Yes
-     - Connected App Consumer Key
+     - Consumer Key of the external client app or connected app
    * - ``private_key``
      - For oauth_token
      - Private key (PEM format, newlines as ``\n``)
    * - ``client_secret``
-     - For oauth_password
-     - Connected App Consumer Secret
+     - For oauth_client_credentials and oauth_password
+     - Consumer Secret of the external client app or connected app
    * - ``password``
      - For oauth_password
      - Salesforce password
@@ -235,7 +251,7 @@ Parameter List
      - URL filter exclude pattern (regex)
    * - ``refresh_token_interval``
      - No
-     - Token refresh interval in seconds (default: 3540)
+     - Token refresh interval in seconds for ``oauth_client_credentials`` and ``oauth_token`` (default: 3540). Keep it shorter than the session timeout set in Salesforce
    * - ``proxy_host``
      - No
      - HTTP proxy hostname
@@ -309,6 +325,10 @@ In Salesforce Setup:
 
 4. Check "Enable API (Enable OAuth Settings)"
 
+.. note::
+
+   Since Spring '26, Salesforce restricts the creation of new connected apps and recommends external client apps instead. Existing connected apps can still be used.
+
 2. Configure OAuth Token Authentication (Recommended)
 -----------------------------------------------------
 
@@ -340,7 +360,19 @@ Creating the certificate:
 Upload the certificate (certificate.crt) to Salesforce and
 set the private key (private_key.pem) contents in the parameter.
 
-3. Configure OAuth Password Authentication
+3. Configure OAuth Client Credentials Authentication
+----------------------------------------------------
+
+In an external client app or a connected app:
+
+1. Add the OAuth scope "Manage user data via APIs (api)"
+2. Enable the client credentials flow
+3. Set the user that the flow runs as ("Run As"). The crawl reads Salesforce as this user, so grant it access to the objects to be indexed
+4. Copy Consumer Key and Consumer Secret
+
+Set ``base_url`` to the My Domain URL of the org (see "My Domain" in Setup). ``https://login.salesforce.com`` and ``https://test.salesforce.com`` are not supported by this flow.
+
+4. Configure OAuth Password Authentication
 ------------------------------------------
 
 In OAuth settings:
@@ -360,7 +392,7 @@ Obtaining security token:
 2. Click "Reset My Security Token"
 3. Copy the token sent via email
 
-4. Authorize Connected App
+5. Authorize Connected App
 --------------------------
 
 In "Manage" -> "Manage Connected Apps":
@@ -475,13 +507,10 @@ Parameters:
 
 ::
 
-    base_url=https://test.salesforce.com
-    auth_type=oauth_password
-    username=admin@example.com.sandbox
-    password=YourPassword
+    base_url=https://MyDomainName--SandboxName.sandbox.my.salesforce.com
+    auth_type=oauth_client_credentials
     client_id=3MVG9A2kN3Bn17hvOLkjEo7GFdC...
     client_secret=1234567890ABCDEF1234567890ABCDEF
-    security_token=AbCdEfGhIjKlMnOpQrStUvWxYz
     number_of_threads=1
     ignore_error=true
 
@@ -517,7 +546,13 @@ Authentication Error
    - Verify security token is correct
    - Verify password and security token are not concatenated (set separately)
 
-3. Common:
+3. For OAuth Client Credentials authentication:
+
+   - Verify ``base_url`` is the My Domain URL of the org
+   - Verify the client credentials flow is enabled and a "Run As" user is set
+   - Verify Consumer Key and Consumer Secret are correct
+
+4. Common:
 
    - Verify base_url is correct (production or sandbox environment)
    - Verify connected app is authorized
@@ -613,4 +648,5 @@ Reference Information
 - :doc:`../../admin/dataconfig-guide` - Data Store Configuration Guide
 - `Salesforce REST API <https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/>`_
 - `Salesforce OAuth 2.0 JWT Bearer Flow <https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_jwt_flow.htm>`_
+- `Salesforce OAuth 2.0 Client Credentials Flow <https://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_client_credentials_flow.htm&type=5>`_
 - `Salesforce Connected Apps <https://help.salesforce.com/s/articleView?id=sf.connected_app_overview.htm>`_
