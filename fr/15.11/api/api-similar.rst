@@ -136,6 +136,8 @@ Réponses d'erreur
      - ``docId`` ne respecte pas le motif, ou ``num`` vaut ``0`` ou moins.
    * - 401 Unauthorized
      - Une authentification est requise (le paramètre de connexion requise est activé avec un appelant anonyme, ou la requête porte un jeton d'accès non enregistré ou expiré).
+   * - 403 Forbidden
+     - La session de connexion doit d'abord changer son mot de passe. ``error.code`` vaut ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 404 Not Found
      - Le document donné n'existe pas ou n'est pas visible par l'appelant (``not_found``).
    * - 405 Method Not Allowed

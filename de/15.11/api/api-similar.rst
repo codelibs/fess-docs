@@ -136,6 +136,8 @@ Fehlerantwort
      - ``docId`` entspricht nicht dem Muster, oder ``num`` ist ``0`` oder kleiner.
    * - 401 Unauthorized
      - Eine Authentifizierung ist erforderlich (die Einstellung „Anmeldung erforderlich“ ist aktiviert und der Aufrufer anonym, oder die Anfrage enthält ein nicht registriertes oder abgelaufenes Zugriffstoken).
+   * - 403 Forbidden
+     - Die Anmeldesitzung muss zuerst ihr Passwort ändern. ``error.code`` ist ``password_change_required`` (siehe :ref:`api-password-change-required`).
    * - 404 Not Found
      - Das angegebene Dokument existiert nicht oder ist für den Aufrufer nicht sichtbar (``not_found``).
    * - 405 Method Not Allowed

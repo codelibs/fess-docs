@@ -100,6 +100,8 @@ Fehlerantwort
      - Wenn der Suchverlauf deaktiviert ist.
    * - 401 Unauthorized
      - Wenn der Aufrufer nicht angemeldet ist.
+   * - 403 Forbidden
+     - Die Anmeldesitzung muss zuerst ihr Passwort ändern. ``error.code`` ist ``password_change_required`` (siehe :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - Wenn die HTTP-Methode nicht zulässig ist.
    * - 500 Internal Server Error

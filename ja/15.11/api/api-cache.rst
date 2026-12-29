@@ -90,6 +90,8 @@ HTTPメソッド         GET
      - リクエストが不正な場合。
    * - 401 Unauthorized
      - 認証が必要な場合（ログイン必須設定が有効で匿名の呼び出し元）。
+   * - 403 Forbidden
+     - パスワードの変更が必要なログインセッションの場合。 ``error.code`` は ``password_change_required`` です（ :ref:`api-password-change-required` を参照）。
    * - 404 Not Found
      - ドキュメントが存在しない、キャッシュ本文が無い、または呼び出し元の権限で参照できない場合。
    * - 405 Method Not Allowed

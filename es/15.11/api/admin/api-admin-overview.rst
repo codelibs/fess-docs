@@ -360,6 +360,8 @@ Los códigos de estado HTTP que se devuelven realmente son los siguientes.
      - Cuando se llama, con un motor de búsqueda sin plugins, a una API que requiere los plugins de CodeLibs
        del motor de búsqueda (las API de diccionarios y la recarga de :doc:`api-admin-maintenance`).
        El ``status`` del cuerpo de la respuesta será ``9``.
+   * - 503
+     - Cuando se solicita un cambio (``POST``, ``PUT`` o ``DELETE``) mientras se reconstruyen los índices de configuración o de usuarios, salvo las operaciones de :doc:`api-admin-maintenance` y ``PUT /api/admin/scheduler/{id}/stop``. El ``status`` del cuerpo de la respuesta será ``9``.
 
 .. note::
 

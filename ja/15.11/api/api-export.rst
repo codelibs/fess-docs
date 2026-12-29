@@ -68,6 +68,8 @@ JSON は ``{"data":[{...},...]}`` の形式で、複数の値を持つフィー�
      - 不正なクエリ、 ``format`` が ``csv`` / ``json`` 以外、または ``api.search.export=false`` でエクスポートが無効な場合。
    * - 401 Unauthorized
      - 認証が必要な場合（ ``login.required=true`` で匿名の呼び出し元など）。
+   * - 403 Forbidden
+     - パスワードの変更が必要なログインセッションの場合。 ``error.code`` は ``password_change_required`` です（ :ref:`api-password-change-required` を参照）。
    * - 405 Method Not Allowed
      - HTTP メソッドが許可されていない場合。
    * - 429 Too Many Requests

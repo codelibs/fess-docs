@@ -268,7 +268,7 @@ Documents API는 |Fess| 인덱스에 문서를 일괄 등록하기 위한 Admin 
 .. code-block:: bash
 
     curl -X PUT "http://localhost:8080/api/admin/documents/bulk" \
-         -H "Authorization: Bearer ${FESS_TOKEN}" \
+         -H "Authorization: Bearer YOUR_TOKEN" \
          -H "Content-Type: application/json" \
          -d '{
            "documents": [
@@ -291,7 +291,7 @@ URL을 지정한 문서 삭제
 .. code-block:: bash
 
     curl -X DELETE "http://localhost:8080/api/admin/searchlist/query" \
-         -H "Authorization: Bearer ${FESS_TOKEN}" \
+         -H "Authorization: Bearer YOUR_TOKEN" \
          -H "Content-Type: application/json" \
          -d '{"q": "url:\"https://example.com/page1\""}'
 

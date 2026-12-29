@@ -82,6 +82,8 @@ curlコマンドでのリクエスト例:
      - デコードできないリクエストパラメーター（ ``?q=%ff`` など）が指定された場合。 ``error.code`` は ``invalid_request`` です。
    * - 401 Unauthorized
      - 認証が必要な場合（ログイン必須設定が有効で匿名の呼び出し元）。 ``error.code`` は ``auth_required`` です。
+   * - 403 Forbidden
+     - パスワードの変更が必要なログインセッションの場合。 ``error.code`` は ``password_change_required`` です（ :ref:`api-password-change-required` を参照）。
    * - 405 Method Not Allowed
      - サポートされていない HTTP メソッドが指定された場合。 ``Allow`` ヘッダーに ``GET`` が示されます。
    * - 500 Internal Server Error
@@ -158,6 +160,8 @@ curlコマンドでのリクエスト例:
      - デコードできないリクエストパラメーター（ ``?q=%ff`` など）が指定された場合。 ``error.code`` は ``invalid_request`` です。
    * - 401 Unauthorized
      - 認証が必要な場合（ログイン必須設定が有効で匿名の呼び出し元）。 ``error.code`` は ``auth_required`` です。
+   * - 403 Forbidden
+     - パスワードの変更が必要なログインセッションの場合。 ``error.code`` は ``password_change_required`` です（ :ref:`api-password-change-required` を参照）。
    * - 405 Method Not Allowed
      - サポートされていない HTTP メソッドが指定された場合。 ``Allow`` ヘッダーに ``GET`` が示されます。
    * - 500 Internal Server Error

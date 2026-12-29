@@ -84,6 +84,8 @@ For details on the error model, see :doc:`api-overview`. The HTTP statuses retur
      - The request is invalid (including when the ``user.favorite`` feature is disabled).
    * - 401 Unauthorized
      - Authentication is required (anonymous caller).
+   * - 403 Forbidden
+     - The login session must change its password first. ``error.code`` is ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - The HTTP method is not allowed.
    * - 500 Internal Server Error
@@ -161,6 +163,8 @@ For details on the error model, see :doc:`api-overview`. The HTTP statuses retur
      - Description
    * - 400 Bad Request
      - The request is invalid.
+   * - 403 Forbidden
+     - The login session must change its password first. ``error.code`` is ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 404 Not Found
      - The resource was not found.
    * - 405 Method Not Allowed
@@ -277,5 +281,7 @@ For details on the error model, see :doc:`api-overview`. The HTTP statuses retur
      - The ``Content-Type`` is not supported.
    * - 500 Internal Server Error
      - An internal server error occurred.
+   * - 503 Service Unavailable
+     - The search engine could not take the request: it is not reachable, or it refused the request for lack of capacity. ``error.code`` is ``service_unavailable``, and a ``Retry-After`` header gives the number of seconds to wait (``5``). The request itself is fine, so retry after a short wait. Changes requested while the configuration or user indices are being rebuilt are also refused with this code (``error.details.reason`` is ``rebuild_in_progress``).
 
 Table: Error Response

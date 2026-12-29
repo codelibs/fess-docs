@@ -82,6 +82,8 @@ Error Response
      - A request parameter that cannot be decoded (for example ``?q=%ff``) was given. ``error.code`` is ``invalid_request``.
    * - 401 Unauthorized
      - Authentication is required (the login-required setting is enabled with an anonymous caller). ``error.code`` is ``auth_required``.
+   * - 403 Forbidden
+     - The login session must change its password first. ``error.code`` is ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - An unsupported HTTP method was specified. The ``Allow`` header indicates ``GET``.
    * - 500 Internal Server Error
@@ -158,6 +160,8 @@ Error Response
      - A request parameter that cannot be decoded (for example ``?q=%ff``) was given. ``error.code`` is ``invalid_request``.
    * - 401 Unauthorized
      - Authentication is required (the login-required setting is enabled with an anonymous caller). ``error.code`` is ``auth_required``.
+   * - 403 Forbidden
+     - The login session must change its password first. ``error.code`` is ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - An unsupported HTTP method was specified. The ``Allow`` header indicates ``GET``.
    * - 500 Internal Server Error

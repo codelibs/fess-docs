@@ -94,6 +94,8 @@ Consulte :doc:`api-overview` para detalles del modelo de errores. Los estados HT
      - Cuando se ha indicado un parámetro de la solicitud que no se puede decodificar (por ejemplo, ``?q=%ff``). El ``error.code`` es ``invalid_request``.
    * - 401 Unauthorized
      - Cuando se requiere autenticación (el inicio de sesión obligatorio está habilitado y el llamante es anónimo, o la solicitud lleva un token de acceso no registrado o caducado). ``error.code`` es ``auth_required``.
+   * - 403 Forbidden
+     - La sesión iniciada debe cambiar primero su contraseña. ``error.code`` es ``password_change_required`` (consulte :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - Se especificó un método HTTP distinto de GET. El ``error.code`` es ``method_not_allowed`` y la respuesta incluye el encabezado ``Allow: GET``.
    * - 500 Internal Server Error

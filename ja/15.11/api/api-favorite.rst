@@ -84,6 +84,8 @@ HTTPメソッド         GET
      - リクエストが不正な場合（ ``user.favorite`` 機能が無効な場合を含む）。
    * - 401 Unauthorized
      - 認証が必要な場合（匿名の呼び出し元）。
+   * - 403 Forbidden
+     - パスワードの変更が必要なログインセッションの場合。 ``error.code`` は ``password_change_required`` です（ :ref:`api-password-change-required` を参照）。
    * - 405 Method Not Allowed
      - HTTP メソッドが許可されていない場合。
    * - 500 Internal Server Error
@@ -160,6 +162,8 @@ HTTPメソッド         GET
      - 説明
    * - 400 Bad Request
      - リクエストが不正な場合。
+   * - 403 Forbidden
+     - パスワードの変更が必要なログインセッションの場合。 ``error.code`` は ``password_change_required`` です（ :ref:`api-password-change-required` を参照）。
    * - 404 Not Found
      - リソースが見つからない場合。
    * - 405 Method Not Allowed
@@ -277,5 +281,7 @@ HTTPメソッド         POST
      - サポートされていない ``Content-Type`` の場合。
    * - 500 Internal Server Error
      - サーバー内部エラーが発生した場合。
+   * - 503 Service Unavailable
+     - 検索エンジンがリクエストを処理できなかった場合（到達できない、または処理能力の不足で拒否された場合）。 ``error.code`` は ``service_unavailable`` で、待つべき秒数（ ``5`` ）を示す ``Retry-After`` ヘッダーが付きます。リクエストに問題はないため、しばらく待って再試行してください。設定インデックスやユーザーインデックスの再構築中は、変更のリクエストもこのコードで拒否します（ ``error.details.reason`` は ``rebuild_in_progress`` ）。
 
 表: エラーレスポンス

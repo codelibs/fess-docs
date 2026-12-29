@@ -90,6 +90,8 @@ HTTP 메서드          GET
      - 요청이 잘못된 경우.
    * - 401 Unauthorized
      - 인증이 필요한 경우 ("로그인 필요" 설정이 활성화되어 있고 익명 호출자).
+   * - 403 Forbidden
+     - 비밀번호를 먼저 변경해야 하는 로그인 세션인 경우. ``error.code`` 는 ``password_change_required`` 입니다( :ref:`api-password-change-required` 을 참조).
    * - 404 Not Found
      - 문서가 존재하지 않거나, 캐시된 본문이 없거나, 호출자의 권한으로 접근할 수 없는 경우.
    * - 405 Method Not Allowed

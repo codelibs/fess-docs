@@ -136,6 +136,8 @@ Error Response
      - ``docId`` does not match the pattern, or ``num`` is ``0`` or less.
    * - 401 Unauthorized
      - Authentication is required (the login-required setting is enabled with an anonymous caller, or the request carries an access token that is not registered or has expired).
+   * - 403 Forbidden
+     - The login session must change its password first. ``error.code`` is ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 404 Not Found
      - The given document does not exist or is not visible to the caller (``not_found``).
    * - 405 Method Not Allowed

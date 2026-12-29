@@ -90,6 +90,8 @@ HTTP 方法            GET
      - 请求不合法时（包括 ``web.api.popularword=false`` 导致功能禁用的情形）。\ ``error.code`` 为 ``invalid_request``\ 。
    * - 401 Unauthorized
      - 需要认证时（“需要登录”设置已启用且调用方为匿名，或请求携带了未注册或已过期的访问令牌）。 ``error.code`` 为 ``auth_required``\ 。
+   * - 403 Forbidden
+     - 登录会话必须先修改密码时。 ``error.code`` 为 ``password_change_required`` （参见 :ref:`api-password-change-required` ）。
    * - 405 Method Not Allowed
      - 指定了不支持的 HTTP 方法时。
    * - 500 Internal Server Error

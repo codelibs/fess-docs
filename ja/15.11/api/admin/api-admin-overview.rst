@@ -359,6 +359,8 @@ Admin APIは、ほとんどの場合 HTTP ステータス ``200`` を返し、�
      - 検索エンジンのCodeLibsプラグインを前提とするAPI（辞書API、および :doc:`api-admin-maintenance` の
        リロード）を、プラグインなしの検索エンジンで呼び出した場合。レスポンス本文の ``status`` は
        ``9`` になります。
+   * - 503
+     - 設定インデックスやユーザーインデックスの再構築中に、変更（ ``POST`` ・ ``PUT`` ・ ``DELETE`` ）をリクエストした場合（ :doc:`api-admin-maintenance` の操作と ``PUT /api/admin/scheduler/{id}/stop`` を除く）。レスポンス本文の ``status`` は ``9`` になります。
 
 .. note::
 

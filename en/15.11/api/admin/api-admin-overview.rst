@@ -360,6 +360,8 @@ The HTTP status codes that are actually returned are as follows.
      - The API works only with the CodeLibs plugins of the search engine (the dictionary APIs,
        and Reload of :doc:`api-admin-maintenance`) and the search engine runs without them.
        The ``status`` in the response body is ``9``.
+   * - 503
+     - A change (``POST``, ``PUT`` or ``DELETE``) is requested while the configuration or user indices are being rebuilt, except for the operations of :doc:`api-admin-maintenance` and ``PUT /api/admin/scheduler/{id}/stop``. The ``status`` in the response body is ``9``.
 
 .. note::
 

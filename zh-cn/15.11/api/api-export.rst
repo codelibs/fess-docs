@@ -68,6 +68,8 @@ JSON 为 ``{"data":[{...},...]}`` 格式，具有多个值的字段保持为数�
      - 查询不正确、 ``format`` 不是 ``csv`` / ``json``\ ，或通过 ``api.search.export=false`` 禁用了导出时。
    * - 401 Unauthorized
      - 需要认证时（例如 ``login.required=true`` 下的匿名调用者）。
+   * - 403 Forbidden
+     - 登录会话必须先修改密码时。 ``error.code`` 为 ``password_change_required`` （参见 :ref:`api-password-change-required` ）。
    * - 405 Method Not Allowed
      - HTTP 方法不被允许时。
    * - 429 Too Many Requests

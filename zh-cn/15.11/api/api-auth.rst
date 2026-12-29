@@ -476,4 +476,4 @@ Content-Type 为 ``application/json``\ （字符集 UTF-8）。请求体大小�
    * - 500 Internal Server Error
      - 发生服务器内部错误时。
    * - 503 Service Unavailable
-     - 搜索引擎无法处理该请求时（无法连接，或因处理能力不足而拒绝了请求）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 响应头。请求本身没有问题，请稍等片刻后重试。
+     - 搜索引擎无法处理该请求时（无法连接，或因处理能力不足而拒绝了请求）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 响应头。请求本身没有问题，请稍等片刻后重试。在重建配置索引或用户索引期间请求的更改也会以此状态码拒绝（ ``error.details.reason`` 为 ``rebuild_in_progress`` ）。

@@ -136,6 +136,8 @@ Respuesta de error
      - ``docId`` no coincide con el patrón, o ``num`` es ``0`` o menor.
    * - 401 Unauthorized
      - Se requiere autenticación (la opción de inicio de sesión obligatorio está habilitada y el llamante es anónimo, o la solicitud lleva un token de acceso no registrado o caducado).
+   * - 403 Forbidden
+     - La sesión iniciada debe cambiar primero su contraseña. ``error.code`` es ``password_change_required`` (consulte :ref:`api-password-change-required`).
    * - 404 Not Found
      - El documento dado no existe o no es visible para el llamante (``not_found``).
    * - 405 Method Not Allowed

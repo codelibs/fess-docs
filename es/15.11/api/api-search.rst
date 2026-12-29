@@ -211,6 +211,8 @@ Consulte :doc:`api-overview` para detalles del modelo de errores. Los estados HT
      - Cuando la solicitud no es válida (por ejemplo, una consulta no válida, ``num`` de ``0`` o menos, un parámetro ``facet.*`` no válido o ``track_total_hits=false``).
    * - 401 Unauthorized
      - Cuando se requiere autenticación (el inicio de sesión obligatorio está habilitado y el llamante es anónimo, o la solicitud lleva un token de acceso no registrado o caducado).
+   * - 403 Forbidden
+     - La sesión iniciada debe cambiar primero su contraseña. ``error.code`` es ``password_change_required`` (consulte :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - Cuando el método HTTP no está permitido.
    * - 500 Internal Server Error
@@ -292,6 +294,8 @@ Consulte :doc:`api-overview` para detalles del modelo de errores. Los estados HT
      - Consulta inválida, ``num <= 0``, o búsqueda por scroll deshabilitada con ``api.search.scroll=false``.
    * - 401 Unauthorized
      - Cuando se requiere autenticación (el inicio de sesión obligatorio está habilitado y el llamante es anónimo, o la solicitud lleva un token de acceso no registrado o caducado).
+   * - 403 Forbidden
+     - La sesión iniciada debe cambiar primero su contraseña. ``error.code`` es ``password_change_required`` (consulte :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - Cuando el método HTTP no está permitido.
    * - 500 Internal Server Error

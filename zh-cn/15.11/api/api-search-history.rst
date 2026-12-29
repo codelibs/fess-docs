@@ -90,6 +90,8 @@ HTTP 方法           GET
      - 搜索历史功能被禁用时。
    * - 401 Unauthorized
      - 未登录时。
+   * - 403 Forbidden
+     - 登录会话必须先修改密码时。 ``error.code`` 为 ``password_change_required`` （参见 :ref:`api-password-change-required` ）。
    * - 405 Method Not Allowed
      - HTTP 方法不被允许时。
    * - 500 Internal Server Error

@@ -211,6 +211,8 @@ Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP 
      - La requête est incorrecte (par exemple une requête de recherche invalide, ``num`` inférieur ou égal à ``0``, un paramètre ``facet.*`` invalide ou ``track_total_hits=false``).
    * - 401 Unauthorized
      - Authentification requise (connexion obligatoire activée avec un appelant anonyme, ou requête portant un jeton d'accès non enregistré ou expiré).
+   * - 403 Forbidden
+     - La session de connexion doit d'abord changer son mot de passe. ``error.code`` vaut ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - La méthode HTTP n'est pas autorisée.
    * - 500 Internal Server Error
@@ -292,6 +294,8 @@ Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP 
      - Requête incorrecte, ``num <= 0``, ou recherche par défilement désactivée (``api.search.scroll=false``).
    * - 401 Unauthorized
      - Authentification requise (connexion obligatoire activée avec un appelant anonyme, ou requête portant un jeton d'accès non enregistré ou expiré).
+   * - 403 Forbidden
+     - La session de connexion doit d'abord changer son mot de passe. ``error.code`` vaut ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - La méthode HTTP n'est pas autorisée.
    * - 500 Internal Server Error

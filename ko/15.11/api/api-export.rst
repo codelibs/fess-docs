@@ -68,6 +68,8 @@ JSON 은 ``{"data":[{...},...]}`` 형식이며, 여러 값을 가진 필드는 �
      - 잘못된 쿼리, ``format`` 이 ``csv`` / ``json`` 이외, 또는 ``api.search.export=false`` 로 내보내기가 비활성화된 경우.
    * - 401 Unauthorized
      - 인증이 필요한 경우( ``login.required=true`` 에서 익명 호출자 등).
+   * - 403 Forbidden
+     - 비밀번호를 먼저 변경해야 하는 로그인 세션인 경우. ``error.code`` 는 ``password_change_required`` 입니다( :ref:`api-password-change-required` 을 참조).
    * - 405 Method Not Allowed
      - HTTP 메서드가 허용되지 않는 경우.
    * - 429 Too Many Requests

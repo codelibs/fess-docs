@@ -100,6 +100,8 @@ Réponses d'erreur
      - Lorsque l'historique de recherche est désactivé.
    * - 401 Unauthorized
      - Lorsque l'appelant n'est pas connecté.
+   * - 403 Forbidden
+     - La session de connexion doit d'abord changer son mot de passe. ``error.code`` vaut ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 405 Method Not Allowed
      - Lorsque la méthode HTTP n'est pas autorisée.
    * - 500 Internal Server Error
