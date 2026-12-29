@@ -68,6 +68,7 @@ AI로 검색 강화하기
 - :doc:`articles/guide-18` - 벡터 검색과 랭크 융합으로, 표현이 달라도 찾을 수 있는 검색을 만든다
 - :doc:`articles/guide-19` - LLM을 연결하고, 사내 문서를 근거로 답변하는 AI 검색 모드를 사용한다
 - :doc:`articles/guide-20` - MCP 서버 플러그인으로 AI 에이전트가 |Fess|\ 를 검색하게 한다
+- :doc:`articles/mcp-user-authorization` - MCP 클라이언트의 사용자를 |Fess|\ 에서 인증하고, 사용자별 권한으로 검색하게 한다
 - :doc:`articles/guide-21` - 이미지와 텍스트를 함께 검색할 수 있는 멀티모달 검색을 구축한다
 
 전사 확대 계획하기
@@ -111,6 +112,7 @@ AI로 검색 강화하기
    articles/guide-18
    articles/guide-19
    articles/guide-20
+   articles/mcp-user-authorization
    articles/guide-21
    articles/guide-23
    articles/use-cases

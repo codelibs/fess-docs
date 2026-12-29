@@ -73,13 +73,13 @@ Claude Code 같은 AI 에이전트에게 사내 문서를 조사하게 하고 �
 다음 방법 중 하나로 설치하고, 설치 후 |Fess|\ 를 재시작합니다.
 
 - 관리 화면: [시스템] > [플러그인]에서 [설치]를 클릭하고, [원격] 탭에서 ``fess-webapp-mcp``\ 를 선택하여 설치합니다
-- 명령줄: ``bin/fess-setup install plugin fess-webapp-mcp:15.10.0``
+- 명령줄: ``bin/fess-setup install plugin fess-webapp-mcp:15.10.1``
 - Docker: ``compose.yaml``\ 의 ``fess01``\ 의 ``environment``\ 에 ``FESS_PLUGINS``\ 를 추가합니다. Docker 이미지에는 이 플러그인이 포함되어 있지 않습니다
 
 ::
 
     environment:
-      - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
 
 Docker 버전에서 이름이나 버전 지정이 잘못되면 해당 플러그인은 건너뛰고 컨테이너는 그대로 기동합니다.
 추가한 후에는 기동 로그에서 플러그인을 가져왔는지 확인하십시오.
@@ -175,7 +175,7 @@ Docker 버전의 ``fess01`` 컨테이너에는 볼륨이 없어서, 컨테이너
 ::
 
     environment:
-      - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
       - "FESS_JAVA_OPTS=-Dfess.system.mcp.auth.mode=fess_token"
 
 ``FESS_PLUGINS``\ 와 ``FESS_JAVA_OPTS``\ 는 컨테이너를 다시 만들 때 반영됩니다.
@@ -357,6 +357,7 @@ stdio로만 MCP 서버를 기동할 수 있는 데스크톱용 클라이언트�
 ==============
 
 - MCP를 통해 보여 주는 문서를 역할로 나누고 싶다: :doc:`guide-05`
+- claude.ai나 Claude Code에서 사용자별 권한으로 검색하게 하고 싶다: :doc:`mcp-user-authorization`
 - |Fess| 자체가 LLM으로 답변하게 하고 싶다: :doc:`guide-19`
 - 키워드가 일치하지 않아도 의미가 가까운 문서를 찾고 싶다: :doc:`guide-18`
 - 검색 API를 업무 시스템에서 사용하고 싶다, 액세스 토큰을 용도별로 나누어 쓰고 싶다: :doc:`guide-11`
@@ -365,7 +366,7 @@ stdio로만 MCP 서버를 기동할 수 있는 데스크톱용 클라이언트�
 참고 자료
 =========
 
-- `fess-webapp-mcp README(15.10.0) <https://github.com/codelibs/fess-webapp-mcp/blob/fess-webapp-mcp-15.10.0/README.md>`__
+- `fess-webapp-mcp README(15.10.1) <https://github.com/codelibs/fess-webapp-mcp/blob/fess-webapp-mcp-15.10.1/README.md>`__
 - `플러그인 <https://fess.codelibs.org/ko/stable/admin/plugin-guide.html>`__
 - `액세스 토큰 <https://fess.codelibs.org/ko/stable/admin/accesstoken-guide.html>`__
 - `Docker 설치 (상세) <https://fess.codelibs.org/ko/stable/install/install-docker.html>`__

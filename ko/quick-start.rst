@@ -305,7 +305,7 @@ Claude Code와 같은 AI 에이전트가 색인된 문서를 검색하고 읽을
 
 .. code-block:: yaml
 
-    - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+    - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
 
 ``up -d`` 명령을 다시 실행하고 |Fess|\ 가 시작될 때까지 기다립니다.
 이 과정에서 |Fess| 컨테이너가 다시 생성되어 **일반** 페이지에 저장한 설정이 초기화됩니다.

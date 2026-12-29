@@ -130,7 +130,7 @@ Die Plugin-Version richtet sich nach der |Fess|-Version (15.10.x für |Fess| 15.
 
 - In der Administrationsoberfläche unter [System] > [Plugin] auf [Installieren] klicken und das Plugin aus der Liste auswählen
 - Auf der Kommandozeile ``bin/fess-setup install plugin <Plugin-Name>:<Version>`` ausführen
-- Bei Docker die Umgebungsvariable ``FESS_PLUGINS`` mit einer durch Leerzeichen getrennten Liste wie ``fess-ds-slack:15.10.0 fess-webapp-mcp:15.10.0`` setzen
+- Bei Docker die Umgebungsvariable ``FESS_PLUGINS`` mit einer durch Leerzeichen getrennten Liste wie ``fess-ds-slack:15.10.0 fess-webapp-mcp:15.10.1`` setzen
 
 Die Verwendung von Datenspeicher-Plugins wird in :doc:`datastore-basics` erklärt, das Schreiben eigener Plugins in :doc:`guide-17`.
 

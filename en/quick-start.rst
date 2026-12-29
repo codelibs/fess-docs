@@ -306,7 +306,7 @@ With the Docker setup above, add this line under ``environment`` of ``fess01`` i
 
 .. code-block:: yaml
 
-    - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+    - "FESS_PLUGINS=fess-webapp-mcp:15.10.1"
 
 Run the ``up -d`` command again and wait for |Fess| to start.
 This re-creates the |Fess| container, which resets the settings saved on the **General** page:
