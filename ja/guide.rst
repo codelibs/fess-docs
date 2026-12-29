@@ -68,7 +68,7 @@ AI で検索を強化する
 - :doc:`articles/guide-18` - ベクトル検索とランク融合で、言い回しが違っても見つかる検索にする
 - :doc:`articles/guide-19` - LLM を接続し、社内文書を根拠に回答する AI 検索モードを使う
 - :doc:`articles/guide-20` - MCP サーバープラグインで、AI エージェントから |Fess| を検索させる
-- :doc:`articles/claude-assistant-search` - Claude から |Fess| にサインインし、自分が見てよい社内文書だけを検索させる
+- :doc:`articles/mcp-user-authorization` - MCP クライアントの利用者を |Fess| で認証し、利用者ごとの権限で検索させる
 - :doc:`articles/guide-21` - 画像とテキストをまとめて検索できるマルチモーダル検索を構築する
 
 全社展開を計画する
@@ -114,7 +114,7 @@ AI で検索を強化する
    articles/guide-18
    articles/guide-19
    articles/guide-20
-   articles/claude-assistant-search
+   articles/mcp-user-authorization
    articles/guide-21
    articles/guide-23
    articles/use-cases
