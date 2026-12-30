@@ -493,7 +493,7 @@ Notes
 =====
 
 Parameters whose names match ``app.encrypt.property.pattern`` (by default,
-those ending in ``password``, ``key``, ``token``, or ``secret``) are
+those ending in ``password``, ``passphrase``, ``key``, ``token``, or ``secret``, in any letter case) are
 referenced from the script as ``null``. This is to prevent credentials
 written in data store parameters from being copied into index fields.
 

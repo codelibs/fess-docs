@@ -1924,9 +1924,9 @@ clés suivantes.
        rien. Supprimez la ligne, comme décrit ci-dessous.
    * - ``app.encrypt.property.pattern``
      - ``.*password|.*key|.*token|.*secret``
-     - ``.*password|.*passphrase|.*key|.*token|.*secret``
+     - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
      - Un paramètre dont le nom se termine par ``passphrase`` (par exemple ``ssh.passphrase`` d'une
-       configuration de magasin de données) est enregistré en clair. Une valeur enregistrée auparavant reste en
+       configuration de magasin de données) est enregistré en clair. Il en va de même pour un paramètre tel que ``client.proxyPassword`` ou ``client.secretKey``, car l'ancien motif est sensible à la casse. Une valeur enregistrée auparavant reste en
        clair jusqu'à ce que le paramètre soit de nouveau enregistré avec le motif de la 15.11.
    * - ``index.backup.log.targets``
      - ``click_log.ndjson,favorite_log.ndjson,search_log.ndjson,user_info.ndjson``

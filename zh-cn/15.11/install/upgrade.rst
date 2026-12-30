@@ -1581,8 +1581,8 @@ Index Exporter 作业引用了已删除的包
        ``Unrecognized Content-Security-Policy directive 'reflected-xss'``。该头不起任何限制作用。请按下文说明删除该行。
    * - ``app.encrypt.property.pattern``
      - ``.*password|.*key|.*token|.*secret``
-     - ``.*password|.*passphrase|.*key|.*token|.*secret``
-     - 名称以 ``passphrase`` 结尾的参数（例如数据存储配置的 ``ssh.passphrase``）会以明文保存。之前已保存的值会一直是明文，直到用 15.11 的模式重新保存该设置。
+     - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
+     - 名称以 ``passphrase`` 结尾的参数（例如数据存储配置的 ``ssh.passphrase``）会以明文保存。``client.proxyPassword``、``client.secretKey`` 等参数也是如此，因为旧模式区分大小写。之前已保存的值会一直是明文，直到用 15.11 的模式重新保存该设置。
    * - ``index.backup.log.targets``
      - ``click_log.ndjson,favorite_log.ndjson,search_log.ndjson,user_info.ndjson``
      - ``chat_log.ndjson,click_log.ndjson,favorite_log.ndjson,search_log.ndjson,user_info.ndjson``

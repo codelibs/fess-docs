@@ -1844,9 +1844,9 @@ mindestens die folgenden Schlüssel.
        ein. Entfernen Sie die Zeile, wie unten beschrieben.
    * - ``app.encrypt.property.pattern``
      - ``.*password|.*key|.*token|.*secret``
-     - ``.*password|.*passphrase|.*key|.*token|.*secret``
+     - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
      - Ein Parameter, dessen Name auf ``passphrase`` endet (zum Beispiel ``ssh.passphrase`` einer
-       Datenspeicher-Konfiguration), wird im Klartext gespeichert. Ein früher gespeicherter Wert
+       Datenspeicher-Konfiguration), wird im Klartext gespeichert. Dasselbe gilt für Parameter wie ``client.proxyPassword`` oder ``client.secretKey``, weil das alte Muster Groß- und Kleinschreibung unterscheidet. Ein früher gespeicherter Wert
        bleibt im Klartext, bis die Einstellung mit dem Muster von 15.11 erneut gespeichert wird.
    * - ``index.backup.log.targets``
      - ``click_log.ndjson,favorite_log.ndjson,search_log.ndjson,user_info.ndjson``
