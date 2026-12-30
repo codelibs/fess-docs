@@ -149,7 +149,7 @@ Für ältere Nachrichten siehe :doc:`hier <news>`.
 Forum
 =====
 
-Wenn Sie Fragen haben, nutzen Sie bitte das `Forum <https://discuss.codelibs.org/c/FessJA/>`__.
+Wenn Sie Fragen haben, nutzen Sie bitte das `Forum <https://discuss.codelibs.org/c/fessen/>`__.
 
 Kommerzieller Support
 =====================

@@ -60,7 +60,7 @@ Si es la primera vez que contribuye a |Fess|, se recomiendan los siguientes paso
 Paso 1: Comprender el Proyecto
 ---------------------------
 
-1. Verificar información básica en el `Sitio Oficial de Fess <https://fess.codelibs.org/ja/>`__
+1. Verificar información básica en el `Sitio Oficial de Fess <https://fess.codelibs.org/es/>`__
 2. Comprender la visión general del desarrollo en :doc:`getting-started`
 3. Aprender la estructura del código en :doc:`architecture`
 
@@ -386,7 +386,7 @@ Comunicación
 **Dónde hacer preguntas:**
 
 - `Rastreador de Issues <https://github.com/codelibs/fess/issues>`__: Reportes de errores y solicitudes de funciones
-- `Foro de Fess <https://discuss.codelibs.org/c/FessJA>`__: Foro en japonés
+- `Foro de Fess <https://discuss.codelibs.org/c/fessen/>`__: Foro en inglés
 
 **Cómo hacer preguntas:**
 
@@ -528,6 +528,6 @@ Recursos Comunitarios
 ==================
 
 - **GitHub**: `codelibs/fess <https://github.com/codelibs/fess>`__
-- **Foro**: `Foro de Fess <https://discuss.codelibs.org/c/FessJA>`__
+- **Foro**: `Foro de Fess <https://discuss.codelibs.org/c/fessen/>`__
 - **Twitter**: `@codelibs <https://twitter.com/codelibs>`__
-- **Sitio Web**: `fess.codelibs.org <https://fess.codelibs.org/ja/>`__
+- **Sitio Web**: `fess.codelibs.org <https://fess.codelibs.org/es/>`__

@@ -61,7 +61,7 @@ Issue 보고
 Step 1: 프로젝트 이해하기
 ---------------------------
 
-1. `Fess 공식 사이트 <https://fess.codelibs.org/ja/>`__ 에서 기본 정보 확인
+1. `Fess 공식 사이트 <https://fess.codelibs.org/ko/>`__ 에서 기본 정보 확인
 2. :doc:`getting-started` 에서 개발 개요 이해
 3. :doc:`architecture` 에서 코드 구조 학습
 
@@ -389,7 +389,7 @@ Draft PR 활용
 **질문할 곳:**
 
 - `Issue 트래커 <https://github.com/codelibs/fess/issues>`__: 버그 보고 및 기능 요청
-- `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__: 일본어 포럼
+- `Fess Forum <https://discuss.codelibs.org/c/fessen/>`__: 영어 포럼
 
 **질문하는 방법:**
 
@@ -531,6 +531,6 @@ A: 네, 일본어도 영어도 괜찮습니다.
 ==================
 
 - **GitHub**: `codelibs/fess <https://github.com/codelibs/fess>`__
-- **Forum**: `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__
+- **Forum**: `Fess Forum <https://discuss.codelibs.org/c/fessen/>`__
 - **Twitter**: `@codelibs <https://twitter.com/codelibs>`__
-- **Website**: `fess.codelibs.org <https://fess.codelibs.org/ja/>`__
+- **Website**: `fess.codelibs.org <https://fess.codelibs.org/ko/>`__

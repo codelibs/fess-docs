@@ -188,7 +188,7 @@ A: 建议从以下相对简单的工作开始：
 官方资源
 ----------
 
-- `Fess 官方网站 <https://fess.codelibs.org/ja/>`__
+- `Fess 官方网站 <https://fess.codelibs.org/zh-cn/>`__
 - `GitHub 仓库 <https://github.com/codelibs/fess>`__
 - `Issue 跟踪器 <https://github.com/codelibs/fess/issues>`__
 - `Fess 论坛 <https://discuss.codelibs.org/c/FessEN>`__
@@ -203,7 +203,7 @@ A: 建议从以下相对简单的工作开始：
 社区
 ----------
 
-- `Fess 社区论坛 <https://discuss.codelibs.org/c/FessJA>`__
+- `Fess 社区论坛 <https://discuss.codelibs.org/c/fessen/>`__
 - `Twitter: @codelibs <https://twitter.com/codelibs>`__
 
 下一步

@@ -187,7 +187,7 @@ Ressources connexes
 Ressources officielles
 ----------
 
-- `Site officiel de Fess <https://fess.codelibs.org/ja/>`__
+- `Site officiel de Fess <https://fess.codelibs.org/fr/>`__
 - `Dépôt GitHub <https://github.com/codelibs/fess>`__
 - `Suivi des problèmes <https://github.com/codelibs/fess/issues>`__
 - `Forum Fess <https://discuss.codelibs.org/c/FessEN>`__
@@ -202,7 +202,7 @@ Documentation technique
 Communauté
 ----------
 
-- `Forum de la communauté Fess <https://discuss.codelibs.org/c/FessJA>`__
+- `Forum de la communauté Fess <https://discuss.codelibs.org/c/fessen/>`__
 - `Twitter: @codelibs <https://twitter.com/codelibs>`__
 
 Étapes suivantes

@@ -138,7 +138,7 @@
 论坛
 ==========
 
-如有任何问题，请访问 `论坛 <https://discuss.codelibs.org/c/FessJA/>`__\ 。
+如有任何问题，请访问 `论坛 <https://discuss.codelibs.org/c/fessen/>`__\ 。
 
 商业支持
 ============

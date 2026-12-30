@@ -9,4 +9,4 @@ Support commercial, ASP/SaaS, fin de support des produits et forum.
    Support commercial <support-services>
    ASP/SaaS <asp>
    Fin du support produit <eol>
-   Forum <https://discuss.codelibs.org/c/FessJA/7>
+   Forum <https://discuss.codelibs.org/c/FessEN/8>

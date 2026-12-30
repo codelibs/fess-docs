@@ -61,7 +61,7 @@ Issue 报告
 Step 1: 理解项目
 ---------------------------
 
-1. 在 `Fess 官方网站 <https://fess.codelibs.org/ja/>`__ 确认基本信息
+1. 在 `Fess 官方网站 <https://fess.codelibs.org/zh-cn/>`__ 确认基本信息
 2. 通过 :doc:`getting-started` 理解开发概述
 3. 通过 :doc:`architecture` 学习代码结构
 
@@ -388,7 +388,7 @@ Draft PR 的活用
 **提问的地方:**
 
 - `Issue 跟踪器 <https://github.com/codelibs/fess/issues>`__: 错误报告和功能请求
-- `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__: 日语论坛
+- `Fess Forum <https://discuss.codelibs.org/c/fessen/>`__: 英语论坛
 
 **提问方法:**
 
@@ -530,6 +530,6 @@ A: 可以，日语或英语都可以。
 ==================
 
 - **GitHub**: `codelibs/fess <https://github.com/codelibs/fess>`__
-- **Forum**: `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__
+- **Forum**: `Fess Forum <https://discuss.codelibs.org/c/fessen/>`__
 - **Twitter**: `@codelibs <https://twitter.com/codelibs>`__
-- **Website**: `fess.codelibs.org <https://fess.codelibs.org/ja/>`__
+- **Website**: `fess.codelibs.org <https://fess.codelibs.org/zh-cn/>`__

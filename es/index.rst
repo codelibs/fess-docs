@@ -137,7 +137,7 @@ Para noticias anteriores, consulte :doc:`aquí <news>`.
 Foro
 ==========
 
-Si tiene alguna pregunta, utilice el `foro <https://discuss.codelibs.org/c/FessJA/>`__.
+Si tiene alguna pregunta, utilice el `foro <https://discuss.codelibs.org/c/fessen/>`__.
 
 Soporte Comercial
 ============

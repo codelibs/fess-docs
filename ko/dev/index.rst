@@ -188,7 +188,7 @@ A: 다음과 같은 비교적 간단한 작업부터 시작하는 것을 권장�
 공식 리소스
 ----------
 
-- `Fess 공식 사이트 <https://fess.codelibs.org/ja/>`__
+- `Fess 공식 사이트 <https://fess.codelibs.org/ko/>`__
 - `GitHub 리포지토리 <https://github.com/codelibs/fess>`__
 - `Issue 트래커 <https://github.com/codelibs/fess/issues>`__
 - `Fess 포럼 <https://discuss.codelibs.org/c/FessEN>`__
@@ -203,7 +203,7 @@ A: 다음과 같은 비교적 간단한 작업부터 시작하는 것을 권장�
 커뮤니티
 ----------
 
-- `Fess 커뮤니티 포럼 <https://discuss.codelibs.org/c/FessJA>`__
+- `Fess 커뮤니티 포럼 <https://discuss.codelibs.org/c/fessen/>`__
 - `Twitter: @codelibs <https://twitter.com/codelibs>`__
 
 다음 단계
