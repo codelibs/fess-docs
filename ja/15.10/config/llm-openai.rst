@@ -32,6 +32,7 @@ OpenAIで利用可能な主なモデル:
    OpenAI は ``gpt-5`` 、 ``gpt-5-mini`` 、 ``gpt-5-nano`` の提供を 2026-12-11 に終了しました。
    15.10.0 のプラグインの既定モデルは ``gpt-5-mini`` のため、 ``rag.llm.openai.model`` でモデルを必ず指定してください（例: ``gpt-5.4-mini`` ）。
    また、15.10.0 のプラグインは ``gpt-6`` 系のモデルを推論モデルと自動判定しません（ ``max_tokens`` と ``temperature`` を送信します）。
+   使う場合は ``rag.llm.openai.reasoning.model.enabled=true`` を設定してください。
 
 .. note::
    利用可能なモデルの最新情報は `OpenAI Models <https://platform.openai.com/docs/models>`__ で確認できます。

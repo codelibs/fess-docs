@@ -142,7 +142,7 @@ Configuración recomendada (entorno de producción)
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Configuración del modelo (usar modelo rápido)
-    rag.llm.gemini.model=gemini-3-flash-preview
+    rag.llm.gemini.model=gemini-3.6-flash
 
     # Endpoint de API (normalmente no necesita cambios)
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta
@@ -419,7 +419,7 @@ El mapeo de intervalos para Gemini 3.x es el siguiente:
      - Notas
    * - ``<=0``
      - ``MINIMAL`` o ``LOW``
-     - ``MINIMAL`` para los modelos Flash / Flash-Lite; ``LOW`` para los modelos Pro que no admiten ``MINIMAL`` (``gemini-3.1-pro-preview``)
+     - ``MINIMAL`` en ``gemini-3-flash``, ``gemini-3.1-flash-lite``, ``gemini-3.5-flash-lite`` y ``gemini-3.6-flash`` (incluidos los ID con sufijos como ``-preview``); ``LOW`` en los demás modelos Gemini 3 (por ejemplo ``gemini-3.8-flash`` y ``gemini-3.1-pro-preview``)
    * - ``<=4096``
      - ``MEDIUM``
      -

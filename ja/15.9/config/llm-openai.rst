@@ -7,7 +7,7 @@ OpenAIの設定（AI検索 / RAG）
 
 このページでは、|Fess| がOpenAIを **AI検索モード（RAG: Retrieval-Augmented Generation）** で利用できるように ``fess-llm-openai`` プラグインを設定する方法を説明します。AI検索モードは、自然言語の質問に対して社内の検索インデックスから引用元付きで回答します。|Fess| はOpenAI APIを呼び出し、GPTモデルでクロール済みドキュメントに対するRAGを実行します。
 
-OpenAIは、GPT-4をはじめとする高性能な大規模言語モデル（LLM）を提供するクラウドサービスです。
+OpenAIは、GPT-5.4をはじめとする高性能な大規模言語モデル（LLM）を提供するクラウドサービスです。
 |Fess| ではOpenAI APIを使用してAI検索モード機能を実現できます。
 
 OpenAIを使用することで、最先端のAIモデルによる高品質な回答生成が可能になります。
@@ -25,12 +25,14 @@ OpenAIを使用することで、最先端のAIモデルによる高品質な回
 
 OpenAIで利用可能な主なモデル:
 
-- ``gpt-5`` - 最新の高性能モデル
-- ``gpt-5-mini`` - GPT-5の軽量版（コスト効率が良い）
-- ``gpt-4o`` - 高性能マルチモーダルモデル
-- ``gpt-4o-mini`` - GPT-4oの軽量版
-- ``o3-mini`` - 推論特化の軽量モデル
-- ``o4-mini`` - 推論特化の次世代軽量モデル
+- ``gpt-5.4`` - 高性能モデル
+- ``gpt-5.4-mini`` - GPT-5.4の軽量版（コスト効率が良い）
+
+.. note::
+   OpenAI は ``gpt-5`` 、 ``gpt-5-mini`` 、 ``gpt-5-nano`` の提供を 2026-12-11 に終了しました。
+   15.9.0 のプラグインの既定モデルは ``gpt-5-mini`` のため、 ``rag.llm.openai.model`` でモデルを必ず指定してください（例: ``gpt-5.4-mini`` ）。
+   また、15.9.0 のプラグインは ``gpt-6`` 系のモデルを推論モデルと自動判定しません（ ``max_tokens`` と ``temperature`` を送信します）。
+   使う場合は ``rag.llm.openai.reasoning.model.enabled=true`` を設定してください。
 
 .. note::
    利用可能なモデルの最新情報は `OpenAI Models <https://platform.openai.com/docs/models>`__ で確認できます。
@@ -107,7 +109,7 @@ OpenAI連携機能はプラグインとして提供されています。使用�
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 使用するモデル
-    rag.llm.openai.model=gpt-5-mini
+    rag.llm.openai.model=gpt-5.4-mini
 
 推奨構成（本番環境）
 --------------------
@@ -130,7 +132,7 @@ OpenAI連携機能はプラグインとして提供されています。使用�
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # モデル設定（高性能モデルを使用）
-    rag.llm.openai.model=gpt-4o
+    rag.llm.openai.model=gpt-5.4
 
     # APIエンドポイント（通常は変更不要）
     rag.llm.openai.api.url=https://api.openai.com/v1
@@ -421,7 +423,7 @@ o1/o3/o4系やgpt-5系の推論モデルを使用する場合、|Fess| は自動
      - 説明
      - デフォルト
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
-     - o系モデルの推論effort設定（``low``、``medium``、``high``）
+     - 推論モデルの推論effort設定（``low``、``medium``、``high``）
      - ``low``\ （intent/evaluation/docnotfound/unclear/noresults/queryregeneration）、未設定（その他）
    * - ``rag.llm.openai.{promptType}.top.p``
      - トークン選択の確率閾値（0.0〜1.0）
@@ -435,19 +437,16 @@ o1/o3/o4系やgpt-5系の推論モデルを使用する場合、|Fess| は自動
 
 ``{promptType}`` には ``intent``、``evaluation``、``answer``、``summary`` 等のプロンプトタイプが入ります。
 
+``top.p`` 、 ``frequency.penalty`` 、 ``presence.penalty`` は、推論モデルには既定で送信されません。
+
 設定例
 ------
 
 ::
 
-    # o3-miniで回答生成時の推論effortをhighに設定
-    rag.llm.openai.model=o3-mini
+    # gpt-5.4で回答生成時の推論effortをhighに設定
+    rag.llm.openai.model=gpt-5.4
     rag.llm.openai.answer.reasoning.effort=high
-
-    # gpt-5で回答生成時のtop_pとペナルティを設定
-    rag.llm.openai.model=gpt-5
-    rag.llm.openai.answer.top.p=0.9
-    rag.llm.openai.answer.frequency.penalty=0.5
 
 JVMオプションでの設定
 =====================
@@ -462,6 +461,7 @@ Docker環境
 ::
 
     export OPENAI_API_KEY="sk-..."
+    export OPENAI_MODEL="gpt-5.4-mini"
     docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 ``compose-openai.yaml`` の内容（同等の構成を自前で書く場合の参考）:
@@ -472,7 +472,9 @@ Docker環境
       fess01:
         environment:
           - "FESS_PLUGINS=fess-llm-openai:15.9.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.api.key=${OPENAI_API_KEY:-} -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.api.key=${OPENAI_API_KEY:-} -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5.4-mini} -Dfess.system.rag.llm.name=openai"
+
+docker-fess v15.9.0 の ``compose-openai.yaml`` 自体のモデル既定値は ``gpt-5-mini`` です。上の例では ``gpt-5.4-mini`` に置き換えています。
 
 ポイント:
 
@@ -559,26 +561,14 @@ Microsoft Azure経由でOpenAIモデルを使用する場合は、APIエンド�
      - コスト
      - 品質
      - 用途
-   * - ``gpt-5-mini``
+   * - ``gpt-5.4-mini``
      - 中
      - 高
      - バランスの取れた用途（推奨）
-   * - ``gpt-4o-mini``
-     - 低〜中
-     - 高
-     - コスト重視の用途
-   * - ``gpt-5``
+   * - ``gpt-5.4``
      - 高
      - 最高
      - 複雑な推論、高品質が必要な場合
-   * - ``gpt-4o``
-     - 中〜高
-     - 最高
-     - マルチモーダル対応が必要な場合
-   * - ``o3-mini`` / ``o4-mini``
-     - 中
-     - 最高
-     - 数学・コーディングなどの推論タスク
 
 コストの目安
 ------------
@@ -660,7 +650,7 @@ OpenAIアカウントのTierに応じて ``rag.llm.openai.max.concurrent.request
 
     rag.llm.openai.timeout=180000
 
-2. より高速なモデル（gpt-5-mini等）を検討
+2. より高速なモデル（gpt-5.4-mini等）を検討
 
 デバッグ設定
 ------------

@@ -25,11 +25,16 @@ Google Gemini是Google公司提供的最先进的大型语言模型（LLM）。
 
 Gemini可用的主要模型:
 
-- ``gemini-3.1-flash-lite-preview`` - 轻量、低成本的高速模型（默认）
-- ``gemini-3-flash-preview`` - 标准的Flash模型
-- ``gemini-3.1-pro`` / ``gemini-3-pro`` - 高推理模型
-- ``gemini-2.5-flash`` - 稳定版高速模型
-- ``gemini-2.5-pro`` - 稳定版高推理模型
+- ``gemini-3.5-flash-lite`` - 轻量、低成本的高速模型
+- ``gemini-3.6-flash`` - 稳定版Flash模型
+- ``gemini-3-flash-preview`` - Flash模型（预览版）
+- ``gemini-3.1-pro-preview`` - 高推理模型（预览版）
+
+.. note::
+   15.9.0 插件的默认模型 ``gemini-3.1-flash-lite-preview`` 已于 2026-05-25 被 Google 停止提供。
+   必须通过 ``rag.llm.gemini.model`` 指定模型（例如 ``gemini-3.5-flash-lite`` ）。
+   另外，15.9.0 插件会向 ID 中包含 ``flash`` 的 Gemini 3 模型发送 ``MINIMAL`` 。 ``gemini-3.8-flash`` 不支持 ``MINIMAL`` ，如需使用，请设置 ``rag.llm.gemini.thinking.minimal.enabled=false`` 。
+   该插件无法识别 ``gemini-4`` 系列的 ID，如需使用，请设置 ``rag.llm.gemini.thinking.level.enabled=true`` 。
 
 .. note::
    可用模型的最新信息请查阅 `Google AI for Developers <https://ai.google.dev/models/gemini>`__
@@ -118,7 +123,7 @@ LLM提供商名称（ ``rag.llm.name`` ）可在管理界面（管理界面 > �
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 使用的模型
-    rag.llm.gemini.model=gemini-3.1-flash-lite-preview
+    rag.llm.gemini.model=gemini-3.5-flash-lite
 
 推荐配置（生产环境）
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -141,7 +146,7 @@ LLM提供商名称（ ``rag.llm.name`` ）可在管理界面（管理界面 > �
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 模型设置（使用高速模型）
-    rag.llm.gemini.model=gemini-3-flash-preview
+    rag.llm.gemini.model=gemini-3.6-flash
 
     # API端点（通常无需更改）
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta
@@ -372,8 +377,8 @@ Gemini支持思考模型（Thinking Model）。
 按模型世代的映射
 ----------------
 
-- **Gemini 2.x** （例如 ``gemini-2.5-flash`` ）: 将设置的整数值原样作为 ``thinkingConfig.thinkingBudget`` 发送。指定 ``0`` 时完全禁用思考。
-- **Gemini 3.x** （例如 ``gemini-3.1-flash-lite-preview`` ）: 将整数值分桶为 ``thinkingConfig.thinkingLevel`` 的枚举值（ ``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH`` ）后发送。
+- **Gemini 2.x** （例如 ``gemini-2.5-flash-lite`` ）: 将设置的整数值原样作为 ``thinkingConfig.thinkingBudget`` 发送。指定 ``0`` 时完全禁用思考。
+- **Gemini 3.x** （例如 ``gemini-3.5-flash-lite`` ）: 将整数值分桶为 ``thinkingConfig.thinkingLevel`` 的枚举值（ ``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH`` ）后发送。
 
 Gemini 3.x 的分桶映射如下:
 
@@ -386,7 +391,7 @@ Gemini 3.x 的分桶映射如下:
      - 备注
    * - ``<=0``
      - ``MINIMAL`` 或 ``LOW``
-     - 在Flash / Flash-Lite模型上为 ``MINIMAL``，在不支持 ``MINIMAL`` 的Pro系模型（ ``gemini-3-pro`` / ``gemini-3.1-pro`` ）上为 ``LOW``
+     - 在Flash / Flash-Lite模型上为 ``MINIMAL``，在不支持 ``MINIMAL`` 的Pro系模型（ ``gemini-3.1-pro-preview`` ）上为 ``LOW``
    * - ``<=4096``
      - ``MEDIUM``
      -
@@ -417,6 +422,7 @@ overlay 文件 ``compose-gemini.yaml``\ 。最小步骤：
 ::
 
     export GEMINI_API_KEY="AIzaSy..."
+    export GEMINI_MODEL="gemini-3.5-flash-lite"
     docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-gemini.yaml up -d
 
 ``compose-gemini.yaml`` 的内容（自行编写等价配置时的参考）：
@@ -427,7 +433,9 @@ overlay 文件 ``compose-gemini.yaml``\ 。最小步骤：
       fess01:
         environment:
           - "FESS_PLUGINS=fess-llm-gemini:15.9.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.gemini.api.key=${GEMINI_API_KEY:-} -Dfess.config.rag.llm.gemini.model=${GEMINI_MODEL:-gemini-3.1-flash-lite-preview} -Dfess.system.rag.llm.name=gemini"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.gemini.api.key=${GEMINI_API_KEY:-} -Dfess.config.rag.llm.gemini.model=${GEMINI_MODEL:-gemini-3.5-flash-lite} -Dfess.system.rag.llm.name=gemini"
+
+docker-fess v15.9.0 的 ``compose-gemini.yaml`` 本身的模型默认值是 ``gemini-2.5-flash`` ，上面的代码块已将其替换为 ``gemini-3.5-flash-lite`` 。
 
 要点：
 
@@ -504,34 +512,30 @@ Gemini客户端会共享 |Fess| 整体的HTTP代理配置。请在 ``fess_config
      - 速度
      - 质量
      - 用途
-   * - ``gemini-3.1-flash-lite-preview``
+   * - ``gemini-3.5-flash-lite``
      - 高速
      - 高
-     - 轻量、低成本（默认，支持 ``thinkingLevel=MINIMAL`` ）
+     - 轻量、低成本（支持 ``thinkingLevel=MINIMAL`` ）
+   * - ``gemini-3.6-flash``
+     - 高速
+     - 最高
+     - 稳定版（支持 ``thinkingLevel=MINIMAL`` ）
    * - ``gemini-3-flash-preview``
      - 高速
      - 最高
      - 一般用途（支持 ``thinkingLevel=MINIMAL`` ）
-   * - ``gemini-3.1-pro`` / ``gemini-3-pro``
+   * - ``gemini-3.1-pro-preview``
      - 中速
      - 最高
      - 复杂推理（不支持 ``MINIMAL``，最低为 ``LOW`` ）
-   * - ``gemini-2.5-flash``
-     - 高速
-     - 高
-     - 稳定版、成本优先
-   * - ``gemini-2.5-pro``
-     - 中速
-     - 高
-     - 稳定版、长上下文
 
 上下文窗口
 ----------
 
 Gemini模型支持非常长的上下文窗口:
 
-- **Gemini 3 Flash / 2.5 Flash**: 最大100万令牌
-- **Gemini 3.1 Pro / 2.5 Pro**: 最大100万令牌（3.1 Pro）/ 200万令牌（2.5 Pro）
+- **Gemini 3 Flash**: 最大100万令牌
+- **Gemini 3.1 Pro**: 最大100万令牌
 
 利用此特性，可以在上下文中包含更多搜索结果。
 
@@ -558,12 +562,6 @@ Google AI API按使用量计费（有免费额度）。
    * - Gemini 3.1 Pro Preview
      - $2.00
      - $12.00
-   * - Gemini 2.5 Flash
-     - $0.075
-     - $0.30
-   * - Gemini 2.5 Pro
-     - $1.25
-     - $5.00
 
 .. note::
    最新价格和免费额度信息请查阅 `Google AI Pricing <https://ai.google.dev/pricing>`__

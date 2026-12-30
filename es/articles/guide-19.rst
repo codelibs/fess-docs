@@ -88,6 +88,11 @@ El proveedor que se usa se indica con ``rag.llm.name``.
      - ``us.amazon.nova-2-lite-v1:0``
      - ``rag.llm.bedrock.region`` (predeterminado ``us-east-1``), y ``rag.llm.bedrock.api.key`` o credenciales de AWS. Los datos se envían a Amazon Bedrock en la región indicada
 
+.. note::
+
+   Los proveedores han retirado los modelos predeterminados de OpenAI y Gemini de la tabla (``gpt-5-mini`` el 11-12-2026 y ``gemini-3.1-flash-lite-preview`` el 25-05-2026).
+   Con estos dos proveedores debe especificar el modelo (por ejemplo, ``gpt-5.4-mini`` o ``gemini-3.5-flash-lite``). Los archivos Compose de docker-fess que se describen más adelante especifican estos dos modelos.
+
 El modelo se puede cambiar con ``rag.llm.<proveedor>.model``.
 
 Con OpenAI y Gemini basta con una clave de API para empezar, pero las preguntas y los documentos se envían al servicio correspondiente.

@@ -142,7 +142,7 @@ LLM提供商名称（ ``rag.llm.name`` ）可在管理界面（管理界面 > �
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 模型设置（使用高速模型）
-    rag.llm.gemini.model=gemini-3-flash-preview
+    rag.llm.gemini.model=gemini-3.6-flash
 
     # API端点（通常无需更改）
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta
@@ -419,7 +419,7 @@ Gemini 3.x 的分桶映射如下：
      - 备注
    * - ``<=0``
      - ``MINIMAL`` 或 ``LOW``
-     - 在Flash / Flash-Lite模型上为 ``MINIMAL``，在不支持 ``MINIMAL`` 的Pro 系列模型（ ``gemini-3.1-pro-preview`` ）上为 ``LOW``
+     - 在 ``gemini-3-flash`` 、 ``gemini-3.1-flash-lite`` 、 ``gemini-3.5-flash-lite`` 、 ``gemini-3.6-flash`` （包括带 ``-preview`` 等后缀的 ID）上为 ``MINIMAL`` ，在其他 Gemini 3 模型（例如 ``gemini-3.8-flash`` 、 ``gemini-3.1-pro-preview`` ）上为 ``LOW``
    * - ``<=4096``
      - ``MEDIUM``
      -

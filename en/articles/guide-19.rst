@@ -88,6 +88,11 @@ The provider to use is specified with ``rag.llm.name``.
      - ``us.amazon.nova-2-lite-v1:0``
      - ``rag.llm.bedrock.region`` (default ``us-east-1``), plus ``rag.llm.bedrock.api.key`` or AWS credentials. Data is sent to Amazon Bedrock in the specified region
 
+.. note::
+
+   The providers have shut down the default models of OpenAI and Gemini in this table (``gpt-5-mini`` on 2026-12-11 and ``gemini-3.1-flash-lite-preview`` on 2026-05-25).
+   With these two providers, you must set the model (for example, ``gpt-5.4-mini`` or ``gemini-3.5-flash-lite``). The docker-fess Compose files described below set these two models.
+
 The model can be changed with ``rag.llm.<provider>.model``.
 
 With OpenAI and Gemini, all you need to get started is an API key, but questions and documents are sent to the respective service.

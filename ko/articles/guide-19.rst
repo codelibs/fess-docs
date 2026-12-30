@@ -88,6 +88,11 @@ LLM 제공자 고르기
      - ``us.amazon.nova-2-lite-v1:0``
      - ``rag.llm.bedrock.region``\ (기본값 ``us-east-1``\ )과, ``rag.llm.bedrock.api.key`` 또는 AWS 자격 증명. 전송처는 지정한 리전의 Amazon Bedrock입니다
 
+.. note::
+
+   표의 OpenAI와 Gemini의 기본 모델은 제공사가 제공을 종료했습니다(``gpt-5-mini`` 는 2026-12-11, ``gemini-3.1-flash-lite-preview`` 는 2026-05-25).
+   이 두 제공자에서는 모델을 반드시 지정해 주십시오(예: ``gpt-5.4-mini`` , ``gemini-3.5-flash-lite`` ). 뒤에서 설명하는 docker-fess의 Compose 파일은 이 두 모델을 지정합니다.
+
 모델은 ``rag.llm.<제공자>.model``\ 로 바꿀 수 있습니다.
 
 OpenAI와 Gemini는 API 키만 준비하면 시작할 수 있지만, 질문과 문서가 각 서비스로 전송됩니다.

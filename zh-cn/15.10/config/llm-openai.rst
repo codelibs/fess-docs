@@ -32,6 +32,7 @@ OpenAI可用的主要模型:
    OpenAI 已于 2026-12-11 停止提供 ``gpt-5`` 、 ``gpt-5-mini`` 和 ``gpt-5-nano`` 。
    15.10.0 插件的默认模型是 ``gpt-5-mini`` ，因此必须通过 ``rag.llm.openai.model`` 指定模型（例如 ``gpt-5.4-mini`` ）。
    另外，15.10.0 插件不会将 ``gpt-6`` 系列模型自动判定为推理模型（会发送 ``max_tokens`` 和 ``temperature`` ）。
+   如需使用，请设置 ``rag.llm.openai.reasoning.model.enabled=true`` 。
 
 .. note::
    可用模型的最新信息请查阅 `OpenAI Models <https://platform.openai.com/docs/models>`__

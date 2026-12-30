@@ -142,7 +142,7 @@ Empfohlene Konfiguration (Produktionsumgebung)
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Modelleinstellungen (schnelles Modell verwenden)
-    rag.llm.gemini.model=gemini-3-flash-preview
+    rag.llm.gemini.model=gemini-3.6-flash
 
     # API-Endpunkt (normalerweise keine Änderung erforderlich)
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta
@@ -419,7 +419,7 @@ Das Bucket-Mapping für Gemini 3.x ist wie folgt:
      - Hinweise
    * - ``<=0``
      - ``MINIMAL`` oder ``LOW``
-     - Bei Flash- / Flash-Lite-Modellen ``MINIMAL``; bei Pro-Modellen, die ``MINIMAL`` nicht unterstützen (``gemini-3.1-pro-preview``), ``LOW``.
+     - ``MINIMAL`` bei ``gemini-3-flash``, ``gemini-3.1-flash-lite``, ``gemini-3.5-flash-lite`` und ``gemini-3.6-flash`` (auch mit Suffixen wie ``-preview``); ``LOW`` bei allen anderen Gemini-3-Modellen (z. B. ``gemini-3.8-flash`` und ``gemini-3.1-pro-preview``)
    * - ``<=4096``
      - ``MEDIUM``
      -

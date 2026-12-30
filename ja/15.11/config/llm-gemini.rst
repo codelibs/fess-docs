@@ -142,7 +142,7 @@ LLMプロバイダー名（ ``rag.llm.name`` ）は管理画面（管理画面 >
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # モデル設定（高速モデルを使用）
-    rag.llm.gemini.model=gemini-3-flash-preview
+    rag.llm.gemini.model=gemini-3.6-flash
 
     # APIエンドポイント（通常は変更不要）
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta
@@ -419,7 +419,7 @@ Gemini 3.x のバケットマッピングは以下のとおりです:
      - 備考
    * - ``<=0``
      - ``MINIMAL`` または ``LOW``
-     - Flash / Flash-Lite モデルでは ``MINIMAL`` 、 ``MINIMAL`` をサポートしないPro系モデル（ ``gemini-3.1-pro-preview`` ）では ``LOW``
+     - ``gemini-3-flash`` / ``gemini-3.1-flash-lite`` / ``gemini-3.5-flash-lite`` / ``gemini-3.6-flash`` （ ``-preview`` などの接尾辞付きを含む）では ``MINIMAL`` 、それ以外の Gemini 3 のモデル（ ``gemini-3.8-flash`` 、 ``gemini-3.1-pro-preview`` など）では ``LOW``
    * - ``<=4096``
      - ``MEDIUM``
      -

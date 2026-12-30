@@ -142,7 +142,7 @@ LLM 프로바이더 이름(``rag.llm.name``)은 관리 화면(관리 화면 > �
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 모델 설정(고속 모델 사용)
-    rag.llm.gemini.model=gemini-3-flash-preview
+    rag.llm.gemini.model=gemini-3.6-flash
 
     # API 엔드포인트(일반적으로 변경 불필요)
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta
@@ -419,7 +419,7 @@ Gemini 3.x의 버킷 매핑은 다음과 같습니다:
      - 비고
    * - ``<=0``
      - ``MINIMAL`` 또는 ``LOW``
-     - Flash / Flash-Lite 모델에서는 ``MINIMAL``, ``MINIMAL``\ 을 지원하지 않는 Pro 계열 모델(``gemini-3.1-pro-preview``)에서는 ``LOW``
+     - ``gemini-3-flash``, ``gemini-3.1-flash-lite``, ``gemini-3.5-flash-lite``, ``gemini-3.6-flash``\ (``-preview`` 등의 접미사가 붙은 ID 포함)에서는 ``MINIMAL``, 그 밖의 Gemini 3 모델(``gemini-3.8-flash``, ``gemini-3.1-pro-preview`` 등)에서는 ``LOW``
    * - ``<=4096``
      - ``MEDIUM``
      -

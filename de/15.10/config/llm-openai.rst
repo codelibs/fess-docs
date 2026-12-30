@@ -32,6 +32,7 @@ Hauptsächlich verfügbare Modelle bei OpenAI:
    OpenAI hat ``gpt-5``, ``gpt-5-mini`` und ``gpt-5-nano`` am 11.12.2026 eingestellt.
    Das Standardmodell des Plugins 15.10.0 ist ``gpt-5-mini``, daher müssen Sie das Modell mit ``rag.llm.openai.model`` festlegen (z. B. ``gpt-5.4-mini``).
    Außerdem erkennt das Plugin 15.10.0 Modelle der ``gpt-6``-Serie nicht als Reasoning-Modelle (es sendet ``max_tokens`` und ``temperature``).
+   Um sie zu verwenden, setzen Sie ``rag.llm.openai.reasoning.model.enabled=true``.
 
 .. note::
    Aktuelle Informationen zu verfügbaren Modellen finden Sie unter `OpenAI Models <https://platform.openai.com/docs/models>`__.

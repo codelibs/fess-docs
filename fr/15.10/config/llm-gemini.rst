@@ -33,6 +33,8 @@ Principaux modèles disponibles avec Gemini :
 .. note::
    Google a arrêté le 25/05/2026 ``gemini-3.1-flash-lite-preview``, le modèle par défaut du plugin 15.10.0.
    Vous devez indiquer le modèle avec ``rag.llm.gemini.model`` (par exemple ``gemini-3.5-flash-lite``).
+   De plus, le plugin 15.10.0 envoie ``MINIMAL`` à tout modèle Gemini 3 dont l'ID contient ``flash`` ; ``gemini-3.8-flash`` ne prend pas en charge ``MINIMAL``, définissez donc ``rag.llm.gemini.thinking.minimal.enabled=false`` pour l'utiliser.
+   Il ne reconnaît pas les ID ``gemini-4`` ; pour les utiliser, définissez ``rag.llm.gemini.thinking.level.enabled=true``.
 
 .. note::
    Pour les derniers modèles disponibles, consultez `Google AI for Developers <https://ai.google.dev/models/gemini>`__.
@@ -144,7 +146,7 @@ Configuration recommandée (environnement de production)
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Configuration du modele (utiliser le modele rapide)
-    rag.llm.gemini.model=gemini-3-flash-preview
+    rag.llm.gemini.model=gemini-3.6-flash
 
     # Point de terminaison API (generalement pas besoin de modifier)
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta

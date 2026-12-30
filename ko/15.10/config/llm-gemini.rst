@@ -33,6 +33,8 @@ Gemini에서 이용 가능한 주요 모델:
 .. note::
    15.10.0 플러그인의 기본 모델인 ``gemini-3.1-flash-lite-preview`` 는 Google이 2026-05-25에 제공을 종료했습니다.
    ``rag.llm.gemini.model`` 로 모델을 반드시 지정해 주십시오(예: ``gemini-3.5-flash-lite`` ).
+   또한 15.10.0 플러그인은 ID에 ``flash`` 가 포함된 Gemini 3 모델에 ``MINIMAL`` 을 전송합니다. ``gemini-3.8-flash`` 는 ``MINIMAL`` 을 지원하지 않으므로, 사용하려면 ``rag.llm.gemini.thinking.minimal.enabled=false`` 를 설정해 주십시오.
+   ``gemini-4`` 계열 ID는 인식하지 못하므로, 사용하려면 ``rag.llm.gemini.thinking.level.enabled=true`` 를 설정해 주십시오.
 
 .. note::
    이용 가능한 모델의 최신 정보는 `Google AI for Developers <https://ai.google.dev/models/gemini>`__\ 에서 확인할 수 있습니다.
@@ -144,7 +146,7 @@ LLM 프로바이더 이름(``rag.llm.name``)은 관리 화면(관리 화면 > �
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 모델 설정(고속 모델 사용)
-    rag.llm.gemini.model=gemini-3-flash-preview
+    rag.llm.gemini.model=gemini-3.6-flash
 
     # API 엔드포인트(일반적으로 변경 불필요)
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta

@@ -33,6 +33,8 @@ Gemini可用的主要模型:
 .. note::
    15.10.0 插件的默认模型 ``gemini-3.1-flash-lite-preview`` 已于 2026-05-25 被 Google 停止提供。
    必须通过 ``rag.llm.gemini.model`` 指定模型（例如 ``gemini-3.5-flash-lite`` ）。
+   另外，15.10.0 插件会向 ID 中包含 ``flash`` 的 Gemini 3 模型发送 ``MINIMAL`` 。 ``gemini-3.8-flash`` 不支持 ``MINIMAL`` ，如需使用，请设置 ``rag.llm.gemini.thinking.minimal.enabled=false`` 。
+   该插件无法识别 ``gemini-4`` 系列的 ID，如需使用，请设置 ``rag.llm.gemini.thinking.level.enabled=true`` 。
 
 .. note::
    可用模型的最新信息请查阅 `Google AI for Developers <https://ai.google.dev/models/gemini>`__
@@ -144,7 +146,7 @@ LLM提供商名称（ ``rag.llm.name`` ）可在管理界面（管理界面 > �
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 模型设置（使用高速模型）
-    rag.llm.gemini.model=gemini-3-flash-preview
+    rag.llm.gemini.model=gemini-3.6-flash
 
     # API端点（通常无需更改）
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta

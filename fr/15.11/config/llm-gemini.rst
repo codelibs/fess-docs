@@ -142,7 +142,7 @@ Configuration recommandée (environnement de production)
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Configuration du modèle (utiliser le modèle rapide)
-    rag.llm.gemini.model=gemini-3-flash-preview
+    rag.llm.gemini.model=gemini-3.6-flash
 
     # Point de terminaison API (généralement pas besoin de modifier)
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta
@@ -419,7 +419,7 @@ Le mappage des compartiments pour Gemini 3.x est le suivant :
      - Remarques
    * - ``<=0``
      - ``MINIMAL`` ou ``LOW``
-     - ``MINIMAL`` pour les modèles Flash / Flash-Lite ; ``LOW`` pour les modèles de la famille Pro qui ne prennent pas en charge ``MINIMAL`` (``gemini-3.1-pro-preview``)
+     - ``MINIMAL`` pour ``gemini-3-flash``, ``gemini-3.1-flash-lite``, ``gemini-3.5-flash-lite`` et ``gemini-3.6-flash`` (y compris les ID avec un suffixe tel que ``-preview``) ; ``LOW`` pour tous les autres modèles Gemini 3 (par exemple ``gemini-3.8-flash`` et ``gemini-3.1-pro-preview``)
    * - ``<=4096``
      - ``MEDIUM``
      -
