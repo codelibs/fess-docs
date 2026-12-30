@@ -1332,12 +1332,6 @@ msgstr "Chemin par défaut du cookie (en principe '/' s'il n'y a pas de chemin d
 msgid "The default expire of cookie in seconds e.g. 31556926: one year, 86400: one day"
 msgstr "Expiration par défaut du cookie en secondes, par exemple 31556926 : un an, 86400 : un jour"
 
-msgid "Session tracking modes of the servlet container, comma-separated (cookie, url, ssl)."
-msgstr "Modes de suivi de session du conteneur de servlets, séparés par des virgules (cookie, url, ssl)."
-
-msgid "Whether to add the Secure attribute to the session cookie (JSESSIONID) at startup. When blank (default), Tomcat's automatic behavior is used (Secure is added only for HTTPS requests). Set to true for production HTTPS deployments, especially when TLS is terminated at a reverse proxy. When true, the cookie is not sent over HTTP, so sessions will not be established for plain HTTP; keep it blank for localhost development. The Secure attribute is also required when SameSite=none is used. Changing this value requires a restart."
-msgstr "Indique s'il faut ajouter l'attribut Secure au cookie de session (JSESSIONID) au démarrage. Lorsqu'il est vide (par défaut), le comportement automatique de Tomcat est utilisé (Secure n'est ajouté que pour les requêtes HTTPS). Définissez-le à true pour les déploiements HTTPS en production, en particulier lorsque TLS est terminé au niveau d'un reverse proxy. Lorsqu'il vaut true, le cookie n'est pas envoyé via HTTP, de sorte que les sessions ne seront pas établies en HTTP simple ; laissez-le vide pour le développement en localhost. L'attribut Secure est aussi requis lorsque SameSite=none est utilisé. La modification de cette valeur nécessite un redémarrage."
-
 msgid "Comma-separated list of request parameter keys to store in cookies before SSO login."
 msgstr "Liste séparée par des virgules des clés de paramètres de requête à stocker dans des cookies avant la connexion SSO."
 

@@ -1332,12 +1332,6 @@ msgstr "Cookieのデフォルトのパス（コンテキストパスがない場
 msgid "The default expire of cookie in seconds e.g. 31556926: one year, 86400: one day"
 msgstr "Cookieのデフォルトの有効期限（秒）。例: 31556926: 1年、86400: 1日。"
 
-msgid "Session tracking modes of the servlet container, comma-separated (cookie, url, ssl)."
-msgstr "サーブレットコンテナのセッション追跡モード。カンマ区切りで指定します（cookie、url、ssl）。"
-
-msgid "Whether to add the Secure attribute to the session cookie (JSESSIONID) at startup. When blank (default), Tomcat's automatic behavior is used (Secure is added only for HTTPS requests). Set to true for production HTTPS deployments, especially when TLS is terminated at a reverse proxy. When true, the cookie is not sent over HTTP, so sessions will not be established for plain HTTP; keep it blank for localhost development. The Secure attribute is also required when SameSite=none is used. Changing this value requires a restart."
-msgstr "起動時にセッションCookie（JSESSIONID）にSecure属性を追加するかどうか。空欄（デフォルト）の場合はTomcatの自動動作が使用されます（SecureはHTTPSリクエストにのみ追加されます）。本番のHTTPSデプロイでは、特にTLSをリバースプロキシで終端している場合は、trueに設定してください。trueの場合、CookieはHTTPでは送信されないため、平文のHTTPではセッションが確立されません。localhostでの開発では空欄のままにしてください。SameSite=noneを使用する場合も、Secure属性が必要です。この値を変更するには再起動が必要です。"
-
 msgid "Comma-separated list of request parameter keys to store in cookies before SSO login."
 msgstr "SSOログイン前にCookieに保存するリクエストパラメーターキーのカンマ区切りリスト。"
 

@@ -147,9 +147,9 @@ Nginx-Konfigurationsbeispiel::
         }
     }
 
-Wenn TLS am Reverse-Proxy terminiert wird, setzen Sie zusätzlich Folgendes in ``fess_config.properties``, damit das Session-Cookie das Attribut ``Secure`` erhält. Starten Sie |Fess| nach der Änderung neu. Setzen Sie den Wert nicht, wenn Benutzer |Fess| auch über unverschlüsseltes HTTP aufrufen, da dann über HTTP keine Sitzung aufgebaut werden kann::
+Wenn TLS am Reverse-Proxy terminiert wird, setzen Sie zusätzlich Folgendes in ``tomcat_config.properties``, damit das Session-Cookie das Attribut ``Secure`` erhält. Starten Sie |Fess| nach der Änderung neu. Setzen Sie den Wert nicht, wenn Benutzer |Fess| auch über unverschlüsseltes HTTP aufrufen, da dann über HTTP keine Sitzung aufgebaut werden kann::
 
-    session.cookie.secure=true
+    tomcat.sessionCookieSecure=true
 
 **Methode 2: HTTPS-Konfiguration in** |Fess| **selbst**
 
@@ -250,6 +250,8 @@ Name des Sitzungs-Cookies
 -------------------------
 
 Das Sitzungs-Cookie heißt ``JSESSIONID``. Ein Browser teilt Cookies zwischen den Ports eines Hostnamens. Laufen getrennte |Fess|-Installationen unter einem Hostnamen, beendet daher die Anmeldung an einer davon Ihre Sitzung an einer anderen. Geben Sie in diesem Fall jeder mit ``tomcat.sessionCookieName`` in ``tomcat_config.properties`` (oder mit der JVM-Option ``-Dtomcat.sessionCookieName``) einen eigenen Namen. Die Knoten eines Clusters erhalten denselben Namen.
+
+``tomcat.sessionTrackingModes`` (Standard: ``cookie``) legt fest, wie eine Sitzung verfolgt wird.
 
 Audit-Protokollierung
 ----------------------

@@ -161,11 +161,11 @@ Exemple de configuration Nginx :
         }
     }
 
-Lorsque TLS est terminé au niveau du proxy inverse, ajoutez également ce qui suit dans ``fess_config.properties`` afin que le cookie de session reçoive l'attribut ``Secure``. Redémarrez |Fess| après la modification. Ne le définissez pas si des utilisateurs accèdent aussi à |Fess| en HTTP simple, car la session ne peut alors plus être établie en HTTP :
+Lorsque TLS est terminé au niveau du proxy inverse, ajoutez également ce qui suit dans ``tomcat_config.properties`` afin que le cookie de session reçoive l'attribut ``Secure``. Redémarrez |Fess| après la modification. Ne le définissez pas si des utilisateurs accèdent aussi à |Fess| en HTTP simple, car la session ne peut alors plus être établie en HTTP :
 
 ::
 
-    session.cookie.secure=true
+    tomcat.sessionCookieSecure=true
 
 **Méthode 2 : Configuration HTTPS directement dans** |Fess|
 
@@ -274,6 +274,8 @@ Nom du cookie de session
 ------------------------
 
 Le cookie de session s'appelle ``JSESSIONID``. Un navigateur partage les cookies entre les ports d'un même nom d'hôte : lorsque des installations distinctes de |Fess| s'exécutent sur un seul nom d'hôte, la connexion à l'une met fin à votre session sur une autre. Dans ce cas, donnez à chacune son propre nom avec ``tomcat.sessionCookieName`` dans ``tomcat_config.properties`` (ou avec l'option JVM ``-Dtomcat.sessionCookieName``). Donnez le même nom aux nœuds d'un même cluster.
+
+``tomcat.sessionTrackingModes`` (par défaut : ``cookie``) définit la manière dont une session est suivie.
 
 Journalisation d'audit
 ------------------------

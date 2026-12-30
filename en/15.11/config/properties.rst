@@ -1695,12 +1695,6 @@ Web
   * - cookie.default.expire
     - The default expire of cookie in seconds e.g. 31556926: one year, 86400: one day
     - ``3600``
-  * - session.tracking.modes
-    - Session tracking modes of the servlet container, comma-separated (cookie, url, ssl).
-    - ``cookie``
-  * - session.cookie.secure
-    - Whether to add the Secure attribute to the session cookie (JSESSIONID) at startup. When blank (default), Tomcat's automatic behavior is used (Secure is added only for HTTPS requests). Set to true for production HTTPS deployments, especially when TLS is terminated at a reverse proxy. When true, the cookie is not sent over HTTP, so sessions will not be established for plain HTTP; keep it blank for localhost development. The Secure attribute is also required when SameSite=none is used. Changing this value requires a restart.
-    - (empty)
   * - cookie.search.parameter.keys
     - Comma-separated list of request parameter keys to store in cookies before SSO login.
     - ``q,num,sort``

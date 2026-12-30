@@ -147,9 +147,9 @@ Nginx の設定例::
         }
     }
 
-TLS をリバースプロキシで終端する場合は、セッション Cookie に ``Secure`` 属性が付くよう、``fess_config.properties`` に次の設定も追加してください。変更後は |Fess| を再起動します。設定すると HTTP ではセッションを確立できなくなるため、HTTP でもアクセスさせる場合は設定しないでください::
+TLS をリバースプロキシで終端する場合は、セッション Cookie に ``Secure`` 属性が付くよう、``tomcat_config.properties`` に次の設定も追加してください。変更後は |Fess| を再起動します。設定すると HTTP ではセッションを確立できなくなるため、HTTP でもアクセスさせる場合は設定しないでください::
 
-    session.cookie.secure=true
+    tomcat.sessionCookieSecure=true
 
 **方法 2:** |Fess| **自体で HTTPS を設定**
 
@@ -250,6 +250,8 @@ JVM オプション ``-Dtomcat.sessionTimeout=60`` でも指定でき、ファ�
 ------------------------
 
 セッション Cookie の名前は ``JSESSIONID`` です。ブラウザは同じホスト名の Cookie をポート間で共有するため、別々の |Fess| を 1 つのホスト名で動かすと、一方にログインしたときにもう一方のセッションが失われます。その場合は、 ``tomcat_config.properties`` の ``tomcat.sessionCookieName`` （または JVM オプション ``-Dtomcat.sessionCookieName`` ）で、それぞれに別の名前を指定してください。1 つのクラスタを構成するノードには、同じ名前を指定します。
+
+セッションの追跡方法は ``tomcat.sessionTrackingModes`` （既定値 ``cookie`` ）で指定します。
 
 監査ログ
 --------

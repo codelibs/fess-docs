@@ -147,9 +147,9 @@ Nginx 配置示例::
         }
     }
 
-如果在反向代理处终止 TLS，请同时在 ``fess_config.properties`` 中添加以下设置，使会话 Cookie 带有 ``Secure`` 属性。修改后需要重启 |Fess|。设置后将无法通过 HTTP 建立会话，因此如果用户还会通过 HTTP 访问，请不要设置::
+如果在反向代理处终止 TLS，请同时在 ``tomcat_config.properties`` 中添加以下设置，使会话 Cookie 带有 ``Secure`` 属性。修改后需要重启 |Fess|。设置后将无法通过 HTTP 建立会话，因此如果用户还会通过 HTTP 访问，请不要设置::
 
-    session.cookie.secure=true
+    tomcat.sessionCookieSecure=true
 
 **方法 2: 在** |Fess| **自身配置 HTTPS**
 
@@ -250,6 +250,8 @@ HTTP会话（包括登录状态）在30分钟内没有请求时会失效。如�
 ----------------
 
 会话 Cookie 的名称为 ``JSESSIONID`` 。浏览器会在同一主机名的不同端口之间共享 Cookie，因此在一个主机名上运行多套独立的 |Fess| 时，登录其中一套会使另一套的会话丢失。这种情况下，请在 ``tomcat_config.properties`` 中用 ``tomcat.sessionCookieName`` （或 JVM 选项 ``-Dtomcat.sessionCookieName`` ）为每套指定不同的名称。同一集群的各节点请使用相同的名称。
+
+会话的跟踪方式由 ``tomcat.sessionTrackingModes`` （默认值 ``cookie`` ）指定。
 
 审计日志
 --------

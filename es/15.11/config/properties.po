@@ -1332,12 +1332,6 @@ msgstr "La ruta predeterminada de la cookie (básicamente '/' si no hay ruta de 
 msgid "The default expire of cookie in seconds e.g. 31556926: one year, 86400: one day"
 msgstr "La caducidad predeterminada de la cookie en segundos, p. ej. 31556926: un año, 86400: un día"
 
-msgid "Session tracking modes of the servlet container, comma-separated (cookie, url, ssl)."
-msgstr "Modos de seguimiento de sesión del contenedor de servlets, separados por comas (cookie, url, ssl)."
-
-msgid "Whether to add the Secure attribute to the session cookie (JSESSIONID) at startup. When blank (default), Tomcat's automatic behavior is used (Secure is added only for HTTPS requests). Set to true for production HTTPS deployments, especially when TLS is terminated at a reverse proxy. When true, the cookie is not sent over HTTP, so sessions will not be established for plain HTTP; keep it blank for localhost development. The Secure attribute is also required when SameSite=none is used. Changing this value requires a restart."
-msgstr "Indica si se añade el atributo Secure a la cookie de sesión (JSESSIONID) al iniciar. Cuando está en blanco (valor predeterminado), se usa el comportamiento automático de Tomcat (Secure solo se añade en las solicitudes HTTPS). Establézcalo en true para los despliegues de producción con HTTPS, especialmente cuando TLS termina en un proxy inverso. Cuando es true, la cookie no se envía por HTTP, por lo que no se establecerán sesiones con HTTP plano; manténgalo en blanco para el desarrollo en localhost. El atributo Secure también es obligatorio cuando se usa SameSite=none. Cambiar este valor requiere un reinicio."
-
 msgid "Comma-separated list of request parameter keys to store in cookies before SSO login."
 msgstr "Lista separada por comas de las claves de parámetros de solicitud que se almacenan en cookies antes del inicio de sesión SSO."
 

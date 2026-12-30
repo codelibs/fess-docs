@@ -147,9 +147,9 @@ Nginx configuration example::
         }
     }
 
-When TLS is terminated at the reverse proxy, also set the following in ``fess_config.properties`` so that the session cookie gets the ``Secure`` attribute. Restart |Fess| after changing it. Do not set it if users also access |Fess| over plain HTTP, because a session cannot be established over HTTP once it is set::
+When TLS is terminated at the reverse proxy, also set the following in ``tomcat_config.properties`` so that the session cookie gets the ``Secure`` attribute. Restart |Fess| after changing it. Do not set it if users also access |Fess| over plain HTTP, because a session cannot be established over HTTP once it is set::
 
-    session.cookie.secure=true
+    tomcat.sessionCookieSecure=true
 
 **Method 2: Configure HTTPS in** |Fess| **Itself**
 
@@ -250,6 +250,8 @@ Session Cookie Name
 -------------------
 
 The session cookie is named ``JSESSIONID``. A browser shares cookies between the ports of a host name, so when separate |Fess| installations run on one host name, logging in to one of them ends your session on another. In that case, give each its own name with ``tomcat.sessionCookieName`` in ``tomcat_config.properties`` (or the JVM option ``-Dtomcat.sessionCookieName``). Give the nodes of one cluster the same name.
+
+``tomcat.sessionTrackingModes`` (default: ``cookie``) sets how a session is tracked.
 
 Audit Logging
 -------------

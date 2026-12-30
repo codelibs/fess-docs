@@ -1695,12 +1695,6 @@ Web
   * - cookie.default.expire
     - Cookieのデフォルトの有効期限（秒）。例: 31556926: 1年、86400: 1日。
     - ``3600``
-  * - session.tracking.modes
-    - サーブレットコンテナのセッション追跡モード。カンマ区切りで指定します（cookie、url、ssl）。
-    - ``cookie``
-  * - session.cookie.secure
-    - 起動時にセッションCookie（JSESSIONID）にSecure属性を追加するかどうか。空欄（デフォルト）の場合はTomcatの自動動作が使用されます（SecureはHTTPSリクエストにのみ追加されます）。本番のHTTPSデプロイでは、特にTLSをリバースプロキシで終端している場合は、trueに設定してください。trueの場合、CookieはHTTPでは送信されないため、平文のHTTPではセッションが確立されません。localhostでの開発では空欄のままにしてください。SameSite=noneを使用する場合も、Secure属性が必要です。この値を変更するには再起動が必要です。
-    - (empty)
   * - cookie.search.parameter.keys
     - SSOログイン前にCookieに保存するリクエストパラメーターキーのカンマ区切りリスト。
     - ``q,num,sort``
