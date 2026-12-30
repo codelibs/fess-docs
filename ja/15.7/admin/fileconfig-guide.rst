@@ -11,7 +11,7 @@
 
 - ``file:/`` … ローカルまたはマウント済みのファイルシステム
 - ``smb://`` … Windows ファイルサーバー／共有フォルダー（SMB/CIFS）
-- ``ftp://`` … FTP サーバー（FTPS も ``ftp://`` のパスで指定し、パラメーター ``client.isImplicit`` を設定します。Implicit は ``true`` 、Explicit は ``false`` ）
+- ``ftp://`` … FTP サーバー
 - ``s3://`` … Amazon S3 バケット
 - ``gcs://`` … Google Cloud Storage バケット
 

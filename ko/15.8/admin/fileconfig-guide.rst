@@ -13,7 +13,7 @@
 
 - ``file:/`` … 로컬 또는 마운트된 파일 시스템
 - ``smb://`` … Windows 파일 서버/공유 폴더(SMB/CIFS)
-- ``ftp://`` … FTP 서버 (FTPS도 ``ftp://`` 경로로 지정하고 ``client.isImplicit`` 파라미터를 설정합니다. Implicit는 ``true``, Explicit는 ``false``)
+- ``ftp://`` … FTP 서버
 - ``s3://`` … Amazon S3 버킷
 - ``gcs://`` … Google Cloud Storage 버킷
 

@@ -13,7 +13,7 @@ Le crawl cible est déterminé par le protocole spécifié dans le « chemin » 
 
 - ``file:/`` … système de fichiers local ou monté
 - ``smb://`` … serveur de fichiers/dossier partagé Windows (SMB/CIFS)
-- ``ftp://`` … serveur FTP (pour FTPS, indiquez également un chemin ``ftp://`` et définissez le paramètre ``client.isImplicit`` : ``true`` pour implicite, ``false`` pour explicite)
+- ``ftp://`` … serveur FTP
 - ``s3://`` … bucket Amazon S3
 - ``gcs://`` … bucket Google Cloud Storage
 

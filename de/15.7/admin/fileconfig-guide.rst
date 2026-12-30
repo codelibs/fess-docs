@@ -11,7 +11,7 @@ Welche Pfade gecrawlt werden, richtet sich nach dem im „Pfad" angegebenen Prot
 
 - ``file:/`` … lokales oder eingehängtes Dateisystem
 - ``smb://`` … Windows-Dateiserver/freigegebene Ordner (SMB/CIFS)
-- ``ftp://`` … FTP-Server (auch für FTPS einen ``ftp://``-Pfad angeben und den Parameter ``client.isImplicit`` setzen: ``true`` für implizites, ``false`` für explizites FTPS)
+- ``ftp://`` … FTP-Server
 - ``s3://`` … Amazon-S3-Bucket
 - ``gcs://`` … Google-Cloud-Storage-Bucket
 
