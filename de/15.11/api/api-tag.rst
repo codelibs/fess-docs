@@ -391,6 +391,7 @@ HTTP-Status zurück.
      - Ein fehlendes oder abgelaufenes CSRF-Token oder eine Änderung am Tag eines anderen Benutzers.
        Die CSRF-Prüfung erfolgt vor der Anmeldeprüfung, daher erhält eine zustandsändernde Anfrage
        ohne Sitzung 403 statt 401.
+       Auch eine Anmeldesitzung, die zuerst ihr Passwort ändern muss, erhält 403, mit dem ``error.code`` ``password_change_required`` (siehe :ref:`api-password-change-required`).
    * - 404 Not Found
      - Wenn das Tag nicht existiert oder für den Aufrufer unsichtbar ist, oder wenn das Dokument nicht
        gefunden wird oder der Aufrufer es nicht durchsuchen kann.
@@ -406,7 +407,7 @@ HTTP-Status zurück.
    * - 500 Internal Server Error
      - Wenn ein interner Serverfehler auftritt.
    * - 503 Service Unavailable
-     - Wenn die Suchmaschine die Anfrage nicht entgegennehmen konnte: Sie ist nicht erreichbar oder hat die Anfrage wegen fehlender Kapazität abgelehnt. ``error.code`` ist ``service_unavailable``, und ein ``Retry-After``-Header nennt die Wartezeit in Sekunden (``5``). Die Anfrage selbst ist in Ordnung; versuchen Sie es nach kurzer Wartezeit erneut. Änderungen, die während des Neuerstellens der Konfigurations- oder Benutzerindizes angefordert werden, werden ebenfalls mit diesem Code abgelehnt (``error.details.reason`` ist ``rebuild_in_progress``).
+     - Wenn die Suchmaschine die Anfrage nicht entgegennehmen konnte: Sie ist nicht erreichbar oder hat die Anfrage wegen fehlender Kapazität abgelehnt. ``error.code`` ist ``service_unavailable``, und ein ``Retry-After``-Header nennt die Wartezeit in Sekunden (``5``). Die Anfrage selbst ist in Ordnung; versuchen Sie es nach kurzer Wartezeit erneut. Änderungen, die während des Neuerstellens der Konfigurations- oder Benutzerindizes angefordert werden, werden ebenfalls mit diesem Code abgelehnt (``error.details.reason`` ist ``rebuild_in_progress``). Ein solches Neuerstellen kann länger dauern als ``Retry-After``.
 
 Tabelle: Fehlerantwort
 

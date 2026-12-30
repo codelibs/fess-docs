@@ -97,7 +97,7 @@ Details zum Fehlermodell finden Sie unter :doc:`api-overview`. Folgende HTTP-Sta
    * - 401 Unauthorized
      - Wenn eine Authentifizierung erforderlich ist (Anmeldepflicht-Einstellung aktiviert und anonymer Aufrufer).
    * - 403 Forbidden
-     - Wenn die Anfrage aufgrund eines fehlenden oder abgelaufenen CSRF-Tokens nicht erlaubt ist.
+     - Wenn die Anfrage aufgrund eines fehlenden oder abgelaufenen CSRF-Tokens nicht erlaubt ist. Auch eine Anmeldesitzung, die zuerst ihr Passwort ändern muss, erhält 403, mit dem ``error.code`` ``password_change_required`` (siehe :ref:`api-password-change-required`).
    * - 404 Not Found
      - Es wurde kein Dokument gefunden, das der angegebenen ``doc_id`` entspricht.
    * - 405 Method Not Allowed

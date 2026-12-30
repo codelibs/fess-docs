@@ -242,7 +242,7 @@ Códigos de estado HTTP
    * - 401
      - Se requiere autenticación o las credenciales no son válidas (``auth_required``): un solicitante anónimo mientras "Requiere inicio de sesión" esté habilitado, un solicitante anónimo no autorizado por ``rag.chat.permissions``, o un token de acceso mal formado, no registrado o caducado.
    * - 403
-     - Token CSRF ausente o expirado, o un usuario con sesión iniciada no autorizado por ``rag.chat.permissions``, entre otros motivos.
+     - Token CSRF ausente o expirado, o un usuario con sesión iniciada no autorizado por ``rag.chat.permissions``, entre otros motivos. Una sesión iniciada que debe cambiar primero su contraseña también recibe 403, con ``error.code`` ``password_change_required`` (consulte :ref:`api-password-change-required`).
    * - 405
      - El método HTTP no está permitido.
    * - 413
@@ -353,7 +353,7 @@ Cuando la validación previa al stream falla, se devuelven los siguientes códig
    * - 401
      - Se requiere autenticación o las credenciales no son válidas (``auth_required``): un solicitante anónimo mientras "Requiere inicio de sesión" esté habilitado, un solicitante anónimo no autorizado por ``rag.chat.permissions``, o un token de acceso mal formado, no registrado o caducado.
    * - 403
-     - Token CSRF ausente o expirado, o un usuario con sesión iniciada no autorizado por ``rag.chat.permissions``, entre otros motivos.
+     - Token CSRF ausente o expirado, o un usuario con sesión iniciada no autorizado por ``rag.chat.permissions``, entre otros motivos. Una sesión iniciada que debe cambiar primero su contraseña también recibe 403, con ``error.code`` ``password_change_required`` (consulte :ref:`api-password-change-required`).
    * - 405
      - El método HTTP no está permitido.
    * - 413
@@ -459,7 +459,7 @@ Códigos de estado HTTP
    * - 401
      - Se requiere autenticación o las credenciales no son válidas (``auth_required``): un solicitante anónimo mientras "Requiere inicio de sesión" esté habilitado, un solicitante anónimo no autorizado por ``rag.chat.permissions``, o un token de acceso mal formado, no registrado o caducado.
    * - 403
-     - Token CSRF ausente o expirado, o un usuario con sesión iniciada no autorizado por ``rag.chat.permissions``, entre otros motivos.
+     - Token CSRF ausente o expirado, o un usuario con sesión iniciada no autorizado por ``rag.chat.permissions``, entre otros motivos. Una sesión iniciada que debe cambiar primero su contraseña también recibe 403, con ``error.code`` ``password_change_required`` (consulte :ref:`api-password-change-required`).
    * - 404
      - No se encontró ninguna sesión activa coincidente.
    * - 405

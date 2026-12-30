@@ -374,6 +374,7 @@ HTTP statuses.
    * - 403 Forbidden
      - A missing or expired CSRF token, or a change to another user's tag. The CSRF check comes
        before the login check, so a state-changing request without a session gets 403, not 401.
+       A login session that must change its password first also gets 403, with ``error.code`` ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 404 Not Found
      - When the tag does not exist or the caller cannot see it, or the document is not found or the
        caller cannot search it.
@@ -388,7 +389,7 @@ HTTP statuses.
    * - 500 Internal Server Error
      - When an internal server error occurs.
    * - 503 Service Unavailable
-     - The search engine could not take the request: it is not reachable, or it refused the request for lack of capacity. ``error.code`` is ``service_unavailable``, and a ``Retry-After`` header gives the number of seconds to wait (``5``). The request itself is fine, so retry after a short wait. Changes requested while the configuration or user indices are being rebuilt are also refused with this code (``error.details.reason`` is ``rebuild_in_progress``).
+     - The search engine could not take the request: it is not reachable, or it refused the request for lack of capacity. ``error.code`` is ``service_unavailable``, and a ``Retry-After`` header gives the number of seconds to wait (``5``). The request itself is fine, so retry after a short wait. Changes requested while the configuration or user indices are being rebuilt are also refused with this code (``error.details.reason`` is ``rebuild_in_progress``). Such a rebuild can take longer than ``Retry-After``.
 
 Table: Error Response
 

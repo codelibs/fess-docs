@@ -390,6 +390,7 @@ statuts HTTP suivants.
      - Un jeton CSRF absent ou expiré, ou une modification du tag d'un autre utilisateur. Le contrôle
        CSRF précède celui de la connexion : une requête qui modifie l'état sans session reçoit 403 et
        non 401.
+       Une session de connexion qui doit d'abord changer son mot de passe reçoit également 403, avec ``error.code`` ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 404 Not Found
      - Lorsque le tag n'existe pas ou que l'appelant ne peut pas le voir, ou que le document est
        introuvable ou que l'appelant ne peut pas le rechercher.
@@ -404,7 +405,7 @@ statuts HTTP suivants.
    * - 500 Internal Server Error
      - Lorsqu'une erreur interne du serveur se produit.
    * - 503 Service Unavailable
-     - Le moteur de recherche n'a pas pu prendre la requête en charge : il est injoignable ou a refusé la requête faute de capacité. ``error.code`` vaut ``service_unavailable`` et un en-tête ``Retry-After`` indique le nombre de secondes à attendre (``5``). La requête elle-même est correcte : réessayez après une courte attente. Les modifications demandées pendant la reconstruction des index de configuration ou des utilisateurs sont également refusées avec ce code (``error.details.reason`` vaut ``rebuild_in_progress``).
+     - Le moteur de recherche n'a pas pu prendre la requête en charge : il est injoignable ou a refusé la requête faute de capacité. ``error.code`` vaut ``service_unavailable`` et un en-tête ``Retry-After`` indique le nombre de secondes à attendre (``5``). La requête elle-même est correcte : réessayez après une courte attente. Les modifications demandées pendant la reconstruction des index de configuration ou des utilisateurs sont également refusées avec ce code (``error.details.reason`` vaut ``rebuild_in_progress``). Une telle reconstruction peut durer plus longtemps que ``Retry-After``.
 
 Tableau : Réponses d'erreur
 

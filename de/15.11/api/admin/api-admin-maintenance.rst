@@ -210,6 +210,8 @@ Konfigurationsindizes neu erstellen
 
 Erstellt die Konfigurationsindizes mit den aktuellen Mappings neu. Die gespeicherten Daten werden übernommen.
 
+Während die Konfigurations- oder Benutzerindizes (``rebuild_config_index`` oder ``rebuild_user_index``) neu erstellt werden, werden ändernde Anfragen an die Admin API (``POST``, ``PUT``, ``DELETE``) mit HTTP ``503`` abgelehnt, ausgenommen die Operationen auf dieser Seite und ``PUT /api/admin/scheduler/{id}/stop``. Auch Änderungen in der Administrationsoberfläche sowie Änderungen an Passwort, Passkeys, Favoriten und Tags über die v2 API werden abgelehnt. In dieser Zeit werden keine Jobs gestartet. Wenn nur die Protokollindizes neu erstellt werden, werden Änderungen nicht abgelehnt.
+
 Anfrage
 -------
 

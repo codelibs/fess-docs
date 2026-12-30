@@ -97,7 +97,7 @@ HTTP 方法            POST
    * - 401 Unauthorized
      - 需要认证时（“需要登录”设置已启用且调用方为匿名）。
    * - 403 Forbidden
-     - 因 CSRF 令牌缺失或过期等原因被拒绝时。
+     - 因 CSRF 令牌缺失或过期等原因被拒绝时。登录会话必须先修改密码时也返回 403， ``error.code`` 为 ``password_change_required`` （参见 :ref:`api-password-change-required` ）。
    * - 404 Not Found
      - 未找到与指定 ``doc_id`` 对应的文档。
    * - 405 Method Not Allowed

@@ -242,7 +242,7 @@ Codes de statut HTTP
    * - 401
      - Une authentification est requise ou les informations d'identification ne sont pas valides (``auth_required``) : un appelant anonyme tant que « Connexion requise » est activé, un appelant anonyme non autorisé par ``rag.chat.permissions``, ou un jeton d'accès mal formé, non enregistré ou expiré.
    * - 403
-     - Jeton CSRF manquant ou expiré, ou utilisateur connecté non autorisé par ``rag.chat.permissions``, etc.
+     - Jeton CSRF manquant ou expiré, ou utilisateur connecté non autorisé par ``rag.chat.permissions``, etc. Une session de connexion qui doit d'abord changer son mot de passe reçoit également 403, avec ``error.code`` ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 405
      - La méthode HTTP n'est pas autorisée.
    * - 413
@@ -353,7 +353,7 @@ En cas d'échec de validation avant le démarrage du stream, les codes d'erreur 
    * - 401
      - Une authentification est requise ou les informations d'identification ne sont pas valides (``auth_required``) : un appelant anonyme tant que « Connexion requise » est activé, un appelant anonyme non autorisé par ``rag.chat.permissions``, ou un jeton d'accès mal formé, non enregistré ou expiré.
    * - 403
-     - Jeton CSRF manquant ou expiré, ou utilisateur connecté non autorisé par ``rag.chat.permissions``, etc.
+     - Jeton CSRF manquant ou expiré, ou utilisateur connecté non autorisé par ``rag.chat.permissions``, etc. Une session de connexion qui doit d'abord changer son mot de passe reçoit également 403, avec ``error.code`` ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 405
      - La méthode HTTP n'est pas autorisée.
    * - 413
@@ -459,7 +459,7 @@ Codes de statut HTTP
    * - 401
      - Une authentification est requise ou les informations d'identification ne sont pas valides (``auth_required``) : un appelant anonyme tant que « Connexion requise » est activé, un appelant anonyme non autorisé par ``rag.chat.permissions``, ou un jeton d'accès mal formé, non enregistré ou expiré.
    * - 403
-     - Jeton CSRF manquant ou expiré, ou utilisateur connecté non autorisé par ``rag.chat.permissions``, etc.
+     - Jeton CSRF manquant ou expiré, ou utilisateur connecté non autorisé par ``rag.chat.permissions``, etc. Une session de connexion qui doit d'abord changer son mot de passe reçoit également 403, avec ``error.code`` ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 404
      - Aucune session active correspondante trouvée.
    * - 405

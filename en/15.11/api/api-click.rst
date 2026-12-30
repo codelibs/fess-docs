@@ -97,7 +97,7 @@ For details on the error model, see :doc:`api-overview`. The HTTP statuses retur
    * - 401 Unauthorized
      - Authentication is required (the login-required setting is enabled with an anonymous caller).
    * - 403 Forbidden
-     - Not permitted due to missing or expired CSRF token.
+     - Not permitted due to missing or expired CSRF token. A login session that must change its password first also gets 403, with ``error.code`` ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 404 Not Found
      - No document corresponding to the specified ``doc_id`` was found.
    * - 405 Method Not Allowed

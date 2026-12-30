@@ -210,6 +210,8 @@ Maintenance API는 관리 화면의 :doc:`../../admin/maintenance-guide` 페이�
 
 설정 계열 인덱스를 최신 매핑으로 다시 생성합니다. 저장된 데이터는 유지됩니다.
 
+설정 인덱스 또는 사용자 인덱스(``rebuild_config_index`` 또는 ``rebuild_user_index``)를 재구축하는 동안에는 Admin API 의 변경 요청(``POST``, ``PUT``, ``DELETE``)을 HTTP ``503`` 으로 거부합니다(이 페이지의 작업과 ``PUT /api/admin/scheduler/{id}/stop`` 은 제외). 관리 화면에서의 변경과 v2 API 의 비밀번호, 패스키, 즐겨찾기, 태그 변경도 거부됩니다. 이 동안에는 작업이 시작되지 않습니다. 로그 인덱스만 재구축하는 경우에는 변경이 거부되지 않습니다.
+
 요청
 ----
 

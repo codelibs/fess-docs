@@ -62,6 +62,8 @@ Reconstruire l'index de configuration
 Vous pouvez reconstruire les index de configuration (fess_config, fess_user, fess_log) avec les mappings les plus récents.
 Cette opération s'exécute en arrière-plan. Veuillez sauvegarder votre configuration avant l'exécution.
 
+Pendant la reconstruction de fess_config ou de fess_user, les modifications des paramètres et des utilisateurs ne sont pas acceptées. Les modifications dans l'interface d'administration et par l'API d'administration sont refusées (l'API d'administration renvoie HTTP 503), sauf l'arrêt d'une tâche et les opérations de maintenance. Les modifications de mot de passe, de clés d'accès, de favoris et de tags par l'API v2 reçoivent également 503. Aucune tâche n'est démarrée pendant ce temps. La recherche, le chat et la connexion continuent de fonctionner. Refaites la modification une fois la reconstruction terminée.
+
 Index cibles
 ::::::::::::
 

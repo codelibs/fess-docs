@@ -311,7 +311,7 @@ HTTP 메서드         DELETE
    * - 401 Unauthorized
      - 로그인하지 않은 경우(액세스 토큰은 로그인을 대신하지 않습니다).
    * - 403 Forbidden
-     - CSRF 토큰이 없거나 만료된 경우, 또는 다른 사용자의 태그를 변경하려 한 경우. CSRF 검증은 로그인 확인보다 먼저 이루어지므로, 세션이 없는 상태 변경 요청은 401 이 아니라 403 이 됩니다.
+     - CSRF 토큰이 없거나 만료된 경우, 또는 다른 사용자의 태그를 변경하려 한 경우. CSRF 검증은 로그인 확인보다 먼저 이루어지므로, 세션이 없는 상태 변경 요청은 401 이 아니라 403 이 됩니다. 비밀번호를 먼저 변경해야 하는 로그인 세션도 403 이 되며, ``error.code`` 는 ``password_change_required`` 입니다( :ref:`api-password-change-required` 을 참조).
    * - 404 Not Found
      - 태그가 존재하지 않거나 호출자에게 보이지 않는 경우, 또는 문서를 찾을 수 없거나 호출자가 검색할 수 없는 경우.
    * - 405 Method Not Allowed
@@ -325,7 +325,7 @@ HTTP 메서드         DELETE
    * - 500 Internal Server Error
      - 서버 내부 오류가 발생한 경우.
    * - 503 Service Unavailable
-     - 검색 엔진이 요청을 처리하지 못한 경우(연결할 수 없거나 처리 능력 부족으로 요청을 거부한 경우). ``error.code`` 는 ``service_unavailable`` 이며, 기다려야 할 초 수(``5`` )를 나타내는 ``Retry-After`` 헤더가 붙습니다. 요청 자체에는 문제가 없으므로 잠시 후 다시 시도하십시오. 설정 인덱스나 사용자 인덱스를 재구축하는 동안 요청한 변경도 이 코드로 거부됩니다(``error.details.reason`` 은 ``rebuild_in_progress`` ).
+     - 검색 엔진이 요청을 처리하지 못한 경우(연결할 수 없거나 처리 능력 부족으로 요청을 거부한 경우). ``error.code`` 는 ``service_unavailable`` 이며, 기다려야 할 초 수(``5`` )를 나타내는 ``Retry-After`` 헤더가 붙습니다. 요청 자체에는 문제가 없으므로 잠시 후 다시 시도하십시오. 설정 인덱스나 사용자 인덱스를 재구축하는 동안 요청한 변경도 이 코드로 거부됩니다(``error.details.reason`` 은 ``rebuild_in_progress`` ). 이러한 재구축은 ``Retry-After`` 의 초 수보다 오래 걸릴 수 있습니다.
 
 표: 오류 응답
 

@@ -97,7 +97,7 @@ HTTP 메서드          POST
    * - 401 Unauthorized
      - 인증이 필요한 경우 ("로그인 필요" 설정이 활성화되어 있고 익명 호출자).
    * - 403 Forbidden
-     - CSRF 토큰 누락·만료 등으로 허가되지 않는 경우.
+     - CSRF 토큰 누락·만료 등으로 허가되지 않는 경우. 비밀번호를 먼저 변경해야 하는 로그인 세션도 403 이 되며, ``error.code`` 는 ``password_change_required`` 입니다( :ref:`api-password-change-required` 을 참조).
    * - 404 Not Found
      - 지정한 ``doc_id`` 에 해당하는 문서를 찾을 수 없는 경우.
    * - 405 Method Not Allowed

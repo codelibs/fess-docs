@@ -249,7 +249,7 @@ Failures before the stream begins return a JSON envelope. After the stream has b
    * - 401
      - Authentication is required ("Login Required" is enabled with an anonymous caller).
    * - 403
-     - Missing or expired CSRF token.
+     - Missing or expired CSRF token. A login session that must change its password first also gets 403, with ``error.code`` ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 405
      - HTTP method not allowed.
    * - 413

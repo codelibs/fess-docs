@@ -394,6 +394,7 @@ etiquetas devuelven los siguientes estados HTTP.
      - Un token CSRF ausente o caducado, o un cambio en la etiqueta de otro usuario. La comprobación
        de CSRF se hace antes que la del inicio de sesión, por lo que una solicitud que cambia el
        estado sin sesión recibe 403, no 401.
+       Una sesión iniciada que debe cambiar primero su contraseña también recibe 403, con ``error.code`` ``password_change_required`` (consulte :ref:`api-password-change-required`).
    * - 404 Not Found
      - Cuando la etiqueta no existe o quien llama no puede verla, o el documento no se encuentra o
        quien llama no puede buscarlo.
@@ -409,7 +410,7 @@ etiquetas devuelven los siguientes estados HTTP.
    * - 500 Internal Server Error
      - Cuando se produce un error interno del servidor.
    * - 503 Service Unavailable
-     - Cuando el motor de búsqueda no ha podido atender la solicitud: no está accesible o la ha rechazado por falta de capacidad. ``error.code`` es ``service_unavailable`` y un encabezado ``Retry-After`` indica los segundos que hay que esperar (``5``). La solicitud en sí es correcta, así que vuelva a intentarlo tras una breve espera. Los cambios solicitados mientras se reconstruyen los índices de configuración o de usuarios también se rechazan con este código (``error.details.reason`` es ``rebuild_in_progress``).
+     - Cuando el motor de búsqueda no ha podido atender la solicitud: no está accesible o la ha rechazado por falta de capacidad. ``error.code`` es ``service_unavailable`` y un encabezado ``Retry-After`` indica los segundos que hay que esperar (``5``). La solicitud en sí es correcta, así que vuelva a intentarlo tras una breve espera. Los cambios solicitados mientras se reconstruyen los índices de configuración o de usuarios también se rechazan con este código (``error.details.reason`` es ``rebuild_in_progress``). Una reconstrucción de este tipo puede tardar más que ``Retry-After``.
 
 Tabla: Respuesta de error
 

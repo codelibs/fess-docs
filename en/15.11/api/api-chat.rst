@@ -242,7 +242,7 @@ HTTP Status Codes
    * - 401
      - Authentication is required or the credentials are invalid (``auth_required``): an anonymous caller while "Login Required" is enabled, an anonymous caller not permitted by ``rag.chat.permissions``, or an access token that is malformed, not registered or expired.
    * - 403
-     - Missing or expired CSRF token, or a signed-in user not permitted by ``rag.chat.permissions``.
+     - Missing or expired CSRF token, or a signed-in user not permitted by ``rag.chat.permissions``. A login session that must change its password first also gets 403, with ``error.code`` ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 405
      - HTTP method not allowed.
    * - 413
@@ -353,7 +353,7 @@ When pre-stream validation fails, the following error codes are returned in a JS
    * - 401
      - Authentication is required or the credentials are invalid (``auth_required``): an anonymous caller while "Login Required" is enabled, an anonymous caller not permitted by ``rag.chat.permissions``, or an access token that is malformed, not registered or expired.
    * - 403
-     - Missing or expired CSRF token, or a signed-in user not permitted by ``rag.chat.permissions``.
+     - Missing or expired CSRF token, or a signed-in user not permitted by ``rag.chat.permissions``. A login session that must change its password first also gets 403, with ``error.code`` ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 405
      - HTTP method not allowed.
    * - 413
@@ -459,7 +459,7 @@ HTTP Status Codes
    * - 401
      - Authentication is required or the credentials are invalid (``auth_required``): an anonymous caller while "Login Required" is enabled, an anonymous caller not permitted by ``rag.chat.permissions``, or an access token that is malformed, not registered or expired.
    * - 403
-     - Missing or expired CSRF token, or a signed-in user not permitted by ``rag.chat.permissions``.
+     - Missing or expired CSRF token, or a signed-in user not permitted by ``rag.chat.permissions``. A login session that must change its password first also gets 403, with ``error.code`` ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 404
      - No matching active session found.
    * - 405

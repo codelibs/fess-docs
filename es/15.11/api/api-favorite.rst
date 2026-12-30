@@ -90,6 +90,8 @@ Consulte :doc:`api-overview` para detalles del modelo de errores. Los estados HT
      - Cuando el método HTTP no está permitido.
    * - 500 Internal Server Error
      - Cuando se produce un error interno del servidor.
+   * - 503 Service Unavailable
+     - Cuando el motor de búsqueda no ha podido atender la solicitud: no está accesible o la ha rechazado por falta de capacidad. ``error.code`` es ``service_unavailable`` y un encabezado ``Retry-After`` indica los segundos que hay que esperar (``5``). La solicitud en sí es correcta, así que vuelva a intentarlo tras una breve espera.
 
 Tabla: Respuesta de error
 
@@ -171,6 +173,8 @@ Consulte :doc:`api-overview` para detalles del modelo de errores. Los estados HT
      - Cuando el método HTTP no está permitido.
    * - 500 Internal Server Error
      - Cuando se produce un error interno del servidor.
+   * - 503 Service Unavailable
+     - Cuando el motor de búsqueda no ha podido atender la solicitud: no está accesible o la ha rechazado por falta de capacidad. ``error.code`` es ``service_unavailable`` y un encabezado ``Retry-After`` indica los segundos que hay que esperar (``5``). La solicitud en sí es correcta, así que vuelva a intentarlo tras una breve espera.
 
 Tabla: Respuesta de error
 
@@ -271,7 +275,7 @@ Consulte :doc:`api-overview` para detalles del modelo de errores. Los estados HT
    * - 401 Unauthorized
      - Cuando se requiere autenticación.
    * - 403 Forbidden
-     - Cuando no está permitido por ausencia o expiración del token CSRF, entre otros motivos.
+     - Cuando no está permitido por ausencia o expiración del token CSRF, entre otros motivos. Una sesión iniciada que debe cambiar primero su contraseña también recibe 403, con ``error.code`` ``password_change_required`` (consulte :ref:`api-password-change-required`).
    * - 404 Not Found
      - Cuando no se encuentra el recurso.
    * - 405 Method Not Allowed
@@ -283,6 +287,6 @@ Consulte :doc:`api-overview` para detalles del modelo de errores. Los estados HT
    * - 500 Internal Server Error
      - Cuando se produce un error interno del servidor.
    * - 503 Service Unavailable
-     - Cuando el motor de búsqueda no ha podido atender la solicitud: no está accesible o la ha rechazado por falta de capacidad. ``error.code`` es ``service_unavailable`` y un encabezado ``Retry-After`` indica los segundos que hay que esperar (``5``). La solicitud en sí es correcta, así que vuelva a intentarlo tras una breve espera. Los cambios solicitados mientras se reconstruyen los índices de configuración o de usuarios también se rechazan con este código (``error.details.reason`` es ``rebuild_in_progress``).
+     - Cuando el motor de búsqueda no ha podido atender la solicitud: no está accesible o la ha rechazado por falta de capacidad. ``error.code`` es ``service_unavailable`` y un encabezado ``Retry-After`` indica los segundos que hay que esperar (``5``). La solicitud en sí es correcta, así que vuelva a intentarlo tras una breve espera. Los cambios solicitados mientras se reconstruyen los índices de configuración o de usuarios también se rechazan con este código (``error.details.reason`` es ``rebuild_in_progress``). Una reconstrucción de este tipo puede tardar más que ``Retry-After``.
 
 Tabla: Respuesta de error

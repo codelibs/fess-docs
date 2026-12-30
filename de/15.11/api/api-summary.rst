@@ -249,7 +249,7 @@ Fehler vor dem Beginn des Streams werden in einem JSON-Envelope zurückgegeben. 
    * - 401
      - Authentifizierung ist erforderlich („Anmeldung erforderlich“ ist aktiviert und der Aufrufer ist anonym).
    * - 403
-     - CSRF-Token fehlt oder ist abgelaufen.
+     - CSRF-Token fehlt oder ist abgelaufen. Auch eine Anmeldesitzung, die zuerst ihr Passwort ändern muss, erhält 403, mit dem ``error.code`` ``password_change_required`` (siehe :ref:`api-password-change-required`).
    * - 405
      - HTTP-Methode nicht erlaubt.
    * - 413

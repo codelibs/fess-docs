@@ -249,7 +249,7 @@ Los fallos antes de que comience el flujo devuelven un sobre JSON. Una vez comen
    * - 401
      - Se requiere autenticación («Requiere inicio de sesión» está habilitado y el llamante es anónimo).
    * - 403
-     - Falta el token CSRF o ha caducado.
+     - Falta el token CSRF o ha caducado. Una sesión iniciada que debe cambiar primero su contraseña también recibe 403, con ``error.code`` ``password_change_required`` (consulte :ref:`api-password-change-required`).
    * - 405
      - Método HTTP no permitido.
    * - 413
