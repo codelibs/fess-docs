@@ -44,11 +44,15 @@ Un ajuste de ``fess_config.properties`` puede sobrescribirse al iniciar con una 
    * - Una clave de ``system.properties``
      - ``-Dfess.system.<key>=valor``
      - ``FESS_SYSTEM_<KEY>``
+   * - Una clave ``tomcat.<name>`` de ``tomcat_config.properties``
+     - ``-Dfess.tomcat.<name>=valor``
+     - ``FESS_TOMCAT_<NAME>``
 
 El nombre de la variable es el prefijo (``FESS_CONFIG_`` o ``FESS_SYSTEM_``) seguido de la clave en mayúsculas, con cada carácter que no sea una letra o un dígito sustituido por ``_``. Por ejemplo, ``http.proxy.password`` es ``FESS_CONFIG_HTTP_PROXY_PASSWORD``, ``rag.llm.gemini.api.key`` es ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` y ``rag.llm.name`` es ``FESS_SYSTEM_RAG_LLM_NAME``.
 
 - Una clave de ``fess_config.properties`` se lee de la opción ``-D``, después de la variable de entorno, después de ``fess_config.properties`` y por último del valor predeterminado incluido con |Fess|.
 - Para una clave de ``system.properties``, se usa el valor de ``system.properties`` (incluido uno establecido en Administración > Sistema > General) cuando existe. La opción ``-D`` y la variable de entorno se aplican solo cuando ``system.properties`` no tiene valor, y la opción ``-D`` tiene prioridad.
+- Una clave de ``tomcat_config.properties`` se lee de la opción ``-D``, después de la variable de entorno y después del archivo. La variable de ``tomcat.sessionTimeout`` es ``FESS_TOMCAT_SESSIONTIMEOUT``. Estas opciones no se repiten en la línea de comandos de los procesos que inicia |Fess|.
 - Una variable de entorno vacía cuenta como no definida. Una opción ``-D`` con valor vacío no oculta una variable de entorno que esté definida.
 - Las variables son heredadas por los procesos que |Fess| inicia, como el rastreador.
 - Un ajuste para el que no se respeta la opción ``-D`` tampoco respeta la variable de entorno.

@@ -266,7 +266,7 @@ Une session HTTP, connexion comprise, expire après 30 minutes sans requête. Po
 - Paquet ZIP : ``lib/classes/tomcat_config.properties`` dans le répertoire décompressé
 - Paquet RPM/DEB : ``/etc/fess/tomcat_config.properties``
 
-Une clé de ``tomcat_config.properties`` peut aussi être indiquée par la propriété système ``fess.<clé>`` ou par une variable d'environnement, par exemple l'option JVM ``-Dfess.tomcat.sessionTimeout=60`` ou la variable ``FESS_TOMCAT_SESSIONTIMEOUT=60``. Le nom de la variable est ``fess.<clé>`` en majuscules, les ``.`` étant remplacés par ``_``. La propriété système est prioritaire sur la variable, et la variable sur le fichier. Avec Docker, utilisez la variable d'environnement.
+Une clé de ``tomcat_config.properties`` peut aussi être indiquée par la propriété système ``fess.<clé>`` ou par une variable d'environnement, par exemple l'option JVM ``-Dfess.tomcat.sessionTimeout=60`` ou la variable ``FESS_TOMCAT_SESSIONTIMEOUT=60``. Le nom de la variable est ``fess.<clé>`` en majuscules, les ``.`` étant remplacés par ``_``. La propriété système est prioritaire sur la variable, et la variable sur le fichier. Avec Docker, utilisez la variable d'environnement. Pour savoir où définir les variables d'environnement, voir :ref:`config-env-override`.
 
 .. _session-cookie-name:
 

@@ -242,7 +242,7 @@ Eine HTTP-Sitzung einschließlich der Anmeldung läuft nach 30 Minuten ohne Anfr
 - ZIP-Paket: ``lib/classes/tomcat_config.properties`` im entpackten Verzeichnis
 - RPM/DEB-Paket: ``/etc/fess/tomcat_config.properties``
 
-Ein Schlüssel aus ``tomcat_config.properties`` kann auch über die Systemeigenschaft ``fess.<Schlüssel>`` oder über eine Umgebungsvariable angegeben werden, zum Beispiel mit der JVM-Option ``-Dfess.tomcat.sessionTimeout=60`` oder der Variable ``FESS_TOMCAT_SESSIONTIMEOUT=60``. Der Variablenname ist ``fess.<Schlüssel>`` in Großbuchstaben, wobei ``.`` durch ``_`` ersetzt wird. Die Systemeigenschaft hat Vorrang vor der Variable und die Variable vor der Datei. Unter Docker verwenden Sie die Umgebungsvariable.
+Ein Schlüssel aus ``tomcat_config.properties`` kann auch über die Systemeigenschaft ``fess.<Schlüssel>`` oder über eine Umgebungsvariable angegeben werden, zum Beispiel mit der JVM-Option ``-Dfess.tomcat.sessionTimeout=60`` oder der Variable ``FESS_TOMCAT_SESSIONTIMEOUT=60``. Der Variablenname ist ``fess.<Schlüssel>`` in Großbuchstaben, wobei ``.`` durch ``_`` ersetzt wird. Die Systemeigenschaft hat Vorrang vor der Variable und die Variable vor der Datei. Unter Docker verwenden Sie die Umgebungsvariable. Wo Umgebungsvariablen gesetzt werden, steht unter :ref:`config-env-override`.
 
 .. _session-cookie-name:
 

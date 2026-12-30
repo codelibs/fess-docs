@@ -242,7 +242,7 @@ Una sesión HTTP, incluido el inicio de sesión, caduca tras 30 minutos sin soli
 - Paquete ZIP: ``lib/classes/tomcat_config.properties`` en el directorio descomprimido
 - Paquete RPM/DEB: ``/etc/fess/tomcat_config.properties``
 
-Una clave de ``tomcat_config.properties`` también se puede indicar con la propiedad del sistema ``fess.<clave>`` o con una variable de entorno, por ejemplo con la opción de JVM ``-Dfess.tomcat.sessionTimeout=60`` o la variable ``FESS_TOMCAT_SESSIONTIMEOUT=60``. El nombre de la variable es ``fess.<clave>`` en mayúsculas, sustituyendo ``.`` por ``_``. La propiedad del sistema tiene prioridad sobre la variable, y la variable sobre el archivo. Con Docker, use la variable de entorno.
+Una clave de ``tomcat_config.properties`` también se puede indicar con la propiedad del sistema ``fess.<clave>`` o con una variable de entorno, por ejemplo con la opción de JVM ``-Dfess.tomcat.sessionTimeout=60`` o la variable ``FESS_TOMCAT_SESSIONTIMEOUT=60``. El nombre de la variable es ``fess.<clave>`` en mayúsculas, sustituyendo ``.`` por ``_``. La propiedad del sistema tiene prioridad sobre la variable, y la variable sobre el archivo. Con Docker, use la variable de entorno. Para saber dónde definir las variables de entorno, consulte :ref:`config-env-override`.
 
 .. _session-cookie-name:
 

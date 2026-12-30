@@ -242,7 +242,7 @@ An HTTP session, including the login, expires after 30 minutes without a request
 - ZIP package: ``lib/classes/tomcat_config.properties`` in the extracted directory
 - RPM/DEB package: ``/etc/fess/tomcat_config.properties``
 
-A key of ``tomcat_config.properties`` can also be given by the system property ``fess.<key>`` or by an environment variable, such as the JVM option ``-Dfess.tomcat.sessionTimeout=60`` or the variable ``FESS_TOMCAT_SESSIONTIMEOUT=60``. The variable name is ``fess.<key>`` in upper case with ``.`` replaced by ``_``. The system property takes precedence over the variable, and the variable over the file. With Docker, use the environment variable.
+A key of ``tomcat_config.properties`` can also be given by the system property ``fess.<key>`` or by an environment variable, such as the JVM option ``-Dfess.tomcat.sessionTimeout=60`` or the variable ``FESS_TOMCAT_SESSIONTIMEOUT=60``. The variable name is ``fess.<key>`` in upper case with ``.`` replaced by ``_``. The system property takes precedence over the variable, and the variable over the file. With Docker, use the environment variable. For where to set environment variables, see :ref:`config-env-override`.
 
 .. _session-cookie-name:
 

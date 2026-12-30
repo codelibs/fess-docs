@@ -44,11 +44,15 @@
    * - ``system.properties`` 의 키
      - ``-Dfess.system.<key>=value``
      - ``FESS_SYSTEM_<KEY>``
+   * - ``tomcat_config.properties`` 의 키 ``tomcat.<name>``
+     - ``-Dfess.tomcat.<name>=value``
+     - ``FESS_TOMCAT_<NAME>``
 
 환경 변수의 이름은 접두사(``FESS_CONFIG_`` 또는 ``FESS_SYSTEM_``)에 키를 대문자로 바꾼 것을 붙이고, 영문자와 숫자 이외의 문자는 모두 ``_`` 로 바꾼 것입니다. 예를 들어 ``http.proxy.password`` 는 ``FESS_CONFIG_HTTP_PROXY_PASSWORD``, ``rag.llm.gemini.api.key`` 는 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY``, ``rag.llm.name`` 은 ``FESS_SYSTEM_RAG_LLM_NAME`` 이 됩니다.
 
 - ``fess_config.properties`` 의 키는 ``-D`` 옵션, 환경 변수, ``fess_config.properties``, |Fess| 에 포함된 기본값 순으로 읽습니다.
 - ``system.properties`` 의 키는 ``system.properties`` 에 값이 있으면(관리 화면의 "시스템 > 일반"에서 설정한 값 포함) 그 값을 사용합니다. ``-D`` 옵션과 환경 변수는 ``system.properties`` 에 값이 없을 때만 적용되며, ``-D`` 옵션이 우선합니다.
+- ``tomcat_config.properties`` 의 키는 ``-D`` 옵션, 환경 변수, 파일 순으로 읽습니다. ``tomcat.sessionTimeout`` 의 환경 변수는 ``FESS_TOMCAT_SESSIONTIMEOUT`` 입니다. 이 옵션은 |Fess| 가 시작하는 프로세스의 명령줄에는 전달되지 않습니다.
 - 비어 있는 환경 변수는 설정되지 않은 것으로 취급합니다. 값이 빈 ``-D`` 옵션은 설정된 환경 변수를 가리지 않습니다.
 - 환경 변수는 크롤러 등 |Fess| 가 시작하는 자식 프로세스에도 상속됩니다.
 - ``-D`` 옵션이 적용되지 않는 설정은 환경 변수도 적용되지 않습니다.

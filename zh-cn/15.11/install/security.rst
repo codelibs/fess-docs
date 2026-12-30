@@ -242,7 +242,7 @@ HTTP会话（包括登录状态）在30分钟内没有请求时会失效。如�
 - ZIP版：解压目录中的 ``lib/classes/tomcat_config.properties``
 - RPM/DEB版：``/etc/fess/tomcat_config.properties``
 
-``tomcat_config.properties`` 的键也可以通过系统属性 ``fess.<键>`` 或环境变量指定，例如 JVM 选项 ``-Dfess.tomcat.sessionTimeout=60`` 或环境变量 ``FESS_TOMCAT_SESSIONTIMEOUT=60`` 。环境变量名是将 ``fess.<键>`` 转为大写并把 ``.`` 替换为 ``_`` 。优先顺序为系统属性、环境变量、文件。使用 Docker 时请用环境变量指定。
+``tomcat_config.properties`` 的键也可以通过系统属性 ``fess.<键>`` 或环境变量指定，例如 JVM 选项 ``-Dfess.tomcat.sessionTimeout=60`` 或环境变量 ``FESS_TOMCAT_SESSIONTIMEOUT=60`` 。环境变量名是将 ``fess.<键>`` 转为大写并把 ``.`` 替换为 ``_`` 。优先顺序为系统属性、环境变量、文件。使用 Docker 时请用环境变量指定。环境变量的设置位置请参阅 :ref:`config-env-override` 。
 
 .. _session-cookie-name:
 

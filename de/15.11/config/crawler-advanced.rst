@@ -44,11 +44,15 @@ Eine Einstellung aus ``fess_config.properties`` kann beim Start mit einer JVM-Op
    * - Ein Schlüssel aus ``system.properties``
      - ``-Dfess.system.<key>=value``
      - ``FESS_SYSTEM_<KEY>``
+   * - Ein Schlüssel ``tomcat.<name>`` aus ``tomcat_config.properties``
+     - ``-Dfess.tomcat.<name>=value``
+     - ``FESS_TOMCAT_<NAME>``
 
 Der Name der Variablen besteht aus dem Präfix (``FESS_CONFIG_`` oder ``FESS_SYSTEM_``), gefolgt vom Schlüssel in Großbuchstaben, wobei jedes Zeichen, das weder Buchstabe noch Ziffer ist, durch ``_`` ersetzt wird. Beispielsweise wird ``http.proxy.password`` zu ``FESS_CONFIG_HTTP_PROXY_PASSWORD``, ``rag.llm.gemini.api.key`` zu ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` und ``rag.llm.name`` zu ``FESS_SYSTEM_RAG_LLM_NAME``.
 
 - Ein Schlüssel aus ``fess_config.properties`` wird in dieser Reihenfolge gelesen: ``-D``-Option, Umgebungsvariable, ``fess_config.properties``, danach der mit |Fess| ausgelieferte Standardwert.
 - Bei einem Schlüssel aus ``system.properties`` wird ein Wert in ``system.properties`` (auch einer, der unter Administration > System > Allgemein gesetzt wurde) verwendet, sofern vorhanden. Die ``-D``-Option und die Umgebungsvariable gelten nur, wenn ``system.properties`` keinen Wert enthält, wobei die ``-D``-Option Vorrang hat.
+- Ein Schlüssel aus ``tomcat_config.properties`` wird aus der ``-D``-Option, dann aus der Umgebungsvariable, dann aus der Datei gelesen. Die Variable zu ``tomcat.sessionTimeout`` ist ``FESS_TOMCAT_SESSIONTIMEOUT``. Diese Optionen werden nicht in die Befehlszeile der von |Fess| gestarteten Prozesse übernommen.
 - Eine leere Umgebungsvariable gilt als nicht gesetzt. Eine ``-D``-Option mit leerem Wert verdeckt keine gesetzte Umgebungsvariable.
 - Die Variablen werden an die Prozesse vererbt, die |Fess| startet, etwa den Crawler.
 - Eine Einstellung, für die die ``-D``-Option nicht berücksichtigt wird, berücksichtigt auch die Umgebungsvariable nicht.

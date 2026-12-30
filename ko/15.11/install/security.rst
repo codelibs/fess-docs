@@ -242,7 +242,7 @@ HTTP 세션(로그인 상태 포함)은 30분 동안 요청이 없으면 만료�
 - ZIP 버전: 압축을 푼 디렉터리의 ``lib/classes/tomcat_config.properties``
 - RPM / DEB 버전: ``/etc/fess/tomcat_config.properties``
 
-``tomcat_config.properties`` 의 키는 시스템 프로퍼티 ``fess.<키>`` 또는 환경 변수로도 지정할 수 있습니다. 예를 들어 JVM 옵션 ``-Dfess.tomcat.sessionTimeout=60`` 또는 환경 변수 ``FESS_TOMCAT_SESSIONTIMEOUT=60`` 입니다. 환경 변수 이름은 ``fess.<키>`` 를 대문자로 바꾸고 ``.`` 를 ``_`` 로 바꾼 것입니다. 시스템 프로퍼티, 환경 변수, 파일 순으로 우선합니다. Docker에서는 환경 변수를 사용하십시오.
+``tomcat_config.properties`` 의 키는 시스템 프로퍼티 ``fess.<키>`` 또는 환경 변수로도 지정할 수 있습니다. 예를 들어 JVM 옵션 ``-Dfess.tomcat.sessionTimeout=60`` 또는 환경 변수 ``FESS_TOMCAT_SESSIONTIMEOUT=60`` 입니다. 환경 변수 이름은 ``fess.<키>`` 를 대문자로 바꾸고 ``.`` 를 ``_`` 로 바꾼 것입니다. 시스템 프로퍼티, 환경 변수, 파일 순으로 우선합니다. Docker에서는 환경 변수를 사용하십시오. 환경 변수를 설정하는 위치는 :ref:`config-env-override` 을 참조하십시오.
 
 .. _session-cookie-name:
 

@@ -242,7 +242,7 @@ HTTP セッション（ログイン状態を含む）は、30 分間リクエス
 - ZIP 版: 展開したディレクトリの ``lib/classes/tomcat_config.properties``
 - RPM / DEB 版: ``/etc/fess/tomcat_config.properties``
 
-``tomcat_config.properties`` のキーは、システムプロパティ ``fess.<キー>`` または環境変数でも指定できます。たとえば、JVM オプション ``-Dfess.tomcat.sessionTimeout=60`` 、環境変数 ``FESS_TOMCAT_SESSIONTIMEOUT=60`` です。環境変数名は、 ``fess.<キー>`` を大文字にして ``.`` を ``_`` に置き換えたものです。システムプロパティ、環境変数、ファイルの順に優先されます。Docker では環境変数で指定してください。
+``tomcat_config.properties`` のキーは、システムプロパティ ``fess.<キー>`` または環境変数でも指定できます。たとえば、JVM オプション ``-Dfess.tomcat.sessionTimeout=60`` 、環境変数 ``FESS_TOMCAT_SESSIONTIMEOUT=60`` です。環境変数名は、 ``fess.<キー>`` を大文字にして ``.`` を ``_`` に置き換えたものです。システムプロパティ、環境変数、ファイルの順に優先されます。Docker では環境変数で指定してください。環境変数の設定場所は :ref:`config-env-override` を参照してください。
 
 .. _session-cookie-name:
 
