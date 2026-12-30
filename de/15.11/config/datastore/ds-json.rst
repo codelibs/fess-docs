@@ -491,7 +491,7 @@ Hinweise
 ==========
 
 Parameter, deren Name auf ``app.encrypt.property.pattern`` passt (standardmäßig
-Namen, die auf ``password``, ``key``, ``token`` oder ``secret`` enden), werden im
+Namen, die auf ``password``, ``passphrase``, ``key``, ``token`` oder ``secret`` enden, unabhängig von der Groß- und Kleinschreibung), werden im
 Skript als ``null`` referenziert. Dies verhindert, dass in den
 Datenspeicher-Parametern hinterlegte Zugangsdaten in ein Indexfeld kopiert werden.
 

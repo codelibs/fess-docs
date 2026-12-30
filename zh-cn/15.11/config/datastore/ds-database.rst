@@ -330,7 +330,7 @@ PostgreSQL通常默认使用UTF-8。如有需要：
 
 1. 利用自动加密
 
-   与 ``app.encrypt.property.pattern`` （默认值 ``.*password|.*key|.*token|.*secret`` ）匹配的参数名，其值在从管理界面保存时会自动加密，并以 ``{cipher}`` 前缀保存。
+   与 ``app.encrypt.property.pattern`` （默认值 ``(?i).*password|.*passphrase|.*key|.*token|.*secret`` ）匹配的参数名，其值在从管理界面保存时会自动加密，并以 ``{cipher}`` 前缀保存。
    ``password`` 与该模式匹配，因此只要是从管理界面设置的，就不会以明文保存。
 
 2. 使用环境变量

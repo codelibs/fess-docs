@@ -1801,9 +1801,9 @@ those whose shipped value changed in 15.11. Review at least the following keys.
        header restricts nothing. Remove the row, as described below.
    * - ``app.encrypt.property.pattern``
      - ``.*password|.*key|.*token|.*secret``
-     - ``.*password|.*passphrase|.*key|.*token|.*secret``
+     - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
      - A parameter whose name ends with ``passphrase`` (for example ``ssh.passphrase`` of a data
-       store configuration) is saved in plain text. A value saved earlier stays in plain text until
+       store configuration) is saved in plain text. So is a parameter such as ``client.proxyPassword`` or ``client.secretKey``, because the old pattern is case-sensitive. A value saved earlier stays in plain text until
        the setting is saved again with the 15.11 pattern.
    * - ``index.backup.log.targets``
      - ``click_log.ndjson,favorite_log.ndjson,search_log.ndjson,user_info.ndjson``

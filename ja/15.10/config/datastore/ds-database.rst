@@ -357,7 +357,7 @@ PostgreSQLは通常UTF-8がデフォルトです。必要に応じて:
 
 1. 自動暗号化を利用する
 
-   ``app.encrypt.property.pattern`` （デフォルト ``.*password|.*key|.*token|.*secret`` ）
+   ``app.encrypt.property.pattern`` （デフォルト ``.*password|.*passphrase|.*key|.*token|.*secret`` ）
    に一致するパラメーター名の値は、管理画面から保存すると自動的に暗号化され、
    ``{cipher}`` 接頭辞付きで保存されます。``password`` はこのパターンに一致するため、
    管理画面から設定していれば平文では保存されません。

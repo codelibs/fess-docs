@@ -476,7 +476,7 @@ Consideraciones
 ===============
 
 Los parámetros cuyo nombre coincide con ``app.encrypt.property.pattern`` (por defecto,
-los que terminan en ``password``, ``key``, ``token`` o ``secret``) se referencian desde
+los que terminan en ``password``, ``passphrase``, ``key``, ``token`` o ``secret``, sin distinguir mayúsculas de minúsculas) se referencian desde
 el script como ``null``. Esto evita que las credenciales escritas en los parámetros del
 almacén de datos se copien a los campos del índice.
 

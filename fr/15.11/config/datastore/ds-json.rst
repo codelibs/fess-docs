@@ -481,7 +481,7 @@ Remarques
 =========
 
 Un paramètre dont le nom correspond à ``app.encrypt.property.pattern`` (par défaut, les
-paramètres se terminant par ``password``, ``key``, ``token`` ou ``secret``) est référencé
+paramètres se terminant par ``password``, ``passphrase``, ``key``, ``token`` ou ``secret``, sans tenir compte de la casse) est référencé
 depuis le script comme valant ``null``. Cela permet d'éviter que des identifiants inscrits dans
 les paramètres de la configuration de magasin de données ne soient copiés dans un champ de l'index.
 

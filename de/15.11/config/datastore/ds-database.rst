@@ -362,7 +362,7 @@ Empfohlene Methoden:
 1. Automatische Verschlüsselung nutzen
 
    Der Wert eines Parameters, dessen Name auf ``app.encrypt.property.pattern`` passt
-   (Standard ``.*password|.*key|.*token|.*secret``), wird beim Speichern über die
+   (Standard ``(?i).*password|.*passphrase|.*key|.*token|.*secret``), wird beim Speichern über die
    Verwaltungsoberfläche verschlüsselt und mit dem Präfix ``{cipher}`` abgelegt.
    ``password`` passt auf dieses Muster und wird daher nicht im Klartext gespeichert,
    wenn es über die Verwaltungsoberfläche gesetzt wird.

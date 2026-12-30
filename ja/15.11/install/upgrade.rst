@@ -1764,9 +1764,9 @@ DEB 版でも、確認で自分のファイルを残した場合は同様です�
        何も制限しません。次の段落のとおり、その行を削除してください。
    * - ``app.encrypt.property.pattern``
      - ``.*password|.*key|.*token|.*secret``
-     - ``.*password|.*passphrase|.*key|.*token|.*secret``
+     - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
      - 名前が ``passphrase`` で終わるパラメーター（たとえばデータストア設定の ``ssh.passphrase``）が
-       平文で保存されます。すでに保存されている値は、15.11 のパターンで設定を保存し直すまで平文のままです。
+       平文で保存されます。古いパターンは大文字小文字を区別するため、 ``client.proxyPassword`` や ``client.secretKey`` のようなパラメーターも同様です。すでに保存されている値は、15.11 のパターンで設定を保存し直すまで平文のままです。
    * - ``index.backup.log.targets``
      - ``click_log.ndjson,favorite_log.ndjson,search_log.ndjson,user_info.ndjson``
      - ``chat_log.ndjson,click_log.ndjson,favorite_log.ndjson,search_log.ndjson,user_info.ndjson``

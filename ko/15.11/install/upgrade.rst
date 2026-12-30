@@ -1784,9 +1784,9 @@ Index Exporter 작업이 삭제된 패키지를 참조
        아무것도 제한하지 않습니다. 아래 설명대로 해당 행을 제거하십시오.
    * - ``app.encrypt.property.pattern``
      - ``.*password|.*key|.*token|.*secret``
-     - ``.*password|.*passphrase|.*key|.*token|.*secret``
+     - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
      - 이름이 ``passphrase`` 로 끝나는 파라미터(예: 데이터 스토어 설정의 ``ssh.passphrase``)가
-       평문으로 저장됩니다. 이미 저장된 값은 15.11의 패턴으로 설정을 다시 저장할 때까지 평문 그대로입니다.
+       평문으로 저장됩니다. 이전 패턴은 대소문자를 구분하므로 ``client.proxyPassword`` 나 ``client.secretKey`` 같은 파라미터도 마찬가지입니다. 이미 저장된 값은 15.11의 패턴으로 설정을 다시 저장할 때까지 평문 그대로입니다.
    * - ``index.backup.log.targets``
      - ``click_log.ndjson,favorite_log.ndjson,search_log.ndjson,user_info.ndjson``
      - ``chat_log.ndjson,click_log.ndjson,favorite_log.ndjson,search_log.ndjson,user_info.ndjson``

@@ -365,7 +365,7 @@ Métodos recomendados:
 1. Aprovechar el cifrado automático
 
    El valor de un parámetro cuyo nombre coincide con ``app.encrypt.property.pattern``
-   (predeterminado ``.*password|.*key|.*token|.*secret``) se cifra al guardarlo desde la
+   (predeterminado ``(?i).*password|.*passphrase|.*key|.*token|.*secret``) se cifra al guardarlo desde la
    pantalla de administración y se almacena con el prefijo ``{cipher}``. ``password`` coincide
    con ese patrón, por lo que no se almacena en texto plano cuando se establece desde la
    pantalla de administración.

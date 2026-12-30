@@ -1844,9 +1844,9 @@ Revise al menos las claves siguientes.
        nada. Elimine la fila, como se describe a continuación.
    * - ``app.encrypt.property.pattern``
      - ``.*password|.*key|.*token|.*secret``
-     - ``.*password|.*passphrase|.*key|.*token|.*secret``
+     - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
      - Un parámetro cuyo nombre termina en ``passphrase`` (por ejemplo, ``ssh.passphrase`` de una
-       configuración de almacén de datos) se guarda en texto plano. Un valor guardado antes sigue en
+       configuración de almacén de datos) se guarda en texto plano. Lo mismo ocurre con parámetros como ``client.proxyPassword`` o ``client.secretKey``, porque el patrón anterior distingue mayúsculas de minúsculas. Un valor guardado antes sigue en
        texto plano hasta que se vuelve a guardar el ajuste con el patrón de 15.11.
    * - ``index.backup.log.targets``
      - ``click_log.ndjson,favorite_log.ndjson,search_log.ndjson,user_info.ndjson``

@@ -357,7 +357,7 @@ Recommended methods:
 1. Rely on automatic encryption
 
    A parameter whose name matches ``app.encrypt.property.pattern`` (default
-   ``.*password|.*key|.*token|.*secret``) is encrypted when saved from the admin
+   ``(?i).*password|.*passphrase|.*key|.*token|.*secret``) is encrypted when saved from the admin
    console and stored with a ``{cipher}`` prefix. ``password`` matches that pattern,
    so it is not stored in cleartext when set from the admin console.
 
