@@ -408,7 +408,7 @@ remove theme
 Supprime de ``app/themes`` les thèmes indiqués, en conservant chacun en sauvegarde pendant la
 durée de rétention. Un nom qui n'est pas installé est signalé et ne change pas le code de sortie.
 
-Si un thème supprimé était le thème par défaut, |Fess| revient au thème ``bootstrap`` fourni
+Si un thème supprimé était le thème par défaut, |Fess| revient au thème ``standard`` fourni
 jusqu'à ce qu'un autre soit choisi.
 
 Vérification d'une installation

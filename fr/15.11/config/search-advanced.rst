@@ -384,7 +384,7 @@ Les champs peuvent alors être utilisés via l'API de recherche :
 
 .. note::
 
-   L'écran de recherche fourni avec |Fess| (le thème ``bootstrap``) n'affiche que la
+   L'écran de recherche fourni avec |Fess| (le thème ``standard``) n'affiche que la
    facette ``label`` (et les requêtes de facettes de ``query.facet.queries``), et son menu de tri ne
    propose que les champs standard. Les facettes sur d'autres champs sont disponibles via l'API ou
    dans votre propre thème. Une recherche par plage, ainsi qu'un tri écrit dans la zone de
@@ -510,7 +510,7 @@ La valeur par défaut est la liste ci-dessous, identique aux schémas que l'écr
 
 La liste est utilisée aux endroits suivants.
 
-- L'écran de recherche fourni (le thème ``bootstrap``) reçoit la liste sous le nom ``result_link_schemes`` dans ``/api/v2/ui/config`` (voir :doc:`../api/api-uiconfig`). Un résultat de recherche dont l'URL a un schéma non autorisé ne devient pas un lien.
+- L'écran de recherche fourni (le thème ``standard``) reçoit la liste sous le nom ``result_link_schemes`` dans ``/api/v2/ui/config`` (voir :doc:`../api/api-uiconfig`). Un résultat de recherche dont l'URL a un schéma non autorisé ne devient pas un lien.
 - ``/go/`` vérifie le schéma de l'URL après application des mappages de chemin « Affichage ». Pour un schéma non autorisé, il répond ``404`` et écrit dans ``fess.log`` l'avertissement ``The scheme of the redirect URL is not allowed by search.result.link.schemes``.
 - Les liens des titres de « Rechercher » (« Liste de recherche ») dans l'écran d'administration utilisent la même liste.
 - Le thème ``docsearch`` de fess-themes suit lui aussi ``result_link_schemes``. Certains autres thèmes conservent leur propre liste fixe de schémas. Pour un tel thème, modifier ce paramètre ne change pas le fait qu'un résultat devienne ou non un lien ; vérifiez-le donc avec le thème que vous utilisez.

@@ -420,8 +420,9 @@ ZIP Version
    .. warning::
 
       Do not copy the whole ``app/themes/`` directory. It also holds ``bootstrap``, the theme
-      bundled with |Fess|, and copying it over the 15.11 one replaces the 15.11 search screen with
-      the 15.8 version of the theme. Copy only the directories of themes you created yourself.
+      bundled with the old |Fess|; the one bundled with 15.11 is ``standard``. Copy only the
+      directories of themes you created yourself, and rename one named ``standard`` first, so that
+      it does not overwrite the bundled theme (see :ref:`upgrade-1511-bundled-theme-name`).
       For a theme published by the |Fess| project, install the build for 15.11 instead, with
       ``bin/fess-setup install theme <name>`` (see :doc:`fess-setup`).
 
@@ -835,12 +836,25 @@ semantic search searches by keyword only until the mode is set**. A restart is n
 At startup, |Fess| writes a warning for a removed setting that is still ``true``, and for
 ``rank.fusion.mode=legacy``, which is deprecated. See :ref:`rank-fusion-mode` for the values.
 
+.. _upgrade-1511-bundled-theme-name:
+
+The bundled search theme is now named ``standard``
+--------------------------------------------------
+
+The bundled search theme, ``bootstrap`` until 15.10, is now named ``standard``. It is in ``app/themes/standard/``, and ``GET /api/v2/ui/config`` reports ``standard`` as ``theme.name``, and ``Fess Standard`` as ``theme.display_name`` and ``site_name``. ``theme.default=bootstrap``, a virtual host key ``bootstrap`` and URLs under ``/themes/bootstrap/`` keep working: they select the ``standard`` theme. The name ``bootstrap`` is reserved, so a theme of that name can be neither uploaded nor installed. A ``themes/bootstrap/`` directory left in the installation is not loaded while there is a ``standard`` theme, and you can delete it (``fess.log`` warns about it if it still has its ``theme.yml``). Check the following before the upgrade.
+
+- If you changed files of the bundled theme in place, or mounted a directory or file of your own over ``themes/bootstrap/`` in a container, the change is no longer used. Copy the theme under a name of your own, or apply the change to ``themes/standard/``. An RPM or DEB upgrade removes the files that came with the package, changed or not, so copy them before you upgrade.
+- If you have a theme of your own named ``standard``, back it up and rename it first: the bundled theme takes that directory, and an RPM or DEB upgrade overwrites the files of the same name.
+- If you use ``standard`` as a virtual host key, that host shows the bundled theme even when ``theme.default`` names another theme. The key also selects what the host searches and shows, so if you rename it, change it in the crawl configurations, labels, tag types, key matches, related contents and related queries that set it, and crawl again.
+- If ``app/themes`` is a volume that keeps the files of the earlier release, it has no ``standard`` theme and the 15.10 ``bootstrap`` theme stays in use. Copy ``themes/standard/`` of the 15.11 distribution into the volume.
+- While 15.10 and 15.11 nodes run behind one load balancer, a page from a 15.11 node stays blank when its files are requested from a 15.10 node, which has no ``/themes/standard/``. Keep each client on one node (sticky sessions), or upgrade all nodes together.
+
 .. _upgrade-1511-themes:
 
 Install the themes again
 ------------------------
 
-Upgrading |Fess| does not update a theme that you installed, such as one of `fess-themes <https://github.com/codelibs/fess-themes>`__; only the bundled ``bootstrap`` theme comes with the distribution. Install the build for 15.11 of each such theme (``bin/fess-setup install theme <name>``, or "System" → "Theme" → "Install" with the newest version in the list). A 15.10 theme left in place behaves as follows.
+Upgrading |Fess| does not update a theme that you installed, such as one of `fess-themes <https://github.com/codelibs/fess-themes>`__; only the bundled ``standard`` theme comes with the distribution. Install the build for 15.11 of each such theme (``bin/fess-setup install theme <name>``, or "System" → "Theme" → "Install" with the newest version in the list). A 15.10 theme left in place behaves as follows.
 
 - With result collapsing enabled, the link to the rest of a group is missing. While ``query.collapse.inner.hits.name`` is still ``similar_docs``, the link is shown but does not narrow the search (:ref:`upgrade-1511-result-collapsing`).
 - It does not handle a session that has to change its password: after the new-password step is closed or the page is reloaded, searches fail although the page still looks signed in (:ref:`upgrade-1511-password-change`).
@@ -851,7 +865,7 @@ Upgrading |Fess| does not update a theme that you installed, such as one of `fes
 ``theme.yml`` takes one value per field
 ---------------------------------------
 
-A theme whose ``theme.yml`` gives a list or a mapping to a field such as ``author``, or reuses a list or a mapping through a YAML alias, is no longer loaded. ``fess.log`` shows ``Skipping malformed theme``, and the ``bootstrap`` theme is used if the skipped theme was the default theme. A ZIP file with such a ``theme.yml`` is not installed on the "Theme" screen. Change the field to a single value. Only ``supportedLocales`` is a list.
+A theme whose ``theme.yml`` gives a list or a mapping to a field such as ``author``, or reuses a list or a mapping through a YAML alias, is no longer loaded. ``fess.log`` shows ``Skipping malformed theme``, and the ``standard`` theme is used if the skipped theme was the default theme. A ZIP file with such a ``theme.yml`` is not installed on the "Theme" screen. Change the field to a single value. Only ``supportedLocales`` is a list.
 
 .. _upgrade-1511-plugin-catalog:
 
@@ -1008,7 +1022,7 @@ The shipped value of ``app.encrypt.property.pattern`` also changed: it now start
 AI summary (experimental)
 -------------------------
 
-The AI summary is a new experimental feature of 15.11 and is disabled by default. ``POST /api/v2/search/summary`` returns a short summary of the top hits of a search. Only a theme that supports it can show the summary: the bundled ``bootstrap`` theme does not, and the ``helpdesk`` theme of the `fess-themes <https://github.com/codelibs/fess-themes>`__ repository (15.11.6 or later) does. It needs ``rag.summary.enabled=true`` and an LLM plugin (``rag.llm.name``), but not ``rag.chat.enabled``. While it is disabled, the endpoint answers ``400`` ``invalid_request`` and ``features.ai_summary_enabled`` of ``GET /api/v2/ui/config`` is ``false``. While it is enabled, a warning is written to ``fess.log`` at startup. See :ref:`rag-summary` and :doc:`../api/api-summary`.
+The AI summary is a new experimental feature of 15.11 and is disabled by default. ``POST /api/v2/search/summary`` returns a short summary of the top hits of a search. Only a theme that supports it can show the summary: the bundled ``standard`` theme does not, and the ``helpdesk`` theme of the `fess-themes <https://github.com/codelibs/fess-themes>`__ repository (15.11.6 or later) does. It needs ``rag.summary.enabled=true`` and an LLM plugin (``rag.llm.name``), but not ``rag.chat.enabled``. While it is disabled, the endpoint answers ``400`` ``invalid_request`` and ``features.ai_summary_enabled`` of ``GET /api/v2/ui/config`` is ``false``. While it is enabled, a warning is written to ``fess.log`` at startup. See :ref:`rag-summary` and :doc:`../api/api-summary`.
 
 The AI summary is a separate feature from the AI search mode (the chat): its LLM calls use the settings of the ``searchsummary`` prompt type of the LLM plugin (``rag.llm.<name>.searchsummary.*``), not the chat's ``summary`` prompt type, so use the 15.11 LLM plugins, which give it its defaults. ``rag.chat.permissions`` and ``rag.chat.labels`` do not apply to it. Its usage is recorded unless ``rag.summary.log.enabled=false``, and is shown on the "AI Summary" tab of the search log screen.
 
@@ -1196,7 +1210,7 @@ Admin Console and Theme Libraries
 
 The admin console of 15.11 no longer ships Bootstrap, AdminLTE, jQuery, Popper, moment.js, the date and time pickers or the form validator. It uses its own ``css/admin/admin.css`` and ``js/admin/admin.js`` (plain JavaScript) and Font Awesome 7 Free, and it follows the dark or light setting of the operating system. Nothing changes in the data or the settings. If you added an admin page, a theme tweak or a script that relies on a removed library, change it: ``$``, ``jQuery``, ``moment``, ``.modal()``, ``.tooltip()``, ``.daterangepicker()`` and ``.timepicker()`` are not defined on admin pages. The ``data-toggle`` (``modal``, ``collapse``, ``tab``), ``data-target`` and ``data-dismiss="modal"`` attributes of Bootstrap keep working, a tooltip is the ``title`` text of the browser, and a Bootstrap class that ``admin.css`` does not define has no effect. The "Search Log" screen takes its period from two date-time inputs of the browser; the value sent to the server is unchanged.
 
-A search theme no longer gets Bootstrap, Popper or Font Awesome from the web application root. ``css/bootstrap.min.css``, ``css/font-awesome.min.css``, ``css/fonts/``, ``js/bootstrap.min.js`` and ``js/popper.min.js`` are removed and answer ``404``. The bundled ``bootstrap`` theme carries its own copies under ``themes/bootstrap/assets/vendor/`` (Bootstrap 5.3.9, Popper 2.11.8, Font Awesome Free 7.3.1), and so do the themes of the ``fess-themes`` repository that show icons. Font Awesome 7 keeps the icon names of versions 5 and 6 and, with ``v4-shims.min.css``, the old ``-o`` names (``fa fa-star-o``), and only ``woff2`` fonts are shipped.
+A search theme no longer gets Bootstrap, Popper or Font Awesome from the web application root. ``css/bootstrap.min.css``, ``css/font-awesome.min.css``, ``css/fonts/``, ``js/bootstrap.min.js`` and ``js/popper.min.js`` are removed and answer ``404``. The bundled ``standard`` theme carries its own copies under ``themes/standard/assets/vendor/`` (Bootstrap 5.3.9, Popper 2.11.8, Font Awesome Free 7.3.1), and so do the themes of the ``fess-themes`` repository that show icons. Font Awesome 7 keeps the icon names of versions 5 and 6 and, with ``v4-shims.min.css``, the old ``-o`` names (``fa fa-star-o``), and only ``woff2`` fonts are shipped.
 
 A theme that still links a removed file loses its styles, scripts or icons. That includes a theme you created or uploaded yourself on 15.9 and copy into 15.11 as the upgrade procedure describes (see :doc:`../dev/theme-development`):
 
@@ -1245,7 +1259,7 @@ Other Behavior Changes
 - The password hash algorithm is now a component. The id in a stored ``{id}hash`` value and in ``app.password.algorithm`` is resolved as the DI component ``<id>PasswordEncoder`` (|Fess| registers ``bcryptPasswordEncoder``), so a plugin can supply another algorithm with its own length limit (see :ref:`webapp-plugin-password-encoder`). Nothing changes while ``app.password.algorithm`` is ``bcrypt``. If it names an id without a component (for example after the plugin jar was removed), |Fess| still starts and users whose hash has another id still log in, but users whose hash has that id cannot log in, and setting a password fails with an error that names ``app.password.algorithm``. A fresh installation whose ``index.user.initial_password`` is longer than the algorithm accepts (72 bytes for BCrypt) does not start: it stops before it creates the user index, with a message that names the property. An installation whose ``admin`` user already exists only logs a warning.
 - New setting ``authentication.local.username.policy`` (default ``preserved``). |Fess| still compares the names of local users exactly as typed, as in 15.9, so ``Alice`` and ``alice`` are two users. With ``mapped``, creating or renaming a local user on the user management screen or with the Admin API is refused when the name is the same as the name of another user, or a different spelling of an entry of ``authentication.admin.users``, once width, case and Unicode composition are ignored. Login, user IDs, stored names, permissions and indexed documents do not change. For the details and the limits, see :ref:`local-username-policy`.
 - Scripts, styles and SVG files of 1 KB or more are sent compressed with gzip by default; 15.9 compressed nothing. Pages and JSON are not compressed. ``tomcat.compression`` (``on`` or ``off``) and ``tomcat.compression.mime`` (types added to the list, comma-separated) in ``tomcat_config.properties`` control it. A ``tomcat_config.properties`` carried over from 15.9 has neither key, so the compression is on. Set ``tomcat.compression=off`` when a reverse proxy in front of |Fess| compresses the responses itself.
-- The files of the bundled ``bootstrap`` theme are sent with ``Cache-Control: no-cache`` and an ``ETag``, and a browser asks again with ``If-None-Match`` and gets ``304`` while the file is unchanged. Up to 15.9 they carried ``max-age=86400``, so a browser kept an updated file for up to 24 hours.
+- The files of the bundled ``standard`` theme are sent with ``Cache-Control: no-cache`` and an ``ETag``, and a browser asks again with ``If-None-Match`` and gets ``304`` while the file is unchanged. Up to 15.9 they carried ``max-age=86400``, so a browser kept an updated file for up to 24 hours.
 - A setting can be given as an environment variable instead of a ``-D`` option: ``FESS_CONFIG_<KEY>`` for a key of ``fess_config.properties`` and ``FESS_SYSTEM_<KEY>`` for a key of ``system.properties`` (the key in upper case, every character other than a letter or digit replaced by ``_``; ``search_engine.password`` is ``FESS_CONFIG_SEARCH_ENGINE_PASSWORD``). A ``-D`` option with a value wins over the variable, and the variable wins over ``fess_config.properties``; a key that ``system.properties`` already has is not overridden. A variable, unlike a ``-D`` option, is not shown by ``ps`` or ``docker top``, and System Info masks its value. In 15.9.0, saving the General screen wrote the General settings into ``system.properties``, including values left at the default, and a key stored there wins over ``FESS_SYSTEM_<KEY>``, so after the upgrade a ``FESS_SYSTEM_*`` variable has no effect for a key that a save of the General screen in 15.9.0 stored, until that line is removed from ``system.properties``. When the General screen is saved, 15.11 does not write a field that is left at the value that came from ``-Dfess.system.<key>`` or ``FESS_SYSTEM_<KEY>``, for a key that ``system.properties`` does not already hold; a value changed on the screen is stored and wins from then on.
 - When a secret (a password, an API key or a secret key) is given as a ``-Dfess.config.<key>`` or ``-Dfess.system.<key>`` option, 15.11 writes a warning to ``fess.log`` at startup that names the key and the variable to use instead, never the value.
 - The environment variable ``FESS_SESSION_STORE=opensearch`` keeps the HTTP sessions in the search engine so that several nodes share them. It is off by default (see :ref:`The fess_config.session Index for Sessions <upgrade-1510-session-index>` and :doc:`../config/session-store`).
@@ -1926,7 +1940,7 @@ property: set it in ``app/WEB-INF/conf/system.properties`` or with
 The Search Screen Is Now a Theme
 ---------------------------------------
 
-The search screen is served by the theme ``bootstrap``, which is bundled with |Fess|, unless
+The search screen is served by the theme ``standard``, which is bundled with |Fess|, unless
 another theme is selected. This applies to ``/``, ``/search``, ``/advance``, ``/help``,
 ``/profile``, ``/cache``, ``/chat`` and the error pages. Up to 15.8, these pages were JSPs unless a
 default theme was set.
@@ -1936,7 +1950,7 @@ The switch happens on upgrade as well. A 15.8 installation that never set a defa
 written to the configuration and nothing is logged. There is no setting that brings back the JSP
 search screen. If you had set a default theme in 15.8, that setting is kept; install the 15.11 build
 of the theme (``bin/fess-setup install theme <name>``), because a default that names a theme that is
-not installed falls back to ``bootstrap`` with a warning in ``fess.log``.
+not installed falls back to ``standard`` with a warning in ``fess.log``.
 
 If you changed the JSPs, CSS or images of the search screen, through "Page Design" in the admin console
 or in a JAR theme plugin, those changes no longer show. Make them in a theme: copy the bundled

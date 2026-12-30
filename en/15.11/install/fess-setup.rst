@@ -396,7 +396,7 @@ remove theme
 Deletes the named themes from ``app/themes``, keeping each as a backup for the retention period. A
 name that is not installed is reported, and does not change the exit code.
 
-If a removed theme was the default, |Fess| falls back to the bundled ``bootstrap`` theme until
+If a removed theme was the default, |Fess| falls back to the bundled ``standard`` theme until
 another one is chosen.
 
 Checking an Installation

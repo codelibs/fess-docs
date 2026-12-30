@@ -8,7 +8,7 @@ Overview
 In |Fess| 15.9, the search screen is always a theme. A theme is an independent SPA (Single Page Application) that uses the
 ``/api/v2/*`` API. Themes are distributed as ZIP files, uploaded
 through the admin console, and enabled there. When no theme is
-selected, |Fess| uses ``bootstrap``, the theme bundled with it.
+selected, |Fess| uses ``standard``, the theme bundled with it.
 
 To change how the search screen looks, either install another theme
 (see :doc:`../admin/theme-guide`) or make your own: the quickest way
@@ -264,15 +264,20 @@ The activation mechanism works as follows.
 Customizing the Bundled Theme
 -----------------------------
 
-The bundled theme ``bootstrap`` is in ``app/themes/bootstrap/`` of the
-|Fess| installation (``/usr/share/fess/app/themes/bootstrap/`` for the
+The bundled theme ``standard`` is in ``app/themes/standard/`` of the
+|Fess| installation (``/usr/share/fess/app/themes/standard/`` for the
 RPM/DEB packages). Do not edit it in place: an upgrade, or the
-installation of a theme named ``bootstrap``, replaces it. It cannot be
+installation of a theme named ``standard``, replaces it. It cannot be
 deleted. Copy it under a new name instead.
+
+The bundled theme was named ``bootstrap`` up to 15.10.
+``theme.default=bootstrap``, a virtual host key ``bootstrap`` and
+``/themes/bootstrap/`` URLs still select it. The name ``bootstrap`` is
+reserved: a theme of that name cannot be uploaded or installed.
 
 1. Copy the directory, for example to ``mytheme``::
 
-       $ cp -r app/themes/bootstrap /tmp/mytheme
+       $ cp -r app/themes/standard /tmp/mytheme
 
 2. In ``theme.yml``, change ``name`` to ``mytheme`` and change
    ``displayName``. ``name`` must match the directory name.

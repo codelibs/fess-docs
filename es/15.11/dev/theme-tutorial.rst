@@ -9,7 +9,7 @@ Visión General
 
 La pantalla de búsqueda de |Fess| la muestra un tema que utiliza la API ``/api/v2/*``. Puede crear su propio tema de dos maneras.
 
-- Copie el tema incluido ``bootstrap`` y modifique la copia. Es la forma más sencilla cuando solo cambia el aspecto o los textos (consulte :ref:`theme-customize-bundled`).
+- Copie el tema incluido ``standard`` y modifique la copia. Es la forma más sencilla cuando solo cambia el aspecto o los textos (consulte :ref:`theme-customize-bundled`).
 - Escríbalo desde cero. Esta página lo explica con un tema mínimo.
 
 En ambos casos, revise `Lo que debe gestionar un tema`_. Si utiliza un tema creado para una versión anterior de |Fess|, revise también `Uso de un tema creado para 15.10 o anterior`_. Para la estructura de directorios, los campos de ``theme.yml``, el empaquetado y la publicación, consulte :doc:`theme-development`.

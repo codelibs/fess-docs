@@ -465,9 +465,10 @@ Version ZIP
    .. warning::
 
       Ne copiez pas l'intégralité du répertoire ``app/themes/``. Il contient aussi ``bootstrap``,
-      le thème fourni avec |Fess|, et le copier par-dessus celui de la 15.11 remplace l'écran de
-      recherche de la 15.11 par la version 15.8 du thème. Copiez uniquement les répertoires des
-      thèmes que vous avez créés vous-même. Pour un thème publié par le projet |Fess|, installez
+      le thème fourni avec l'ancien |Fess| ; celui fourni avec la 15.11 est ``standard``. Copiez
+      uniquement les répertoires des thèmes que vous avez créés vous-même, et renommez d'abord un
+      thème nommé ``standard`` pour qu'il n'écrase pas le thème fourni (voir
+      :ref:`upgrade-1511-bundled-theme-name`). Pour un thème publié par le projet |Fess|, installez
       plutôt la version construite pour la 15.11, avec ``bin/fess-setup install theme <name>``
       (voir :doc:`fess-setup`).
 
@@ -931,12 +932,25 @@ redémarrage est nécessaire. Avec Docker, ajoutez ``-Dfess.config.rank.fusion.m
 Au démarrage, |Fess| écrit un avertissement pour un réglage supprimé qui vaut encore ``true``, ainsi que pour
 ``rank.fusion.mode=legacy``, qui est obsolète. Voir :ref:`rank-fusion-mode` pour les valeurs.
 
+.. _upgrade-1511-bundled-theme-name:
+
+Le thème de recherche fourni s'appelle désormais ``standard``
+-------------------------------------------------------------
+
+Le thème de recherche fourni, ``bootstrap`` jusqu'à la 15.10, s'appelle désormais ``standard``. Il se trouve dans ``app/themes/standard/``, et ``GET /api/v2/ui/config`` renvoie ``standard`` comme ``theme.name``, et ``Fess Standard`` comme ``theme.display_name`` et ``site_name``. ``theme.default=bootstrap``, une clé d'hôte virtuel ``bootstrap`` et les URL sous ``/themes/bootstrap/`` continuent de fonctionner : ils sélectionnent le thème ``standard``. Le nom ``bootstrap`` est réservé : un thème de ce nom ne peut donc être ni téléversé ni installé. Un répertoire ``themes/bootstrap/`` resté dans l'installation n'est pas chargé tant qu'un thème ``standard`` existe, et vous pouvez le supprimer (``fess.log`` émet un avertissement à son sujet s'il contient encore son ``theme.yml``). Vérifiez les points suivants avant la mise à niveau.
+
+- Si vous avez modifié sur place des fichiers du thème fourni, ou monté dans un conteneur un répertoire ou un fichier personnel par-dessus ``themes/bootstrap/``, la modification n'est plus utilisée. Copiez le thème sous un nom à vous, ou appliquez la modification à ``themes/standard/``. Une mise à niveau RPM ou DEB supprime les fichiers livrés avec le paquet, modifiés ou non : copiez-les donc avant la mise à niveau.
+- Si vous avez un thème personnel nommé ``standard``, sauvegardez-le et renommez-le d'abord : le thème fourni occupe ce répertoire, et une mise à niveau RPM ou DEB écrase les fichiers de même nom.
+- Si vous utilisez ``standard`` comme clé d'hôte virtuel, cet hôte affiche le thème fourni même lorsque ``theme.default`` désigne un autre thème. La clé détermine aussi ce que l'hôte recherche et affiche : si vous la renommez, modifiez-la dans les configurations d'exploration, les étiquettes, les tags, les correspondances de clé, les contenus associés et les requêtes associées qui la définissent, puis relancez l'exploration.
+- Si ``app/themes`` est un volume qui conserve les fichiers de la version précédente, il ne contient pas de thème ``standard`` et le thème ``bootstrap`` de la 15.10 reste utilisé. Copiez dans le volume le répertoire ``themes/standard/`` de la distribution 15.11.
+- Tant que des nœuds 15.10 et 15.11 fonctionnent derrière un même répartiteur de charge, une page servie par un nœud 15.11 reste vide lorsque ses fichiers sont demandés à un nœud 15.10, qui n'a pas ``/themes/standard/``. Maintenez chaque client sur un même nœud (sessions persistantes), ou mettez à niveau tous les nœuds en même temps.
+
 .. _upgrade-1511-themes:
 
 Réinstaller les thèmes
 ----------------------
 
-La mise à niveau de |Fess| ne met pas à jour un thème que vous avez installé, par exemple l'un de ceux de `fess-themes <https://github.com/codelibs/fess-themes>`__ ; seul le thème livré ``bootstrap`` est fourni avec la distribution. Installez la version pour 15.11 de chacun de ces thèmes (``bin/fess-setup install theme <name>``, ou « Système » → « Thème » → « Installer » avec la version la plus récente de la liste). Un thème 15.10 laissé en place se comporte comme suit.
+La mise à niveau de |Fess| ne met pas à jour un thème que vous avez installé, par exemple l'un de ceux de `fess-themes <https://github.com/codelibs/fess-themes>`__ ; seul le thème livré ``standard`` est fourni avec la distribution. Installez la version pour 15.11 de chacun de ces thèmes (``bin/fess-setup install theme <name>``, ou « Système » → « Thème » → « Installer » avec la version la plus récente de la liste). Un thème 15.10 laissé en place se comporte comme suit.
 
 - Lorsque la réduction des résultats est activée, le lien vers le reste d'un groupe est absent. Tant que ``query.collapse.inner.hits.name`` vaut encore ``similar_docs``, le lien est affiché mais ne restreint pas la recherche (:ref:`upgrade-1511-result-collapsing`).
 - Il ne gère pas une session dont le mot de passe doit être changé : après la fermeture de l'étape du nouveau mot de passe ou le rechargement de la page, les recherches échouent alors que la page semble toujours connectée (:ref:`upgrade-1511-password-change`).
@@ -947,7 +961,7 @@ La mise à niveau de |Fess| ne met pas à jour un thème que vous avez installé
 ``theme.yml`` accepte une seule valeur par champ
 ------------------------------------------------
 
-Un thème dont le ``theme.yml`` donne une liste ou un mappage à un champ tel que ``author``, ou réutilise une liste ou un mappage au moyen d'un alias YAML, n'est plus chargé. ``fess.log`` affiche ``Skipping malformed theme``, et le thème ``bootstrap`` est utilisé si le thème ignoré était le thème par défaut. Une archive ZIP dont le ``theme.yml`` est de cette forme n'est pas installée dans l'écran « Thème ». Remplacez la valeur du champ par une valeur unique. Seul ``supportedLocales`` est une liste.
+Un thème dont le ``theme.yml`` donne une liste ou un mappage à un champ tel que ``author``, ou réutilise une liste ou un mappage au moyen d'un alias YAML, n'est plus chargé. ``fess.log`` affiche ``Skipping malformed theme``, et le thème ``standard`` est utilisé si le thème ignoré était le thème par défaut. Une archive ZIP dont le ``theme.yml`` est de cette forme n'est pas installée dans l'écran « Thème ». Remplacez la valeur du champ par une valeur unique. Seul ``supportedLocales`` est une liste.
 
 .. _upgrade-1511-plugin-catalog:
 
@@ -1108,7 +1122,7 @@ La valeur livrée de ``app.encrypt.property.pattern`` a également changé : ell
 Résumé IA (expérimental)
 ------------------------
 
-Le résumé IA est une nouvelle fonctionnalité expérimentale de la 15.11, désactivée par défaut. ``POST /api/v2/search/summary`` renvoie un court résumé des premiers résultats d'une recherche. Seul un thème qui le prend en charge peut afficher le résumé : le thème ``bootstrap`` fourni ne le prend pas en charge, le thème ``helpdesk`` du dépôt `fess-themes <https://github.com/codelibs/fess-themes>`__ (15.11.6 ou ultérieur) oui. Il nécessite ``rag.summary.enabled=true`` et un plugin LLM (``rag.llm.name``), mais pas ``rag.chat.enabled``. Tant qu'il est désactivé, le point de terminaison répond ``400`` ``invalid_request`` et ``features.ai_summary_enabled`` de ``GET /api/v2/ui/config`` vaut ``false``. Tant qu'il est activé, un avertissement est écrit dans ``fess.log`` au démarrage. Voir :ref:`rag-summary` et :doc:`../api/api-summary`.
+Le résumé IA est une nouvelle fonctionnalité expérimentale de la 15.11, désactivée par défaut. ``POST /api/v2/search/summary`` renvoie un court résumé des premiers résultats d'une recherche. Seul un thème qui le prend en charge peut afficher le résumé : le thème ``standard`` fourni ne le prend pas en charge, le thème ``helpdesk`` du dépôt `fess-themes <https://github.com/codelibs/fess-themes>`__ (15.11.6 ou ultérieur) oui. Il nécessite ``rag.summary.enabled=true`` et un plugin LLM (``rag.llm.name``), mais pas ``rag.chat.enabled``. Tant qu'il est désactivé, le point de terminaison répond ``400`` ``invalid_request`` et ``features.ai_summary_enabled`` de ``GET /api/v2/ui/config`` vaut ``false``. Tant qu'il est activé, un avertissement est écrit dans ``fess.log`` au démarrage. Voir :ref:`rag-summary` et :doc:`../api/api-summary`.
 
 Le résumé IA est une fonctionnalité distincte du mode de recherche IA (le chat) : ses appels au LLM utilisent les paramètres du type de prompt ``searchsummary`` du plugin LLM (``rag.llm.<name>.searchsummary.*``), et non le type de prompt ``summary`` du chat ; utilisez donc les plugins LLM de la version 15.11, qui lui donnent ses valeurs par défaut. ``rag.chat.permissions`` et ``rag.chat.labels`` ne s'y appliquent pas. Son utilisation est enregistrée sauf si ``rag.summary.log.enabled=false``, et s'affiche dans l'onglet « Résumé IA » de l'écran du journal de recherche.
 
@@ -1296,7 +1310,7 @@ Bibliothèques de l'écran d'administration et des thèmes
 
 L'écran d'administration de la 15.11 n'embarque plus Bootstrap, AdminLTE, jQuery, Popper, moment.js, les sélecteurs de date et d'heure ni le validateur de formulaires. Il utilise ses propres ``css/admin/admin.css`` et ``js/admin/admin.js`` (JavaScript pur) ainsi que Font Awesome 7 Free, et suit le réglage sombre ou clair du système d'exploitation. Rien ne change dans les données ni dans les paramètres. Si vous avez ajouté une page d'administration, un ajustement de thème ou un script qui s'appuie sur une bibliothèque supprimée, modifiez-le : ``$``, ``jQuery``, ``moment``, ``.modal()``, ``.tooltip()``, ``.daterangepicker()`` et ``.timepicker()`` ne sont pas définis dans les pages d'administration. Les attributs Bootstrap ``data-toggle`` (``modal``, ``collapse``, ``tab``), ``data-target`` et ``data-dismiss="modal"`` continuent de fonctionner, une infobulle est le texte ``title`` du navigateur, et une classe Bootstrap que ``admin.css`` ne définit pas n'a aucun effet. L'écran « Journal de recherche » prend sa période dans deux champs date-heure du navigateur ; la valeur envoyée au serveur est inchangée.
 
-Un thème de recherche ne reçoit plus Bootstrap, Popper ni Font Awesome de la racine de l'application web. ``css/bootstrap.min.css``, ``css/font-awesome.min.css``, ``css/fonts/``, ``js/bootstrap.min.js`` et ``js/popper.min.js`` sont supprimés et répondent ``404``. Le thème fourni ``bootstrap`` embarque ses propres copies sous ``themes/bootstrap/assets/vendor/`` (Bootstrap 5.3.9, Popper 2.11.8, Font Awesome Free 7.3.1), de même que les thèmes du dépôt ``fess-themes`` qui affichent des icônes. Font Awesome 7 conserve les noms d'icônes des versions 5 et 6 et, avec ``v4-shims.min.css``, les anciens noms en ``-o`` (``fa fa-star-o``) ; seules les polices ``woff2`` sont fournies.
+Un thème de recherche ne reçoit plus Bootstrap, Popper ni Font Awesome de la racine de l'application web. ``css/bootstrap.min.css``, ``css/font-awesome.min.css``, ``css/fonts/``, ``js/bootstrap.min.js`` et ``js/popper.min.js`` sont supprimés et répondent ``404``. Le thème fourni ``standard`` embarque ses propres copies sous ``themes/standard/assets/vendor/`` (Bootstrap 5.3.9, Popper 2.11.8, Font Awesome Free 7.3.1), de même que les thèmes du dépôt ``fess-themes`` qui affichent des icônes. Font Awesome 7 conserve les noms d'icônes des versions 5 et 6 et, avec ``v4-shims.min.css``, les anciens noms en ``-o`` (``fa fa-star-o``) ; seules les polices ``woff2`` sont fournies.
 
 Un thème qui référence encore un fichier supprimé perd ses styles, ses scripts ou ses icônes. C'est le cas aussi d'un thème que vous avez créé ou téléversé vous-même en 15.9 et que vous copiez vers 15.11 comme le décrit la procédure de mise à niveau (voir :doc:`../dev/theme-development`) :
 
@@ -1345,7 +1359,7 @@ Autres changements de comportement
 - L'algorithme de hachage des mots de passe est désormais un composant. L'id d'une valeur stockée ``{id}hash`` et celui de ``app.password.algorithm`` sont résolus comme le composant DI ``<id>PasswordEncoder`` (|Fess| enregistre ``bcryptPasswordEncoder``) ; un plugin peut donc fournir un autre algorithme avec sa propre limite de longueur (voir :ref:`webapp-plugin-password-encoder`). Rien ne change tant que ``app.password.algorithm`` vaut ``bcrypt``. S'il désigne un id sans composant (par exemple après la suppression du jar du plugin), |Fess| démarre quand même et les utilisateurs dont le hachage porte un autre id se connectent toujours, mais les utilisateurs dont le hachage porte cet id ne peuvent pas se connecter, et la définition d'un mot de passe échoue avec une erreur qui nomme ``app.password.algorithm``. Une nouvelle installation dont ``index.user.initial_password`` dépasse ce que l'algorithme accepte (72 octets pour BCrypt) ne démarre pas : elle s'arrête avant de créer l'index des utilisateurs, avec un message qui nomme la propriété. Une installation dont l'utilisateur ``admin`` existe déjà se contente de consigner un avertissement.
 - Nouveau paramètre ``authentication.local.username.policy`` (``preserved`` par défaut). |Fess| compare toujours les noms des utilisateurs locaux exactement tels qu'ils sont saisis, comme en 15.9 ; ``Alice`` et ``alice`` sont donc deux utilisateurs. Avec ``mapped``, la création ou le renommage d'un utilisateur local sur l'écran de gestion des utilisateurs ou avec l'API d'administration est refusé lorsque le nom, sans tenir compte de la largeur des caractères, de la casse ni de la composition Unicode, est identique au nom d'un autre utilisateur ou est une autre graphie d'une entrée de ``authentication.admin.users``. La connexion, les ID d'utilisateur, les noms stockés, les permissions et les documents indexés ne changent pas. Pour les détails et les limites, voir :ref:`local-username-policy`.
 - Les scripts, les feuilles de style et les fichiers SVG de 1 Ko ou plus sont envoyés compressés avec gzip par défaut ; la 15.9 ne compressait rien. Les pages et le JSON ne sont pas compressés. ``tomcat.compression`` (``on`` ou ``off``) et ``tomcat.compression.mime`` (types ajoutés à la liste, séparés par des virgules) dans ``tomcat_config.properties`` le contrôlent. Un ``tomcat_config.properties`` repris de la 15.9 n'a aucune de ces clés ; la compression est donc active. Définissez ``tomcat.compression=off`` lorsqu'un proxy inverse placé devant |Fess| compresse lui-même les réponses.
-- Les fichiers du thème ``bootstrap`` fourni sont envoyés avec ``Cache-Control: no-cache`` et un ``ETag`` ; un navigateur les redemande avec ``If-None-Match`` et obtient ``304`` tant que le fichier est inchangé. Jusqu'à la 15.9, ils portaient ``max-age=86400`` : un navigateur conservait donc un fichier mis à jour jusqu'à 24 heures.
+- Les fichiers du thème ``standard`` fourni sont envoyés avec ``Cache-Control: no-cache`` et un ``ETag`` ; un navigateur les redemande avec ``If-None-Match`` et obtient ``304`` tant que le fichier est inchangé. Jusqu'à la 15.9, ils portaient ``max-age=86400`` : un navigateur conservait donc un fichier mis à jour jusqu'à 24 heures.
 - Un paramètre peut être fourni par une variable d'environnement au lieu d'une option ``-D`` : ``FESS_CONFIG_<KEY>`` pour une clé de ``fess_config.properties`` et ``FESS_SYSTEM_<KEY>`` pour une clé de ``system.properties`` (la clé en majuscules, chaque caractère autre qu'une lettre ou un chiffre remplacé par ``_`` ; ``search_engine.password`` devient ``FESS_CONFIG_SEARCH_ENGINE_PASSWORD``). Une option ``-D`` avec une valeur l'emporte sur la variable, et la variable l'emporte sur ``fess_config.properties`` ; une clé que ``system.properties`` possède déjà n'est pas remplacée. Une variable, contrairement à une option ``-D``, n'est pas affichée par ``ps`` ni ``docker top``, et Informations système masque sa valeur. En 15.9.0, l'enregistrement de l'écran Général écrivait dans ``system.properties`` les paramètres de Général, y compris les valeurs restées à leur valeur par défaut, et une clé enregistrée là l'emporte sur ``FESS_SYSTEM_<KEY>`` ; après la mise à niveau, une variable ``FESS_SYSTEM_*`` reste donc sans effet pour une clé qu'un enregistrement de l'écran Général en 15.9.0 a stockée, jusqu'à ce que cette ligne soit supprimée de ``system.properties``. Lors de l'enregistrement de l'écran Général, 15.11 n'écrit pas un champ laissé à la valeur qui provient de ``-Dfess.system.<key>`` ou de ``FESS_SYSTEM_<KEY>`` pour une clé que ``system.properties`` ne contient pas encore ; une valeur modifiée à l'écran est enregistrée et l'emporte dès lors.
 - Lorsqu'un secret (un mot de passe, une clé d'API ou une clé secrète) est fourni par une option ``-Dfess.config.<key>`` ou ``-Dfess.system.<key>``, la 15.11 écrit au démarrage un avertissement dans ``fess.log`` qui nomme la clé et la variable à utiliser à la place, jamais la valeur.
 - La variable d'environnement ``FESS_SESSION_STORE=opensearch`` conserve les sessions HTTP dans le moteur de recherche afin que plusieurs nœuds les partagent. Elle est désactivée par défaut (voir :ref:`L'index fess_config.session pour les sessions <upgrade-1510-session-index>` et :doc:`../config/session-store`).
@@ -2060,7 +2074,7 @@ propriété système : définissez-la dans ``app/WEB-INF/conf/system.properties`
 L'écran de recherche est désormais un thème
 ----------------------------------------------------
 
-L'écran de recherche est servi par le thème ``bootstrap``, fourni avec |Fess|, sauf si un
+L'écran de recherche est servi par le thème ``standard``, fourni avec |Fess|, sauf si un
 autre thème est sélectionné. Cela s'applique à ``/``, ``/search``, ``/advance``, ``/help``,
 ``/profile``, ``/cache``, ``/chat`` et aux pages d'erreur. Jusqu'à la 15.8, ces pages étaient des
 JSP, sauf si un thème par défaut était défini.
@@ -2071,7 +2085,7 @@ défini de thème par défaut n'a pas de ``theme.default`` dans ``system.propert
 n'est journalisé. Aucun paramètre ne permet de revenir à l'écran de recherche JSP. Si vous aviez
 défini un thème par défaut en 15.8, ce paramètre est conservé ; installez la version 15.11 du thème
 (``bin/fess-setup install theme <name>``), car un thème par défaut qui désigne un thème non
-installé se rabat sur ``bootstrap``, avec un avertissement dans ``fess.log``.
+installé se rabat sur ``standard``, avec un avertissement dans ``fess.log``.
 
 Si vous avez modifié les JSP, le CSS ou les images de l'écran de recherche, via « Conception de la
 page » dans l'écran d'administration ou dans un plugin de thème JAR, ces modifications ne

@@ -282,7 +282,7 @@ Exemple cURL
 Thèmes
 ======
 
-Seul un thème qui le prend en charge affiche le résumé. Le thème ``bootstrap`` fourni ne le prend pas en charge. Le thème ``helpdesk`` du dépôt `fess-themes <https://github.com/codelibs/fess-themes>`__ (15.11.6 ou ultérieur) l'affiche sous forme de carte au-dessus de la liste de résultats lorsque ``features.ai_summary_enabled`` vaut ``true``, et masque la carte en cas de ``no_answer``, de ``error`` et lorsqu'aucun texte n'arrive en 30 secondes. Pour installer un thème, voir :doc:`../admin/theme-guide`.
+Seul un thème qui le prend en charge affiche le résumé. Le thème ``standard`` fourni ne le prend pas en charge. Le thème ``helpdesk`` du dépôt `fess-themes <https://github.com/codelibs/fess-themes>`__ (15.11.6 ou ultérieur) l'affiche sous forme de carte au-dessus de la liste de résultats lorsque ``features.ai_summary_enabled`` vaut ``true``, et masque la carte en cas de ``no_answer``, de ``error`` et lorsqu'aucun texte n'arrive en 30 secondes. Pour installer un thème, voir :doc:`../admin/theme-guide`.
 
 Informations de référence
 =========================

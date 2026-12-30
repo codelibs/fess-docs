@@ -89,7 +89,7 @@ Verwenden Sie für ``bot.challenge.secret`` einen anderen Wert als für ``app.ci
 Themes
 ======
 
-Das mitgelieferte Theme ``bootstrap`` lädt die Seite neu und besteht damit die Challenge, wenn die Such-API ``challenge_required`` zurückgibt (höchstens einmal alle 10 Sekunden).
+Das mitgelieferte Theme ``standard`` lädt die Seite neu und besteht damit die Challenge, wenn die Such-API ``challenge_required`` zurückgibt (höchstens einmal alle 10 Sekunden).
 
 Wenn Sie ein eigenes SPA-Theme verwenden, ist dieselbe Behandlung erforderlich. Wenn die Antwort der Such-API (einschließlich der Chat-API) HTTP 403 ist und der Body ``{"error":"challenge_required","challenge_url":"..."}`` lautet, laden Sie die Seite neu, während die Adresse der Suchseite geöffnet bleibt, oder navigieren Sie zu ``challenge_url``.
 

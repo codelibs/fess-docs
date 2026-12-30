@@ -282,7 +282,7 @@ cURLの例
 テーマ
 ======
 
-要約を表示できるのは、それに対応したテーマだけです。同梱の ``bootstrap`` テーマは対応していません。 `fess-themes <https://github.com/codelibs/fess-themes>`__ リポジトリの ``helpdesk`` テーマ（15.11.6 以降）は、 ``features.ai_summary_enabled`` が ``true`` のとき、検索結果の上にカードとして要約を表示し、 ``no_answer`` 、 ``error`` 、および 30 秒以内にテキストが届かないときはカードを消します。テーマの導入方法は :doc:`../admin/theme-guide` を参照してください。
+要約を表示できるのは、それに対応したテーマだけです。同梱の ``standard`` テーマは対応していません。 `fess-themes <https://github.com/codelibs/fess-themes>`__ リポジトリの ``helpdesk`` テーマ（15.11.6 以降）は、 ``features.ai_summary_enabled`` が ``true`` のとき、検索結果の上にカードとして要約を表示し、 ``no_answer`` 、 ``error`` 、および 30 秒以内にテキストが届かないときはカードを消します。テーマの導入方法は :doc:`../admin/theme-guide` を参照してください。
 
 参考情報
 ========

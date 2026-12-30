@@ -282,7 +282,7 @@ cURL 示例
 主题
 ====
 
-只有支持摘要的主题才能显示摘要。内置的 ``bootstrap`` 主题不支持。 `fess-themes <https://github.com/codelibs/fess-themes>`__ 仓库中的 ``helpdesk`` 主题（15.11.6 及以上）会在 ``features.ai_summary_enabled`` 为 ``true`` 时，在搜索结果上方以卡片形式显示摘要，并在出现 ``no_answer`` 、 ``error`` ，或 30 秒内没有文本到达时移除该卡片。关于主题的安装方法，请参阅 :doc:`../admin/theme-guide` 。
+只有支持摘要的主题才能显示摘要。内置的 ``standard`` 主题不支持。 `fess-themes <https://github.com/codelibs/fess-themes>`__ 仓库中的 ``helpdesk`` 主题（15.11.6 及以上）会在 ``features.ai_summary_enabled`` 为 ``true`` 时，在搜索结果上方以卡片形式显示摘要，并在出现 ``no_answer`` 、 ``error`` ，或 30 秒内没有文本到达时移除该卡片。关于主题的安装方法，请参阅 :doc:`../admin/theme-guide` 。
 
 参考信息
 ========

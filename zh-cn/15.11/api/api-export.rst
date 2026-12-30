@@ -8,7 +8,7 @@
 
 .. note::
 
-   导出默认禁用。要使用此功能，请在 ``fess_config.properties`` 中设置 ``api.search.export=true``\ 。启用后，内置的 ``bootstrap`` 主题会在搜索结果数量旁边显示导出菜单（CSV / JSON）。可以通过 ``/api/v2/ui/config`` 的 ``features.search_export`` 确认其状态。
+   导出默认禁用。要使用此功能，请在 ``fess_config.properties`` 中设置 ``api.search.export=true``\ 。启用后，内置的 ``standard`` 主题会在搜索结果数量旁边显示导出菜单（CSV / JSON）。可以通过 ``/api/v2/ui/config`` 的 ``features.search_export`` 确认其状态。
 
 下载搜索结果
 ============

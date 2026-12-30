@@ -627,7 +627,7 @@ AI 요약
 
    AI 요약은 AI 검색 모드와 마찬가지로 Experimental(실험적) 기능입니다( :doc:`experimental-features` 참조).
 
-AI 요약은 검색의 상위 히트로부터 짧은 답변을 작성하고 ``[1]`` 과 같은 출처를 붙입니다. 테마는 이를 검색 결과 위에 표시할 수 있습니다. 채팅과는 별도의 기능으로, 세션을 만들지 않고 LLM 호출은 한 번이며 ``rag.chat.enabled`` 도 필요하지 않습니다. ``POST /api/v2/search/summary`` 로 사용합니다( :doc:`../api/api-summary` 참조). 테마가 이를 지원해야 합니다. 번들 ``bootstrap`` 테마는 지원하지 않으며, `fess-themes <https://github.com/codelibs/fess-themes>`__ 저장소의 ``helpdesk`` 테마(15.11.6 이상)는 지원합니다.
+AI 요약은 검색의 상위 히트로부터 짧은 답변을 작성하고 ``[1]`` 과 같은 출처를 붙입니다. 테마는 이를 검색 결과 위에 표시할 수 있습니다. 채팅과는 별도의 기능으로, 세션을 만들지 않고 LLM 호출은 한 번이며 ``rag.chat.enabled`` 도 필요하지 않습니다. ``POST /api/v2/search/summary`` 로 사용합니다( :doc:`../api/api-summary` 참조). 테마가 이를 지원해야 합니다. 번들 ``standard`` 테마는 지원하지 않으며, `fess-themes <https://github.com/codelibs/fess-themes>`__ 저장소의 ``helpdesk`` 테마(15.11.6 이상)는 지원합니다.
 
 AI 요약 활성화
 --------------

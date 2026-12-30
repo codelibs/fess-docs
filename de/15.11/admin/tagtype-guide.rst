@@ -19,7 +19,7 @@ Tags selbst und vergeben sie an einzelne Dokumente.
 
 Tags sind standardmäßig deaktiviert. Um sie zu nutzen, setzen Sie ``user.tag.enabled=true`` in
 ``fess_config.properties``. Danach können angemeldete Benutzer im mitgelieferten Theme
-``bootstrap`` Tags an Suchergebnisse vergeben und wieder entfernen und über eine Tag-Facette filtern.
+``standard`` Tags an Suchergebnisse vergeben und wieder entfernen und über eine Tag-Facette filtern.
 Unter „Meine Tags“ können sie ihre eigenen Tags umbenennen, freigeben und löschen. Freigegebene Tags
 anderer Benutzer werden mit dem Präfix „Geteilt:“ angezeigt. Zur Benutzer-API und zu den
 Einstellungen siehe :doc:`../api/api-tag`.

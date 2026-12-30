@@ -8,7 +8,7 @@
 
 .. note::
 
-   내보내기는 기본적으로 비활성화되어 있습니다. 사용하려면 ``fess_config.properties`` 에서 ``api.search.export=true`` 를 설정하십시오. 활성화하면 기본 제공 ``bootstrap`` 테마에서 검색 결과 건수 옆에 내보내기 메뉴(CSV / JSON)가 표시됩니다. ``/api/v2/ui/config`` 의 ``features.search_export`` 로 상태를 확인할 수 있습니다.
+   내보내기는 기본적으로 비활성화되어 있습니다. 사용하려면 ``fess_config.properties`` 에서 ``api.search.export=true`` 를 설정하십시오. 활성화하면 기본 제공 ``standard`` 테마에서 검색 결과 건수 옆에 내보내기 메뉴(CSV / JSON)가 표시됩니다. ``/api/v2/ui/config`` 의 ``features.search_export`` 로 상태를 확인할 수 있습니다.
 
 검색 결과 다운로드
 ==================

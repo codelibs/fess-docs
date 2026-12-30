@@ -624,7 +624,7 @@ Résumé IA
 
    Le résumé IA est expérimental, comme le mode de recherche IA (voir :doc:`experimental-features`).
 
-Le résumé IA rédige une courte réponse à partir des premiers résultats d'une recherche, avec des citations telles que ``[1]``, afin qu'un thème puisse l'afficher au-dessus des résultats de recherche. C'est une fonctionnalité distincte du chat : elle ne crée aucune session, fait un seul appel au LLM et n'a pas besoin de ``rag.chat.enabled``. Elle s'utilise via ``POST /api/v2/search/summary`` (voir :doc:`../api/api-summary`). Le thème doit la prendre en charge ; le thème ``bootstrap`` fourni ne la prend pas en charge, le thème ``helpdesk`` du dépôt `fess-themes <https://github.com/codelibs/fess-themes>`__ (15.11.6 ou ultérieur) oui.
+Le résumé IA rédige une courte réponse à partir des premiers résultats d'une recherche, avec des citations telles que ``[1]``, afin qu'un thème puisse l'afficher au-dessus des résultats de recherche. C'est une fonctionnalité distincte du chat : elle ne crée aucune session, fait un seul appel au LLM et n'a pas besoin de ``rag.chat.enabled``. Elle s'utilise via ``POST /api/v2/search/summary`` (voir :doc:`../api/api-summary`). Le thème doit la prendre en charge ; le thème ``standard`` fourni ne la prend pas en charge, le thème ``helpdesk`` du dépôt `fess-themes <https://github.com/codelibs/fess-themes>`__ (15.11.6 ou ultérieur) oui.
 
 Activer le résumé IA
 --------------------

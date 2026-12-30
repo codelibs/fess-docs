@@ -282,7 +282,7 @@ cURL Example
 Themes
 ======
 
-A theme shows the summary only if it supports it. The bundled ``bootstrap`` theme does not. The ``helpdesk`` theme of the `fess-themes <https://github.com/codelibs/fess-themes>`__ repository (15.11.6 or later) shows it as a card above the result list when ``features.ai_summary_enabled`` is ``true``, and hides the card on ``no_answer``, on ``error`` and when no text arrives within 30 seconds. See :doc:`../admin/theme-guide` for how to install a theme.
+A theme shows the summary only if it supports it. The bundled ``standard`` theme does not. The ``helpdesk`` theme of the `fess-themes <https://github.com/codelibs/fess-themes>`__ repository (15.11.6 or later) shows it as a card above the result list when ``features.ai_summary_enabled`` is ``true``, and hides the card on ``no_answer``, on ``error`` and when no text arrives within 30 seconds. See :doc:`../admin/theme-guide` for how to install a theme.
 
 References
 ==========

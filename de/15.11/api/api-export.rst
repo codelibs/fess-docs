@@ -11,7 +11,7 @@ Die Basis-URL lautet ``http://<Server Name>/api/v2/`` (Beispiel für eine lokale
 .. note::
 
    Der Export ist standardmäßig deaktiviert. Um ihn zu nutzen, setzen Sie ``api.search.export=true``
-   in ``fess_config.properties``. Ist er aktiviert, zeigt das mitgelieferte Theme ``bootstrap`` neben
+   in ``fess_config.properties``. Ist er aktiviert, zeigt das mitgelieferte Theme ``standard`` neben
    der Trefferzahl ein Exportmenü (CSV / JSON). ``features.search_export`` von ``/api/v2/ui/config``
    meldet den Zustand.
 

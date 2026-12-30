@@ -17,7 +17,7 @@ separate tags. Tags are not :doc:`labels <labeltype-guide>`, which administrator
 patterns; users create tags themselves and put them on individual documents.
 
 Tags are disabled by default. To use them, set ``user.tag.enabled=true`` in
-``fess_config.properties``. Once they are enabled, the bundled ``bootstrap`` theme lets logged-in
+``fess_config.properties``. Once they are enabled, the bundled ``standard`` theme lets logged-in
 users put tags on search results and take them off, and filter by a tag facet. "My tags" lets them
 rename, share and delete their own tags. Shared tags of other users are shown with a "Shared:"
 prefix. For the user API and the settings, see :doc:`../api/api-tag`.

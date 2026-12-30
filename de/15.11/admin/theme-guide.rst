@@ -7,7 +7,9 @@ Theme
 
 Die Theme-Funktion verwaltet Themes – Pakete aus statischen Assets (HTML / CSS / JavaScript usw.), die das Erscheinungsbild des Suchbildschirms bestimmen. Themes werden als ZIP-Archiv hochgeladen und in das Theme-Verzeichnis auf dem Server entpackt (Standard: ``themes``, änderbar über ``theme.directory.path``). Im Stammverzeichnis jedes Themes muss sich das ``theme.yml``-Manifest mit den Theme-Metadaten befinden.
 
-Der Suchbildschirm ist immer ein Theme. Ist kein Standardtheme festgelegt, verwendet |Fess| ``bootstrap``, das mitgelieferte Theme. Das mitgelieferte Theme kann nicht gelöscht werden. Wenn Sie ein Theme namens ``bootstrap`` installieren, ersetzt es das mitgelieferte, sodass sich der Standard-Suchbildschirm ohne ein neues |Fess|-Release aktualisieren lässt. Für eigene Änderungen kopieren Sie es unter einem neuen Namen (siehe :ref:`theme-customize-bundled`).
+Der Suchbildschirm ist immer ein Theme. Ist kein Standardtheme festgelegt, verwendet |Fess| ``standard``, das mitgelieferte Theme. Das mitgelieferte Theme kann nicht gelöscht werden. Wenn Sie ein Theme namens ``standard`` installieren, ersetzt es das mitgelieferte, sodass sich der Standard-Suchbildschirm ohne ein neues |Fess|-Release aktualisieren lässt. Für eigene Änderungen kopieren Sie es unter einem neuen Namen (siehe :ref:`theme-customize-bundled`).
+
+Bis 15.10 hieß das mitgelieferte Theme ``bootstrap``. ``theme.default=bootstrap``, ein virtueller Host-Key ``bootstrap`` und URLs unter ``/themes/bootstrap/`` wählen es weiterhin aus. Der Name ``bootstrap`` ist reserviert: Ein Theme mit diesem Namen kann weder hochgeladen noch installiert werden.
 
 .. note::
    JSP-basierte Themes (``fess-theme-*``-JAR-Theme-Plugins) wurden in 15.9 entfernt. Verwenden Sie ein Theme, um das Aussehen zu ändern (siehe :ref:`upgrade-159-static-theme`).
@@ -75,7 +77,7 @@ Tabelle: Spalten der Themenliste
 Standardtheme festlegen
 -----------------------
 
-Wählen Sie im Dropdown-Menü [Standard-Theme] oben auf der Übersichtsseite ein Theme aus und klicken Sie auf die Schaltfläche [Festlegen], um das Standardtheme für den Suchbildschirm festzulegen. Wenn Sie [(kein Standard)] auswählen und bestätigen, wird die Standardtheme-Zuweisung aufgehoben, und das mitgelieferte Theme ``bootstrap`` wird wieder verwendet. Nach dem Speichern werden die Theme-Informationen neu geladen und die Änderung tritt sofort in Kraft.
+Wählen Sie im Dropdown-Menü [Standard-Theme] oben auf der Übersichtsseite ein Theme aus und klicken Sie auf die Schaltfläche [Festlegen], um das Standardtheme für den Suchbildschirm festzulegen. Wenn Sie [(kein Standard)] auswählen und bestätigen, wird die Standardtheme-Zuweisung aufgehoben, und das mitgelieferte Theme ``standard`` wird wieder verwendet. Nach dem Speichern werden die Theme-Informationen neu geladen und die Änderung tritt sofort in Kraft.
 
 
 

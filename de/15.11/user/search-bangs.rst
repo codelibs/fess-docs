@@ -30,7 +30,7 @@ Wann ein Bang erkannt wird
 - Ein nicht definiertes Auslösewort ist kein Bang. ``!unknown`` wird wie gewohnt gesucht und schließt das Wort ``unknown`` aus.
 - ``-g`` und ``NOT g`` schließen weiterhin das Wort ``g`` aus. Nur ``!g`` ist ein Bang.
 
-Die Suchseite und ``/api/v2/search`` folgen der Weiterleitung: Die API liefert ``redirect_url`` (siehe :doc:`../api/api-search`), und das mit |Fess| gelieferte Theme ``bootstrap`` navigiert dorthin. Andere Themes benötigen die gleiche Behandlung.
+Die Suchseite und ``/api/v2/search`` folgen der Weiterleitung: Die API liefert ``redirect_url`` (siehe :doc:`../api/api-search`), und das mit |Fess| gelieferte Theme ``standard`` navigiert dorthin. Andere Themes benötigen die gleiche Behandlung.
 
 Aufrufer, die nicht weiterleiten können, etwa der Chat, MCP, die JSON-APIs v1 und Classic sowie die Suche in der Verwaltungsoberfläche, senden die Suche nicht an eine andere Website. Sie entfernen den Bang und durchsuchen den Rest der Anfrage.
 

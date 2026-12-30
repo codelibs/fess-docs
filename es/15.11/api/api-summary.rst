@@ -282,7 +282,7 @@ Ejemplo de cURL
 Temas
 =====
 
-Solo un tema que lo admita muestra el resumen. El tema ``bootstrap`` incluido no lo admite. El tema ``helpdesk`` del repositorio `fess-themes <https://github.com/codelibs/fess-themes>`__ (15.11.6 o posterior) lo muestra como una tarjeta encima de la lista de resultados cuando ``features.ai_summary_enabled`` es ``true``, y oculta la tarjeta con ``no_answer``, con ``error`` y cuando no llega texto en 30 segundos. Para saber cómo instalar un tema, consulte :doc:`../admin/theme-guide`.
+Solo un tema que lo admita muestra el resumen. El tema ``standard`` incluido no lo admite. El tema ``helpdesk`` del repositorio `fess-themes <https://github.com/codelibs/fess-themes>`__ (15.11.6 o posterior) lo muestra como una tarjeta encima de la lista de resultados cuando ``features.ai_summary_enabled`` es ``true``, y oculta la tarjeta con ``no_answer``, con ``error`` y cuando no llega texto en 30 segundos. Para saber cómo instalar un tema, consulte :doc:`../admin/theme-guide`.
 
 Información de referencia
 =========================

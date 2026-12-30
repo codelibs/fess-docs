@@ -371,7 +371,7 @@ CSV, JSON, 데이터베이스에서 읽은 값은 스크립트가 변환하지 �
 
 .. note::
 
-   |Fess| 에 번들된 검색 화면(테마 ``bootstrap`` )은 ``label`` 패싯(과
+   |Fess| 에 번들된 검색 화면(테마 ``standard`` )은 ``label`` 패싯(과
    ``query.facet.queries`` 의 패싯 쿼리)만 표시하며, 정렬 메뉴에는 표준 필드만 있습니다.
    다른 필드의 패싯은 API 또는 직접 만든 테마에서 사용할 수 있습니다. 범위 검색과, 검색창에
    ``sort:price.desc`` 처럼 입력한 정렬은 검색 화면에서도 동작합니다.
@@ -496,7 +496,7 @@ JSON 형식의 API 검색 시 OpenSearch 에 전달하는 프리퍼런스(검색
 
 이 목록은 다음 위치에서 사용됩니다.
 
-- 번들된 검색 화면(``bootstrap`` 테마)은 목록을 ``/api/v2/ui/config`` 의 ``result_link_schemes`` 로 받습니다( :doc:`../api/api-uiconfig` 참조). URL의 스킴이 허용되지 않는 검색 결과는 링크가 되지 않습니다.
+- 번들된 검색 화면(``standard`` 테마)은 목록을 ``/api/v2/ui/config`` 의 ``result_link_schemes`` 로 받습니다( :doc:`../api/api-uiconfig` 참조). URL의 스킴이 허용되지 않는 검색 결과는 링크가 되지 않습니다.
 - ``/go/`` 는 "표시" 경로 매핑을 적용한 후의 URL 스킴을 확인합니다. 허용되지 않는 스킴에는 ``404`` 를 반환하고 ``fess.log`` 에 경고 ``The scheme of the redirect URL is not allowed by search.result.link.schemes`` 를 기록합니다.
 - 관리 화면 "검색"(검색 목록)의 제목 링크도 같은 목록을 사용합니다.
 - fess-themes의 ``docsearch`` 테마도 ``result_link_schemes`` 를 따릅니다. 일부 다른 테마는 자체 고정 스킴 목록을 유지합니다. 그러한 테마에서는 이 설정을 바꿔도 결과가 링크가 되는지 여부가 바뀌지 않으므로, 사용하는 테마에서 확인하십시오.

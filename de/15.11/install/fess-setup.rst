@@ -415,7 +415,7 @@ Löscht die genannten Themes aus ``app/themes`` und bewahrt jedes für die Aufbe
 Sicherung auf. Ein nicht installierter Name wird gemeldet und ändert den Exit-Code nicht.
 
 War ein entferntes Theme das Standard-Theme, fällt |Fess| auf das mitgelieferte
-``bootstrap``-Theme zurück, bis ein anderes gewählt wird.
+``standard``-Theme zurück, bis ein anderes gewählt wird.
 
 Prüfen einer Installation
 =========================

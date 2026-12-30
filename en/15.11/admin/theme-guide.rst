@@ -7,7 +7,9 @@ Overview
 
 The Theme feature manages themes — a bundled set of static assets (HTML / CSS / JavaScript, etc.) that define the appearance of the search interface. A theme is uploaded as a ZIP archive and extracted into the theme directory on the server (default: ``themes``, configurable via ``theme.directory.path``). Each theme root must contain a ``theme.yml`` manifest that describes the theme's metadata.
 
-The search interface is always a theme. When no default theme is set, |Fess| uses ``bootstrap``, the theme bundled with it. The bundled theme cannot be deleted. Installing a theme named ``bootstrap`` replaces it, which updates the standard search screen without a new |Fess| release. To make changes of your own, copy it under a new name (see :ref:`theme-customize-bundled`).
+The search interface is always a theme. When no default theme is set, |Fess| uses ``standard``, the theme bundled with it. The bundled theme cannot be deleted. Installing a theme named ``standard`` replaces it, which updates the standard search screen without a new |Fess| release. To make changes of your own, copy it under a new name (see :ref:`theme-customize-bundled`).
+
+The bundled theme was named ``bootstrap`` up to 15.10. ``theme.default=bootstrap``, a virtual host key ``bootstrap`` and ``/themes/bootstrap/`` URLs still select it. The name ``bootstrap`` is reserved: a theme of that name cannot be uploaded or installed.
 
 .. note::
    JSP-based themes (``fess-theme-*`` JAR theme plugins) were removed in 15.9. Use a theme to change the look (see :ref:`upgrade-159-static-theme`).
@@ -74,7 +76,7 @@ Table: Theme List Columns
 Setting the Default Theme
 --------------------------
 
-Select a theme from the [Default Theme] pull-down menu at the top of the list page and click the [Set] button to set the default theme applied to the search interface. Selecting [(no default)] and clicking [Set] clears the default theme assignment, and the bundled ``bootstrap`` theme is used again. After saving, the theme information is reloaded and the change takes effect immediately.
+Select a theme from the [Default Theme] pull-down menu at the top of the list page and click the [Set] button to set the default theme applied to the search interface. Selecting [(no default)] and clicking [Set] clears the default theme assignment, and the bundled ``standard`` theme is used again. After saving, the theme information is reloaded and the change takes effect immediately.
 
 
 Installing from the Repository

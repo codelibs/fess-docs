@@ -18,7 +18,7 @@ no son :doc:`etiquetas <labeltype-guide>`, que los administradores definen media
 los usuarios las crean ellos mismos y las asignan a documentos concretos.
 
 Las etiquetas de usuario están deshabilitadas de forma predeterminada. Para usarlas, configure
-``user.tag.enabled=true`` en ``fess_config.properties``. Una vez habilitadas, el tema ``bootstrap``
+``user.tag.enabled=true`` en ``fess_config.properties``. Una vez habilitadas, el tema ``standard``
 incluido permite a los usuarios que han iniciado sesión asignar etiquetas a los resultados de búsqueda
 y quitarlas, y filtrar con una faceta de etiquetas. En "Mis etiquetas" pueden renombrar, compartir y
 eliminar sus propias etiquetas. Las etiquetas compartidas de otros usuarios se muestran con el

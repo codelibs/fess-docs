@@ -7,7 +7,9 @@ Présentation
 
 La fonctionnalité de thèmes permet de gérer les thèmes, c'est-à-dire des ensembles d'éléments statiques (HTML / CSS / JavaScript, etc.) qui définissent l'apparence de l'écran de recherche. Un thème est téléversé sous forme d'archive ZIP, puis décompressé dans le répertoire de thèmes sur le serveur (par défaut : ``themes``, modifiable via ``theme.directory.path``). À la racine de chaque thème doit se trouver un manifeste ``theme.yml`` décrivant les métadonnées du thème.
 
-L'écran de recherche est toujours un thème. Lorsqu'aucun thème par défaut n'est défini, |Fess| utilise ``bootstrap``, le thème fourni avec lui. Le thème fourni ne peut pas être supprimé. L'installation d'un thème nommé ``bootstrap`` le remplace, ce qui permet de mettre à jour l'écran de recherche standard sans nouvelle version de |Fess|. Pour vos propres modifications, copiez-le sous un nouveau nom (voir :ref:`theme-customize-bundled`).
+L'écran de recherche est toujours un thème. Lorsqu'aucun thème par défaut n'est défini, |Fess| utilise ``standard``, le thème fourni avec lui. Le thème fourni ne peut pas être supprimé. L'installation d'un thème nommé ``standard`` le remplace, ce qui permet de mettre à jour l'écran de recherche standard sans nouvelle version de |Fess|. Pour vos propres modifications, copiez-le sous un nouveau nom (voir :ref:`theme-customize-bundled`).
+
+Jusqu'à la 15.10, le thème fourni s'appelait ``bootstrap``. ``theme.default=bootstrap``, une clé d'hôte virtuel ``bootstrap`` et les URL sous ``/themes/bootstrap/`` le sélectionnent toujours. Le nom ``bootstrap`` est réservé : un thème de ce nom ne peut être ni téléversé ni installé.
 
 .. note::
    Les thèmes basés sur JSP (plugins de thème JAR ``fess-theme-*``) ont été supprimés en 15.9. Pour modifier l'apparence, utilisez un thème (voir :ref:`upgrade-159-static-theme`).
@@ -76,7 +78,7 @@ Tableau : Colonnes de la liste des thèmes
 Définition du thème par défaut
 -------------------------------
 
-Sélectionnez un thème dans le menu déroulant [Thème par défaut] situé en haut de la page de liste, puis cliquez sur le bouton [Définir] pour définir le thème par défaut appliqué à l'écran de recherche. En sélectionnant [(aucun par défaut)] et en confirmant, vous annulez la désignation du thème par défaut, et le thème fourni ``bootstrap`` est de nouveau utilisé. Après la mise à jour, les informations de thème sont rechargées et les modifications prennent effet immédiatement.
+Sélectionnez un thème dans le menu déroulant [Thème par défaut] situé en haut de la page de liste, puis cliquez sur le bouton [Définir] pour définir le thème par défaut appliqué à l'écran de recherche. En sélectionnant [(aucun par défaut)] et en confirmant, vous annulez la désignation du thème par défaut, et le thème fourni ``standard`` est de nouveau utilisé. Après la mise à jour, les informations de thème sont rechargées et les modifications prennent effet immédiatement.
 
 
 Installation depuis le dépôt

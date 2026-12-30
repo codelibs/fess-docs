@@ -30,7 +30,7 @@ Cómo se reconoce un bang
 - Una palabra clave que no está definida no es un bang. ``!unknown`` se busca como de costumbre y excluye la palabra ``unknown``.
 - ``-g`` y ``NOT g`` siguen excluyendo la palabra ``g``. Solo ``!g`` es un bang.
 
-La página de búsqueda y ``/api/v2/search`` siguen la redirección: la API devuelve ``redirect_url`` (véase :doc:`../api/api-search`) y el tema ``bootstrap`` incluido con |Fess| navega a esa URL. Otros temas necesitan el mismo tratamiento.
+La página de búsqueda y ``/api/v2/search`` siguen la redirección: la API devuelve ``redirect_url`` (véase :doc:`../api/api-search`) y el tema ``standard`` incluido con |Fess| navega a esa URL. Otros temas necesitan el mismo tratamiento.
 
 Los clientes que no pueden redirigir, como el chat, MCP, las API JSON v1 y clásica y la búsqueda de la pantalla de administración, no envían la búsqueda a otro sitio. Eliminan el bang y buscan el resto de la consulta.
 

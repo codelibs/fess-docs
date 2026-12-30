@@ -215,7 +215,7 @@ Suchseite
 
 Die |Fess|-Suchseite wird angezeigt. Im Ausgangszustand werden keine Suchergebnisse angezeigt, da noch keine Crawl-Konfiguration vorgenommen wurde.
 
-Die Suchseite ist ``bootstrap``, das mit |Fess| mitgelieferte Theme. Um ihr Aussehen zu
+Die Suchseite ist ``standard``, das mit |Fess| mitgelieferte Theme. Um ihr Aussehen zu
 ändern, installieren Sie ein anderes Theme über „System“ → „Theme“ in der Verwaltungsoberfläche oder mit
 ``bin/fess-setup install theme <name>`` (siehe :doc:`fess-setup`), oder kopieren Sie das mitgelieferte
 Theme und ändern Sie die Kopie (siehe :ref:`theme-customize-bundled`).

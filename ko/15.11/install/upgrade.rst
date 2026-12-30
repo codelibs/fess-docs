@@ -417,10 +417,11 @@ ZIP 버전
 
    .. warning::
 
-      ``app/themes/`` 디렉터리 전체를 복사하지 마십시오. 이 디렉터리에는 |Fess| 에 번들된 테마
-      ``bootstrap`` 도 들어 있으며, 이를 15.11의 것 위에 복사하면 15.11의 검색 화면이 15.8 버전의
-      테마로 바뀝니다. 직접 만든 테마의 디렉터리만 복사하십시오. |Fess| 프로젝트가 공개하는 테마는
-      대신 ``bin/fess-setup install theme <name>`` 으로 15.11용 빌드를 설치하십시오
+      ``app/themes/`` 디렉터리 전체를 복사하지 마십시오. 이 디렉터리에는 이전 |Fess| 에 번들된 테마
+      ``bootstrap`` 도 들어 있지만, 15.11의 번들 테마는 ``standard`` 입니다. 직접 만든 테마의
+      디렉터리만 복사하십시오. ``standard`` 라는 이름의 테마는 번들 테마를 덮어쓰지 않도록 먼저
+      이름을 바꾸십시오( :ref:`upgrade-1511-bundled-theme-name` 참조). |Fess| 프로젝트가 공개하는
+      테마는 대신 ``bin/fess-setup install theme <name>`` 으로 15.11용 빌드를 설치하십시오
       ( :doc:`fess-setup` 참조).
 
    .. warning::
@@ -814,12 +815,25 @@ Docker 버전::
 제거된 설정이 ``true`` 로 남아 있는 경우와 지원 중단 예정인 ``rank.fusion.mode=legacy`` 를 설정한 경우에는
 시작 시 경고 로그를 출력합니다. 값에 대한 설명은 :ref:`rank-fusion-mode` 를 참조하십시오.
 
+.. _upgrade-1511-bundled-theme-name:
+
+번들 검색 테마의 이름이 ``standard`` 로 변경
+--------------------------------------------
+
+번들 검색 테마의 이름이 ``bootstrap`` 에서 ``standard`` 로 바뀌었습니다. 테마는 ``app/themes/standard/`` 에 있으며, ``GET /api/v2/ui/config`` 는 ``theme.name`` 으로 ``standard`` 를, ``theme.display_name`` 과 ``site_name`` 으로 ``Fess Standard`` 를 반환합니다. ``theme.default=bootstrap`` , 가상 호스트 키 ``bootstrap`` , ``/themes/bootstrap/`` 아래의 URL은 계속 동작하며 ``standard`` 테마를 선택합니다. ``bootstrap`` 이라는 이름은 예약되어 있으므로, 이 이름의 테마는 업로드하거나 설치할 수 없습니다. 설치 디렉터리에 남아 있는 ``themes/bootstrap/`` 디렉터리는 ``standard`` 테마가 있는 동안에는 로드되지 않으며 삭제해도 됩니다( ``theme.yml`` 이 남아 있으면 ``fess.log`` 에 경고가 출력됩니다). 업그레이드하기 전에 다음 사항을 확인하십시오.
+
+- 번들 테마의 파일을 직접 수정했거나, 컨테이너에서 직접 준비한 디렉터리나 파일을 ``themes/bootstrap/`` 에 마운트한 경우, 그 변경은 더 이상 사용되지 않습니다. 테마를 다른 이름으로 복사하거나, 변경 사항을 ``themes/standard/`` 에 적용하십시오. RPM 또는 DEB 업그레이드는 패키지에 포함되어 있던 파일을 변경 여부와 관계없이 삭제하므로, 업그레이드하기 전에 복사해 두십시오.
+- ``standard`` 라는 이름의 자체 테마가 있다면, 먼저 백업하고 이름을 바꾸십시오. 번들 테마가 그 디렉터리를 사용하며, RPM 또는 DEB 업그레이드는 같은 이름의 파일을 덮어씁니다.
+- ``standard`` 를 가상 호스트 키로 사용하는 경우, ``theme.default`` 가 다른 테마를 지정하고 있어도 그 호스트에는 번들 테마가 표시됩니다. 이 키는 해당 호스트에서 검색하고 표시하는 내용도 결정하므로, 키 이름을 바꾸는 경우에는 그 키를 지정한 크롤 설정, 라벨, 태그, 키 매치, 관련 콘텐츠, 관련 쿼리에서도 변경하고 다시 크롤하십시오.
+- ``app/themes`` 가 이전 릴리스의 파일을 유지하는 볼륨이라면, 그곳에는 ``standard`` 테마가 없으므로 15.10의 ``bootstrap`` 테마가 계속 사용됩니다. 15.11 배포본의 ``themes/standard/`` 를 볼륨에 복사하십시오.
+- 15.10 노드와 15.11 노드가 하나의 로드 밸런서 뒤에서 함께 실행되는 동안, 15.11 노드가 보낸 페이지의 파일이 15.10 노드에 요청되면 15.10 노드에는 ``/themes/standard/`` 가 없으므로 페이지가 빈 화면으로 남습니다. 각 클라이언트를 한 노드에 고정하거나(스티키 세션), 모든 노드를 함께 업그레이드하십시오.
+
 .. _upgrade-1511-themes:
 
 테마 다시 설치하기
 ------------------
 
-`fess-themes <https://github.com/codelibs/fess-themes>`__ 의 테마처럼 직접 설치한 테마는 |Fess| 를 업그레이드해도 갱신되지 않습니다(배포본에 포함되는 것은 기본 제공 테마 ``bootstrap`` 뿐입니다). 설치한 테마는 각각 15.11용 빌드를 다시 설치하십시오( ``bin/fess-setup install theme <name>`` , 또는 "시스템"→"테마"→"설치"에서 목록의 최신 버전). 15.10용 테마를 그대로 두면 다음과 같이 동작합니다.
+`fess-themes <https://github.com/codelibs/fess-themes>`__ 의 테마처럼 직접 설치한 테마는 |Fess| 를 업그레이드해도 갱신되지 않습니다(배포본에 포함되는 것은 기본 제공 테마 ``standard`` 뿐입니다). 설치한 테마는 각각 15.11용 빌드를 다시 설치하십시오( ``bin/fess-setup install theme <name>`` , 또는 "시스템"→"테마"→"설치"에서 목록의 최신 버전). 15.10용 테마를 그대로 두면 다음과 같이 동작합니다.
 
 - 검색 결과 접기를 사용하는 경우, 묶인 나머지 문서로 가는 링크가 표시되지 않습니다. ``query.collapse.inner.hits.name`` 이 ``similar_docs`` 로 남아 있으면 링크는 표시되지만 검색이 좁혀지지 않습니다( :ref:`upgrade-1511-result-collapsing` 참조).
 - 비밀번호를 변경해야 하는 세션을 처리하지 않습니다. 새 비밀번호 입력 화면을 닫거나 페이지를 다시 불러오면, 로그인된 것처럼 보이는 상태에서 검색이 실패합니다( :ref:`upgrade-1511-password-change` 참조).
@@ -830,7 +844,7 @@ Docker 버전::
 ``theme.yml`` 의 항목에는 값을 하나만 지정할 수 있음
 ----------------------------------------------------
 
-``theme.yml`` 의 ``author`` 등의 항목에 목록이나 매핑을 지정한 테마, 또는 YAML 별칭(alias)으로 목록이나 매핑을 재사용한 테마는 더 이상 로드되지 않습니다. ``fess.log`` 에 ``Skipping malformed theme`` 가 출력되며, 로드되지 않은 테마가 기본 테마였다면 ``bootstrap`` 테마가 사용됩니다. 이러한 ``theme.yml`` 이 들어 있는 ZIP 파일은 "테마" 화면에서 설치되지 않습니다. 해당 항목을 하나의 값으로 바꾸십시오. 목록이 될 수 있는 것은 ``supportedLocales`` 뿐입니다.
+``theme.yml`` 의 ``author`` 등의 항목에 목록이나 매핑을 지정한 테마, 또는 YAML 별칭(alias)으로 목록이나 매핑을 재사용한 테마는 더 이상 로드되지 않습니다. ``fess.log`` 에 ``Skipping malformed theme`` 가 출력되며, 로드되지 않은 테마가 기본 테마였다면 ``standard`` 테마가 사용됩니다. 이러한 ``theme.yml`` 이 들어 있는 ZIP 파일은 "테마" 화면에서 설치되지 않습니다. 해당 항목을 하나의 값으로 바꾸십시오. 목록이 될 수 있는 것은 ``supportedLocales`` 뿐입니다.
 
 .. _upgrade-1511-plugin-catalog:
 
@@ -988,7 +1002,7 @@ classic API 플러그인이 login.required를 따름
 AI 요약(Experimental)
 ---------------------
 
-AI 요약은 15.11의 새로운 Experimental 기능으로 기본적으로 비활성화되어 있습니다. ``POST /api/v2/search/summary`` 가 검색 상위 히트의 짧은 요약을 반환합니다. 요약을 화면에 표시할 수 있는 것은 이를 지원하는 테마뿐입니다. 번들 ``bootstrap`` 테마는 지원하지 않으며, `fess-themes <https://github.com/codelibs/fess-themes>`__ 저장소의 ``helpdesk`` 테마(15.11.6 이상)는 지원합니다. 사용하려면 ``rag.summary.enabled=true`` 와 LLM 플러그인( ``rag.llm.name`` )이 필요하며 ``rag.chat.enabled`` 는 필요하지 않습니다. 비활성화되어 있는 동안 이 엔드포인트는 ``400`` ``invalid_request`` 를 반환하고, ``GET /api/v2/ui/config`` 의 ``features.ai_summary_enabled`` 는 ``false`` 입니다. 활성화하면 시작할 때 ``fess.log`` 에 경고를 출력합니다. 자세한 내용은 :ref:`rag-summary` 및 :doc:`../api/api-summary` 를 참조하십시오.
+AI 요약은 15.11의 새로운 Experimental 기능으로 기본적으로 비활성화되어 있습니다. ``POST /api/v2/search/summary`` 가 검색 상위 히트의 짧은 요약을 반환합니다. 요약을 화면에 표시할 수 있는 것은 이를 지원하는 테마뿐입니다. 번들 ``standard`` 테마는 지원하지 않으며, `fess-themes <https://github.com/codelibs/fess-themes>`__ 저장소의 ``helpdesk`` 테마(15.11.6 이상)는 지원합니다. 사용하려면 ``rag.summary.enabled=true`` 와 LLM 플러그인( ``rag.llm.name`` )이 필요하며 ``rag.chat.enabled`` 는 필요하지 않습니다. 비활성화되어 있는 동안 이 엔드포인트는 ``400`` ``invalid_request`` 를 반환하고, ``GET /api/v2/ui/config`` 의 ``features.ai_summary_enabled`` 는 ``false`` 입니다. 활성화하면 시작할 때 ``fess.log`` 에 경고를 출력합니다. 자세한 내용은 :ref:`rag-summary` 및 :doc:`../api/api-summary` 를 참조하십시오.
 
 AI 요약은 AI 검색 모드(채팅)와는 별도의 기능입니다. LLM 호출에는 LLM 플러그인의 ``searchsummary`` 프롬프트 타입 설정( ``rag.llm.<name>.searchsummary.*`` )이 사용되며, 채팅의 ``summary`` 프롬프트 타입은 사용되지 않습니다. 따라서 ``searchsummary`` 의 기본값을 제공하는 15.11의 LLM 플러그인을 사용하십시오. ``rag.chat.permissions`` 와 ``rag.chat.labels`` 는 적용되지 않습니다. 이용 내역은 ``rag.summary.log.enabled=false`` 로 하지 않는 한 기록되며, 검색 로그 화면의 "AI 요약" 탭에 표시됩니다.
 
@@ -1176,7 +1190,7 @@ URL의 스킴이 목록에 없는 검색 결과는 링크가 되지 않습니다
 
 15.11의 관리 화면은 Bootstrap, AdminLTE, jQuery, Popper, moment.js, 날짜·시간 선택기, 폼 검증 라이브러리를 더 이상 포함하지 않습니다. 자체 ``css/admin/admin.css`` 와 ``js/admin/admin.js`` (순수 JavaScript), Font Awesome 7 Free를 사용하며, 운영체제의 다크 또는 라이트 설정을 따릅니다. 데이터와 설정은 바뀌지 않습니다. 제거된 라이브러리에 의존하는 관리 화면 페이지, 테마 조정, 스크립트를 추가했다면 수정하십시오. 관리 화면의 페이지에서는 ``$`` , ``jQuery`` , ``moment`` , ``.modal()`` , ``.tooltip()`` , ``.daterangepicker()`` , ``.timepicker()`` 가 정의되어 있지 않습니다. Bootstrap의 ``data-toggle`` (``modal`` , ``collapse`` , ``tab`` ), ``data-target`` , ``data-dismiss="modal"`` 은 계속 사용할 수 있습니다. 툴팁은 브라우저의 ``title`` 표시가 되며, ``admin.css`` 가 정의하지 않은 Bootstrap 클래스는 효과가 없습니다. "검색 로그" 화면의 기간은 브라우저의 날짜·시간 입력 2개로 지정합니다. 서버로 전송되는 값은 바뀌지 않습니다.
 
-검색 테마는 Bootstrap, Popper, Font Awesome을 웹 애플리케이션의 루트에서 받지 않게 되었습니다. ``css/bootstrap.min.css`` , ``css/font-awesome.min.css`` , ``css/fonts/`` , ``js/bootstrap.min.js`` , ``js/popper.min.js`` 는 삭제되었으며 ``404`` 를 반환합니다. 번들 테마 ``bootstrap`` 은 ``themes/bootstrap/assets/vendor/`` 아래에 자체 사본(Bootstrap 5.3.9, Popper 2.11.8, Font Awesome Free 7.3.1)을 가지며, 아이콘을 표시하는 ``fess-themes`` 저장소의 테마도 마찬가지입니다. Font Awesome 7은 버전 5와 6의 아이콘 이름을 이어받고, ``v4-shims.min.css`` 를 읽어 들이면 예전의 ``-o`` 이름(``fa fa-star-o`` )도 표시합니다. 글꼴은 ``woff2`` 만 포함됩니다.
+검색 테마는 Bootstrap, Popper, Font Awesome을 웹 애플리케이션의 루트에서 받지 않게 되었습니다. ``css/bootstrap.min.css`` , ``css/font-awesome.min.css`` , ``css/fonts/`` , ``js/bootstrap.min.js`` , ``js/popper.min.js`` 는 삭제되었으며 ``404`` 를 반환합니다. 번들 테마 ``standard`` 는 ``themes/standard/assets/vendor/`` 아래에 자체 사본(Bootstrap 5.3.9, Popper 2.11.8, Font Awesome Free 7.3.1)을 가지며, 아이콘을 표시하는 ``fess-themes`` 저장소의 테마도 마찬가지입니다. Font Awesome 7은 버전 5와 6의 아이콘 이름을 이어받고, ``v4-shims.min.css`` 를 읽어 들이면 예전의 ``-o`` 이름(``fa fa-star-o`` )도 표시합니다. 글꼴은 ``woff2`` 만 포함됩니다.
 
 삭제된 파일을 계속 링크하는 테마는 스타일, 스크립트, 아이콘을 잃습니다. 15.9에서 직접 만들었거나 업로드한 테마를 업그레이드 절차에 따라 15.11로 복사한 경우도 마찬가지입니다( :doc:`../dev/theme-development` 참조).
 
@@ -1225,7 +1239,7 @@ URL의 스킴이 목록에 없는 검색 결과는 링크가 되지 않습니다
 - 비밀번호 해시 알고리즘이 컴포넌트가 되었습니다. 저장된 ``{id}hash`` 값의 ID와 ``app.password.algorithm`` 의 ID는 DI 컴포넌트 ``<id>PasswordEncoder`` 로 해석됩니다( |Fess| 가 ``bcryptPasswordEncoder`` 를 등록합니다). 따라서 플러그인이 자체 길이 제한을 가진 다른 알고리즘을 제공할 수 있습니다( :ref:`webapp-plugin-password-encoder` 참조). ``app.password.algorithm`` 이 ``bcrypt`` 인 동안에는 아무것도 바뀌지 않습니다. 컴포넌트가 없는 ID를 지정한 경우(예: 플러그인 jar를 삭제한 뒤), |Fess| 는 시작되고 다른 ID의 해시를 가진 사용자는 계속 로그인하지만, 그 ID의 해시를 가진 사용자는 로그인할 수 없고 비밀번호 설정은 ``app.password.algorithm`` 을 지목하는 오류로 실패합니다. ``index.user.initial_password`` 가 알고리즘이 받아들이는 길이(BCrypt는 72바이트)를 넘는 새 설치는 시작되지 않습니다. 사용자 인덱스를 만들기 전에 속성 이름을 지목하는 메시지와 함께 중단됩니다. ``admin`` 사용자가 이미 있는 설치에서는 경고만 기록합니다.
 - 새 설정 ``authentication.local.username.policy`` (기본값 ``preserved`` )가 있습니다. |Fess| 는 15.9까지와 같이 로컬 사용자의 이름을 입력된 그대로 비교하므로 ``Alice`` 와 ``alice`` 는 두 명의 사용자입니다. ``mapped`` 로 하면, 사용자 관리 화면 또는 Admin API에서 로컬 사용자를 만들거나 이름을 바꿀 때, 문자 폭, 대소문자, 유니코드 합성의 차이를 무시했을 때 이름이 다른 사용자의 이름과 같아지거나 ``authentication.admin.users`` 항목의 다른 표기가 되면 거부됩니다. 로그인, 사용자 ID, 저장되는 이름, 권한, 색인된 문서는 바뀌지 않습니다. 자세한 내용과 제한은 :ref:`local-username-policy` 을 참조하십시오.
 - 1 KB 이상의 스크립트, 스타일, SVG 파일은 기본적으로 gzip으로 압축되어 전송됩니다. 15.9는 아무것도 압축하지 않았습니다. 페이지와 JSON은 압축되지 않습니다. ``tomcat_config.properties`` 의 ``tomcat.compression`` (``on`` 또는 ``off``)과 ``tomcat.compression.mime`` (목록에 추가할 타입, 쉼표로 구분)으로 제어합니다. 15.9에서 이어받은 ``tomcat_config.properties`` 에는 두 키가 모두 없으므로 압축이 켜집니다. |Fess| 앞단의 리버스 프록시가 응답을 직접 압축하는 경우에는 ``tomcat.compression=off`` 로 설정하십시오.
-- 번들된 ``bootstrap`` 테마의 파일은 ``Cache-Control: no-cache`` 와 ``ETag`` 로 전송되며, 브라우저는 ``If-None-Match`` 로 다시 요청하고 파일이 바뀌지 않았으면 ``304`` 를 받습니다. 15.9까지는 ``max-age=86400`` 이 붙어 있어 갱신된 파일을 브라우저가 최대 24시간 동안 유지했습니다.
+- 번들된 ``standard`` 테마의 파일은 ``Cache-Control: no-cache`` 와 ``ETag`` 로 전송되며, 브라우저는 ``If-None-Match`` 로 다시 요청하고 파일이 바뀌지 않았으면 ``304`` 를 받습니다. 15.9까지는 ``max-age=86400`` 이 붙어 있어 갱신된 파일을 브라우저가 최대 24시간 동안 유지했습니다.
 - 설정은 ``-D`` 옵션 대신 환경 변수로도 지정할 수 있습니다. ``fess_config.properties`` 의 키에는 ``FESS_CONFIG_<KEY>`` , ``system.properties`` 의 키에는 ``FESS_SYSTEM_<KEY>`` 를 사용합니다(키를 대문자로 하고 영문자와 숫자 이외의 문자는 모두 ``_`` 로 바꿉니다. ``search_engine.password`` 는 ``FESS_CONFIG_SEARCH_ENGINE_PASSWORD`` 입니다). 값이 있는 ``-D`` 옵션이 환경 변수보다 우선하고, 환경 변수가 ``fess_config.properties`` 보다 우선합니다. ``system.properties`` 에 이미 있는 키는 덮어쓰지 않습니다. 환경 변수는 ``-D`` 옵션과 달리 ``ps`` 나 ``docker top`` 에 표시되지 않으며, 시스템 정보에서는 값이 마스킹됩니다. 15.9.0에서는 일반 화면을 저장하면 기본값 그대로인 값까지 포함하여 일반의 설정이 ``system.properties`` 에 기록되었고, 거기에 저장된 키는 ``FESS_SYSTEM_<KEY>`` 보다 우선합니다. 따라서 업그레이드 후에는 15.9.0에서 일반 화면 저장으로 저장된 키에 대해 ``FESS_SYSTEM_*`` 환경 변수가 효과가 없으며, 그 줄을 ``system.properties`` 에서 삭제할 때까지 그대로입니다. 15.11은 일반 화면을 저장할 때 ``system.properties`` 에 아직 없는 키에 대해 ``-Dfess.system.<key>`` 또는 ``FESS_SYSTEM_<KEY>`` 에서 온 값 그대로인 필드는 기록하지 않습니다. 화면에서 값을 바꾸면 그 값이 저장되고 이후로는 그 값이 우선합니다.
 - 비밀(비밀번호, API 키, 시크릿 키)을 ``-Dfess.config.<key>`` 또는 ``-Dfess.system.<key>`` 옵션으로 지정하면, 15.11은 시작할 때 해당 키와 대신 사용할 환경 변수를 알리는 경고를 ``fess.log`` 에 출력합니다. 값은 출력하지 않습니다.
 - 환경 변수 ``FESS_SESSION_STORE=opensearch`` 는 HTTP 세션을 검색 엔진에 보관하여 여러 노드가 공유하게 합니다. 기본값은 꺼짐입니다(:ref:`세션용 fess_config.session 인덱스 <upgrade-1510-session-index>` 와 :doc:`../config/session-store` 참조).
@@ -1901,7 +1915,7 @@ jcifs의 기본값으로 동작했습니다. 15.11은 새 이름을 전달합니
 검색 화면이 테마로 변경됨
 ------------------------------
 
-다른 테마를 선택하지 않는 한, 검색 화면은 |Fess| 에 기본 제공되는 테마 ``bootstrap`` 으로 제공됩니다.
+다른 테마를 선택하지 않는 한, 검색 화면은 |Fess| 에 기본 제공되는 테마 ``standard`` 로 제공됩니다.
 이는 ``/``, ``/search``, ``/advance``, ``/help``, ``/profile``, ``/cache``, ``/chat`` 및 오류
 페이지에 적용됩니다. 15.8까지는 기본 테마를 설정하지 않으면 이 페이지들은 JSP 였습니다.
 
@@ -1910,7 +1924,7 @@ jcifs의 기본값으로 동작했습니다. 15.11은 새 이름을 전달합니
 설정에 아무것도 기록되지 않으며 로그도 출력되지 않습니다. JSP 검색 화면으로 되돌리는 설정은
 없습니다. 15.8에서 기본 테마를 설정했다면 그 설정은 유지됩니다. 해당 테마의 15.11용 빌드를
 설치하십시오( ``bin/fess-setup install theme <name>`` ). 설치되지 않은 테마를 지정한 기본값은
-``fess.log`` 에 경고를 남기고 ``bootstrap`` 으로 대체되기 때문입니다.
+``fess.log`` 에 경고를 남기고 ``standard`` 로 대체되기 때문입니다.
 
 관리 화면의 "페이지 디자인"이나 JAR 테마 플러그인으로 검색 화면의 JSP, CSS, 이미지를 변경했다면
 그 변경은 더 이상 표시되지 않습니다. 테마에서 변경하십시오. :ref:`theme-customize-bundled` 에

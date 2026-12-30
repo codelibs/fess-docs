@@ -30,7 +30,7 @@ How a Bang Is Recognized
 - A trigger that is not defined is not a bang. ``!unknown`` is searched as usual, and excludes the word ``unknown``.
 - ``-g`` and ``NOT g`` still exclude the word ``g``. Only ``!g`` is a bang.
 
-The search page and ``/api/v2/search`` follow the redirect: the API returns ``redirect_url`` (see :doc:`../api/api-search`), and the ``bootstrap`` theme bundled with |Fess| navigates to it. Other themes need the same handling.
+The search page and ``/api/v2/search`` follow the redirect: the API returns ``redirect_url`` (see :doc:`../api/api-search`), and the ``standard`` theme bundled with |Fess| navigates to it. Other themes need the same handling.
 
 Callers that cannot redirect, such as chat, MCP, the v1 and classic JSON APIs, and the admin search, do not send the search elsewhere. They drop the bang and search the rest of the query.
 

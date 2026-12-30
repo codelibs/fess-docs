@@ -30,7 +30,7 @@ Comment un bang est reconnu
 - Un mot déclencheur qui n'est pas défini n'est pas un bang. ``!unknown`` est recherché comme d'habitude et exclut le mot ``unknown``.
 - ``-g`` et ``NOT g`` continuent d'exclure le mot ``g``. Seul ``!g`` est un bang.
 
-La page de recherche et ``/api/v2/search`` suivent la redirection : l'API renvoie ``redirect_url`` (voir :doc:`../api/api-search`), et le thème ``bootstrap`` fourni avec |Fess| navigue vers cette URL. Les autres thèmes doivent gérer ce cas de la même manière.
+La page de recherche et ``/api/v2/search`` suivent la redirection : l'API renvoie ``redirect_url`` (voir :doc:`../api/api-search`), et le thème ``standard`` fourni avec |Fess| navigue vers cette URL. Les autres thèmes doivent gérer ce cas de la même manière.
 
 Les appelants qui ne peuvent pas rediriger, comme le chat, MCP, les API JSON v1 et classique et la recherche de l'interface d'administration, n'envoient pas la recherche vers un autre site. Ils retirent le bang et recherchent le reste de la requête.
 

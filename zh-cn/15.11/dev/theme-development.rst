@@ -7,7 +7,7 @@
 
 在 |Fess| 15.9 中，搜索界面始终是主题。主题是使用
 ``/api/v2/*`` API 的独立 SPA（单页应用程序）。主题以 ZIP 文件的形式分发，从管理界面上传后在管理界面中启用。未选择任何主题时，|Fess|
-使用其内置的主题 ``bootstrap``\ 。
+使用其内置的主题 ``standard``\ 。
 
 要更改搜索界面的外观，可以安装其他主题（参见 :doc:`../admin/theme-guide`\ ），也可以自行制作：最快捷的方法是复制内置主题并修改副本，具体步骤参见
 `自定义内置主题`_\ 。
@@ -214,12 +214,14 @@
 自定义内置主题
 --------------
 
-内置主题 ``bootstrap`` 位于 |Fess| 安装目录的 ``app/themes/bootstrap/``
-（RPM/DEB 软件包为 ``/usr/share/fess/app/themes/bootstrap/``\ ）。请不要直接编辑它：升级时，或安装名为 ``bootstrap`` 的主题时，它会被替换。该主题无法删除。请以新名称复制后再修改。
+内置主题 ``standard`` 位于 |Fess| 安装目录的 ``app/themes/standard/``
+（RPM/DEB 软件包为 ``/usr/share/fess/app/themes/standard/``\ ）。请不要直接编辑它：升级时，或安装名为 ``standard`` 的主题时，它会被替换。该主题无法删除。请以新名称复制后再修改。
+
+直到 15.10，内置主题的名称是 ``bootstrap``\ 。``theme.default=bootstrap``\ 、虚拟主机键 ``bootstrap`` 以及 ``/themes/bootstrap/`` 下的 URL 仍然会选中内置主题。名称 ``bootstrap`` 已被保留：使用该名称的主题既不能上传，也不能安装。
 
 1. 复制该目录，例如复制为 ``mytheme`` ::
 
-       $ cp -r app/themes/bootstrap /tmp/mytheme
+       $ cp -r app/themes/standard /tmp/mytheme
 
 2. 在 ``theme.yml`` 中，将 ``name`` 改为 ``mytheme``\ ，并修改
    ``displayName``\ 。\ ``name`` 必须与目录名一致。

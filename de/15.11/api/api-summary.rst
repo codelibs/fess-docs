@@ -282,7 +282,7 @@ cURL-Beispiel
 Themes
 ======
 
-Nur ein Theme, das die Zusammenfassung unterstützt, zeigt sie an. Das mitgelieferte Theme ``bootstrap`` unterstützt sie nicht. Das Theme ``helpdesk`` aus dem Repository `fess-themes <https://github.com/codelibs/fess-themes>`__ (ab 15.11.6) zeigt sie als Karte oberhalb der Ergebnisliste an, wenn ``features.ai_summary_enabled`` ``true`` ist, und blendet die Karte bei ``no_answer``, bei ``error`` und aus, wenn innerhalb von 30 Sekunden kein Text eintrifft. Informationen zur Installation eines Themes finden Sie in :doc:`../admin/theme-guide`.
+Nur ein Theme, das die Zusammenfassung unterstützt, zeigt sie an. Das mitgelieferte Theme ``standard`` unterstützt sie nicht. Das Theme ``helpdesk`` aus dem Repository `fess-themes <https://github.com/codelibs/fess-themes>`__ (ab 15.11.6) zeigt sie als Karte oberhalb der Ergebnisliste an, wenn ``features.ai_summary_enabled`` ``true`` ist, und blendet die Karte bei ``no_answer``, bei ``error`` und aus, wenn innerhalb von 30 Sekunden kein Text eintrifft. Informationen zur Installation eines Themes finden Sie in :doc:`../admin/theme-guide`.
 
 Referenzinformationen
 =====================

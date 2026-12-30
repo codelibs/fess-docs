@@ -361,7 +361,7 @@ OpenSearch 会根据该字段首次被索引的值来创建定义：
 
 .. note::
 
-   |Fess| 内置的搜索界面（主题 ``bootstrap``）只显示 ``label`` 分面（以及
+   |Fess| 内置的搜索界面（主题 ``standard``）只显示 ``label`` 分面（以及
    ``query.facet.queries`` 的分面查询），其排序菜单也只提供标准字段。其他字段的分面可通过 API
    或自己的主题使用。范围搜索以及在搜索框中写成 ``sort:price.desc`` 的排序，在搜索界面上同样可用。
 
@@ -485,7 +485,7 @@ OpenSearch 会根据该字段首次被索引的值来创建定义：
 
 该列表用于以下位置。
 
-- 内置搜索界面（``bootstrap`` 主题）通过 ``/api/v2/ui/config`` 的 ``result_link_schemes`` 获取该列表（参见 :doc:`../api/api-uiconfig`）。URL 的协议不被允许的搜索结果不会成为链接。
+- 内置搜索界面（``standard`` 主题）通过 ``/api/v2/ui/config`` 的 ``result_link_schemes`` 获取该列表（参见 :doc:`../api/api-uiconfig`）。URL 的协议不被允许的搜索结果不会成为链接。
 - ``/go/`` 会在应用“显示”路径映射之后检查 URL 的协议。对于不被允许的协议，它返回 ``404``，并向 ``fess.log`` 输出警告 ``The scheme of the redirect URL is not allowed by search.result.link.schemes``。
 - 管理界面“搜索”（“搜索列表”）中的标题链接使用同一个列表。
 - fess-themes 的 ``docsearch`` 主题也遵循 ``result_link_schemes``。其他一些主题保留自己固定的协议列表。对于这样的主题，更改此设置不会改变结果是否成为链接，请使用您所用的主题确认。

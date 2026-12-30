@@ -18,7 +18,7 @@ pas des :doc:`étiquettes <labeltype-guide>`, que les administrateurs définisse
 d'URL ; les utilisateurs créent eux-mêmes leurs tags et les posent sur des documents précis.
 
 Les tags sont désactivés par défaut. Pour les utiliser, définissez ``user.tag.enabled=true`` dans
-``fess_config.properties``. Une fois activés, le thème ``bootstrap`` fourni permet aux utilisateurs
+``fess_config.properties``. Une fois activés, le thème ``standard`` fourni permet aux utilisateurs
 connectés de poser des tags sur les résultats de recherche et de les retirer, et de filtrer avec une
 facette de tags. « Mes tags » leur permet de renommer, partager et supprimer leurs propres tags. Les
 tags partagés des autres utilisateurs s'affichent avec le préfixe « Partagé : ». Pour l'API
