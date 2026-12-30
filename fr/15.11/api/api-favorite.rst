@@ -90,6 +90,8 @@ Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP 
      - La méthode HTTP n'est pas autorisée.
    * - 500 Internal Server Error
      - Une erreur interne s'est produite sur le serveur.
+   * - 503 Service Unavailable
+     - Le moteur de recherche n'a pas pu prendre la requête en charge : il est injoignable ou a refusé la requête faute de capacité. ``error.code`` vaut ``service_unavailable`` et un en-tête ``Retry-After`` indique le nombre de secondes à attendre (``5``). La requête elle-même est correcte : réessayez après une courte attente.
 
 Tableau : Réponses d'erreur
 
@@ -171,6 +173,8 @@ Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP 
      - La méthode HTTP n'est pas autorisée.
    * - 500 Internal Server Error
      - Une erreur interne s'est produite sur le serveur.
+   * - 503 Service Unavailable
+     - Le moteur de recherche n'a pas pu prendre la requête en charge : il est injoignable ou a refusé la requête faute de capacité. ``error.code`` vaut ``service_unavailable`` et un en-tête ``Retry-After`` indique le nombre de secondes à attendre (``5``). La requête elle-même est correcte : réessayez après une courte attente.
 
 Tableau : Réponses d'erreur
 
@@ -270,7 +274,7 @@ Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP 
    * - 401 Unauthorized
      - Authentification requise.
    * - 403 Forbidden
-     - Non autorisé (jeton CSRF manquant ou expiré, etc.).
+     - Non autorisé (jeton CSRF manquant ou expiré, etc.). Une session de connexion qui doit d'abord changer son mot de passe reçoit également 403, avec ``error.code`` ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 404 Not Found
      - Ressource introuvable.
    * - 405 Method Not Allowed
@@ -282,6 +286,6 @@ Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP 
    * - 500 Internal Server Error
      - Une erreur interne s'est produite sur le serveur.
    * - 503 Service Unavailable
-     - Le moteur de recherche n'a pas pu prendre la requête en charge : il est injoignable ou a refusé la requête faute de capacité. ``error.code`` vaut ``service_unavailable`` et un en-tête ``Retry-After`` indique le nombre de secondes à attendre (``5``). La requête elle-même est correcte : réessayez après une courte attente. Les modifications demandées pendant la reconstruction des index de configuration ou des utilisateurs sont également refusées avec ce code (``error.details.reason`` vaut ``rebuild_in_progress``).
+     - Le moteur de recherche n'a pas pu prendre la requête en charge : il est injoignable ou a refusé la requête faute de capacité. ``error.code`` vaut ``service_unavailable`` et un en-tête ``Retry-After`` indique le nombre de secondes à attendre (``5``). La requête elle-même est correcte : réessayez après une courte attente. Les modifications demandées pendant la reconstruction des index de configuration ou des utilisateurs sont également refusées avec ce code (``error.details.reason`` vaut ``rebuild_in_progress``). Une telle reconstruction peut durer plus longtemps que ``Retry-After``.
 
 Tableau : Réponses d'erreur

@@ -97,7 +97,7 @@ Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP 
    * - 401 Unauthorized
      - Authentification requise (connexion obligatoire activée avec un appelant anonyme).
    * - 403 Forbidden
-     - Non autorisé (jeton CSRF manquant ou expiré, etc.).
+     - Non autorisé (jeton CSRF manquant ou expiré, etc.). Une session de connexion qui doit d'abord changer son mot de passe reçoit également 403, avec ``error.code`` ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 404 Not Found
      - Aucun document correspondant au ``doc_id`` spécifié n'a été trouvé.
    * - 405 Method Not Allowed

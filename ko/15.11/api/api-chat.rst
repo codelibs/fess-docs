@@ -242,7 +242,7 @@ HTTP 상태 코드
    * - 401
      - 인증이 필요하거나 인증 정보가 올바르지 않습니다( ``auth_required`` ). "로그인 필요"가 활성화되어 있을 때의 익명 호출자, ``rag.chat.permissions`` 에서 허용되지 않은 익명 호출자, 또는 형식이 올바르지 않거나 등록되지 않았거나 만료된 액세스 토큰을 보낸 경우입니다.
    * - 403
-     - CSRF 토큰 누락·만료, 또는 로그인한 사용자가 ``rag.chat.permissions`` 에서 허용되지 않은 경우 등.
+     - CSRF 토큰 누락·만료, 또는 로그인한 사용자가 ``rag.chat.permissions`` 에서 허용되지 않은 경우 등. 비밀번호를 먼저 변경해야 하는 로그인 세션도 403 이 되며, ``error.code`` 는 ``password_change_required`` 입니다( :ref:`api-password-change-required` 을 참조).
    * - 405
      - HTTP 메서드가 허용되지 않습니다.
    * - 413
@@ -353,7 +353,7 @@ HTTP 상태 코드
    * - 401
      - 인증이 필요하거나 인증 정보가 올바르지 않습니다( ``auth_required`` ). "로그인 필요"가 활성화되어 있을 때의 익명 호출자, ``rag.chat.permissions`` 에서 허용되지 않은 익명 호출자, 또는 형식이 올바르지 않거나 등록되지 않았거나 만료된 액세스 토큰을 보낸 경우입니다.
    * - 403
-     - CSRF 토큰 누락·만료, 또는 로그인한 사용자가 ``rag.chat.permissions`` 에서 허용되지 않은 경우 등.
+     - CSRF 토큰 누락·만료, 또는 로그인한 사용자가 ``rag.chat.permissions`` 에서 허용되지 않은 경우 등. 비밀번호를 먼저 변경해야 하는 로그인 세션도 403 이 되며, ``error.code`` 는 ``password_change_required`` 입니다( :ref:`api-password-change-required` 을 참조).
    * - 405
      - HTTP 메서드가 허용되지 않습니다.
    * - 413
@@ -459,7 +459,7 @@ HTTP 상태 코드
    * - 401
      - 인증이 필요하거나 인증 정보가 올바르지 않습니다( ``auth_required`` ). "로그인 필요"가 활성화되어 있을 때의 익명 호출자, ``rag.chat.permissions`` 에서 허용되지 않은 익명 호출자, 또는 형식이 올바르지 않거나 등록되지 않았거나 만료된 액세스 토큰을 보낸 경우입니다.
    * - 403
-     - CSRF 토큰 누락·만료, 또는 로그인한 사용자가 ``rag.chat.permissions`` 에서 허용되지 않은 경우 등.
+     - CSRF 토큰 누락·만료, 또는 로그인한 사용자가 ``rag.chat.permissions`` 에서 허용되지 않은 경우 등. 비밀번호를 먼저 변경해야 하는 로그인 세션도 403 이 되며, ``error.code`` 는 ``password_change_required`` 입니다( :ref:`api-password-change-required` 을 참조).
    * - 404
      - 일치하는 활성 세션을 찾을 수 없습니다.
    * - 405

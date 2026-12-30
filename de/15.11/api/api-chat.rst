@@ -242,7 +242,7 @@ HTTP-Statuscodes
    * - 401
      - Eine Anmeldung ist erforderlich oder die Zugangsdaten sind ungültig (``auth_required``): ein anonymer Aufrufer, solange „Anmeldung erforderlich“ aktiviert ist, ein anonymer Aufrufer, den ``rag.chat.permissions`` nicht zulässt, oder ein Zugriffstoken, das fehlerhaft, nicht registriert oder abgelaufen ist.
    * - 403
-     - Fehlendes oder abgelaufenes CSRF-Token, oder ein angemeldeter Benutzer, den ``rag.chat.permissions`` nicht zulässt.
+     - Fehlendes oder abgelaufenes CSRF-Token, oder ein angemeldeter Benutzer, den ``rag.chat.permissions`` nicht zulässt. Auch eine Anmeldesitzung, die zuerst ihr Passwort ändern muss, erhält 403, mit dem ``error.code`` ``password_change_required`` (siehe :ref:`api-password-change-required`).
    * - 405
      - HTTP-Methode nicht erlaubt.
    * - 413
@@ -353,7 +353,7 @@ Wenn die Validierung vor dem Stream fehlschlägt, werden folgende Fehlercodes al
    * - 401
      - Eine Anmeldung ist erforderlich oder die Zugangsdaten sind ungültig (``auth_required``): ein anonymer Aufrufer, solange „Anmeldung erforderlich“ aktiviert ist, ein anonymer Aufrufer, den ``rag.chat.permissions`` nicht zulässt, oder ein Zugriffstoken, das fehlerhaft, nicht registriert oder abgelaufen ist.
    * - 403
-     - Fehlendes oder abgelaufenes CSRF-Token, oder ein angemeldeter Benutzer, den ``rag.chat.permissions`` nicht zulässt.
+     - Fehlendes oder abgelaufenes CSRF-Token, oder ein angemeldeter Benutzer, den ``rag.chat.permissions`` nicht zulässt. Auch eine Anmeldesitzung, die zuerst ihr Passwort ändern muss, erhält 403, mit dem ``error.code`` ``password_change_required`` (siehe :ref:`api-password-change-required`).
    * - 405
      - HTTP-Methode nicht erlaubt.
    * - 413
@@ -459,7 +459,7 @@ HTTP-Statuscodes
    * - 401
      - Eine Anmeldung ist erforderlich oder die Zugangsdaten sind ungültig (``auth_required``): ein anonymer Aufrufer, solange „Anmeldung erforderlich“ aktiviert ist, ein anonymer Aufrufer, den ``rag.chat.permissions`` nicht zulässt, oder ein Zugriffstoken, das fehlerhaft, nicht registriert oder abgelaufen ist.
    * - 403
-     - Fehlendes oder abgelaufenes CSRF-Token, oder ein angemeldeter Benutzer, den ``rag.chat.permissions`` nicht zulässt.
+     - Fehlendes oder abgelaufenes CSRF-Token, oder ein angemeldeter Benutzer, den ``rag.chat.permissions`` nicht zulässt. Auch eine Anmeldesitzung, die zuerst ihr Passwort ändern muss, erhält 403, mit dem ``error.code`` ``password_change_required`` (siehe :ref:`api-password-change-required`).
    * - 404
      - Keine übereinstimmende aktive Sitzung gefunden.
    * - 405

@@ -90,6 +90,8 @@ For details on the error model, see :doc:`api-overview`. The HTTP statuses retur
      - The HTTP method is not allowed.
    * - 500 Internal Server Error
      - An internal server error occurred.
+   * - 503 Service Unavailable
+     - The search engine could not take the request: it is not reachable, or it refused the request for lack of capacity. ``error.code`` is ``service_unavailable``, and a ``Retry-After`` header gives the number of seconds to wait (``5``). The request itself is fine, so retry after a short wait.
 
 Table: Error Response
 
@@ -171,6 +173,8 @@ For details on the error model, see :doc:`api-overview`. The HTTP statuses retur
      - The HTTP method is not allowed.
    * - 500 Internal Server Error
      - An internal server error occurred.
+   * - 503 Service Unavailable
+     - The search engine could not take the request: it is not reachable, or it refused the request for lack of capacity. ``error.code`` is ``service_unavailable``, and a ``Retry-After`` header gives the number of seconds to wait (``5``). The request itself is fine, so retry after a short wait.
 
 Table: Error Response
 
@@ -270,7 +274,7 @@ For details on the error model, see :doc:`api-overview`. The HTTP statuses retur
    * - 401 Unauthorized
      - Authentication is required.
    * - 403 Forbidden
-     - Not permitted due to missing or expired CSRF token.
+     - Not permitted due to missing or expired CSRF token. A login session that must change its password first also gets 403, with ``error.code`` ``password_change_required`` (see :ref:`api-password-change-required`).
    * - 404 Not Found
      - The resource was not found.
    * - 405 Method Not Allowed
@@ -282,6 +286,6 @@ For details on the error model, see :doc:`api-overview`. The HTTP statuses retur
    * - 500 Internal Server Error
      - An internal server error occurred.
    * - 503 Service Unavailable
-     - The search engine could not take the request: it is not reachable, or it refused the request for lack of capacity. ``error.code`` is ``service_unavailable``, and a ``Retry-After`` header gives the number of seconds to wait (``5``). The request itself is fine, so retry after a short wait. Changes requested while the configuration or user indices are being rebuilt are also refused with this code (``error.details.reason`` is ``rebuild_in_progress``).
+     - The search engine could not take the request: it is not reachable, or it refused the request for lack of capacity. ``error.code`` is ``service_unavailable``, and a ``Retry-After`` header gives the number of seconds to wait (``5``). The request itself is fine, so retry after a short wait. Changes requested while the configuration or user indices are being rebuilt are also refused with this code (``error.details.reason`` is ``rebuild_in_progress``). Such a rebuild can take longer than ``Retry-After``.
 
 Table: Error Response

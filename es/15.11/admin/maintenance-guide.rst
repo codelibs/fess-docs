@@ -62,6 +62,8 @@ Reconstruir índice de configuración
 Puede reconstruir los índices de configuración (fess_config, fess_user, fess_log) con los mapeos más recientes.
 Esta operación se ejecuta en segundo plano. Realice una copia de seguridad de la configuración antes de ejecutar.
 
+Mientras se reconstruye fess_config o fess_user, no se aceptan cambios en la configuración ni en los usuarios. Los cambios en la pantalla de administración y a través de la Admin API se rechazan (la Admin API devuelve HTTP 503), salvo detener un trabajo y las operaciones de mantenimiento. Los cambios de contraseña, passkeys, favoritos y etiquetas de usuario mediante la API v2 también reciben 503. También se rechaza el cambio de contraseña que pide la pantalla de inicio de sesión. Durante ese tiempo no se inician trabajos. La búsqueda, el chat y el inicio de sesión con contraseña siguen funcionando; el inicio de sesión con passkey puede fallar. Repita el cambio cuando la reconstrucción haya terminado.
+
 Índices de destino
 ::::::::::::::::::
 

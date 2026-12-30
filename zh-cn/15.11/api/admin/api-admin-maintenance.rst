@@ -210,6 +210,8 @@ Maintenance API用于通过访问令牌执行管理界面 :doc:`../../admin/main
 
 使用最新的映射重新创建配置类索引。已保存的数据会保留。
 
+在重建配置索引或用户索引（``rebuild_config_index`` 或 ``rebuild_user_index``）期间，会以 HTTP ``503`` 拒绝 Admin API 的更改请求（``POST``、``PUT``、``DELETE``），本页面的操作和 ``PUT /api/admin/scheduler/{id}/stop`` 除外。管理界面上的更改，以及通过 v2 API 更改密码、通行密钥、收藏和用户标签也会被拒绝。在此期间不会启动作业。仅重建日志索引时不会拒绝更改。
+
 请求
 ----
 

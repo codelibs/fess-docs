@@ -249,7 +249,7 @@ Les échecs survenant avant le début du flux renvoient une enveloppe JSON. Une 
    * - 401
      - Une authentification est requise (« Connexion requise » est activé et l'appelant est anonyme).
    * - 403
-     - Jeton CSRF manquant ou expiré.
+     - Jeton CSRF manquant ou expiré. Une session de connexion qui doit d'abord changer son mot de passe reçoit également 403, avec ``error.code`` ``password_change_required`` (voir :ref:`api-password-change-required`).
    * - 405
      - Méthode HTTP non autorisée.
    * - 413

@@ -242,7 +242,7 @@ HTTP 状态码
    * - 401
      - 需要认证，或认证信息无效（ ``auth_required`` ）：在“需要登录”启用期间的匿名调用方、未被 ``rag.chat.permissions`` 允许的匿名调用方，或使用了格式不正确、未注册或已过期的访问令牌。
    * - 403
-     - CSRF 令牌缺失或过期，或已登录用户未被 ``rag.chat.permissions`` 允许等。
+     - CSRF 令牌缺失或过期，或已登录用户未被 ``rag.chat.permissions`` 允许等。登录会话必须先修改密码时也返回 403， ``error.code`` 为 ``password_change_required`` （参见 :ref:`api-password-change-required` ）。
    * - 405
      - 不允许使用该 HTTP 方法。
    * - 413
@@ -353,7 +353,7 @@ HTTP 状态码
    * - 401
      - 需要认证，或认证信息无效（ ``auth_required`` ）：在“需要登录”启用期间的匿名调用方、未被 ``rag.chat.permissions`` 允许的匿名调用方，或使用了格式不正确、未注册或已过期的访问令牌。
    * - 403
-     - CSRF 令牌缺失或过期，或已登录用户未被 ``rag.chat.permissions`` 允许等。
+     - CSRF 令牌缺失或过期，或已登录用户未被 ``rag.chat.permissions`` 允许等。登录会话必须先修改密码时也返回 403， ``error.code`` 为 ``password_change_required`` （参见 :ref:`api-password-change-required` ）。
    * - 405
      - 不允许使用该 HTTP 方法。
    * - 413
@@ -459,7 +459,7 @@ HTTP 状态码
    * - 401
      - 需要认证，或认证信息无效（ ``auth_required`` ）：在“需要登录”启用期间的匿名调用方、未被 ``rag.chat.permissions`` 允许的匿名调用方，或使用了格式不正确、未注册或已过期的访问令牌。
    * - 403
-     - CSRF 令牌缺失或过期，或已登录用户未被 ``rag.chat.permissions`` 允许等。
+     - CSRF 令牌缺失或过期，或已登录用户未被 ``rag.chat.permissions`` 允许等。登录会话必须先修改密码时也返回 403， ``error.code`` 为 ``password_change_required`` （参见 :ref:`api-password-change-required` ）。
    * - 404
      - 找不到匹配的活动会话。
    * - 405

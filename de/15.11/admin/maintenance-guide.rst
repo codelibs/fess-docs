@@ -62,6 +62,8 @@ Konfigurationsindex neu erstellen
 Sie können Konfigurationsindizes (fess_config, fess_user, fess_log) mit den neuesten Mappings neu erstellen.
 Dieser Vorgang wird im Hintergrund ausgeführt. Bitte erstellen Sie vor der Ausführung eine Sicherungskopie Ihrer Konfiguration.
 
+Während fess_config oder fess_user neu erstellt wird, werden Änderungen an Einstellungen und Benutzern nicht angenommen. Änderungen in der Administrationsoberfläche und über die Admin API werden abgelehnt (die Admin API antwortet mit HTTP 503), ausgenommen das Stoppen eines Jobs und die Wartungsoperationen. Auch Änderungen an Passwort, Passkeys, Favoriten und Tags über die v2 API erhalten 503. Auch die vom Anmeldebildschirm verlangte Passwortänderung wird abgelehnt. In dieser Zeit werden keine Jobs gestartet. Suche, Chat und die Anmeldung mit Passwort funktionieren weiterhin; eine Anmeldung mit Passkey kann fehlschlagen. Nehmen Sie die Änderung nach Abschluss der Neuerstellung erneut vor.
+
 Zielindizes
 :::::::::::
 

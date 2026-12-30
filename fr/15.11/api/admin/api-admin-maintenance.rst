@@ -210,6 +210,8 @@ Reconstruire les index de configuration
 
 Recrée les index de configuration avec les mappings les plus récents. Les données enregistrées sont conservées.
 
+Pendant la reconstruction des index de configuration ou des utilisateurs (``rebuild_config_index`` ou ``rebuild_user_index``), les requêtes de modification de l'API d'administration (``POST``, ``PUT``, ``DELETE``) sont refusées avec HTTP ``503``, sauf les opérations de cette page et ``PUT /api/admin/scheduler/{id}/stop``. Les modifications dans l'interface d'administration et les modifications de mot de passe, de clés d'accès, de favoris et de tags par l'API v2 sont également refusées. Aucune tâche n'est démarrée pendant ce temps. La reconstruction des seuls index de journaux ne fait refuser aucune modification.
+
 Requête
 -------
 

@@ -249,7 +249,7 @@ HTTP 状态码
    * - 401
      - 需要认证（已启用“需要登录”且调用方未登录）。
    * - 403
-     - CSRF 令牌缺失或已过期。
+     - CSRF 令牌缺失或已过期。登录会话必须先修改密码时也返回 403， ``error.code`` 为 ``password_change_required`` （参见 :ref:`api-password-change-required` ）。
    * - 405
      - 不允许的 HTTP 方法。
    * - 413

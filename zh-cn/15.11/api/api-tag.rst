@@ -310,7 +310,7 @@ HTTP 方法           DELETE
    * - 401 Unauthorized
      - 未登录时（访问令牌不能代替登录）。
    * - 403 Forbidden
-     - CSRF 令牌缺失或失效，或试图更改其他用户的用户标签时。CSRF 验证先于登录检查进行，因此没有会话的更改状态请求返回 403 而不是 401。
+     - CSRF 令牌缺失或失效，或试图更改其他用户的用户标签时。CSRF 验证先于登录检查进行，因此没有会话的更改状态请求返回 403 而不是 401。登录会话必须先修改密码时也返回 403， ``error.code`` 为 ``password_change_required`` （参见 :ref:`api-password-change-required` ）。
    * - 404 Not Found
      - 用户标签不存在或调用者不可见，或者文档不存在或调用者无法搜索时。
    * - 405 Method Not Allowed
@@ -324,7 +324,7 @@ HTTP 方法           DELETE
    * - 500 Internal Server Error
      - 发生服务器内部错误时。
    * - 503 Service Unavailable
-     - 搜索引擎无法处理该请求时（无法连接，或因处理能力不足而拒绝了请求）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 响应头。请求本身没有问题，请稍等片刻后重试。在重建配置索引或用户索引期间请求的更改也会以此状态码拒绝（ ``error.details.reason`` 为 ``rebuild_in_progress`` ）。
+     - 搜索引擎无法处理该请求时（无法连接，或因处理能力不足而拒绝了请求）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 响应头。请求本身没有问题，请稍等片刻后重试。在重建配置索引或用户索引期间请求的更改也会以此状态码拒绝（ ``error.details.reason`` 为 ``rebuild_in_progress`` ）。这种重建所需的时间可能超过 ``Retry-After`` 指示的秒数。
 
 表：错误响应
 

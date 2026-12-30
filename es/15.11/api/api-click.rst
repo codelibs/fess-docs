@@ -97,7 +97,7 @@ Consulte :doc:`api-overview` para detalles del modelo de errores. Los estados HT
    * - 401 Unauthorized
      - Cuando se requiere autenticación (el inicio de sesión obligatorio está habilitado y el llamante es anónimo).
    * - 403 Forbidden
-     - Cuando no está permitido por ausencia o expiración del token CSRF, entre otros motivos.
+     - Cuando no está permitido por ausencia o expiración del token CSRF, entre otros motivos. Una sesión iniciada que debe cambiar primero su contraseña también recibe 403, con ``error.code`` ``password_change_required`` (consulte :ref:`api-password-change-required`).
    * - 404 Not Found
      - No se encontró ningún documento correspondiente al ``doc_id`` especificado.
    * - 405 Method Not Allowed

@@ -210,6 +210,8 @@ Rebuild Configuration Indices
 
 Recreates the configuration indices with the latest mappings. The stored data is carried over.
 
+While the configuration or user indices (``rebuild_config_index`` or ``rebuild_user_index``) are being rebuilt, Admin API requests that change something (``POST``, ``PUT``, ``DELETE``) are rejected with HTTP ``503``, except the operations on this page and ``PUT /api/admin/scheduler/{id}/stop``. Changes on the admin screens and password, passkey, favorite and tag changes through the v2 API are rejected too. Jobs are not started during this time. A rebuild of only the log indices does not reject changes.
+
 Request
 -------
 

@@ -97,7 +97,7 @@ HTTPメソッド         POST
    * - 401 Unauthorized
      - 認証が必要な場合（ログイン必須設定が有効で匿名の呼び出し元）。
    * - 403 Forbidden
-     - CSRF トークンの欠落・失効などで許可されない場合。
+     - CSRF トークンの欠落・失効などで許可されない場合。パスワードの変更が必要なログインセッションの場合も 403 になり、 ``error.code`` は ``password_change_required`` です（ :ref:`api-password-change-required` を参照）。
    * - 404 Not Found
      - 指定した ``doc_id`` に対応するドキュメントが見つからない場合。
    * - 405 Method Not Allowed
