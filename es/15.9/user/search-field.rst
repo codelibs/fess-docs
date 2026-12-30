@@ -116,7 +116,7 @@ Para buscar en el campo url, ingrese lo siguiente:
 ::
 
    url:https\:\/\/fess.codelibs.org\/ja\/15.9\/*
-   url:"https://fess.codelibs.org/ja/15.9/*"
+   url:"https://fess.codelibs.org/es/15.9/*"
 
 El primero permite usar la búsqueda con comodines, por lo que también se puede escribir como ``url:*\/\/fess.codelibs.org\/*``. Dado que los caracteres ":" y "/" que aparecen en la url son caracteres especiales de la consulta de búsqueda, escápelos anteponiendo ``\`` (consulte :doc:`special-char`). El segundo no permite la búsqueda con comodines, pero un término que termine en ``*`` se trata como una búsqueda de prefijo (coincidencia inicial).
 

@@ -532,7 +532,7 @@ NSSM 등의 타사 도구를 사용하여 Windows 서비스로 등록합니다.
 
 상용 지원이 필요한 경우 N2SM, Inc.에 문의하십시오:
 
-- **Web**: https://www.n2sm.net/
+- **Web**: https://www.n2sm.net/en.html
 
 디버그 정보 수집
 ================

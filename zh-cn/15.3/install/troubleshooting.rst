@@ -505,7 +505,7 @@ Windows 特有的问题
 
 如需商业支持，请联系 N2SM, Inc.：
 
-- **网站**: https://www.n2sm.net/
+- **网站**: https://www.n2sm.net/en.html
 
 收集调试信息
 ================

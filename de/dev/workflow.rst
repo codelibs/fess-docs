@@ -653,6 +653,6 @@ Nachdem Sie den Workflow verstanden haben, lesen Sie auch folgende Dokumentation
 Referenzmaterialien
 ======
 
-- `GitHub Flow <https://docs.github.com/ja/get-started/quickstart/github-flow>`__
+- `GitHub Flow <https://docs.github.com/de/get-started/using-github/github-flow>`__
 - `Richtlinien für Commit-Nachrichten <https://chris.beams.io/posts/git-commit/>`__
 - `Best Practices für Code-Reviews <https://google.github.io/eng-practices/review/>`__

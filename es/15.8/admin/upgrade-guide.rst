@@ -5,4 +5,4 @@ Actualización
 Referencia
 ==========
 
-Consulte la `Guía de instalación <https://fess.codelibs.org/ja/15.8/install/index.html>`__.
+Consulte la `Guía de instalación <https://fess.codelibs.org/es/15.8/install/index.html>`__.

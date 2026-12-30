@@ -115,7 +115,7 @@ To search the url field, enter:
 ::
 
    url:https\:\/\/fess.codelibs.org\/ja\/15.10\/*
-   url:"https://fess.codelibs.org/ja/15.10/*"
+   url:"https://fess.codelibs.org/15.10/*"
 
 The first format supports wildcard search, so you can also write it as ``url:*\/\/fess.codelibs.org\/*``. The ":" and "/" characters contained in the URL are special characters in the search query, so escape them with ``\`` (see :doc:`special-char`). The second format does not support wildcard search, but a term ending in ``*`` is treated as a prefix (leading) match search.
 

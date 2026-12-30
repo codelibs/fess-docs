@@ -201,10 +201,10 @@ POST /chat
           {
             "rank": 1,
             "title": "Fessの概要",
-            "url": "https://fess.codelibs.org/ja/overview.html",
+            "url": "https://fess.codelibs.org/ko/overview.html",
             "doc_id": "abcdef0123456789",
             "snippet": "Fessは...",
-            "url_link": "https://fess.codelibs.org/ja/overview.html",
+            "url_link": "https://fess.codelibs.org/ko/overview.html",
             "go_url": "/go/?docId=abcdef0123456789"
           }
         ]
@@ -305,7 +305,7 @@ SSE 스트림 예:
     data: {"content":"Fessは"}
 
     event: sources
-    data: {"sources":[{"rank":1,"title":"インストールガイド","url":"https://fess.codelibs.org/ja/install.html"}]}
+    data: {"sources":[{"rank":1,"title":"インストールガイド","url":"https://fess.codelibs.org/ko/stable/install/index.html"}]}
 
     event: done
     data: {"session_id":"abc123def456"}

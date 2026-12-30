@@ -5,7 +5,7 @@ Werbung und Projektunterstützung
 Projektunterstützung (Spenden)
 ===============================
 
-Der Betrieb dieses Projekts wird von `N2SM, Inc. <https://www.n2sm.net/>`__ unterstützt.
+Der Betrieb dieses Projekts wird von `N2SM, Inc. <https://www.n2sm.net/en.html>`__ unterstützt.
 Wir erhalten auch Unterstützung für Werbeausgaben zur Steigerung der Bekanntheit von |Fess|.
 Wir suchen Spenden zur Projektunterstützung, damit mehr Menschen |Fess| nutzen können.
 

@@ -71,11 +71,11 @@ Reponse
       "sources": [
         {
           "title": "Apercu de Fess",
-          "url": "https://fess.codelibs.org/ja/overview.html"
+          "url": "https://fess.codelibs.org/fr/overview.html"
         },
         {
           "title": "Liste des fonctionnalites",
-          "url": "https://fess.codelibs.org/ja/features.html"
+          "url": "https://fess.codelibs.org/fr/features.html"
         }
       ]
     }
@@ -290,7 +290,7 @@ Notifie les informations sur les documents sources.
       "sources": [
         {
           "title": "Guide d'installation",
-          "url": "https://fess.codelibs.org/ja/install.html"
+          "url": "https://fess.codelibs.org/fr/stable/install/index.html"
         }
       ]
     }

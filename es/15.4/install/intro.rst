@@ -58,7 +58,7 @@ Para preguntas técnicas o problemas relacionados con este producto, visite:
 Soporte Comercial
 -----------------
 
-Si necesita soporte comercial, como asistencia técnica o mantenimiento de este producto, consulte a `N2SM, Inc. <https://www.n2sm.net/>`__
+Si necesita soporte comercial, como asistencia técnica o mantenimiento de este producto, consulte a `N2SM, Inc. <https://www.n2sm.net/en.html>`__
 
 Cómo Enviar Comentarios y Sugerencias
 ======================================

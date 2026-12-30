@@ -158,7 +158,7 @@
 Fess Site Search
 ================
 
-CodeLibs 项目提供 `Fess Site Search(FSS) <https://fss-generator.codelibs.org/ja/>`__\ 。
+CodeLibs 项目提供 `Fess Site Search(FSS) <https://fss-generator.codelibs.org/>`__\ 。
 只需在现有站点中放置 JavaScript，即可嵌入 |Fess| 的搜索页面。
 使用 FSS 可以轻松从 Google Site Search 或 Yahoo! 搜索定制服务迁移。
 如需价格实惠的 Fess 服务器，请参阅 `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-index-fss>`__\ 。

@@ -520,8 +520,8 @@ Cuando esté listo para contribuir:
 Materiales de Referencia
 ======
 
-- `Flujo de GitHub <https://docs.github.com/ja/get-started/quickstart/github-flow>`__
-- `Cómo contribuir al código abierto <https://opensource.guide/ja/how-to-contribute/>`__
+- `Flujo de GitHub <https://docs.github.com/es/get-started/using-github/github-flow>`__
+- `Cómo contribuir al código abierto <https://opensource.guide/es/how-to-contribute/>`__
 - `Cómo escribir buenos mensajes de commit <https://chris.beams.io/posts/git-commit/>`__
 
 Recursos Comunitarios

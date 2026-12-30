@@ -5,7 +5,7 @@ Publicité et soutien au projet
 Soutien au projet (dons)
 =======================
 
-Le fonctionnement de ce projet est soutenu par `N2SM, Inc. <https://www.n2sm.net/>`__.
+Le fonctionnement de ce projet est soutenu par `N2SM, Inc. <https://www.n2sm.net/en.html>`__.
 Nous acceptons également des contributions pour les frais de publicité afin d'améliorer la notoriété de |Fess|.
 Nous sollicitons des dons pour soutenir le projet afin que |Fess| soit utilisé par encore plus de personnes.
 

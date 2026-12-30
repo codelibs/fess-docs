@@ -350,4 +350,4 @@ Información de Referencia
 Si tiene preguntas o problemas relacionados con la seguridad, contacte:
 
 - Issues: https://github.com/codelibs/fess/issues
-- Soporte Comercial: https://www.n2sm.net/
+- Soporte Comercial: https://www.n2sm.net/en.html

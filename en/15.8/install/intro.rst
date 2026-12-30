@@ -59,7 +59,7 @@ For technical questions or issues regarding this product, visit:
 Commercial Support
 ------------------
 
-For commercial support including technical assistance and maintenance, please contact `N2SM, Inc. <https://www.n2sm.net/>`__.
+For commercial support including technical assistance and maintenance, please contact `N2SM, Inc. <https://www.n2sm.net/en.html>`__.
 
 How to Submit Comments and Suggestions
 =======================================

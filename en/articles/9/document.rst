@@ -84,7 +84,7 @@ In addition, in order to confirm that they have been sorted out at the time of s
 
 This time I use |Fess| 12.3.1.
 
-You can get the |Fess| ZIP file from the `download page <https://fess.codelibs.org/ja/downloads.html>`__.
+You can get the |Fess| ZIP file from the `download page <https://fess.codelibs.org/downloads.html>`__.
 
 Extract the ZIP file and run ``bin/fess`` (``bin\fess.bat`` on Windows) to start.
 

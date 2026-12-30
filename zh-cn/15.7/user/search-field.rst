@@ -58,7 +58,7 @@
 ::
 
    url:https\:\/\/fess.codelibs.org\/ja\/15.7\/*
-   url:"https://fess.codelibs.org/ja/15.7/*"
+   url:"https://fess.codelibs.org/zh-cn/15.7/*"
 
 前者可以使用通配符查询,因此可以写成 ``url:*\/\/fess.codelibs.org\/*`` 这样的形式。url 中的":"和"/"是保留字,请进行转义。后者不能使用通配符查询,但可以使用前缀查询。
 

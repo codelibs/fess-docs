@@ -102,7 +102,7 @@ Um im url-Feld zu suchen, geben Sie Folgendes ein:
 ::
 
    url:https\:\/\/fess.codelibs.org\/ja\/15.8\/*
-   url:"https://fess.codelibs.org/ja/15.8/*"
+   url:"https://fess.codelibs.org/de/15.8/*"
 
 Da bei der ersten Variante Wildcard-Suche verwendet werden kann, ist auch eine Schreibweise wie ``url:*\/\/fess.codelibs.org\/*`` möglich. Da „:" und „/" in der URL Sonderzeichen der Suchabfrage sind, müssen sie mit ``\`` maskiert werden (siehe :doc:`special-char`). Bei der zweiten Variante kann keine Wildcard-Suche verwendet werden, aber ein Wort, das mit ``*`` endet, wird als Präfix-Suche (Anfangsübereinstimmung) behandelt.
 

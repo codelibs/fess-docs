@@ -55,7 +55,7 @@ La respuesta de v2 se devuelve en el sobre ``response``.
         "data": [
           {
             "title": "Fess - Servidor de búsqueda de texto completo de código abierto",
-            "url": "https://fess.codelibs.org/ja/",
+            "url": "https://fess.codelibs.org/es/",
             "content_description": "<strong>Fess</strong> es fácil de implementar...",
             "host": "fess.codelibs.org",
             "mimetype": "text/html"

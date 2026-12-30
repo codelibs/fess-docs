@@ -570,7 +570,7 @@ Commercial Support
 
 For commercial support needs, please contact N2SM, Inc.:
 
-- **Web**: https://www.n2sm.net/
+- **Web**: https://www.n2sm.net/en.html
 
 Collecting Debug Information
 =============================

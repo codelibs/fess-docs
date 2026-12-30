@@ -523,8 +523,8 @@ A: 네, 일본어도 영어도 괜찮습니다.
 참고 자료
 ======
 
-- `GitHub 플로우 <https://docs.github.com/ja/get-started/quickstart/github-flow>`__
-- `오픈소스 기여 방법 <https://opensource.guide/ja/how-to-contribute/>`__
+- `GitHub 플로우 <https://docs.github.com/ko/get-started/using-github/github-flow>`__
+- `오픈소스 기여 방법 <https://opensource.guide/ko/how-to-contribute/>`__
 - `좋은 커밋 메시지 작성법 <https://chris.beams.io/posts/git-commit/>`__
 
 커뮤니티 리소스

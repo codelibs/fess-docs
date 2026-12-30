@@ -471,4 +471,4 @@ HTTP 세션(로그인 상태 포함)은 30분 동안 요청이 없으면 만료�
 보안에 관한 질문이나 문제가 있는 경우 다음으로 문의하십시오:
 
 - Issues: https://github.com/codelibs/fess/issues
-- 상용 지원: https://www.n2sm.net/
+- 상용 지원: https://www.n2sm.net/en.html

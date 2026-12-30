@@ -348,4 +348,4 @@ Nginx 访问限制示例::
 如有安全相关的问题或疑问，请联系：
 
 - Issues: https://github.com/codelibs/fess/issues
-- 商业支持: https://www.n2sm.net/
+- 商业支持: https://www.n2sm.net/en.html

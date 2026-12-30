@@ -20,7 +20,7 @@ Most things that can be set on the |Fess| management screen, such as crawler set
 
 This time we will introduce the management API while creating the settings for crawl and scheduler.
 
-Please refer to the `Administrator's Guide <https://fess.codelibs.org/ja/13.1/admin/index.html>`__ for a description of the |Fess| administration features themselves . Please refer to /api/admin/ etc. of `I/F guide <https://fess.codelibs.org/13.1/lastadoc-fess.html>`__ for the explanation of parameters sent by HTTP request and the setting items not introduced this time .
+Please refer to the `Administrator's Guide <https://fess.codelibs.org/13.1/admin/index.html>`__ for a description of the |Fess| administration features themselves . Please refer to /api/admin/ etc. of `I/F guide <https://fess.codelibs.org/13.1/lastadoc-fess.html>`__ for the explanation of parameters sent by HTTP request and the setting items not introduced this time .
 
 In the following explanation, it is assumed that the |Fess| environment has been built.
 

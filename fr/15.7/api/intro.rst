@@ -45,7 +45,7 @@ Support commercial
 ------------------
 
 Si vous avez besoin d'un support commercial pour l'assistance technique ou la maintenance de ce produit, veuillez contacter `N2SM,
-Inc. <https://www.n2sm.net/>`__
+Inc. <https://www.n2sm.net/en.html>`__
 
 Référence aux sites Web tiers
 ==============================

@@ -39,7 +39,7 @@ Regular expressions
 
 Specifies the string you want to replace. How to write a\ `Regular
 expressions in Java
-6 <http://java.sun.com/javase/ja/6/docs/ja/api/java/util/regex/Pattern.html>`__\ To
+6 <https://docs.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html>`__\ To
 follow.
 
 Replacement character

@@ -45,7 +45,7 @@ Kommerzieller Support
 ---------------------
 
 Wenn Sie für dieses Produkt technischen Support oder Wartungsdienste benötigen, wenden Sie sich bitte an \ `N2SM,
-Inc. <https://www.n2sm.net/>`__\ .
+Inc. <https://www.n2sm.net/en.html>`__\ .
 
 Hinweise zu Drittanbieter-Websites
 ===================================

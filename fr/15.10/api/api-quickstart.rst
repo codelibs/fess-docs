@@ -55,7 +55,7 @@ Les réponses v2 sont encapsulées dans l'enveloppe ``response``.
         "data": [
           {
             "title": "Fess - Serveur de recherche d'entreprise Open Source",
-            "url": "https://fess.codelibs.org/ja/",
+            "url": "https://fess.codelibs.org/fr/",
             "content_description": "<strong>Fess</strong> est facile à déployer...",
             "host": "fess.codelibs.org",
             "mimetype": "text/html"

@@ -653,6 +653,6 @@ Una vez que comprenda el flujo de trabajo, consulte también los siguientes docu
 Materiales de Referencia
 ======
 
-- `Flujo de GitHub <https://docs.github.com/ja/get-started/quickstart/github-flow>`__
+- `Flujo de GitHub <https://docs.github.com/es/get-started/using-github/github-flow>`__
 - `Directrices de mensajes de commit <https://chris.beams.io/posts/git-commit/>`__
 - `Mejores prácticas de revisión de código <https://google.github.io/eng-practices/review/>`__

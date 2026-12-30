@@ -216,10 +216,10 @@ POST /chat
           {
             "rank": 1,
             "title": "Fess概述",
-            "url": "https://fess.codelibs.org/ja/overview.html",
+            "url": "https://fess.codelibs.org/zh-cn/overview.html",
             "doc_id": "abcdef0123456789",
             "snippet": "Fess是...",
-            "url_link": "https://fess.codelibs.org/ja/overview.html",
+            "url_link": "https://fess.codelibs.org/zh-cn/overview.html",
             "go_url": "/go/?docId=abcdef0123456789"
           }
         ]
@@ -330,7 +330,7 @@ SSE 流示例：
     data: {"content":"Fess是"}
 
     event: sources
-    data: {"sources":[{"rank":1,"title":"安装指南","url":"https://fess.codelibs.org/ja/install.html"}]}
+    data: {"sources":[{"rank":1,"title":"安装指南","url":"https://fess.codelibs.org/zh-cn/stable/install/index.html"}]}
 
     event: done
     data: {"session_id":"abc123def456"}

@@ -108,7 +108,7 @@ owner 和 last_modifier 会在爬取文件服务器等时注册。owner 中存�
 ::
 
    url:https\:\/\/fess.codelibs.org\/ja\/15.9\/*
-   url:"https://fess.codelibs.org/ja/15.9/*"
+   url:"https://fess.codelibs.org/zh-cn/15.9/*"
 
 前者可以使用通配符检索,因此也可以写成 ``url:*\/\/fess.codelibs.org\/*`` 这样的形式。url 中包含的":"和"/"是搜索查询中的特殊字符,请使用 ``\`` 进行转义(请参阅 :doc:`special-char`)。后者不能使用通配符检索,但末尾为 ``*`` 的词将作为前缀(前方匹配)检索处理。
 

@@ -654,6 +654,6 @@ Step 10: 合并
 参考资料
 ======
 
-- `GitHub 流程 <https://docs.github.com/ja/get-started/quickstart/github-flow>`__
+- `GitHub 流程 <https://docs.github.com/zh/get-started/using-github/github-flow>`__
 - `提交消息指南 <https://chris.beams.io/posts/git-commit/>`__
 - `代码审查的最佳实践 <https://google.github.io/eng-practices/review/>`__

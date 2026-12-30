@@ -38,7 +38,7 @@ Commercial support
 ------------------
 
 If you need commercial support, maintenance and technical support for
-this product\ `N2SM, Inc.... <https://www.n2sm.net/>`__\ To consult.
+this product\ `N2SM, Inc.... <https://www.n2sm.net/en.html>`__\ To consult.
 
 Related third-party Web site references
 =======================================

@@ -35,7 +35,7 @@ Vérification de la compatibilité des versions
 Vérifiez la compatibilité entre la version de destination et la version actuelle.
 
 - `Notes de version <https://github.com/codelibs/fess/releases>`__
-- `Guide de mise à niveau <https://fess.codelibs.org/ja/>`__
+- `Guide de mise à niveau <https://fess.codelibs.org/fr/>`__
 
 Planification du temps d'arrêt
 -------------------------------

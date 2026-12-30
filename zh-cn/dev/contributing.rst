@@ -522,8 +522,8 @@ A: 可以，日语或英语都可以。
 参考资料
 ======
 
-- `GitHub 流程 <https://docs.github.com/ja/get-started/quickstart/github-flow>`__
-- `如何为开源做贡献 <https://opensource.guide/ja/how-to-contribute/>`__
+- `GitHub 流程 <https://docs.github.com/zh/get-started/using-github/github-flow>`__
+- `如何为开源做贡献 <https://opensource.guide/zh-hans/how-to-contribute/>`__
 - `如何编写好的提交消息 <https://chris.beams.io/posts/git-commit/>`__
 
 社区资源

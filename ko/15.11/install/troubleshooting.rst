@@ -571,7 +571,7 @@ Windows 고유 문제
 
 상용 지원이 필요한 경우 N2SM, Inc.에 문의하십시오:
 
-- **Web**: https://www.n2sm.net/
+- **Web**: https://www.n2sm.net/en.html
 
 디버그 정보 수집
 ================

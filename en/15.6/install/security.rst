@@ -331,4 +331,4 @@ Reference Information
 For security questions or issues, please contact:
 
 - Issues: https://github.com/codelibs/fess/issues
-- Commercial Support: https://www.n2sm.net/
+- Commercial Support: https://www.n2sm.net/en.html

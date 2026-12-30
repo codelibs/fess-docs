@@ -521,8 +521,8 @@ Wenn Sie bereit sind, beizutragen:
 Referenzmaterialien
 ======
 
-- `GitHub Flow <https://docs.github.com/ja/get-started/quickstart/github-flow>`__
-- `Wie man zu Open Source beiträgt <https://opensource.guide/ja/how-to-contribute/>`__
+- `GitHub Flow <https://docs.github.com/de/get-started/using-github/github-flow>`__
+- `Wie man zu Open Source beiträgt <https://opensource.guide/de/how-to-contribute/>`__
 - `Wie man gute Commit-Nachrichten schreibt <https://chris.beams.io/posts/git-commit/>`__
 
 Community-Ressourcen

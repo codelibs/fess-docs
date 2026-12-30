@@ -58,6 +58,6 @@ Um nach dem url-Feld zu suchen, geben Sie Folgendes ein:
 ::
 
    url:https\:\/\/fess.codelibs.org\/ja\/15.4\/*
-   url:"https://fess.codelibs.org/ja/15.4/*"
+   url:"https://fess.codelibs.org/de/15.4/*"
 
 Ersteres ermöglicht Wildcard-Abfragen, sodass Schreibweisen wie ``url:*\/\/fess.codelibs.org\/*`` möglich sind. ":" und "/" in der URL sind reservierte Zeichen und müssen maskiert werden. Letzteres erlaubt keine Wildcard-Abfragen, aber Präfix-Abfragen sind möglich.

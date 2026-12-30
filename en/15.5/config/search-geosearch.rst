@@ -272,4 +272,4 @@ For details on geolocation search, refer to the following resources:
 
 - `OpenSearch Geo Queries <https://opensearch.org/docs/latest/query-dsl/geo-and-xy/index/>`_
 - `OpenSearch Geo Point <https://opensearch.org/docs/latest/field-types/supported-field-types/geo-point/>`_
-- `Geolocation API (MDN) <https://developer.mozilla.org/ja/docs/Web/API/Geolocation_API>`_
+- `Geolocation API (MDN) <https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API>`_

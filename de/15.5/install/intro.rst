@@ -58,7 +58,7 @@ Bei technischen Fragen oder Problemen zu diesem Produkt wenden Sie sich bitte an
 Kommerzieller Support
 ---------------------
 
-Wenn Sie kommerziellen Support wie technische Unterstützung oder Wartung für dieses Produkt benötigen, wenden Sie sich bitte an `N2SM, Inc. <https://www.n2sm.net/>`__.
+Wenn Sie kommerziellen Support wie technische Unterstützung oder Wartung für dieses Produkt benötigen, wenden Sie sich bitte an `N2SM, Inc. <https://www.n2sm.net/en.html>`__.
 
 Kommentare und Vorschläge
 ==========================

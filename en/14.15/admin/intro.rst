@@ -32,5 +32,5 @@ Technical questions about our products, visit the following.
 Commercial Support
 ------------------
 
-If you need commercial technical supports for this product, please contact to `N2SM, Inc. <https://www.n2sm.net/>`__.
+If you need commercial technical supports for this product, please contact to `N2SM, Inc. <https://www.n2sm.net/en.html>`__.
 

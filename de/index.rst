@@ -169,7 +169,7 @@ Darüber hinaus werden auch Performance-Tuning-Maßnahmen wie die Verbesserung d
 Fess Site Search
 ================
 
-Das CodeLibs-Projekt bietet `Fess Site Search (FSS) <https://fss-generator.codelibs.org/ja/>`__ an.
+Das CodeLibs-Projekt bietet `Fess Site Search (FSS) <https://fss-generator.codelibs.org/>`__ an.
 Durch einfaches Platzieren von JavaScript auf bestehenden Websites können Sie die |Fess|-Suchseite integrieren.
 Mit FSS ist auch die Migration von Google Site Search oder Yahoo! Custom Search einfach möglich.
 Wenn Sie einen kostengünstigen Fess-Server benötigen, siehe `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=de-index-fss>`__.

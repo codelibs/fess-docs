@@ -71,11 +71,11 @@ Chat API是用于从程序访问 |Fess| AI搜索模式功能的RESTful API。
       "sources": [
         {
           "title": "Fess概述",
-          "url": "https://fess.codelibs.org/ja/overview.html"
+          "url": "https://fess.codelibs.org/zh-cn/overview.html"
         },
         {
           "title": "功能列表",
-          "url": "https://fess.codelibs.org/ja/features.html"
+          "url": "https://fess.codelibs.org/zh-cn/features.html"
         }
       ]
     }
@@ -290,7 +290,7 @@ SSE事件
       "sources": [
         {
           "title": "安装指南",
-          "url": "https://fess.codelibs.org/ja/install.html"
+          "url": "https://fess.codelibs.org/zh-cn/stable/install/index.html"
         }
       ]
     }

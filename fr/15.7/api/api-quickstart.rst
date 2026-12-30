@@ -55,7 +55,7 @@ Les réponses v2 sont encapsulées dans l'enveloppe ``response``.
         "data": [
           {
             "title": "Fess - Serveur de recherche en texte intégral open source",
-            "url": "https://fess.codelibs.org/ja/",
+            "url": "https://fess.codelibs.org/fr/",
             "content_description": "<strong>Fess</strong> est facile à mettre en place...",
             "host": "fess.codelibs.org",
             "mimetype": "text/html"

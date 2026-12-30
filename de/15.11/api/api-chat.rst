@@ -216,10 +216,10 @@ Antwort-Beispiel:
           {
             "rank": 1,
             "title": "Überblick über Fess",
-            "url": "https://fess.codelibs.org/ja/overview.html",
+            "url": "https://fess.codelibs.org/de/overview.html",
             "doc_id": "abcdef0123456789",
             "snippet": "Fess ist...",
-            "url_link": "https://fess.codelibs.org/ja/overview.html",
+            "url_link": "https://fess.codelibs.org/de/overview.html",
             "go_url": "/go/?docId=abcdef0123456789"
           }
         ]
@@ -330,7 +330,7 @@ SSE-Stream-Beispiel:
     data: {"content":"Fess ist"}
 
     event: sources
-    data: {"sources":[{"rank":1,"title":"Installationsanleitung","url":"https://fess.codelibs.org/ja/install.html"}]}
+    data: {"sources":[{"rank":1,"title":"Installationsanleitung","url":"https://fess.codelibs.org/de/stable/install/index.html"}]}
 
     event: done
     data: {"session_id":"abc123def456"}

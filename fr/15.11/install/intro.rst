@@ -59,7 +59,7 @@ Pour toute question ou problème technique concernant ce produit, veuillez consu
 Assistance commerciale
 -----------------------
 
-Si vous avez besoin d'une assistance commerciale pour le support technique ou la maintenance de ce produit, veuillez contacter `N2SM, Inc. <https://www.n2sm.net/>`__
+Si vous avez besoin d'une assistance commerciale pour le support technique ou la maintenance de ce produit, veuillez contacter `N2SM, Inc. <https://www.n2sm.net/en.html>`__
 
 Comment envoyer des commentaires et suggestions
 ================================================

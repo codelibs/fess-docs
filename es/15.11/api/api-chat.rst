@@ -216,10 +216,10 @@ Ejemplo de respuesta:
           {
             "rank": 1,
             "title": "Descripción general de Fess",
-            "url": "https://fess.codelibs.org/ja/overview.html",
+            "url": "https://fess.codelibs.org/es/overview.html",
             "doc_id": "abcdef0123456789",
             "snippet": "Fess es...",
-            "url_link": "https://fess.codelibs.org/ja/overview.html",
+            "url_link": "https://fess.codelibs.org/es/overview.html",
             "go_url": "/go/?docId=abcdef0123456789"
           }
         ]
@@ -330,7 +330,7 @@ Ejemplo de stream SSE:
     data: {"content":"Fess es"}
 
     event: sources
-    data: {"sources":[{"rank":1,"title":"Guía de instalación","url":"https://fess.codelibs.org/ja/install.html"}]}
+    data: {"sources":[{"rank":1,"title":"Guía de instalación","url":"https://fess.codelibs.org/es/stable/install/index.html"}]}
 
     event: done
     data: {"session_id":"abc123def456"}

@@ -58,6 +58,6 @@ Para buscar en el campo url, ingrese lo siguiente:
 ::
 
    url:https\:\/\/fess.codelibs.org\/ja\/15.5\/*
-   url:"https://fess.codelibs.org/ja/15.5/*"
+   url:"https://fess.codelibs.org/es/15.5/*"
 
 El primero permite usar consultas con comodines, por lo que también se puede escribir como ``url:*\/\/fess.codelibs.org\/*``. Dado que ":" y "/" en la url son palabras reservadas, deben escaparse. El segundo no permite consultas con comodines, pero permite consultas de prefijo.

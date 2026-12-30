@@ -532,7 +532,7 @@ Soporte Comercial
 
 Si necesita soporte comercial, consulte a N2SM, Inc.:
 
-- **Web**: https://www.n2sm.net/
+- **Web**: https://www.n2sm.net/en.html
 
 Recopilación de Información de Depuración
 ==========================================
