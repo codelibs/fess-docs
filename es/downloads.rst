@@ -9,6 +9,14 @@ Descargas
 Docker
 ======
 
+Con Docker basta un solo comando. El script de instalación inicia |Fess| y OpenSearch, indexa como máximo 50 páginas de la documentación de |Fess| para que haya algo que buscar, y muestra la URL y la contraseña de administrador:
+
+.. code-block:: bash
+
+    curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash -s -- --sample
+
+Requiere Docker Compose 2.24.4 o posterior. Para las instrucciones paso a paso y el paquete ZIP, consulte :doc:`quick-start`.
+
 Para imágenes de Docker, consulte lo siguiente.
 
 * `ghcr.io/codelibs/fess <https://github.com/orgs/codelibs/packages/container/package/fess>`_
@@ -30,7 +38,7 @@ Versiones estables probadas y verificadas.
      - `OpenSearch 3.10.1 <https://github.com/opensearch-project/OpenSearch/releases/tag/3.10.1>`_
    * - `Fess 15.9.0 <https://github.com/codelibs/fess/releases/tag/fess-15.9.0>`_
      - `21 <https://adoptium.net/temurin/releases?version=21>`_
-     - `OpenSearch 3.9.0 <https://opensearch.org/versions/opensearch-3-9-0.html>`_
+     - `OpenSearch 3.9.0 <https://github.com/opensearch-project/OpenSearch/releases/tag/3.9.0>`_
    * - `Fess 15.8.0 <https://github.com/codelibs/fess/releases/tag/fess-15.8.0>`_
      - `21 <https://adoptium.net/temurin/releases?version=21>`_
      - `OpenSearch 3.8.0 <https://github.com/opensearch-project/OpenSearch/releases/tag/3.8.0>`_
@@ -56,7 +64,7 @@ Versiones estables probadas y verificadas.
      - `21 <https://adoptium.net/temurin/releases?version=21>`_
      - `OpenSearch 3.1.0 <https://opensearch.org/versions/opensearch-3-1-0.html>`_
 
-Para obtener información sobre el método de instalación, consulte la Guía de Instalación.
+Para obtener información sobre el método de instalación, consulte la :doc:`Guía de instalación <15.10/install/index>`.
 
 Versiones Anteriores (EOL)
 ==========================
@@ -288,10 +296,6 @@ Versiones Anteriores (EOL)
    * - `Fess 10.0.4 <https://github.com/codelibs/fess/releases/tag/fess-10.0.4>`_
      -
      - `Elasticsearch 2.1.2 <https://www.elastic.co/jp/downloads/past-releases/elasticsearch-2-1-2>`_
-
-Los lanzamientos hasta |Fess| 9.x se pueden descargar desde OSDN.
-
-* `Fess ~9.x <https://osdn.jp/projects/fess/releases/p9987>`_
 
 Otros
 =====

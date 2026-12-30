@@ -14,7 +14,7 @@ Tomcat に依存していないので、任意の Java
 ------------
 
 |Fess| 
-サーバーを\ `ここ <http://sourceforge.jp/projects/fess/releases/>`__\ からダウンロードします。
+サーバーを\ `ここ <https://github.com/codelibs/fess/releases>`__\ からダウンロードします。
 
 設定
 ----

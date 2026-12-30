@@ -338,7 +338,7 @@ Par exemple, créez le fichier test.csv dans le répertoire /home/taro/csv avec 
 L'encodage du fichier est Shift_JIS.
 
 Les chemins sont décrits dans la même notation que lors de la spécification du chemin cible d'exploration dans l'exploration de fichiers.
-Spécifiez comme suit : « file:/[chemin] » ou « smb://[chemin] ».
+Spécifiez comme suit : « ``file:/[chemin]`` » ou « ``smb://[chemin]`` ».
 
 ::
 

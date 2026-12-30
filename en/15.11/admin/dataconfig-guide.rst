@@ -334,7 +334,7 @@ For example, create a test.csv file with the following content in the /home/taro
 Set the file encoding to Shift_JIS.
 
 Paths are specified in the same format as when specifying file crawl paths.
-Specify like "file:/[path]" or "smb://[path]".
+Specify like "``file:/[path]``" or "``smb://[path]``".
 
 ::
 

@@ -9,7 +9,15 @@ Downloads
 Docker (Empfohlen)
 ==================
 
-Der schnellste Weg, |Fess| zu starten:
+Mit Docker genügt ein einziger Befehl. Das Installationsskript startet |Fess| und OpenSearch, indexiert höchstens 50 Seiten der |Fess|-Dokumentation, damit es etwas zu suchen gibt, und gibt die URL und das Administratorpasswort aus:
+
+.. code-block:: bash
+
+    curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash -s -- --sample
+
+Dafür wird Docker Compose 2.24.4 oder neuer benötigt. Die Anleitung Schritt für Schritt und den Weg über das ZIP-Paket beschreibt der :doc:`quick-start`.
+
+Alternativ mit den Compose-Dateien:
 
 .. code-block:: bash
 
@@ -41,7 +49,7 @@ Getestete stabile Releases.
      - `OpenSearch 3.10.1 <https://github.com/opensearch-project/OpenSearch/releases/tag/3.10.1>`_
    * - `Fess 15.9.0 <https://github.com/codelibs/fess/releases/tag/fess-15.9.0>`_
      - `21 <https://adoptium.net/temurin/releases?version=21>`_
-     - `OpenSearch 3.9.0 <https://opensearch.org/versions/opensearch-3-9-0.html>`_
+     - `OpenSearch 3.9.0 <https://github.com/opensearch-project/OpenSearch/releases/tag/3.9.0>`_
    * - `Fess 15.8.0 <https://github.com/codelibs/fess/releases/tag/fess-15.8.0>`_
      - `21 <https://adoptium.net/temurin/releases?version=21>`_
      - `OpenSearch 3.8.0 <https://github.com/opensearch-project/OpenSearch/releases/tag/3.8.0>`_
@@ -299,10 +307,6 @@ Für Installationsinformationen siehe die :doc:`Installationsanleitung <setup>`.
    * - `Fess 10.0.4 <https://github.com/codelibs/fess/releases/tag/fess-10.0.4>`_
      -
      - `Elasticsearch 2.1.2 <https://www.elastic.co/jp/downloads/past-releases/elasticsearch-2-1-2>`_
-
-Releases von |Fess| bis 9.x können von OSDN heruntergeladen werden.
-
-* `Fess 〜9.x <https://osdn.jp/projects/fess/releases/p9987>`_
 
 Sonstiges
 =========

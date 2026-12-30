@@ -19,7 +19,7 @@ http://java.sun.com/ get JDK for Java 7 and above, please install.
 Download
 ========
 
-`http://sourceforge.jp/projects/ |Fess| /releases/ <http://sourceforge.jp/projects/fess/releases/>`__
+https://github.com/codelibs/fess/releases
 From the download the latest |Fess| package.
 
 Installation

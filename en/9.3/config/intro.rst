@@ -32,9 +32,7 @@ Technical questions about our products, don't produce the document in
 solution, visit the following.
 
 -  Public forum:
-   `http://SourceForge,JP/Forum/?group\_id=18580 <http://sourceforge.jp/forum/?group_id=18580>`__
-
--  Mailing list: http://sourceforge.jp/mail/?group_id=18580
+   https://discuss.codelibs.org/c/fessen/
 
 Commercial support
 ------------------
@@ -61,4 +59,4 @@ How to send comments and suggestions
 |Fess| project is committed to the improvement of this document, and
 welcomes comments from readers, such as proposed.
 
--  Mailing list: http://sourceforge.jp/mail/?group_id=18580
+-  Public forum: https://discuss.codelibs.org/c/fessen/

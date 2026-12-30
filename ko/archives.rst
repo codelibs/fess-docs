@@ -31,9 +31,6 @@
    15.8/api/index
    15.8/admin/index
    15.8/config/index
-   JavaDocs <https://fess.codelibs.org/15.8/apidocs/index.html>
-   XRef <https://fess.codelibs.org/15.8/xref/index.html>
-   I/F Doc <https://fess.codelibs.org/15.8/lastadoc-fess.html>
 
 15.7
 ~~~~
@@ -196,9 +193,6 @@
    14.17/api/index
    14.17/admin/index
    14.17/config/index
-   JavaDocs <https://fess.codelibs.org/14.17/apidocs/index.html>
-   XRef <https://fess.codelibs.org/14.17/xref/index.html>
-   I/F Doc <https://fess.codelibs.org/14.17/lastadoc-fess.html>
 
 14.16
 ~~~~
@@ -211,9 +205,6 @@
    14.16/api/index
    14.16/admin/index
    14.16/config/index
-   JavaDocs <https://fess.codelibs.org/14.16/apidocs/index.html>
-   XRef <https://fess.codelibs.org/14.16/xref/index.html>
-   I/F Doc <https://fess.codelibs.org/14.16/lastadoc-fess.html>
 
 14.15
 ~~~~
@@ -226,9 +217,6 @@
    14.15/api/index
    14.15/admin/index
    14.15/config/index
-   JavaDocs <https://fess.codelibs.org/14.15/apidocs/index.html>
-   XRef <https://fess.codelibs.org/14.15/xref/index.html>
-   I/F Doc <https://fess.codelibs.org/14.15/lastadoc-fess.html>
 
 14.14
 ~~~~
@@ -241,9 +229,6 @@
    14.14/api/index
    14.14/admin/index
    14.14/config/index
-   JavaDocs <https://fess.codelibs.org/14.14/apidocs/index.html>
-   XRef <https://fess.codelibs.org/14.14/xref/index.html>
-   I/F Doc <https://fess.codelibs.org/14.14/lastadoc-fess.html>
 
 14.13
 ~~~~
@@ -256,9 +241,6 @@
    14.13/api/index
    14.13/admin/index
    14.13/config/index
-   JavaDocs <https://fess.codelibs.org/14.13/apidocs/index.html>
-   XRef <https://fess.codelibs.org/14.13/xref/index.html>
-   I/F Doc <https://fess.codelibs.org/14.13/lastadoc-fess.html>
 
 14.12
 ~~~~
@@ -271,9 +253,6 @@
    14.12/api/index
    14.12/admin/index
    14.12/config/index
-   JavaDocs <https://fess.codelibs.org/14.12/apidocs/index.html>
-   XRef <https://fess.codelibs.org/14.12/xref/index.html>
-   I/F Doc <https://fess.codelibs.org/14.12/lastadoc-fess.html>
 
 14.11
 ~~~~
@@ -286,9 +265,6 @@
    14.11/api/index
    14.11/admin/index
    14.11/config/index
-   JavaDocs <https://fess.codelibs.org/14.11/apidocs/index.html>
-   XRef <https://fess.codelibs.org/14.11/xref/index.html>
-   I/F Doc <https://fess.codelibs.org/14.11/lastadoc-fess.html>
 
 14.10
 ~~~~
@@ -331,9 +307,6 @@
    14.8/api/index
    14.8/admin/index
    14.8/config/index
-   JavaDocs <https://fess.codelibs.org/14.8/apidocs/index.html>
-   XRef <https://fess.codelibs.org/14.8/xref/index.html>
-   I/F Doc <https://fess.codelibs.org/14.8/lastadoc-fess.html>
 
 14.7
 ~~~~

@@ -131,7 +131,7 @@ XP で実行することを想定して説明を行いますが、Mac OS X や L
 ダウンロードとインストール
 --------------------------
 
-http://sourceforge.jp/projects/fess/releases/
+https://github.com/codelibs/fess/releases
 から最新のパッケージをダウンロードします。
 この記事執筆の時点（2013/06）での最新バージョンは、 8.1.0 です。
 ダウンロード完了後、任意のディレクトリに解凍してください。
