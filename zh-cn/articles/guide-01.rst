@@ -44,7 +44,7 @@
 - 供用户使用的搜索页面
 - 供外部系统调用搜索和建议功能的 API（\ ``/api/v2/``\ ）
 
-搜索页面由打包了 HTML、CSS 和 JavaScript 的静态主题显示。
+搜索页面由打包了 HTML、CSS 和 JavaScript 的主题显示。
 |Fess| 自带 ``bootstrap`` 主题，其他主题可以作为 ZIP 文件在 [系统] > [主题] 中添加。
 
 |Fess| 的组成

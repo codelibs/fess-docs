@@ -53,7 +53,7 @@ Items whose "Requires" column is empty in the following table work with |Fess| a
      - OpenID Connect, SAML, SPNEGO (Kerberos), Microsoft Entra ID
      - ``fess-sso-oidc``, ``fess-sso-saml``, ``fess-sso-spnego``, ``fess-sso-entraid``
    * - Search UI
-     - Rendered by a static theme (HTML, CSS, and JavaScript packaged as a ZIP). The bundled theme is ``bootstrap``
+     - Rendered by a theme (HTML, CSS, and JavaScript packaged as a ZIP). The bundled theme is ``bootstrap``
      -
    * - API
      - ``/api/v2`` for search, labels, suggestions, popular words, health checks, AI search mode, and more; ``/api/admin`` for administration

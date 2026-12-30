@@ -53,7 +53,7 @@ Einträge, deren Spalte „Voraussetzung“ in der folgenden Tabelle leer ist, f
      - OpenID Connect, SAML, SPNEGO (Kerberos), Microsoft Entra ID
      - ``fess-sso-oidc``, ``fess-sso-saml``, ``fess-sso-spnego``, ``fess-sso-entraid``
    * - Suchoberfläche
-     - Wird über ein statisches Theme (HTML, CSS und JavaScript als ZIP gepackt) dargestellt. Das mitgelieferte Theme ist ``bootstrap``
+     - Wird über ein Theme (HTML, CSS und JavaScript als ZIP gepackt) dargestellt. Das mitgelieferte Theme ist ``bootstrap``
      -
    * - API
      - ``/api/v2`` für Suche, Labels, Vorschläge, beliebte Wörter, Health-Check, KI-Suchmodus und mehr; ``/api/admin`` für die Administration

@@ -44,7 +44,7 @@ Eine einzelne |Fess|-Instanz umfasst Folgendes:
 - Eine Suchseite für die Benutzer
 - APIs (``/api/v2/``), mit denen externe Systeme Suche und Vorschläge aufrufen können
 
-Die Suchseite wird von einem statischen Theme dargestellt, das HTML, CSS und JavaScript bündelt.
+Die Suchseite wird von einem Theme dargestellt, das HTML, CSS und JavaScript bündelt.
 |Fess| wird mit dem Theme ``bootstrap`` ausgeliefert; weitere Themes fügen Sie als ZIP-Datei unter [System] > [Theme] hinzu.
 
 Aufbau von |Fess|

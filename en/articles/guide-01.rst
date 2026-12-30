@@ -44,7 +44,7 @@ A single |Fess| instance includes all of the following:
 - A search page for end users
 - APIs (``/api/v2/``) for calling search and suggest from external systems
 
-The search page is rendered by a static theme that bundles HTML, CSS, and JavaScript.
+The search page is rendered by a theme that bundles HTML, CSS, and JavaScript.
 |Fess| ships with the ``bootstrap`` theme, and you can add other themes as ZIP files under [System] > [Theme].
 
 How |Fess| Is Structured

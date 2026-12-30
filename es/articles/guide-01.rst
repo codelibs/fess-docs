@@ -44,7 +44,7 @@ Una sola instancia de |Fess| incluye todo lo siguiente:
 - Una página de búsqueda para los usuarios
 - API (``/api/v2/``) para invocar la búsqueda y las sugerencias desde sistemas externos
 
-La página de búsqueda se muestra mediante un tema estático que agrupa HTML, CSS y JavaScript.
+La página de búsqueda se muestra mediante un tema que agrupa HTML, CSS y JavaScript.
 |Fess| incluye el tema ``bootstrap``, y puede añadir otros temas como archivos ZIP en [Sistema] > [Tema].
 
 Estructura de |Fess|

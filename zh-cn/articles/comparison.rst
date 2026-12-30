@@ -53,7 +53,7 @@
      - OpenID Connect、SAML、SPNEGO（Kerberos）、Microsoft Entra ID
      - ``fess-sso-oidc``\ 、\ ``fess-sso-saml``\ 、\ ``fess-sso-spnego``\ 、\ ``fess-sso-entraid``
    * - 搜索界面
-     - 通过静态主题（将 HTML、CSS、JavaScript 打包成 ZIP）显示。内置主题为 ``bootstrap``
+     - 通过主题（将 HTML、CSS、JavaScript 打包成 ZIP）显示。内置主题为 ``bootstrap``
      -
    * - API
      - 用于搜索、标签、建议词、热门词、健康检查、AI 搜索模式等的 ``/api/v2``\ ，以及管理用的 ``/api/admin``

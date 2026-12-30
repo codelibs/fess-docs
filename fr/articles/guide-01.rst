@@ -44,7 +44,7 @@ Une seule instance de |Fess| comprend tous les éléments suivants :
 - Une page de recherche pour les utilisateurs
 - Des API (``/api/v2/``) permettant d'appeler la recherche et les suggestions depuis des systèmes externes
 
-La page de recherche est affichée par un thème statique qui regroupe HTML, CSS et JavaScript.
+La page de recherche est affichée par un thème qui regroupe HTML, CSS et JavaScript.
 |Fess| est livré avec le thème ``bootstrap`` ; vous pouvez ajouter d'autres thèmes sous forme de fichiers ZIP dans [Système] > [Thème].
 
 Architecture de |Fess|
