@@ -521,8 +521,8 @@ Si vous êtes prêt à contribuer :
 Ressources de référence
 ======
 
-- `GitHub Flow <https://docs.github.com/ja/get-started/quickstart/github-flow>`__
-- `Comment contribuer à l'open source <https://opensource.guide/ja/how-to-contribute/>`__
+- `GitHub Flow <https://docs.github.com/fr/get-started/using-github/github-flow>`__
+- `Comment contribuer à l'open source <https://opensource.guide/fr/how-to-contribute/>`__
 - `Comment écrire de bons messages de commit <https://chris.beams.io/posts/git-commit/>`__
 
 Ressources de la communauté

@@ -158,7 +158,7 @@ Le support commercial prend également en charge l'optimisation des performances
 Fess Site Search
 ================
 
-Le projet CodeLibs propose `Fess Site Search (FSS) <https://fss-generator.codelibs.org/ja/>`__.
+Le projet CodeLibs propose `Fess Site Search (FSS) <https://fss-generator.codelibs.org/>`__.
 Il suffit de placer du JavaScript sur un site existant pour intégrer la page de recherche |Fess|.
 En utilisant FSS, vous pouvez facilement migrer depuis Google Site Search ou Yahoo! Custom Search.
 Si vous avez besoin d'un serveur Fess abordable, veuillez consulter `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=fr-index-fss>`__.

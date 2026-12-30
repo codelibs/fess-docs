@@ -71,11 +71,11 @@ Response
       "sources": [
         {
           "title": "Fess Overview",
-          "url": "https://fess.codelibs.org/en/overview.html"
+          "url": "https://fess.codelibs.org/overview.html"
         },
         {
           "title": "Feature List",
-          "url": "https://fess.codelibs.org/en/features.html"
+          "url": "https://fess.codelibs.org/features.html"
         }
       ]
     }
@@ -290,7 +290,7 @@ Notifies reference document information.
       "sources": [
         {
           "title": "Installation Guide",
-          "url": "https://fess.codelibs.org/en/install.html"
+          "url": "https://fess.codelibs.org/stable/install/index.html"
         }
       ]
     }

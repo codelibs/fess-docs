@@ -653,6 +653,6 @@ Après avoir compris le flux de travail, consultez également la documentation s
 Ressources de référence
 ======
 
-- `GitHub Flow <https://docs.github.com/ja/get-started/quickstart/github-flow>`__
+- `GitHub Flow <https://docs.github.com/fr/get-started/using-github/github-flow>`__
 - `Directives des messages de commit <https://chris.beams.io/posts/git-commit/>`__
 - `Meilleures pratiques de revue de code <https://google.github.io/eng-practices/review/>`__

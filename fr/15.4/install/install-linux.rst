@@ -112,7 +112,7 @@ Installation avec la version TAR.GZ
 
 1. Téléchargement et décompression de |Fess|
 
-   Téléchargez la version TAR.GZ depuis le `site de téléchargement <https://fess.codelibs.org/ja/downloads.html>`__.
+   Téléchargez la version TAR.GZ depuis le `site de téléchargement <https://fess.codelibs.org/fr/downloads.html>`__.
 
    ::
 
@@ -206,7 +206,7 @@ La version RPM est utilisée sur les distributions Linux basées sur RPM telles 
 
 1. Installation du RPM |Fess|
 
-   Téléchargez et installez le package RPM depuis le `site de téléchargement <https://fess.codelibs.org/ja/downloads.html>`__.
+   Téléchargez et installez le package RPM depuis le `site de téléchargement <https://fess.codelibs.org/fr/downloads.html>`__.
 
    ::
 
@@ -296,7 +296,7 @@ La version DEB est utilisée sur les distributions Linux basées sur DEB telles 
 
 1. Installation du DEB |Fess|
 
-   Téléchargez et installez le package DEB depuis le `site de téléchargement <https://fess.codelibs.org/ja/downloads.html>`__.
+   Téléchargez et installez le package DEB depuis le `site de téléchargement <https://fess.codelibs.org/fr/downloads.html>`__.
 
    ::
 

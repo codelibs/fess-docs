@@ -352,4 +352,4 @@ Informations de référence
 Pour toute question ou problème de sécurité, veuillez nous contacter :
 
 - Issues : https://github.com/codelibs/fess/issues
-- Assistance commerciale : https://www.n2sm.net/
+- Assistance commerciale : https://www.n2sm.net/en.html

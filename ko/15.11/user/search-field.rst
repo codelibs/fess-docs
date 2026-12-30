@@ -107,8 +107,8 @@ url 필드에 대해 검색하는 경우는 다음과 같이 입력합니다.
 
 ::
 
-   url:https\:\/\/fess.codelibs.org\/ja\/15.11\/*
-   url:"https://fess.codelibs.org/ja/15.11/*"
+   url:https\:\/\/fess.codelibs.org\/ko\/15.11\/*
+   url:"https://fess.codelibs.org/ko/15.11/*"
 
 전자는 와일드카드 검색을 사용할 수 있으므로 ``url:*\/\/fess.codelibs.org\/*`` 와 같은 작성도 가능합니다. url에 포함된 ":"나 "/"는 검색 쿼리의 특수 문자이므로 ``\`` 를 붙여 이스케이프하십시오(:doc:`special-char` 참조). 후자는 와일드카드 검색을 사용할 수 없지만, 끝을 ``*`` 로 한 단어는 프리픽스(전방 일치) 검색으로 처리됩니다.
 

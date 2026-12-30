@@ -158,7 +158,7 @@ Java 또는 Docker 실행 환경이 있으면 어떤 OS에서도 실행 가능�
 Fess Site Search
 ================
 
-CodeLibs 프로젝트에서는 `Fess Site Search(FSS) <https://fss-generator.codelibs.org/ja/>`__ 를 제공하고 있습니다.
+CodeLibs 프로젝트에서는 `Fess Site Search(FSS) <https://fss-generator.codelibs.org/>`__ 를 제공하고 있습니다.
 기존 사이트에 JavaScript를 배치하는 것만으로 |Fess|\ 의 검색 페이지를 통합할 수 있습니다.
 FSS를 이용하면 Google Site Search나 Yahoo! 검색 커스텀 서치로부터의 이전도 간단하게 할 수 있습니다.
 저렴한 Fess 서버가 필요한 경우 `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ko-index-fss>`__ 를 참조하세요.

@@ -5,7 +5,7 @@ Publicidad y Apoyo al Proyecto
 Apoyo al Proyecto (Donaciones)
 =======================
 
-La operación de este proyecto cuenta con el apoyo de `N2SM, Inc. <https://www.n2sm.net/>`__.
+La operación de este proyecto cuenta con el apoyo de `N2SM, Inc. <https://www.n2sm.net/en.html>`__.
 También se aceptan inversiones en costos publicitarios para aumentar el reconocimiento de |Fess|.
 Estamos solicitando donaciones de apoyo al proyecto para que más personas puedan utilizar |Fess|.
 

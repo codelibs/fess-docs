@@ -532,7 +532,7 @@ Kommerzieller Support
 
 Bei Bedarf an kommerziellem Support wenden Sie sich bitte an N2SM, Inc.:
 
-- **Website**: https://www.n2sm.net/
+- **Website**: https://www.n2sm.net/en.html
 
 Sammlung von Debug-Informationen
 =================================

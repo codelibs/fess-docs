@@ -275,7 +275,7 @@ Phasentypen:
       "sources": [
         {
           "title": "Installationsanleitung",
-          "url": "https://fess.codelibs.org/de/install.html"
+          "url": "https://fess.codelibs.org/de/stable/install/index.html"
         }
       ]
     }

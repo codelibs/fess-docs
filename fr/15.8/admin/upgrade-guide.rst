@@ -5,4 +5,4 @@ Mise à niveau
 Référence
 =========
 
-Veuillez consulter le `Guide d'installation <https://fess.codelibs.org/ja/15.8/install/index.html>`__.
+Veuillez consulter le `Guide d'installation <https://fess.codelibs.org/fr/15.8/install/index.html>`__.

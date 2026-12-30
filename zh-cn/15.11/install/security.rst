@@ -471,4 +471,4 @@ HTTP会话（包括登录状态）在30分钟内没有请求时会失效。如�
 如有安全相关的问题或疑问，请联系：
 
 - Issues: https://github.com/codelibs/fess/issues
-- 商业支持： https://www.n2sm.net/
+- 商业支持： https://www.n2sm.net/en.html

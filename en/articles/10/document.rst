@@ -38,9 +38,9 @@ Install Elasticsearch
 
 The version of Elasticsearch depends on the version of |Fess| used. Please read and install as appropriate.
 
-You can check the Elasticsearch version corresponding to your |Fess| on the |Fess| `download page <https://fess.codelibs.org/ja/downloads.html>`__. This time I use |Fess| 12.3.5, so download Elasticsearch 6.4.3.
+You can check the Elasticsearch version corresponding to your |Fess| on the |Fess| `download page <https://fess.codelibs.org/downloads.html>`__. This time I use |Fess| 12.3.5, so download Elasticsearch 6.4.3.
 
-Download the Windows version from the Elasticsearch `download page <https://www.elastic.co/jp/downloads/past-releases/elasticsearch-oss-6-4-2>`__. and unzip it. This time I will c:\opt\deploy it to.
+Download the Windows version from the Elasticsearch `download page <https://www.elastic.co/downloads/past-releases/elasticsearch-oss-6-4-2>`__. and unzip it. This time I will c:\opt\deploy it to.
 
 Install plugin
 ------------
@@ -82,7 +82,7 @@ Register the Elasticsearch service with the Windows service. Start the command p
 Install |Fess|
 ====================
 
-You can get the |Fess| ZIP file from the `download page <https://fess.codelibs.org/ja/downloads.html>`__ .
+You can get the |Fess| ZIP file from the `download page <https://fess.codelibs.org/downloads.html>`__ .
 
 This time I use |Fess| 12.3.5. I c:\opt\will deploy it here as well .
 

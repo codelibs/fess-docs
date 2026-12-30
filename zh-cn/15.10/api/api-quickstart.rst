@@ -55,7 +55,7 @@ v2 的响应以 ``response`` 信封返回。
         "data": [
           {
             "title": "Fess - オープンソース全文検索サーバー",
-            "url": "https://fess.codelibs.org/ja/",
+            "url": "https://fess.codelibs.org/zh-cn/",
             "content_description": "<strong>Fess</strong>は簡単に構築できる...",
             "host": "fess.codelibs.org",
             "mimetype": "text/html"

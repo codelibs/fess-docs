@@ -112,7 +112,7 @@ Paso 2: Instalación de |Fess|
 
 1. Descarga y extracción de |Fess|
 
-   Descargue la versión TAR.GZ desde el `sitio de descargas <https://fess.codelibs.org/ja/downloads.html>`__.
+   Descargue la versión TAR.GZ desde el `sitio de descargas <https://fess.codelibs.org/es/downloads.html>`__.
 
    ::
 
@@ -206,7 +206,7 @@ Paso 2: Instalación de |Fess|
 
 1. Instalación de RPM de |Fess|
 
-   Descargue e instale el paquete RPM desde el `sitio de descargas <https://fess.codelibs.org/ja/downloads.html>`__.
+   Descargue e instale el paquete RPM desde el `sitio de descargas <https://fess.codelibs.org/es/downloads.html>`__.
 
    ::
 
@@ -296,7 +296,7 @@ Paso 2: Instalación de |Fess|
 
 1. Instalación de DEB de |Fess|
 
-   Descargue e instale el paquete DEB desde el `sitio de descargas <https://fess.codelibs.org/ja/downloads.html>`__.
+   Descargue e instale el paquete DEB desde el `sitio de descargas <https://fess.codelibs.org/es/downloads.html>`__.
 
    ::
 

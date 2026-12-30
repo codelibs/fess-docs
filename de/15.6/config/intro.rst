@@ -39,7 +39,7 @@ Bei technischen Fragen zu diesem Produkt, die sich nicht durch die Dokumentation
 Kommerzieller Support
 ---------
 
-Wenn Sie kommerziellen Support für technische Betreuung oder Wartung dieses Produkts benötigen, wenden Sie sich bitte an `N2SM, Inc. <https://www.n2sm.net/>`__.
+Wenn Sie kommerziellen Support für technische Betreuung oder Wartung dieses Produkts benötigen, wenden Sie sich bitte an `N2SM, Inc. <https://www.n2sm.net/en.html>`__.
 
 Hinweise zu Drittanbieter-Websites
 =============================

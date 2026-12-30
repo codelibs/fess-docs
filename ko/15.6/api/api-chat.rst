@@ -71,11 +71,11 @@ Chat API를 사용하려면 다음 설정이 필요합니다:
       "sources": [
         {
           "title": "Fess 개요",
-          "url": "https://fess.codelibs.org/ja/overview.html"
+          "url": "https://fess.codelibs.org/ko/overview.html"
         },
         {
           "title": "기능 목록",
-          "url": "https://fess.codelibs.org/ja/features.html"
+          "url": "https://fess.codelibs.org/ko/features.html"
         }
       ]
     }
@@ -290,7 +290,7 @@ SSE 이벤트
       "sources": [
         {
           "title": "설치 가이드",
-          "url": "https://fess.codelibs.org/ja/install.html"
+          "url": "https://fess.codelibs.org/ko/stable/install/index.html"
         }
       ]
     }

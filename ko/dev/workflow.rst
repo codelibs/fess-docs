@@ -654,6 +654,6 @@ Step 10: 병합
 참고 자료
 ======
 
-- `GitHub 플로우 <https://docs.github.com/ja/get-started/quickstart/github-flow>`__
+- `GitHub 플로우 <https://docs.github.com/ko/get-started/using-github/github-flow>`__
 - `커밋 메시지 가이드라인 <https://chris.beams.io/posts/git-commit/>`__
 - `코드 리뷰 모범 사례 <https://google.github.io/eng-practices/review/>`__

@@ -5,7 +5,7 @@ Advertising & Project Support
 Project Support (Donations)
 =======================
 
-This project is supported by `N2SM, Inc. <https://www.n2sm.net/>`__.
+This project is supported by `N2SM, Inc. <https://www.n2sm.net/en.html>`__.
 We also accept financial contributions for advertising to increase |Fess| awareness.
 We are seeking donations to support the project to make |Fess| available to more users.
 

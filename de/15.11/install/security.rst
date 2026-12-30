@@ -471,4 +471,4 @@ Referenzinformationen
 Bei Fragen oder Problemen zur Sicherheit wenden Sie sich bitte an:
 
 - Issues: https://github.com/codelibs/fess/issues
-- Kommerzieller Support: https://www.n2sm.net/
+- Kommerzieller Support: https://www.n2sm.net/en.html

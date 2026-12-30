@@ -55,7 +55,7 @@ v2-Antworten werden im ``response``-Envelope zurückgegeben.
         "data": [
           {
             "title": "Fess - Open-Source-Volltextsuchserver",
-            "url": "https://fess.codelibs.org/ja/",
+            "url": "https://fess.codelibs.org/de/",
             "content_description": "<strong>Fess</strong> lässt sich einfach aufbauen...",
             "host": "fess.codelibs.org",
             "mimetype": "text/html"

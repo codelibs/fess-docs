@@ -264,4 +264,4 @@ Para obtener detalles sobre la búsqueda por geolocalización, consulte los sigu
 
 - `OpenSearch Geo Queries <https://opensearch.org/docs/latest/query-dsl/geo-and-xy/index/>`_
 - `OpenSearch Geo Point <https://opensearch.org/docs/latest/field-types/supported-field-types/geo-point/>`_
-- `Geolocation API (MDN) <https://developer.mozilla.org/ja/docs/Web/API/Geolocation_API>`_
+- `Geolocation API (MDN) <https://developer.mozilla.org/es/docs/Web/API/Geolocation_API>`_

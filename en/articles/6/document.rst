@@ -26,7 +26,7 @@ Analyzer definition
 ===================
 
 This time, I will explain using |Fess| 12.1.2.
-The |Fess| ZIP file can be obtained from the `download page <https://fess.codelibs.org/ja/downloads.html>`__.
+The |Fess| ZIP file can be obtained from the `download page <https://fess.codelibs.org/downloads.html>`__.
 Extract the ZIP file and run ``bin/fess`` (``bin\fess.bat`` on Windows) to start.
 
 Access Elasticsearch of |Fess| and check the operation of Japanese Analyzer.

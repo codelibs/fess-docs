@@ -278,4 +278,4 @@ Pour plus de détails sur la recherche par géolocalisation, consultez les resso
 
 - `OpenSearch Geo Queries <https://opensearch.org/docs/latest/query-dsl/geo-and-xy/index/>`_
 - `OpenSearch Geo Point <https://opensearch.org/docs/latest/field-types/supported-field-types/geo-point/>`_
-- `API de géolocalisation (MDN) <https://developer.mozilla.org/ja/docs/Web/API/Geolocation_API>`_
+- `API de géolocalisation (MDN) <https://developer.mozilla.org/fr/docs/Web/API/Geolocation_API>`_

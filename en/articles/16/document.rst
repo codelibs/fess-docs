@@ -21,7 +21,7 @@ In addition to the usual HTML search expression, |Fess| can respond to JSON sear
 
 Since the search results can be handled in a format that does not depend on the development language, |Fess| can be easily integrated with systems other than Java.
 
-Please refer to the `Fess site <https://fess.codelibs.org/ja/13.2/api/api-search.html>`__ for what kind of response the API provided by |Fess| returns .
+Please refer to the `Fess site <https://fess.codelibs.org/13.2/api/api-search.html>`__ for what kind of response the API provided by |Fess| returns .
 
 |Fess| uses Elasticsearch as a search engine, but the APIs of Elasticsearch and |Fess| are different.
 
@@ -44,7 +44,7 @@ This time, I will explain on the assumption that the server where HTML is placed
 
 I use |Fess| 13.2.0.
 
-To download and install Fees, see the `Fess installation page <https://fess.codelibs.org/ja/13.2/install/install.html>`__ .
+To download and install Fees, see the `Fess installation page <https://fess.codelibs.org/13.2/install/install.html>`__ .
 
 |Fess| supports CORS, and the set value can app/WEB-INF/classes/fess_config.propertiesbe set with. The following is set by default.
 

@@ -55,7 +55,7 @@ v2 의 응답은 ``response`` 엔벨로프로 반환됩니다.
         "data": [
           {
             "title": "Fess - オープンソース全文検索サーバー",
-            "url": "https://fess.codelibs.org/ja/",
+            "url": "https://fess.codelibs.org/ko/",
             "content_description": "<strong>Fess</strong>は簡単に構築できる...",
             "host": "fess.codelibs.org",
             "mimetype": "text/html"
