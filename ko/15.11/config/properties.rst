@@ -1695,12 +1695,6 @@ HTTP
   * - cookie.default.expire
     - 쿠키의 기본 만료 시간(초) 예: 31556926: 1년, 86400: 1일
     - ``3600``
-  * - session.tracking.modes
-    - 서블릿 컨테이너의 세션 추적 모드입니다. 쉼표로 구분합니다(cookie, url, ssl).
-    - ``cookie``
-  * - session.cookie.secure
-    - 시작 시 세션 쿠키(JSESSIONID)에 Secure 속성을 추가할지 여부입니다. 비어 있으면(기본값) Tomcat의 자동 동작이 사용됩니다(Secure는 HTTPS 요청에만 추가됩니다). 운영 환경의 HTTPS 배포, 특히 리버스 프록시에서 TLS를 종료하는 경우에는 true로 설정하십시오. true이면 쿠키가 HTTP로 전송되지 않으므로 일반 HTTP에서는 세션이 수립되지 않습니다. localhost 개발 환경에서는 비워 두십시오. SameSite=none을 사용하는 경우에도 Secure 속성이 필요합니다. 이 값을 변경하려면 재시작이 필요합니다.
-    - (empty)
   * - cookie.search.parameter.keys
     - SSO 로그인 전에 쿠키에 저장할 요청 파라미터 키의 쉼표 구분 목록.
     - ``q,num,sort``

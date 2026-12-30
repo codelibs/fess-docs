@@ -27,7 +27,7 @@ Defina ``FESS_SESSION_STORE=opensearch`` en todos los nodos como se indica a con
           environment:
             - "FESS_SESSION_STORE=opensearch"
 
-Para cambiar el tiempo de espera de la sesión, consulte :ref:`session-timeout`. Use el mismo valor en todos los nodos.
+Para cambiar el tiempo de espera de la sesión, consulte :ref:`session-timeout`. Use el mismo valor en todos los nodos. El nombre de la cookie de sesión (:ref:`session-cookie-name`) también debe ser el mismo en todos los nodos.
 
 Guardado y fallos
 =================

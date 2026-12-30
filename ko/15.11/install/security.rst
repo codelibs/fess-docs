@@ -147,9 +147,9 @@ Nginx 설정 예::
         }
     }
 
-TLS를 리버스 프록시에서 종료하는 경우, 세션 쿠키에 ``Secure`` 속성이 붙도록 ``fess_config.properties`` 에 다음 설정도 추가하십시오. 변경 후에는 |Fess| 를 재시작합니다. 설정하면 HTTP로는 세션을 만들 수 없으므로, HTTP로도 접속하는 경우에는 설정하지 마십시오::
+TLS를 리버스 프록시에서 종료하는 경우, 세션 쿠키에 ``Secure`` 속성이 붙도록 ``tomcat_config.properties`` 에 다음 설정도 추가하십시오. 변경 후에는 |Fess| 를 재시작합니다. 설정하면 HTTP로는 세션을 만들 수 없으므로, HTTP로도 접속하는 경우에는 설정하지 마십시오::
 
-    session.cookie.secure=true
+    tomcat.sessionCookieSecure=true
 
 **방법 2:** |Fess| **자체에서 HTTPS 설정**
 
@@ -233,26 +233,25 @@ Nginx에서 액세스 제한 예::
 세션 타임아웃
 -------------
 
-HTTP 세션(로그인 상태 포함)은 30분 동안 요청이 없으면 만료됩니다. 변경하려면 ``app/WEB-INF/web.xml`` 의 ``<session-config>`` 에 ``<session-timeout>`` (분 단위)을 추가하고 |Fess| 를 재시작합니다::
+HTTP 세션(로그인 상태 포함)은 30분 동안 요청이 없으면 만료됩니다. 변경하려면 ``tomcat_config.properties`` 의 ``tomcat.sessionTimeout`` 에 분 단위 값을 지정하고 |Fess| 를 재시작합니다::
 
-    <session-config>
-      <session-timeout>60</session-timeout>
-      <cookie-config>
-        <http-only>true</http-only>
-      </cookie-config>
-      <tracking-mode>COOKIE</tracking-mode>
-    </session-config>
+    tomcat.sessionTimeout=60
 
-``web.xml`` 의 위치는 다음과 같습니다. 업그레이드하면 파일이 교체되므로 다시 변경하십시오.
+``tomcat_config.properties`` 의 위치는 다음과 같습니다.
 
-- ZIP 버전: 압축을 푼 디렉터리의 ``app/WEB-INF/web.xml``
-- RPM / DEB 버전: ``/usr/share/fess/app/WEB-INF/web.xml``
-- Docker: 컨테이너의 ``/usr/share/fess/app/WEB-INF/web.xml``. ``docker compose cp fess01:/usr/share/fess/app/WEB-INF/web.xml .`` 로 꺼내 편집한 후 마운트합니다. 이미지 버전을 바꾼 경우에는 새 이미지의 파일을 다시 꺼내십시오::
+- ZIP 버전: 압축을 푼 디렉터리의 ``lib/classes/tomcat_config.properties``
+- RPM / DEB 버전: ``/etc/fess/tomcat_config.properties``
 
-      services:
-        fess01:
-          volumes:
-            - ./web.xml:/usr/share/fess/app/WEB-INF/web.xml:ro
+JVM 옵션 ``-Dtomcat.sessionTimeout=60`` 으로도 지정할 수 있으며, 파일의 값보다 우선합니다. Docker에서는 이 옵션을 ``FESS_JAVA_OPTS`` 에 추가하십시오.
+
+.. _session-cookie-name:
+
+세션 쿠키 이름
+--------------
+
+세션 쿠키의 이름은 ``JSESSIONID`` 입니다. 브라우저는 같은 호스트 이름의 쿠키를 포트 간에 공유하므로, 서로 다른 |Fess| 를 하나의 호스트 이름에서 실행하면 한쪽에 로그인할 때 다른 쪽의 세션이 끊깁니다. 이 경우에는 ``tomcat_config.properties`` 의 ``tomcat.sessionCookieName`` (또는 JVM 옵션 ``-Dtomcat.sessionCookieName``)으로 각각 다른 이름을 지정하십시오. 하나의 클러스터를 이루는 노드에는 같은 이름을 지정합니다.
+
+세션 추적 방법은 ``tomcat.sessionTrackingModes`` (기본값 ``cookie``)로 지정합니다.
 
 감사 로그
 ------------

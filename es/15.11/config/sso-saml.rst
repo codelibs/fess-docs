@@ -592,9 +592,8 @@ No se puede regresar a |Fess| después de la autenticación
 - Si el inicio de sesión tardó demasiado en el IdP, el identificador de AuthnRequest ya no está
   disponible cuando llega la aserción, por lo que el inicio de sesión falla una sola vez y hay que
   empezarlo de nuevo
-- |Fess| no define ``session-timeout`` en ``app/WEB-INF/web.xml``, por lo que se aplica el valor
-  predeterminado del contenedor de servlets, 30 minutos, más corto que los 3600 segundos de
-  ``saml.request.id.ttl``, y la sesión se descarta antes. Aumentar solo ``saml.request.id.ttl`` no da
+- El tiempo de espera de la sesión es de 30 minutos de forma predeterminada, más corto que los 3600
+  segundos de ``saml.request.id.ttl``, y la sesión se descarta antes. Aumentar solo ``saml.request.id.ttl`` no da
   a los usuarios más tiempo para completar el inicio de sesión en el IdP, así que amplíe también el
   tiempo de espera de la sesión (consulte :ref:`session-timeout`)
 

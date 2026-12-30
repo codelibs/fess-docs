@@ -586,8 +586,8 @@ Cannot return to |Fess| after authentication
   (``SameSite=None`` requires HTTPS)
 - If the login took too long at the IdP, the AuthnRequest ID is no longer there when the assertion
   comes back, so the login fails once and has to be started again
-- |Fess| leaves ``session-timeout`` unset in ``app/WEB-INF/web.xml``, so the servlet container's
-  default of 30 minutes applies and is shorter than the 3600 seconds of ``saml.request.id.ttl``.
+- The session timeout is 30 minutes by default, which is shorter than the 3600 seconds of
+  ``saml.request.id.ttl``.
   Raising ``saml.request.id.ttl`` on its own therefore does not give users longer to finish logging
   in at the IdP: raise the session timeout as well (see :ref:`session-timeout`)
 

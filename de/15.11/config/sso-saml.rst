@@ -592,8 +592,7 @@ Rückkehr zu |Fess| nach der Authentifizierung nicht möglich
   Setzen Sie in diesem Fall ``tomcat.sameSiteCookies = none`` (``SameSite=None`` erfordert HTTPS)
 - Wenn die Anmeldung am IdP zu lange gedauert hat, ist die AuthnRequest-ID nicht mehr vorhanden,
   sobald die Assertion zurückkommt; die Anmeldung schlägt einmalig fehl und muss neu gestartet werden
-- |Fess| setzt in ``app/WEB-INF/web.xml`` kein ``session-timeout``, sodass der Standardwert des
-  Servlet-Containers von 30 Minuten gilt; er ist kürzer als die 3600 Sekunden von
+- Der Sitzungs-Timeout beträgt standardmäßig 30 Minuten; das ist kürzer als die 3600 Sekunden von
   ``saml.request.id.ttl``, sodass die Sitzung zuerst verworfen wird. Ein höherer Wert für
   ``saml.request.id.ttl`` allein verlängert daher nicht die Zeit, die Benutzer für die Anmeldung am
   IdP haben. Erhöhen Sie dafür auch den Sitzungs-Timeout (siehe :ref:`session-timeout`)

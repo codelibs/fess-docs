@@ -147,9 +147,9 @@ Nginx-Konfigurationsbeispiel::
         }
     }
 
-Wenn TLS am Reverse-Proxy terminiert wird, setzen Sie zusätzlich Folgendes in ``fess_config.properties``, damit das Session-Cookie das Attribut ``Secure`` erhält. Starten Sie |Fess| nach der Änderung neu. Setzen Sie den Wert nicht, wenn Benutzer |Fess| auch über unverschlüsseltes HTTP aufrufen, da dann über HTTP keine Sitzung aufgebaut werden kann::
+Wenn TLS am Reverse-Proxy terminiert wird, setzen Sie zusätzlich Folgendes in ``tomcat_config.properties``, damit das Session-Cookie das Attribut ``Secure`` erhält. Starten Sie |Fess| nach der Änderung neu. Setzen Sie den Wert nicht, wenn Benutzer |Fess| auch über unverschlüsseltes HTTP aufrufen, da dann über HTTP keine Sitzung aufgebaut werden kann::
 
-    session.cookie.secure=true
+    tomcat.sessionCookieSecure=true
 
 **Methode 2: HTTPS-Konfiguration in** |Fess| **selbst**
 
@@ -233,26 +233,25 @@ Befolgen Sie das Prinzip der geringsten Rechte: Gewähren Sie die Administratorr
 Sitzungs-Timeout
 ----------------
 
-Eine HTTP-Sitzung einschließlich der Anmeldung läuft nach 30 Minuten ohne Anfrage ab. Um das zu ändern, fügen Sie ``<session-timeout>`` (in Minuten) in das Element ``<session-config>`` von ``app/WEB-INF/web.xml`` ein und starten |Fess| neu::
+Eine HTTP-Sitzung einschließlich der Anmeldung läuft nach 30 Minuten ohne Anfrage ab. Um das zu ändern, setzen Sie ``tomcat.sessionTimeout`` (in Minuten) in ``tomcat_config.properties`` und starten |Fess| neu::
 
-    <session-config>
-      <session-timeout>60</session-timeout>
-      <cookie-config>
-        <http-only>true</http-only>
-      </cookie-config>
-      <tracking-mode>COOKIE</tracking-mode>
-    </session-config>
+    tomcat.sessionTimeout=60
 
-``web.xml`` liegt an folgendem Ort. Ein Upgrade ersetzt die Datei, nehmen Sie die Änderung danach also erneut vor.
+``tomcat_config.properties`` liegt an folgendem Ort.
 
-- ZIP-Paket: ``app/WEB-INF/web.xml`` im entpackten Verzeichnis
-- RPM/DEB-Paket: ``/usr/share/fess/app/WEB-INF/web.xml``
-- Docker: ``/usr/share/fess/app/WEB-INF/web.xml`` im Container. Kopieren Sie die Datei mit ``docker compose cp fess01:/usr/share/fess/app/WEB-INF/web.xml .`` heraus, bearbeiten Sie sie und binden Sie sie ein. Wenn Sie die Image-Version wechseln, kopieren Sie die Datei des neuen Images erneut::
+- ZIP-Paket: ``lib/classes/tomcat_config.properties`` im entpackten Verzeichnis
+- RPM/DEB-Paket: ``/etc/fess/tomcat_config.properties``
 
-      services:
-        fess01:
-          volumes:
-            - ./web.xml:/usr/share/fess/app/WEB-INF/web.xml:ro
+Sie können den Wert auch als JVM-Option ``-Dtomcat.sessionTimeout=60`` angeben; sie hat Vorrang vor der Datei. Unter Docker fügen Sie diese Option zu ``FESS_JAVA_OPTS`` hinzu.
+
+.. _session-cookie-name:
+
+Name des Sitzungs-Cookies
+-------------------------
+
+Das Sitzungs-Cookie heißt ``JSESSIONID``. Ein Browser teilt Cookies zwischen den Ports eines Hostnamens. Laufen getrennte |Fess|-Installationen unter einem Hostnamen, beendet daher die Anmeldung an einer davon Ihre Sitzung an einer anderen. Geben Sie in diesem Fall jeder mit ``tomcat.sessionCookieName`` in ``tomcat_config.properties`` (oder mit der JVM-Option ``-Dtomcat.sessionCookieName``) einen eigenen Namen. Die Knoten eines Clusters erhalten denselben Namen.
+
+``tomcat.sessionTrackingModes`` (Standard: ``cookie``) legt fest, wie eine Sitzung verfolgt wird.
 
 Audit-Protokollierung
 ----------------------

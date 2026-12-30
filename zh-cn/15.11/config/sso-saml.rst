@@ -576,8 +576,7 @@ IdP返回的SAML响应会根据记录的ID进行校验。
   浏览器不会随该请求发送会话Cookie，登录会当场只失败一次。
   此时请设置\ ``tomcat.sameSiteCookies = none``\ （``SameSite=None``\ 需要HTTPS）
 - 如果在IdP上的登录耗时过长，断言返回时AuthnRequest ID已经不存在，登录会当场只失败一次，需要重新开始登录
-- |Fess| 未在\ ``app/WEB-INF/web.xml``\ 中设置\ ``session-timeout``\ ，因此采用Servlet容器的默认值30分钟。
-  该值短于\ ``saml.request.id.ttl``\ 的3600秒，会话会先被丢弃，
+- 会话超时时间默认为30分钟。该值短于\ ``saml.request.id.ttl``\ 的3600秒，会话会先被丢弃，
   因此仅调大\ ``saml.request.id.ttl``\ 并不能延长用户在IdP完成登录的时间，还需要同时延长会话超时时间（请参阅 :ref:`session-timeout`）
 
 Destination或Recipient验证失败

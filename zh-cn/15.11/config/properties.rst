@@ -1695,12 +1695,6 @@ Web
   * - cookie.default.expire
     - Cookie 的默认过期时间（秒），例如 31556926：一年，86400：一天
     - ``3600``
-  * - session.tracking.modes
-    - Servlet 容器的会话跟踪模式，以逗号分隔（cookie、url、ssl）。
-    - ``cookie``
-  * - session.cookie.secure
-    - 是否在启动时为会话 Cookie（JSESSIONID）添加 Secure 属性。留空（默认）时使用 Tomcat 的自动行为（仅对 HTTPS 请求添加 Secure）。生产环境的 HTTPS 部署请设置为 true，尤其是在反向代理处终止 TLS 时。为 true 时，Cookie 不会通过 HTTP 发送，因此纯 HTTP 下无法建立会话；本地主机开发时请保持留空。使用 SameSite=none 时也需要 Secure 属性。更改此值需要重启。
-    - (empty)
   * - cookie.search.parameter.keys
     - SSO 登录前要存储到 Cookie 中的请求参数键的逗号分隔列表。
     - ``q,num,sort``

@@ -27,7 +27,7 @@ Définissez ``FESS_SESSION_STORE=opensearch`` sur chaque nœud comme suit, puis 
           environment:
             - "FESS_SESSION_STORE=opensearch"
 
-Pour modifier le délai d'expiration de session, voir :ref:`session-timeout`. Utilisez la même valeur sur tous les nœuds.
+Pour modifier le délai d'expiration de session, voir :ref:`session-timeout`. Utilisez la même valeur sur tous les nœuds. Le nom du cookie de session (:ref:`session-cookie-name`) doit lui aussi être identique sur tous les nœuds.
 
 Enregistrement et pannes
 ========================

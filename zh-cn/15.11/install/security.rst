@@ -147,9 +147,9 @@ Nginx 配置示例::
         }
     }
 
-如果在反向代理处终止 TLS，请同时在 ``fess_config.properties`` 中添加以下设置，使会话 Cookie 带有 ``Secure`` 属性。修改后需要重启 |Fess|。设置后将无法通过 HTTP 建立会话，因此如果用户还会通过 HTTP 访问，请不要设置::
+如果在反向代理处终止 TLS，请同时在 ``tomcat_config.properties`` 中添加以下设置，使会话 Cookie 带有 ``Secure`` 属性。修改后需要重启 |Fess|。设置后将无法通过 HTTP 建立会话，因此如果用户还会通过 HTTP 访问，请不要设置::
 
-    session.cookie.secure=true
+    tomcat.sessionCookieSecure=true
 
 **方法 2: 在** |Fess| **自身配置 HTTPS**
 
@@ -233,26 +233,25 @@ Nginx 访问限制示例::
 会话超时时间
 ------------
 
-HTTP会话（包括登录状态）在30分钟内没有请求时会失效。如需修改，请在 ``app/WEB-INF/web.xml`` 的 ``<session-config>`` 中添加 ``<session-timeout>`` （单位为分钟），然后重新启动 |Fess| 。示例如下::
+HTTP会话（包括登录状态）在30分钟内没有请求时会失效。如需修改，请在 ``tomcat_config.properties`` 的 ``tomcat.sessionTimeout`` 中以分钟为单位指定，然后重新启动 |Fess| 。示例如下::
 
-    <session-config>
-      <session-timeout>60</session-timeout>
-      <cookie-config>
-        <http-only>true</http-only>
-      </cookie-config>
-      <tracking-mode>COOKIE</tracking-mode>
-    </session-config>
+    tomcat.sessionTimeout=60
 
-``web.xml`` 位于以下位置。升级时该文件会被替换，因此需要重新修改。
+``tomcat_config.properties`` 位于以下位置。
 
-- ZIP版：解压目录中的 ``app/WEB-INF/web.xml``
-- RPM/DEB版：``/usr/share/fess/app/WEB-INF/web.xml``
-- Docker：容器中的 ``/usr/share/fess/app/WEB-INF/web.xml``。请用 ``docker compose cp fess01:/usr/share/fess/app/WEB-INF/web.xml .`` 取出，编辑后挂载。更换镜像版本后，请从新镜像重新取出该文件::
+- ZIP版：解压目录中的 ``lib/classes/tomcat_config.properties``
+- RPM/DEB版：``/etc/fess/tomcat_config.properties``
 
-      services:
-        fess01:
-          volumes:
-            - ./web.xml:/usr/share/fess/app/WEB-INF/web.xml:ro
+也可以用 JVM 选项 ``-Dtomcat.sessionTimeout=60`` 指定，其优先级高于文件中的值。使用 Docker 时，请将该选项添加到 ``FESS_JAVA_OPTS`` 中。
+
+.. _session-cookie-name:
+
+会话 Cookie 名称
+----------------
+
+会话 Cookie 的名称为 ``JSESSIONID`` 。浏览器会在同一主机名的不同端口之间共享 Cookie，因此在一个主机名上运行多套独立的 |Fess| 时，登录其中一套会使另一套的会话丢失。这种情况下，请在 ``tomcat_config.properties`` 中用 ``tomcat.sessionCookieName`` （或 JVM 选项 ``-Dtomcat.sessionCookieName`` ）为每套指定不同的名称。同一集群的各节点请使用相同的名称。
+
+会话的跟踪方式由 ``tomcat.sessionTrackingModes`` （默认值 ``cookie`` ）指定。
 
 审计日志
 --------

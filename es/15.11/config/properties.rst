@@ -1695,12 +1695,6 @@ Web
   * - cookie.default.expire
     - La caducidad predeterminada de la cookie en segundos, p. ej. 31556926: un año, 86400: un día
     - ``3600``
-  * - session.tracking.modes
-    - Modos de seguimiento de sesión del contenedor de servlets, separados por comas (cookie, url, ssl).
-    - ``cookie``
-  * - session.cookie.secure
-    - Indica si se añade el atributo Secure a la cookie de sesión (JSESSIONID) al iniciar. Cuando está en blanco (valor predeterminado), se usa el comportamiento automático de Tomcat (Secure solo se añade en las solicitudes HTTPS). Establézcalo en true para los despliegues de producción con HTTPS, especialmente cuando TLS termina en un proxy inverso. Cuando es true, la cookie no se envía por HTTP, por lo que no se establecerán sesiones con HTTP plano; manténgalo en blanco para el desarrollo en localhost. El atributo Secure también es obligatorio cuando se usa SameSite=none. Cambiar este valor requiere un reinicio.
-    - (empty)
   * - cookie.search.parameter.keys
     - Lista separada por comas de las claves de parámetros de solicitud que se almacenan en cookies antes del inicio de sesión SSO.
     - ``q,num,sort``

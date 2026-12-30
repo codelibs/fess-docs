@@ -147,9 +147,9 @@ Nginx の設定例::
         }
     }
 
-TLS をリバースプロキシで終端する場合は、セッション Cookie に ``Secure`` 属性が付くよう、``fess_config.properties`` に次の設定も追加してください。変更後は |Fess| を再起動します。設定すると HTTP ではセッションを確立できなくなるため、HTTP でもアクセスさせる場合は設定しないでください::
+TLS をリバースプロキシで終端する場合は、セッション Cookie に ``Secure`` 属性が付くよう、``tomcat_config.properties`` に次の設定も追加してください。変更後は |Fess| を再起動します。設定すると HTTP ではセッションを確立できなくなるため、HTTP でもアクセスさせる場合は設定しないでください::
 
-    session.cookie.secure=true
+    tomcat.sessionCookieSecure=true
 
 **方法 2:** |Fess| **自体で HTTPS を設定**
 
@@ -233,26 +233,25 @@ Nginx でのアクセス制限例::
 セッションの有効期限
 --------------------
 
-HTTP セッション（ログイン状態を含む）は、30 分間リクエストがないと無効になります。変更するには、 ``app/WEB-INF/web.xml`` の ``<session-config>`` に ``<session-timeout>`` （分単位）を追加して |Fess| を再起動します::
+HTTP セッション（ログイン状態を含む）は、30 分間リクエストがないと無効になります。変更するには、 ``tomcat_config.properties`` の ``tomcat.sessionTimeout`` に分単位の値を指定して |Fess| を再起動します::
 
-    <session-config>
-      <session-timeout>60</session-timeout>
-      <cookie-config>
-        <http-only>true</http-only>
-      </cookie-config>
-      <tracking-mode>COOKIE</tracking-mode>
-    </session-config>
+    tomcat.sessionTimeout=60
 
-``web.xml`` は次の場所にあります。アップグレードするとファイルは置き換わるため、変更し直してください。
+``tomcat_config.properties`` は次の場所にあります。
 
-- ZIP 版: 展開したディレクトリの ``app/WEB-INF/web.xml``
-- RPM / DEB 版: ``/usr/share/fess/app/WEB-INF/web.xml``
-- Docker: コンテナ内の ``/usr/share/fess/app/WEB-INF/web.xml`` 。 ``docker compose cp fess01:/usr/share/fess/app/WEB-INF/web.xml .`` で取り出して編集し、マウントします。イメージのバージョンを変えた場合は、新しいイメージのファイルを取り出し直してください::
+- ZIP 版: 展開したディレクトリの ``lib/classes/tomcat_config.properties``
+- RPM / DEB 版: ``/etc/fess/tomcat_config.properties``
 
-      services:
-        fess01:
-          volumes:
-            - ./web.xml:/usr/share/fess/app/WEB-INF/web.xml:ro
+JVM オプション ``-Dtomcat.sessionTimeout=60`` でも指定でき、ファイルの値より優先されます。Docker では、このオプションを ``FESS_JAVA_OPTS`` に追加してください。
+
+.. _session-cookie-name:
+
+セッション Cookie の名前
+------------------------
+
+セッション Cookie の名前は ``JSESSIONID`` です。ブラウザは同じホスト名の Cookie をポート間で共有するため、別々の |Fess| を 1 つのホスト名で動かすと、一方にログインしたときにもう一方のセッションが失われます。その場合は、 ``tomcat_config.properties`` の ``tomcat.sessionCookieName`` （または JVM オプション ``-Dtomcat.sessionCookieName`` ）で、それぞれに別の名前を指定してください。1 つのクラスタを構成するノードには、同じ名前を指定します。
+
+セッションの追跡方法は ``tomcat.sessionTrackingModes`` （既定値 ``cookie`` ）で指定します。
 
 監査ログ
 --------
