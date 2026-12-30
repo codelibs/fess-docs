@@ -47,7 +47,7 @@
      - ``/var/lib/fess/export``
      - エクスポートファイルを保存するディレクトリ
    * - ``index.export.exclude.fields``
-     - ``cache,tag``
+     - ``cache,tag,content_chunk_vector``
      - エクスポートから除外するフィールド（カンマ区切り）
    * - ``index.export.scroll.size``
      - ``100``
@@ -61,7 +61,7 @@
 ::
 
     index.export.path=/data/fess/export
-    index.export.exclude.fields=cache,boost,role
+    index.export.exclude.fields=cache,tag,content_chunk_vector,boost,role
     index.export.scroll.size=200
 
 .. note::

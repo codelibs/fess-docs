@@ -1038,6 +1038,8 @@ Einer aus 15.10 übernommenen ``fess_config.properties`` (beim ZIP-Verfahren kop
 
 Außerdem hat sich der mitgelieferte Wert von ``query.collapse.inner.hits.name`` geändert. Eine übernommene Datei behält ``similar_docs``; ändern Sie den Wert in ``collapsed_docs`` (siehe :ref:`upgrade-1511-result-collapsing`).
 
+Auch der mitgelieferte Wert von ``index.export.exclude.fields`` hat sich geändert. Mit einer übernommenen Datei schreibt der Job Index Exporter die Chunk-Vektoren in seine Dateien; ergänzen Sie den Wert um ``content_chunk_vector``.
+
 Auch der mitgelieferte Wert von ``app.encrypt.property.pattern`` hat sich geändert: Er beginnt jetzt mit ``(?i)`` und passt damit auf Parameternamen unabhängig von der Groß- und Kleinschreibung. Eine übernommene Datei behält den alten Wert, und Parameter wie ``client.proxyPassword`` und ``client.secretKey`` werden dann weiterhin unverschlüsselt gespeichert. Setzen Sie ``app.encrypt.property.pattern=(?i).*password|.*passphrase|.*key|.*token|.*secret``, starten Sie |Fess| neu und speichern Sie jede Crawl- oder Authentifizierungseinstellung mit einem solchen Parameter erneut, um die von 15.10 gespeicherten Werte zu verschlüsseln.
 
 .. _upgrade-1511-ai-summary:
@@ -1149,6 +1151,10 @@ Das ZIP-Verfahren in Schritt 3 kopiert die ``fess_config.properties`` aus der al
      - ``.*password|.*passphrase|.*key|.*token|.*secret``
      - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
      - Ein Parameter wie ``client.proxyPassword`` oder ``client.secretKey`` wird unverschlüsselt gespeichert. Setzen Sie den Wert von 15.11 und speichern Sie die Einstellung mit dem Parameter erneut.
+   * - ``index.export.exclude.fields``
+     - ``cache,tag``
+     - ``cache,tag,content_chunk_vector``
+     - Die vom Job Index Exporter geschriebenen Dateien enthalten die Chunk-Vektoren (``content_chunk_vector``). Ergänzen Sie den Wert um ``content_chunk_vector``.
 
 Nach 15.9 kamen in ``fess_config.properties`` außerdem die folgenden Schlüssel hinzu. 15.10 fügte ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.document.ocr.pdf.max.size``, ``crawler.metadata.content.image.includes``, ``crawler.progress.interval``, ``job.stop.processes.on.shutdown``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled``, ``search.result.link.schemes`` und ``thumbnail.fetch.other.host.enabled`` hinzu. Die von 15.11 hinzugefügten Schlüssel sind unter :ref:`upgrade-1511-carried-over-config` aufgeführt. In einer aus 15.9 übernommenen Datei fehlen sie alle, daher verwendet 15.11 für jeden von ihnen den mitgelieferten Wert und schreibt beim ersten Lesen des Schlüssels einmal pro Schlüssel eine Warnung. Die Warnung steht im Log des Prozesses, der den Schlüssel liest: ``fess.log`` für die Webanwendung und zum Beispiel ``fess-crawler.log`` für einen Crawl. Ein Schlüssel, den Ihre Konfiguration nicht verwendet (zum Beispiel ``passkey.rp.id``, ``passkey.origins`` und ``passkey.rp.name``, solange Passkeys deaktiviert sind), erzeugt keine Warnung. Die Funktion wird dadurch nicht beeinträchtigt; übernehmen Sie die Schlüssel aus der Datei von 15.11, um die Warnungen zu beenden.
 
@@ -1854,9 +1860,9 @@ mindestens die folgenden Schlüssel.
      - Die Seite „Systeminformationen“ → „Sicherung“ bietet ``chat_log.ndjson`` nicht an.
    * - ``index.export.exclude.fields``
      - ``cache``
-     - ``cache,tag``
-     - Das Feld ``tag``, das die Benutzer-Tags enthält, wird nicht mehr aus den Dateien
-       ausgeschlossen, die der Job Index Exporter schreibt.
+     - ``cache,tag,content_chunk_vector``
+     - Das Feld ``tag`` mit den Benutzer-Tags und das Feld ``content_chunk_vector`` mit den Chunk-Vektoren
+       werden nicht aus den Dateien ausgeschlossen, die der Job Index Exporter schreibt.
    * - ``crawler.default.script``, ``theme.allowed.archive.extensions``,
        ``theme.assets.cache.max.age``, ``theme.assets.precompressed``,
        ``rag.chat.message.max.length``, ``supported.uploaded.js.extentions``,

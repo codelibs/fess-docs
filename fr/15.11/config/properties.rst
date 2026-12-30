@@ -2540,7 +2540,7 @@ Web
     - ``/var/lib/fess/export``
   * - index.export.exclude.fields
     - Champs de document séparés par des virgules omis des fichiers écrits par le job d'exportation d'index.
-    - ``cache,tag``
+    - ``cache,tag,content_chunk_vector``
   * - index.export.scroll.size
     - Nombre de documents récupérés par requête scroll par le job d'exportation d'index.
     - ``100``

@@ -2540,7 +2540,7 @@ Web
     - ``/var/lib/fess/export``
   * - index.export.exclude.fields
     - インデックスエクスポートジョブが書き出すファイルから除外する、ドキュメントフィールドのカンマ区切りリスト。
-    - ``cache,tag``
+    - ``cache,tag,content_chunk_vector``
   * - index.export.scroll.size
     - インデックスエクスポートジョブが1回のスクロールリクエストで取得するドキュメント数。
     - ``100``

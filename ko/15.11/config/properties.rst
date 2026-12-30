@@ -2540,7 +2540,7 @@ HTTP
     - ``/var/lib/fess/export``
   * - index.export.exclude.fields
     - 인덱스 내보내기 작업이 쓰는 파일에서 제외하는 문서 필드(쉼표 구분).
-    - ``cache,tag``
+    - ``cache,tag,content_chunk_vector``
   * - index.export.scroll.size
     - 인덱스 내보내기 작업의 스크롤 요청 1회당 가져오는 문서 수.
     - ``100``

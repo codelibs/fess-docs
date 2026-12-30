@@ -47,7 +47,7 @@ Configurez la fonction d'exportation d'index dans ``fess_config.properties`` :
      - ``/var/lib/fess/export``
      - Répertoire où les fichiers exportés sont stockés
    * - ``index.export.exclude.fields``
-     - ``cache,tag``
+     - ``cache,tag,content_chunk_vector``
      - Champs à exclure de l'exportation (séparés par des virgules)
    * - ``index.export.scroll.size``
      - ``100``
@@ -61,7 +61,7 @@ Exemple de configuration :
 ::
 
     index.export.path=/data/fess/export
-    index.export.exclude.fields=cache,boost,role
+    index.export.exclude.fields=cache,tag,content_chunk_vector,boost,role
     index.export.scroll.size=200
 
 .. note::

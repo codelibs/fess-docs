@@ -2540,7 +2540,7 @@ Web
     - ``/var/lib/fess/export``
   * - index.export.exclude.fields
     - 索引导出作业写入的文件中省略的文档字段（逗号分隔）。
-    - ``cache,tag``
+    - ``cache,tag,content_chunk_vector``
   * - index.export.scroll.size
     - 索引导出作业每次滚动请求获取的文档数。
     - ``100``

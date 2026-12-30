@@ -47,7 +47,7 @@
      - ``/var/lib/fess/export``
      - 내보낸 파일을 저장하는 디렉터리
    * - ``index.export.exclude.fields``
-     - ``cache,tag``
+     - ``cache,tag,content_chunk_vector``
      - 내보내기에서 제외할 필드(쉼표로 구분)
    * - ``index.export.scroll.size``
      - ``100``
@@ -61,7 +61,7 @@
 ::
 
     index.export.path=/data/fess/export
-    index.export.exclude.fields=cache,boost,role
+    index.export.exclude.fields=cache,tag,content_chunk_vector,boost,role
     index.export.scroll.size=200
 
 .. note::

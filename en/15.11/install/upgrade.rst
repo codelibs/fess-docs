@@ -1015,6 +1015,8 @@ A ``fess_config.properties`` carried over from 15.10 (copied in the ZIP procedur
 
 The shipped value of ``query.collapse.inner.hits.name`` also changed. A carried-over file keeps ``similar_docs``; change it to ``collapsed_docs`` (see :ref:`upgrade-1511-result-collapsing`).
 
+The shipped value of ``index.export.exclude.fields`` also changed. With a carried-over file, the Index Export job writes the chunk vectors into its files; add ``content_chunk_vector`` to the value.
+
 The shipped value of ``app.encrypt.property.pattern`` also changed: it now starts with ``(?i)``, so it matches parameter names in any letter case. A carried-over file keeps the old value, and then parameters such as ``client.proxyPassword`` and ``client.secretKey`` are still stored unencrypted. Set ``app.encrypt.property.pattern=(?i).*password|.*passphrase|.*key|.*token|.*secret``, restart |Fess|, and save each crawl or authentication setting that has such a parameter again to encrypt the values saved by 15.10.
 
 .. _upgrade-1511-ai-summary:
@@ -1126,6 +1128,10 @@ The ZIP procedure in Step 3 copies ``fess_config.properties`` from the old insta
      - ``.*password|.*passphrase|.*key|.*token|.*secret``
      - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
      - A parameter such as ``client.proxyPassword`` or ``client.secretKey`` is stored unencrypted. Set the 15.11 value and save the setting that has the parameter again.
+   * - ``index.export.exclude.fields``
+     - ``cache,tag``
+     - ``cache,tag,content_chunk_vector``
+     - The files that the Index Export job writes hold the chunk vectors (``content_chunk_vector``). Add ``content_chunk_vector`` to the value.
 
 The following keys of ``fess_config.properties`` were also added after 15.9. 15.10 added ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.document.ocr.pdf.max.size``, ``crawler.metadata.content.image.includes``, ``crawler.progress.interval``, ``job.stop.processes.on.shutdown``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled``, ``search.result.link.schemes`` and ``thumbnail.fetch.other.host.enabled``. 15.11 added the keys listed in :ref:`upgrade-1511-carried-over-config`. A file carried over from 15.9 has none of them, so 15.11 uses the value it ships for each of them and writes a warning the first time it reads the key, once per key. The warning goes to the log of the process that reads the key: ``fess.log`` for the web application, and for example ``fess-crawler.log`` for a crawl. A key that nothing reads in your setup (for example ``passkey.rp.id``, ``passkey.origins`` and ``passkey.rp.name`` while passkeys are off) gives no warning. Nothing breaks; add the keys from the 15.11 file to stop the warnings.
 
@@ -1805,9 +1811,9 @@ those whose shipped value changed in 15.11. Review at least the following keys.
      - The "System Info" → "Backup" page does not offer ``chat_log.ndjson``.
    * - ``index.export.exclude.fields``
      - ``cache``
-     - ``cache,tag``
-     - The ``tag`` field, which holds user tags, is no longer left out of the files that the Index
-       Export job writes.
+     - ``cache,tag,content_chunk_vector``
+     - The ``tag`` field, which holds user tags, and the ``content_chunk_vector`` field, which holds chunk
+       vectors, are not left out of the files that the Index Export job writes.
    * - ``crawler.default.script``, ``theme.allowed.archive.extensions``,
        ``theme.assets.cache.max.age``, ``theme.assets.precompressed``,
        ``rag.chat.message.max.length``, ``supported.uploaded.js.extentions``,
