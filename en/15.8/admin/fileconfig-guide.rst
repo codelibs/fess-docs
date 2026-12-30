@@ -13,7 +13,7 @@ Crawl targets are determined by the protocol specified in the path:
 
 - ``file:/`` … local or mounted file system
 - ``smb://`` … Windows file server / shared folder (SMB/CIFS)
-- ``ftp://`` / ``ftps://`` … FTP server
+- ``ftp://`` … FTP server (for FTPS, also specify an ``ftp://`` path and set the ``client.isImplicit`` parameter: ``true`` for implicit, ``false`` for explicit)
 - ``s3://`` … Amazon S3 bucket
 - ``gcs://`` … Google Cloud Storage bucket
 
