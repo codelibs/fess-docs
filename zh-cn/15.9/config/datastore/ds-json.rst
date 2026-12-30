@@ -279,7 +279,7 @@ JSON对象的顶层字段在脚本中可作为 **无前缀的变量**
 ========
 
 名称与 ``app.encrypt.property.pattern`` 匹配的参数（默认情况下以 ``password`` 、
-``key`` 、 ``token`` 、 ``secret`` 结尾的参数），从脚本中引用时会得到 ``null`` 。
+``passphrase`` 、 ``key`` 、 ``token`` 、 ``secret`` 结尾的参数），从脚本中引用时会得到 ``null`` 。
 这是为了防止写在数据存储参数中的凭据被复制到索引的
 字段中。
 

@@ -363,7 +363,7 @@ Méthodes recommandées :
 1. S'appuyer sur le chiffrement automatique
 
    La valeur d'un paramètre dont le nom correspond à ``app.encrypt.property.pattern``
-   (par défaut ``.*password|.*key|.*token|.*secret``) est chiffrée lors de l'enregistrement
+   (par défaut ``.*password|.*passphrase|.*key|.*token|.*secret``) est chiffrée lors de l'enregistrement
    depuis l'interface d'administration et stockée avec le préfixe ``{cipher}``. ``password``
    correspond à ce motif : il n'est donc pas stocké en clair lorsqu'il est défini depuis
    l'interface d'administration.
