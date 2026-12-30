@@ -50,7 +50,7 @@ Verhaltensänderungen
    * - Eine reine Link-Freigabe vergibt keine Suchrolle mehr
      - Eine ``domain``- oder ``anyone``-Berechtigung mit ``allowFileDiscovery=false`` bedeutet „jeder, der über den Link verfügt“; Drive selbst macht solche Dateien ebenfalls nicht über die Suche auffindbar.
    * - Ein Dokument, dessen ACL nichts ergibt, wird übersprungen, statt ohne Rollen indiziert zu werden
-     - Setzen Sie ``default_permissions``, um solche Dokumente weiterhin zu indizieren. Ein Dokument ohne Rolle würde auch bei einer Indizierung in den Suchergebnissen von niemandem erscheinen. Ein Dokument, das diese Datenspeicher-Konfiguration früher für eine solche Datei indiziert hat, wird aus dem Index entfernt, bei einem vollständigen ebenso wie bei einem inkrementellen Crawl. Es wird nicht entfernt, wenn die Datei übersprungen wird, weil dem crawlenden Konto die Berechtigungen ihrer geteilten Ablage verweigert wurden.
+     - Setzen Sie ``default_permissions``, um solche Dokumente weiterhin zu indizieren. Ein Dokument ohne Rolle würde auch bei einer Indizierung in den Suchergebnissen von niemandem erscheinen. Ein Dokument, das diese Datenspeicher-Konfiguration früher für eine solche Datei indiziert hat, wird aus dem Index entfernt, bei einem vollständigen ebenso wie bei einem inkrementellen Crawl. Wird die Datei übersprungen, weil dem crawlenden Konto die Berechtigungen ihrer geteilten Ablage verweigert wurden, löscht das Überspringen selbst nichts. Die Datei wird aber auch nicht gespeichert, sodass das Dokument am Ende eines Crawls mit ``incremental=false`` dennoch entfernt wird, wenn es kein Ablaufdatum hat oder ``keep_expires_docs=false`` gesetzt ist.
    * - ``fields`` hat nicht mehr den Standardwert ``*``, sondern eine explizite Feldliste
      - Ein Crawl-Skript, das ein ungewöhnliches Feld verwendet, liest jetzt null. Setzen Sie ``fields=*``, um die bisherige Projektion wiederherzustellen.
    * - Google Docs werden als Markdown statt als reiner Text exportiert, Google Tabellen als TSV statt als CSV
@@ -821,7 +821,7 @@ Die Drive-ACL des Dokuments ergab überhaupt keine Suchrolle, sodass es überspr
 indiziert wurde. Ein Dokument ohne Rolle würde auch bei einer Indizierung in den
 Suchergebnissen von niemandem erscheinen. Ein übersprungenes Dokument ist kein Crawl-Fehler
 und erscheint daher nur im Crawler-Protokoll, nicht in der Fehler-URL-Liste.
-Ein Dokument, das diese Datenspeicher-Konfiguration früher für eine solche Datei indiziert hat, wird aus dem Index entfernt, bei einem vollständigen ebenso wie bei einem inkrementellen Crawl. Es wird nicht entfernt, wenn die Datei übersprungen wird, weil dem crawlenden Konto die Berechtigungen ihrer geteilten Ablage verweigert wurden.
+Ein Dokument, das diese Datenspeicher-Konfiguration früher für eine solche Datei indiziert hat, wird aus dem Index entfernt, bei einem vollständigen ebenso wie bei einem inkrementellen Crawl. Wird die Datei übersprungen, weil dem crawlenden Konto die Berechtigungen ihrer geteilten Ablage verweigert wurden, löscht das Überspringen selbst nichts. Die Datei wird aber auch nicht gespeichert, sodass das Dokument am Ende eines Crawls mit ``incremental=false`` dennoch entfernt wird, wenn es kein Ablaufdatum hat oder ``keep_expires_docs=false`` gesetzt ist.
 
 1. Setzen Sie ``default_permissions``, um solche Dokumente mit einer Rückfallberechtigung
    zu indizieren
@@ -931,7 +931,7 @@ Jede Drive-Berechtigung wird zu einer |Fess|-Suchrolle:
 Ist das Ergebnis leer, wird stattdessen ``default_permissions`` verwendet -- als
 Rückfallwert, nicht als Ergänzung. Ist auch ``default_permissions`` nicht gesetzt, wird das
 Dokument übersprungen.
-Ein Dokument, das diese Datenspeicher-Konfiguration früher für eine solche Datei indiziert hat, wird aus dem Index entfernt, bei einem vollständigen ebenso wie bei einem inkrementellen Crawl. Es wird nicht entfernt, wenn die Datei übersprungen wird, weil dem crawlenden Konto die Berechtigungen ihrer geteilten Ablage verweigert wurden.
+Ein Dokument, das diese Datenspeicher-Konfiguration früher für eine solche Datei indiziert hat, wird aus dem Index entfernt, bei einem vollständigen ebenso wie bei einem inkrementellen Crawl. Wird die Datei übersprungen, weil dem crawlenden Konto die Berechtigungen ihrer geteilten Ablage verweigert wurden, löscht das Überspringen selbst nichts. Die Datei wird aber auch nicht gespeichert, sodass das Dokument am Ende eines Crawls mit ``incremental=false`` dennoch entfernt wird, wenn es kein Ablaufdatum hat oder ``keep_expires_docs=false`` gesetzt ist.
 
 Mit ``crawl_target=users`` oder ``both`` gibt Drive die Berechtigungen einer Datei in „Meine Ablage“ nur an Benutzer, die sie freigeben können; die Rollen werden daher aus der Kopie eines solchen Benutzers übernommen. Eine Datei, die kein gecrawlter Benutzer freigeben kann, erhält die Rollen ihrer Besitzer und der gecrawlten Benutzer, die sie aufgelistet haben; Leser über eine Gruppe, eine Domäne oder „jeder mit dem Link“ sind dafür nicht bekannt. In einem inkrementellen Crawl zählen bis zum nächsten vollständigen Durchlauf nur die Benutzer, deren Änderungsfeeds die Datei melden.
 
