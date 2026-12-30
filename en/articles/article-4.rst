@@ -67,7 +67,7 @@ The information above is summarized as follows.
    * - Search Results Page
      - https://www.n2sm.net/search.html
    * - FSS JS
-     - https://www.n2sm.net/js/fess-ss.min.js
+     - /js/fess-ss.min.js (generate it with `FSS JS Generator <https://fss-generator.codelibs.org/>`__)
    * - |Fess| Server
      - https://nss833024.n2search.net/
 
@@ -80,8 +80,8 @@ To embed the JavaScript tag, place the following tag at the location within sear
       var fess = document.createElement('script');
       fess.type = 'text/javascript';
       fess.async = true;
-      // Set the URL of FSS JS to src
-      fess.src = 'https://www.n2sm.net/js/fess-ss.min.js';
+      // Set src to the URL of the FSS JS you generated at https://fss-generator.codelibs.org/ and placed on your site
+      fess.src = '/js/fess-ss.min.js';
       fess.charset = 'utf-8';
       fess.setAttribute('id', 'fess-ss');
       // Set the URL of the Fess search API to fess-url

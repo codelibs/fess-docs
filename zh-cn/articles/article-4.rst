@@ -67,7 +67,7 @@ FSS JS Generator 可以指定搜索表单的配色和字体。
    * - 搜索结果页面
      - https://www.n2sm.net/search.html
    * - FSS JS
-     - https://www.n2sm.net/js/fess-ss.min.js
+     - /js/fess-ss.min.js（使用 `FSS JS Generator <https://fss-generator.codelibs.org/>`__ 生成后部署）
    * - |Fess| 服务器
      - https://nss833024.n2search.net/
 
@@ -80,8 +80,8 @@ JavaScript 标签的嵌入方法为：在 search.html 中希望显示搜索结�
       var fess = document.createElement('script');
       fess.type = 'text/javascript';
       fess.async = true;
-      // 将FSS JS的URL设置到src中
-      fess.src = 'https://www.n2sm.net/js/fess-ss.min.js';
+      // 将在 https://fss-generator.codelibs.org/ 生成并部署到站点的 FSS JS 的 URL 设置到 src 中
+      fess.src = '/js/fess-ss.min.js';
       fess.charset = 'utf-8';
       fess.setAttribute('id', 'fess-ss');
       // 将Fess的搜索API的URL设置到fess-url中

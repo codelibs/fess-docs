@@ -67,7 +67,7 @@ La información anterior se resume de la siguiente manera.
    * - Página de resultados de búsqueda
      - https://www.n2sm.net/search.html
    * - FSS JS
-     - https://www.n2sm.net/js/fess-ss.min.js
+     - /js/fess-ss.min.js (se genera con `FSS JS Generator <https://fss-generator.codelibs.org/>`__)
    * - Servidor |Fess|
      - https://nss833024.n2search.net/
 
@@ -80,8 +80,8 @@ Para insertar la etiqueta JavaScript, coloque las siguientes etiquetas en la ubi
       var fess = document.createElement('script');
       fess.type = 'text/javascript';
       fess.async = true;
-      // Establezca la URL de FSS JS en src
-      fess.src = 'https://www.n2sm.net/js/fess-ss.min.js';
+      // Establezca en src la URL del FSS JS generado en https://fss-generator.codelibs.org/ y colocado en su sitio
+      fess.src = '/js/fess-ss.min.js';
       fess.charset = 'utf-8';
       fess.setAttribute('id', 'fess-ss');
       // Establezca la URL de la API de búsqueda de Fess en fess-url
