@@ -233,26 +233,16 @@ Siguiendo el principio de mínimo privilegio, otorgue el rol de administrador (`
 Tiempo de espera de la sesión
 -----------------------------
 
-Una sesión HTTP, incluido el inicio de sesión, caduca tras 30 minutos sin solicitudes. Para cambiarlo, añada ``<session-timeout>`` (en minutos) al elemento ``<session-config>`` de ``app/WEB-INF/web.xml`` y reinicie |Fess|::
+Una sesión HTTP, incluido el inicio de sesión, caduca tras 30 minutos sin solicitudes. Para cambiarlo, establezca ``session.timeout`` (en minutos) en ``fess_config.properties`` y reinicie |Fess|::
 
-    <session-config>
-      <session-timeout>60</session-timeout>
-      <cookie-config>
-        <http-only>true</http-only>
-      </cookie-config>
-      <tracking-mode>COOKIE</tracking-mode>
-    </session-config>
+    session.timeout=60
 
-``web.xml`` está en la siguiente ubicación. Una actualización sustituye el archivo, así que repita el cambio después.
+Con Docker, puede establecerlo añadiendo ``-Dfess.config.session.timeout=60`` a ``FESS_JAVA_OPTS``.
 
-- Paquete ZIP: ``app/WEB-INF/web.xml`` en el directorio descomprimido
-- Paquete RPM/DEB: ``/usr/share/fess/app/WEB-INF/web.xml``
-- Docker: ``/usr/share/fess/app/WEB-INF/web.xml`` en el contenedor. Cópielo con ``docker compose cp fess01:/usr/share/fess/app/WEB-INF/web.xml .``, edítelo y móntelo. Cuando cambie la versión de la imagen, copie de nuevo el archivo de la nueva imagen::
+Nombre de la cookie de sesión
+-----------------------------
 
-      services:
-        fess01:
-          volumes:
-            - ./web.xml:/usr/share/fess/app/WEB-INF/web.xml:ro
+La cookie de sesión se llama ``JSESSIONID``. Un navegador comparte las cookies entre los puertos de un mismo nombre de host, así que cuando ejecute varios |Fess| en un solo nombre de host, dé a cada uno su propio nombre con ``session.cookie.name``. De lo contrario, al iniciar sesión en uno se pierde la sesión en otro.
 
 Registro de Auditoría
 ----------------------

@@ -233,26 +233,16 @@ Nginx 访问限制示例::
 会话超时时间
 ------------
 
-HTTP会话（包括登录状态）在30分钟内没有请求时会失效。如需修改，请在 ``app/WEB-INF/web.xml`` 的 ``<session-config>`` 中添加 ``<session-timeout>`` （单位为分钟），然后重新启动 |Fess| 。示例如下::
+HTTP会话（包括登录状态）在30分钟内没有请求时会失效。如需修改，请在 ``fess_config.properties`` 的 ``session.timeout`` 中以分钟为单位指定，然后重新启动 |Fess| 。示例如下::
 
-    <session-config>
-      <session-timeout>60</session-timeout>
-      <cookie-config>
-        <http-only>true</http-only>
-      </cookie-config>
-      <tracking-mode>COOKIE</tracking-mode>
-    </session-config>
+    session.timeout=60
 
-``web.xml`` 位于以下位置。升级时该文件会被替换，因此需要重新修改。
+使用 Docker 时，可以在 ``FESS_JAVA_OPTS`` 中添加 ``-Dfess.config.session.timeout=60`` 来指定。
 
-- ZIP版：解压目录中的 ``app/WEB-INF/web.xml``
-- RPM/DEB版：``/usr/share/fess/app/WEB-INF/web.xml``
-- Docker：容器中的 ``/usr/share/fess/app/WEB-INF/web.xml``。请用 ``docker compose cp fess01:/usr/share/fess/app/WEB-INF/web.xml .`` 取出，编辑后挂载。更换镜像版本后，请从新镜像重新取出该文件::
+会话 Cookie 名称
+----------------
 
-      services:
-        fess01:
-          volumes:
-            - ./web.xml:/usr/share/fess/app/WEB-INF/web.xml:ro
+会话 Cookie 的名称为 ``JSESSIONID`` 。浏览器会在同一主机名的不同端口之间共享 Cookie，因此在一个主机名上运行多个 |Fess| 时，请用 ``session.cookie.name`` 为每个实例指定不同的名称。否则，登录其中一个会使另一个的会话丢失。
 
 审计日志
 --------

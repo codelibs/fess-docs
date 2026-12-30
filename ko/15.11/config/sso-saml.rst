@@ -590,8 +590,7 @@ IdP 로그인 화면을 열어둔 채로 방치하는 등의 이유로 유효 �
   ``tomcat.sameSiteCookies = none`` 을 설정하십시오(``SameSite=None`` 은 HTTPS가 필요합니다)
 - IdP에서 로그인에 시간이 오래 걸리면 어서션이 돌아온 시점에 AuthnRequest의 ID가 남아 있지 않으므로
   그 자리에서 한 번만 로그인에 실패합니다. 이 경우에는 로그인을 다시 시작하십시오
-- |Fess| 는 ``app/WEB-INF/web.xml`` 에 ``session-timeout`` 을 지정하지 않으므로 서블릿 컨테이너의
-  기본값인 30분이 적용됩니다. 이는 ``saml.request.id.ttl`` 의 3600초보다 짧아 세션이 먼저 폐기됩니다.
+- 세션 타임아웃의 기본값은 30분입니다. 이는 ``saml.request.id.ttl`` 의 3600초보다 짧아 세션이 먼저 폐기됩니다.
   따라서 ``saml.request.id.ttl`` 만 늘려도 사용자가 IdP에서 로그인을 마칠 수 있는 시간은 늘어나지
   않으므로, 세션 타임아웃도 함께 늘리십시오(:ref:`session-timeout` 참조)
 

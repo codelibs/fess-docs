@@ -1338,6 +1338,12 @@ msgstr "サーブレットコンテナのセッション追跡モード。カン
 msgid "Whether to add the Secure attribute to the session cookie (JSESSIONID) at startup. When blank (default), Tomcat's automatic behavior is used (Secure is added only for HTTPS requests). Set to true for production HTTPS deployments, especially when TLS is terminated at a reverse proxy. When true, the cookie is not sent over HTTP, so sessions will not be established for plain HTTP; keep it blank for localhost development. The Secure attribute is also required when SameSite=none is used. Changing this value requires a restart."
 msgstr "起動時にセッションCookie（JSESSIONID）にSecure属性を追加するかどうか。空欄（デフォルト）の場合はTomcatの自動動作が使用されます（SecureはHTTPSリクエストにのみ追加されます）。本番のHTTPSデプロイでは、特にTLSをリバースプロキシで終端している場合は、trueに設定してください。trueの場合、CookieはHTTPでは送信されないため、平文のHTTPではセッションが確立されません。localhostでの開発では空欄のままにしてください。SameSite=noneを使用する場合も、Secure属性が必要です。この値を変更するには再起動が必要です。"
 
+msgid "Name of the session cookie. When blank (default), it is JSESSIONID. A browser shares cookies between the ports of a host, so give each one its own name when several Fess run on one host name. Changing this value requires a restart."
+msgstr "セッションCookieの名前です。空（デフォルト）の場合はJSESSIONIDです。ブラウザは同じホストのCookieをポート間で共有するため、1つのホスト名で複数のFessを動かす場合は、それぞれに別の名前を指定してください。変更には再起動が必要です。"
+
+msgid "Minutes without a request after which an HTTP session, including the login, expires. When blank (default), it is 30 minutes. Changing this value requires a restart."
+msgstr "リクエストがない状態がこの時間（分）続くと、ログインを含むHTTPセッションが無効になります。空（デフォルト）の場合は30分です。変更には再起動が必要です。"
+
 msgid "Comma-separated list of request parameter keys to store in cookies before SSO login."
 msgstr "SSOログイン前にCookieに保存するリクエストパラメーターキーのカンマ区切りリスト。"
 

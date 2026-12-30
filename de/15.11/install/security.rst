@@ -233,26 +233,16 @@ Befolgen Sie das Prinzip der geringsten Rechte: Gewähren Sie die Administratorr
 Sitzungs-Timeout
 ----------------
 
-Eine HTTP-Sitzung einschließlich der Anmeldung läuft nach 30 Minuten ohne Anfrage ab. Um das zu ändern, fügen Sie ``<session-timeout>`` (in Minuten) in das Element ``<session-config>`` von ``app/WEB-INF/web.xml`` ein und starten |Fess| neu::
+Eine HTTP-Sitzung einschließlich der Anmeldung läuft nach 30 Minuten ohne Anfrage ab. Um das zu ändern, setzen Sie ``session.timeout`` (in Minuten) in ``fess_config.properties`` und starten |Fess| neu::
 
-    <session-config>
-      <session-timeout>60</session-timeout>
-      <cookie-config>
-        <http-only>true</http-only>
-      </cookie-config>
-      <tracking-mode>COOKIE</tracking-mode>
-    </session-config>
+    session.timeout=60
 
-``web.xml`` liegt an folgendem Ort. Ein Upgrade ersetzt die Datei, nehmen Sie die Änderung danach also erneut vor.
+Unter Docker können Sie den Wert setzen, indem Sie ``-Dfess.config.session.timeout=60`` zu ``FESS_JAVA_OPTS`` hinzufügen.
 
-- ZIP-Paket: ``app/WEB-INF/web.xml`` im entpackten Verzeichnis
-- RPM/DEB-Paket: ``/usr/share/fess/app/WEB-INF/web.xml``
-- Docker: ``/usr/share/fess/app/WEB-INF/web.xml`` im Container. Kopieren Sie die Datei mit ``docker compose cp fess01:/usr/share/fess/app/WEB-INF/web.xml .`` heraus, bearbeiten Sie sie und binden Sie sie ein. Wenn Sie die Image-Version wechseln, kopieren Sie die Datei des neuen Images erneut::
+Name des Sitzungs-Cookies
+-------------------------
 
-      services:
-        fess01:
-          volumes:
-            - ./web.xml:/usr/share/fess/app/WEB-INF/web.xml:ro
+Das Sitzungs-Cookie heißt ``JSESSIONID``. Ein Browser teilt Cookies zwischen den Ports eines Hostnamens. Wenn Sie mehrere |Fess| unter einem Hostnamen betreiben, geben Sie daher jedem mit ``session.cookie.name`` einen eigenen Namen. Andernfalls beendet die Anmeldung an einem davon Ihre Sitzung an einem anderen.
 
 Audit-Protokollierung
 ----------------------

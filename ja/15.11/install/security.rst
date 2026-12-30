@@ -233,26 +233,16 @@ Nginx でのアクセス制限例::
 セッションの有効期限
 --------------------
 
-HTTP セッション（ログイン状態を含む）は、30 分間リクエストがないと無効になります。変更するには、 ``app/WEB-INF/web.xml`` の ``<session-config>`` に ``<session-timeout>`` （分単位）を追加して |Fess| を再起動します::
+HTTP セッション（ログイン状態を含む）は、30 分間リクエストがないと無効になります。変更するには、 ``fess_config.properties`` の ``session.timeout`` に分単位の値を指定して |Fess| を再起動します::
 
-    <session-config>
-      <session-timeout>60</session-timeout>
-      <cookie-config>
-        <http-only>true</http-only>
-      </cookie-config>
-      <tracking-mode>COOKIE</tracking-mode>
-    </session-config>
+    session.timeout=60
 
-``web.xml`` は次の場所にあります。アップグレードするとファイルは置き換わるため、変更し直してください。
+Docker では、 ``FESS_JAVA_OPTS`` に ``-Dfess.config.session.timeout=60`` を追加して指定できます。
 
-- ZIP 版: 展開したディレクトリの ``app/WEB-INF/web.xml``
-- RPM / DEB 版: ``/usr/share/fess/app/WEB-INF/web.xml``
-- Docker: コンテナ内の ``/usr/share/fess/app/WEB-INF/web.xml`` 。 ``docker compose cp fess01:/usr/share/fess/app/WEB-INF/web.xml .`` で取り出して編集し、マウントします。イメージのバージョンを変えた場合は、新しいイメージのファイルを取り出し直してください::
+セッション Cookie の名前
+------------------------
 
-      services:
-        fess01:
-          volumes:
-            - ./web.xml:/usr/share/fess/app/WEB-INF/web.xml:ro
+セッション Cookie の名前は ``JSESSIONID`` です。ブラウザは同じホスト名の Cookie をポート間で共有するため、1 つのホスト名で複数の |Fess| を動かす場合は、 ``session.cookie.name`` でそれぞれに別の名前を指定してください。指定しないと、一方にログインしたときにもう一方のセッションが失われます。
 
 監査ログ
 --------

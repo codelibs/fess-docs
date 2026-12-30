@@ -600,9 +600,8 @@ Impossible de retourner à |Fess| après l'authentification
   fois. Dans ce cas, définissez ``tomcat.sameSiteCookies = none`` (``SameSite=None`` nécessite HTTPS)
 - Si la connexion a pris trop de temps chez l'IdP, l'identifiant d'AuthnRequest n'est plus présent
   lorsque l'assertion revient : la connexion échoue une seule fois et doit être recommencée
-- |Fess| ne définit pas ``session-timeout`` dans ``app/WEB-INF/web.xml`` ; la valeur par défaut du
-  conteneur de servlets, 30 minutes, s'applique donc, et elle est plus courte que les 3600 secondes
-  de ``saml.request.id.ttl``, si bien que la session est écartée en premier. Augmenter uniquement
+- Le délai d'expiration de session est de 30 minutes par défaut ; il est plus court que les 3600
+  secondes de ``saml.request.id.ttl``, si bien que la session est écartée en premier. Augmenter uniquement
   ``saml.request.id.ttl`` ne laisse pas plus de temps aux utilisateurs pour terminer la connexion
   chez l'IdP : allongez aussi le délai d'expiration de session (voir :ref:`session-timeout`)
 

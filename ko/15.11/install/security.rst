@@ -233,26 +233,16 @@ Nginx에서 액세스 제한 예::
 세션 타임아웃
 -------------
 
-HTTP 세션(로그인 상태 포함)은 30분 동안 요청이 없으면 만료됩니다. 변경하려면 ``app/WEB-INF/web.xml`` 의 ``<session-config>`` 에 ``<session-timeout>`` (분 단위)을 추가하고 |Fess| 를 재시작합니다::
+HTTP 세션(로그인 상태 포함)은 30분 동안 요청이 없으면 만료됩니다. 변경하려면 ``fess_config.properties`` 의 ``session.timeout`` 에 분 단위 값을 지정하고 |Fess| 를 재시작합니다::
 
-    <session-config>
-      <session-timeout>60</session-timeout>
-      <cookie-config>
-        <http-only>true</http-only>
-      </cookie-config>
-      <tracking-mode>COOKIE</tracking-mode>
-    </session-config>
+    session.timeout=60
 
-``web.xml`` 의 위치는 다음과 같습니다. 업그레이드하면 파일이 교체되므로 다시 변경하십시오.
+Docker에서는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.config.session.timeout=60`` 을 추가하여 지정할 수 있습니다.
 
-- ZIP 버전: 압축을 푼 디렉터리의 ``app/WEB-INF/web.xml``
-- RPM / DEB 버전: ``/usr/share/fess/app/WEB-INF/web.xml``
-- Docker: 컨테이너의 ``/usr/share/fess/app/WEB-INF/web.xml``. ``docker compose cp fess01:/usr/share/fess/app/WEB-INF/web.xml .`` 로 꺼내 편집한 후 마운트합니다. 이미지 버전을 바꾼 경우에는 새 이미지의 파일을 다시 꺼내십시오::
+세션 쿠키 이름
+--------------
 
-      services:
-        fess01:
-          volumes:
-            - ./web.xml:/usr/share/fess/app/WEB-INF/web.xml:ro
+세션 쿠키의 이름은 ``JSESSIONID`` 입니다. 브라우저는 같은 호스트 이름의 쿠키를 포트 간에 공유하므로, 하나의 호스트 이름에서 여러 |Fess| 를 실행하는 경우에는 ``session.cookie.name`` 으로 각각 다른 이름을 지정하십시오. 지정하지 않으면 한쪽에 로그인할 때 다른 쪽의 세션이 끊깁니다.
 
 감사 로그
 ------------

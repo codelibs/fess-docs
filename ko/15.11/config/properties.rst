@@ -1701,6 +1701,12 @@ HTTP
   * - session.cookie.secure
     - 시작 시 세션 쿠키(JSESSIONID)에 Secure 속성을 추가할지 여부입니다. 비어 있으면(기본값) Tomcat의 자동 동작이 사용됩니다(Secure는 HTTPS 요청에만 추가됩니다). 운영 환경의 HTTPS 배포, 특히 리버스 프록시에서 TLS를 종료하는 경우에는 true로 설정하십시오. true이면 쿠키가 HTTP로 전송되지 않으므로 일반 HTTP에서는 세션이 수립되지 않습니다. localhost 개발 환경에서는 비워 두십시오. SameSite=none을 사용하는 경우에도 Secure 속성이 필요합니다. 이 값을 변경하려면 재시작이 필요합니다.
     - (empty)
+  * - session.cookie.name
+    - 세션 쿠키의 이름입니다. 비어 있으면(기본값) JSESSIONID입니다. 브라우저는 같은 호스트의 쿠키를 포트 간에 공유하므로, 하나의 호스트 이름에서 여러 |Fess|\ 를 실행하는 경우에는 각각 다른 이름을 지정하십시오. 이 값을 변경하려면 재시작해야 합니다.
+    - (empty)
+  * - session.timeout
+    - 요청이 없는 상태가 이 시간(분) 동안 계속되면 로그인을 포함한 HTTP 세션이 만료됩니다. 비어 있으면(기본값) 30분입니다. 이 값을 변경하려면 재시작해야 합니다.
+    - (empty)
   * - cookie.search.parameter.keys
     - SSO 로그인 전에 쿠키에 저장할 요청 파라미터 키의 쉼표 구분 목록.
     - ``q,num,sort``
