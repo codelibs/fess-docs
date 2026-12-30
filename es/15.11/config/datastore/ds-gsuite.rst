@@ -51,7 +51,7 @@ Cambios de Comportamiento
    * - Compartir solo mediante enlace ya no concede un rol de búsqueda
      - Un permiso ``domain`` o ``anyone`` con ``allowFileDiscovery=false`` significa "cualquier persona con el enlace", algo que Drive tampoco hace localizable mediante la búsqueda.
    * - Un documento cuya ACL no resuelve nada se omite en lugar de indexarse sin roles
-     - Establezca ``default_permissions`` para seguir indexando esos documentos. Un documento sin ningún rol no aparecería en los resultados de búsqueda de nadie aunque se indexara. El documento que esta configuración de almacén de datos hubiera indexado antes para un archivo así se elimina del índice, tanto en un rastreo completo como en uno incremental. No se elimina cuando el archivo se omite porque a la cuenta de rastreo se le denegaron los permisos de su unidad compartida.
+     - Establezca ``default_permissions`` para seguir indexando esos documentos. Un documento sin ningún rol no aparecería en los resultados de búsqueda de nadie aunque se indexara. El documento que esta configuración de almacén de datos hubiera indexado antes para un archivo así se elimina del índice, tanto en un rastreo completo como en uno incremental. Cuando el archivo se omite porque a la cuenta de rastreo se le denegaron los permisos de su unidad compartida, la omisión en sí no elimina nada, pero el archivo tampoco se almacena, por lo que al final de un rastreo con ``incremental=false`` el documento se elimina de todos modos si no tiene fecha de caducidad o si ``keep_expires_docs=false``.
    * - ``fields`` ya no tiene el valor predeterminado ``*``, sino una lista de campos explícita
      - Un script de rastreo que haga referencia a un campo poco habitual leerá ahora null. Establezca ``fields=*`` para restaurar la proyección anterior.
    * - Los Documentos de Google se exportan como Markdown en lugar de texto plano, y las Hojas de cálculo como TSV en lugar de CSV
@@ -819,7 +819,7 @@ La ACL de Drive del documento no resolvió ningún rol de búsqueda, por lo que 
 lugar de indexarse. Un documento sin ningún rol no aparecería en los resultados de búsqueda
 de nadie aunque se indexara. Un documento omitido no es un fallo de rastreo, así que aparece
 solo en el registro del rastreador y no en la lista de URL fallidas.
-El documento que esta configuración de almacén de datos hubiera indexado antes para un archivo así se elimina del índice, tanto en un rastreo completo como en uno incremental. No se elimina cuando el archivo se omite porque a la cuenta de rastreo se le denegaron los permisos de su unidad compartida.
+El documento que esta configuración de almacén de datos hubiera indexado antes para un archivo así se elimina del índice, tanto en un rastreo completo como en uno incremental. Cuando el archivo se omite porque a la cuenta de rastreo se le denegaron los permisos de su unidad compartida, la omisión en sí no elimina nada, pero el archivo tampoco se almacena, por lo que al final de un rastreo con ``incremental=false`` el documento se elimina de todos modos si no tiene fecha de caducidad o si ``keep_expires_docs=false``.
 
 1. Establezca ``default_permissions`` para indexar esos documentos con un permiso de reserva
 2. Verifique que la cuenta indicada en ``impersonate_user`` sea administradora del dominio,
@@ -926,7 +926,7 @@ Cada permiso de Drive se convierte en un rol de búsqueda de |Fess|:
 
 Cuando el resultado está vacío se utiliza ``default_permissions``, como valor de reserva y
 no como añadido. Si ``default_permissions`` tampoco está definido, el documento se omite.
-El documento que esta configuración de almacén de datos hubiera indexado antes para un archivo así se elimina del índice, tanto en un rastreo completo como en uno incremental. No se elimina cuando el archivo se omite porque a la cuenta de rastreo se le denegaron los permisos de su unidad compartida.
+El documento que esta configuración de almacén de datos hubiera indexado antes para un archivo así se elimina del índice, tanto en un rastreo completo como en uno incremental. Cuando el archivo se omite porque a la cuenta de rastreo se le denegaron los permisos de su unidad compartida, la omisión en sí no elimina nada, pero el archivo tampoco se almacena, por lo que al final de un rastreo con ``incremental=false`` el documento se elimina de todos modos si no tiene fecha de caducidad o si ``keep_expires_docs=false``.
 
 Con ``crawl_target=users`` o ``both``, Drive solo da los permisos de un archivo de Mi unidad a un usuario que puede compartirlo, así que los roles se toman de la copia de ese usuario. Un archivo que ningún usuario rastreado puede compartir recibe los roles de sus propietarios y de los usuarios rastreados que lo listaron; no se conocen los lectores a través de un grupo, un dominio o cualquiera con el enlace. En un rastreo incremental, hasta el siguiente recorrido completo, solo cuentan los usuarios cuyos feeds de cambios informan del archivo.
 
