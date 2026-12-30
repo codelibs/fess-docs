@@ -363,6 +363,12 @@ stdio でしか MCP サーバーを起動できないデスクトップ向けク
 - 検索 API を業務システムから使いたい、アクセストークンを使い分けたい: :doc:`guide-11`
 - SSO やアクセス保護をまとめて設定したい: :doc:`guide-15`
 
+導入支援・商用サポート
+======================
+
+導入の支援や商用のサポートが必要な場合は、N2SM 社に相談できます。
+AI エージェントから社内の情報を検索する仕組みを組織で導入する場合は、\ `N2 Search の MCP 対応エンタープライズサーチ <https://www.n2sm.net/campaign/n2search-ai/?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ja-article-guide-20>`__ で案内しています。
+
 参考資料
 ========
 

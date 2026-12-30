@@ -285,6 +285,12 @@ Namazu や Hyper Estraier など、すでに動いている全文検索を置き
 - |Fess| がほかにクロールできるもの: :doc:`connectors`
 - インターネット接続なしで |Fess| を動かす: :doc:`self-hosted-offline-search`
 
+導入支援・商用サポート
+======================
+
+導入の支援や商用のサポートが必要な場合は、N2SM 社に相談できます。
+共有フォルダや NAS を移行せずに検索する商用版は、\ `N2 Search のファイルサーバ全文検索 <https://www.n2sm.net/campaign/n2search-fileserver/?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ja-article-file-server-search>`__ で案内しています。
+
 参考資料
 ========
 
