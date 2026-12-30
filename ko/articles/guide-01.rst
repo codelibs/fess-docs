@@ -44,7 +44,7 @@ OpenSearch 2 이하나 Elasticsearch에는 연결할 수 없습니다.
 - 사용자가 이용하는 검색 화면
 - 검색이나 추천을 외부 시스템에서 호출하기 위한 API(``/api/v2/``)
 
-검색 화면은 HTML, CSS, JavaScript를 묶은 정적 테마로 표시됩니다.
+검색 화면은 HTML, CSS, JavaScript를 묶은 테마로 표시됩니다.
 |Fess|\ 에는 ``bootstrap`` 테마가 포함되어 있으며, 다른 테마는 ZIP 파일로 [시스템] > [테마]에서 추가합니다.
 
 |Fess|\ 의 구성

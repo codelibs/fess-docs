@@ -44,7 +44,7 @@ OpenSearch 2 以前や Elasticsearch には接続できません。
 - 利用者が使う検索画面
 - 検索やサジェストを外部のシステムから呼び出すための API（``/api/v2/``）
 
-検索画面は、HTML・CSS・JavaScript をまとめた静的なテーマで表示されます。
+検索画面は、HTML・CSS・JavaScript をまとめたテーマで表示されます。
 |Fess| には ``bootstrap`` テーマが同梱されており、別のテーマは ZIP ファイルとして［システム］>［テーマ］から追加します。
 
 |Fess| の構成

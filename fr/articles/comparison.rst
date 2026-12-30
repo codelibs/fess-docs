@@ -53,7 +53,7 @@ Les éléments dont la colonne « Prérequis » est vide dans le tableau suivant
      - OpenID Connect, SAML, SPNEGO (Kerberos), Microsoft Entra ID
      - ``fess-sso-oidc``, ``fess-sso-saml``, ``fess-sso-spnego``, ``fess-sso-entraid``
    * - Interface de recherche
-     - Affichée par un thème statique (HTML, CSS et JavaScript regroupés dans un ZIP). Le thème fourni est ``bootstrap``
+     - Affichée par un thème (HTML, CSS et JavaScript regroupés dans un ZIP). Le thème fourni est ``bootstrap``
      -
    * - API
      - ``/api/v2`` pour la recherche, les étiquettes, les suggestions, les mots populaires, le contrôle de santé, le mode de recherche IA, etc. ; ``/api/admin`` pour l'administration

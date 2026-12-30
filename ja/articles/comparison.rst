@@ -53,7 +53,7 @@ Elasticsearch や Solr を検索エンジンとして使うことはできませ
      - OpenID Connect、SAML、SPNEGO（Kerberos）、Microsoft Entra ID
      - ``fess-sso-oidc``\ ・\ ``fess-sso-saml``\ ・\ ``fess-sso-spnego``\ ・\ ``fess-sso-entraid``
    * - 検索画面
-     - 静的なテーマ（HTML・CSS・JavaScript を ZIP にまとめたもの）で表示します。同梱のテーマは ``bootstrap`` です
+     - テーマ（HTML・CSS・JavaScript を ZIP にまとめたもの）で表示します。同梱のテーマは ``bootstrap`` です
      -
    * - API
      - 検索、ラベル、サジェスト、人気ワード、ヘルスチェック、AI 検索モードなどの ``/api/v2``\ 、管理用の ``/api/admin``

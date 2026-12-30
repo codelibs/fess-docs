@@ -53,7 +53,7 @@ Los elementos cuya columna «Requisitos» está vacía en la siguiente tabla fun
      - OpenID Connect, SAML, SPNEGO (Kerberos), Microsoft Entra ID
      - ``fess-sso-oidc``, ``fess-sso-saml``, ``fess-sso-spnego``, ``fess-sso-entraid``
    * - Interfaz de búsqueda
-     - Se muestra con un tema estático (HTML, CSS y JavaScript empaquetados en un ZIP). El tema incluido es ``bootstrap``
+     - Se muestra con un tema (HTML, CSS y JavaScript empaquetados en un ZIP). El tema incluido es ``bootstrap``
      -
    * - API
      - ``/api/v2`` para búsqueda, etiquetas, sugerencias, palabras populares, comprobación de estado, modo de búsqueda con IA, etc.; ``/api/admin`` para la administración
