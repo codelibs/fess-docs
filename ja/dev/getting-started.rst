@@ -196,7 +196,7 @@ VS Code
 ~~~~~~~~~~~~~~
 
 - `Fess ユーザーマニュアル <https://fess.codelibs.org/ja/>`__
-- `Fess 管理者ガイド <https://fess.codelibs.org/ja/15.6/admin/index.html>`__
+- `Fess 管理者ガイド <https://fess.codelibs.org/ja/stable/admin/index.html>`__
 
 コミュニティ
 ~~~~~~~~~~

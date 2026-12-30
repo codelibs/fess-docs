@@ -138,7 +138,7 @@ Java 또는 Docker 실행 환경이 있으면 어떤 OS에서도 실행 가능�
 포럼
 ==========
 
-질문이 있으시면 `포럼 <https://discuss.codelibs.org/c/FessJA/>`__ 을 이용하세요.
+질문이 있으시면 `포럼 <https://discuss.codelibs.org/c/fessen/>`__ 을 이용하세요.
 
 상용 지원
 ============

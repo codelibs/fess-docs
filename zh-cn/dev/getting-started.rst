@@ -195,14 +195,14 @@ VS Code
 官方文档
 ~~~~~~~~~~~~~~
 
-- `Fess 用户手册 <https://fess.codelibs.org/ja/>`__
-- `Fess 管理员指南 <https://fess.codelibs.org/ja/15.3/admin/index.html>`__
+- `Fess 用户手册 <https://fess.codelibs.org/zh-cn/>`__
+- `Fess 管理员指南 <https://fess.codelibs.org/zh-cn/stable/admin/index.html>`__
 
 社区
 ~~~~~~~~~~
 
 - `Issue Tracker <https://github.com/codelibs/fess/issues>`__: 错误报告和功能请求
-- `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__: 日语社区论坛
+- `Fess Forum <https://discuss.codelibs.org/c/fessen/>`__: 英语社区论坛
 
 源代码
 ~~~~~~~~~~
@@ -417,7 +417,7 @@ OpenSearch 的操作
 开发中有问题或咨询时，请使用以下资源：
 
 - `GitHub Issues <https://github.com/codelibs/fess/issues>`__: 错误报告和功能请求
-- `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__: 日语论坛
+- `Fess Forum <https://discuss.codelibs.org/c/fessen/>`__: 英语论坛
 
 贡献方法
 --------
@@ -442,9 +442,9 @@ OpenSearch 的操作
 官方资源
 ----------
 
-- `Fess 官方网站 <https://fess.codelibs.org/ja/>`__
+- `Fess 官方网站 <https://fess.codelibs.org/zh-cn/>`__
 - `GitHub 仓库 <https://github.com/codelibs/fess>`__
-- `下载页面 <https://fess.codelibs.org/ja/downloads.html>`__
+- `下载页面 <https://fess.codelibs.org/zh-cn/downloads.html>`__
 
 技术文档
 --------------
@@ -456,5 +456,5 @@ OpenSearch 的操作
 社区
 ----------
 
-- `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__
+- `Fess Forum <https://discuss.codelibs.org/c/fessen/>`__
 - `Twitter: @codelibs <https://twitter.com/codelibs>`__

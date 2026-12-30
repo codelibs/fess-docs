@@ -195,14 +195,14 @@ VS Code
 공식 문서
 ~~~~~~~~~~~~~~
 
-- `Fess 사용자 매뉴얼 <https://fess.codelibs.org/ja/>`__
-- `Fess 관리자 가이드 <https://fess.codelibs.org/ja/15.3/admin/index.html>`__
+- `Fess 사용자 매뉴얼 <https://fess.codelibs.org/ko/>`__
+- `Fess 관리자 가이드 <https://fess.codelibs.org/ko/stable/admin/index.html>`__
 
 커뮤니티
 ~~~~~~~~~~
 
 - `Issue Tracker <https://github.com/codelibs/fess/issues>`__: 버그 보고 및 기능 요청
-- `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__: 일본어 커뮤니티 포럼
+- `Fess Forum <https://discuss.codelibs.org/c/fessen/>`__: 영어 커뮤니티 포럼
 
 소스 코드
 ~~~~~~~~~~
@@ -417,7 +417,7 @@ OpenSearch 조작
 개발 중 질문이나 상담이 있는 경우 다음을 이용하세요:
 
 - `GitHub Issues <https://github.com/codelibs/fess/issues>`__: 버그 보고 및 기능 요청
-- `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__: 일본어 포럼
+- `Fess Forum <https://discuss.codelibs.org/c/fessen/>`__: 영어 포럼
 
 기여 방법
 --------
@@ -442,9 +442,9 @@ OpenSearch 조작
 공식 리소스
 ----------
 
-- `Fess 공식 사이트 <https://fess.codelibs.org/ja/>`__
+- `Fess 공식 사이트 <https://fess.codelibs.org/ko/>`__
 - `GitHub 리포지토리 <https://github.com/codelibs/fess>`__
-- `다운로드 페이지 <https://fess.codelibs.org/ja/downloads.html>`__
+- `다운로드 페이지 <https://fess.codelibs.org/ko/downloads.html>`__
 
 기술 문서
 --------------
@@ -456,5 +456,5 @@ OpenSearch 조작
 커뮤니티
 ----------
 
-- `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__
+- `Fess Forum <https://discuss.codelibs.org/c/fessen/>`__
 - `Twitter: @codelibs <https://twitter.com/codelibs>`__

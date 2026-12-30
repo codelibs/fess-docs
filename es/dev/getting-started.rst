@@ -195,14 +195,14 @@ Si está abordando el desarrollo de |Fess| por primera vez, los siguientes recur
 Documentación Oficial
 ~~~~~~~~~~~~~~
 
-- `Manual de Usuario de Fess <https://fess.codelibs.org/ja/>`__
-- `Guía del Administrador de Fess <https://fess.codelibs.org/ja/15.3/admin/index.html>`__
+- `Manual de Usuario de Fess <https://fess.codelibs.org/es/>`__
+- `Guía del Administrador de Fess <https://fess.codelibs.org/es/stable/admin/index.html>`__
 
 Comunidad
 ~~~~~~~~~~
 
 - `Rastreador de Issues <https://github.com/codelibs/fess/issues>`__: Reportes de errores y solicitudes de funciones
-- `Foro de Fess <https://discuss.codelibs.org/c/FessJA>`__: Foro de comunidad en japonés
+- `Foro de Fess <https://discuss.codelibs.org/c/fessen/>`__: Foro de comunidad en inglés
 
 Código Fuente
 ~~~~~~~~~~
@@ -417,7 +417,7 @@ Preguntas y Consultas
 Si tiene preguntas o consultas durante el desarrollo, use lo siguiente:
 
 - `GitHub Issues <https://github.com/codelibs/fess/issues>`__: Reportes de errores y solicitudes de funciones
-- `Foro de Fess <https://discuss.codelibs.org/c/FessJA>`__: Foro en japonés
+- `Foro de Fess <https://discuss.codelibs.org/c/fessen/>`__: Foro en inglés
 
 Métodos de Contribución
 --------
@@ -442,9 +442,9 @@ Materiales de Referencia
 Recursos Oficiales
 ----------
 
-- `Sitio Oficial de Fess <https://fess.codelibs.org/ja/>`__
+- `Sitio Oficial de Fess <https://fess.codelibs.org/es/>`__
 - `Repositorio de GitHub <https://github.com/codelibs/fess>`__
-- `Página de Descargas <https://fess.codelibs.org/ja/downloads.html>`__
+- `Página de Descargas <https://fess.codelibs.org/es/downloads.html>`__
 
 Documentación Técnica
 --------------
@@ -456,5 +456,5 @@ Documentación Técnica
 Comunidad
 ----------
 
-- `Foro de Fess <https://discuss.codelibs.org/c/FessJA>`__
+- `Foro de Fess <https://discuss.codelibs.org/c/fessen/>`__
 - `Twitter: @codelibs <https://twitter.com/codelibs>`__

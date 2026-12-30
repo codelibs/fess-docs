@@ -9,4 +9,4 @@
    상용 지원 <support-services>
    ASP/SaaS <asp>
    제품 지원 기한 <eol>
-   포럼 <https://discuss.codelibs.org/c/FessJA/7>
+   포럼 <https://discuss.codelibs.org/c/FessEN/8>
