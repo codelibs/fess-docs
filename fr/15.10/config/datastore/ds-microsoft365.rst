@@ -353,7 +353,7 @@ Champs de premier niveau (définis uniquement pour les messages de canal) :
 
 .. note::
 
-   Avec le plugin 15.10.1 ou ultérieur, une discussion n'attribue un rôle qu'aux membres dont l'historique partagé remonte jusqu'au premier message indexé. Les membres qui n'ont qu'une partie de l'historique ne peuvent pas trouver la discussion. Relancez l'exploration après la mise à jour.
+   Avec le plugin 15.10.1 ou ultérieur, une discussion n'attribue un rôle qu'aux membres dont l'historique partagé remonte jusqu'au premier message indexé. Les membres qui n'ont qu'une partie de l'historique ne peuvent pas trouver la discussion. Pour appliquer ce changement immédiatement après la mise à jour, relancez l'exploration.
 
 SharePoint Document Libraries
 ------------------------------
