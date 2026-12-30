@@ -57,7 +57,7 @@ To search the url field, enter:
 
 ::
 
-   url:https\:\/\/fess.codelibs.org\/ja\/15.6\/*
+   url:https\:\/\/fess.codelibs.org\/15.6\/*
    url:"https://fess.codelibs.org/15.6/*"
 
 The first format allows wildcard queries, so you can also write it as ``url:*\/\/fess.codelibs.org\/*``. The ":" and "/" characters in URLs are reserved words and must be escaped. The second format does not support wildcard queries but supports prefix queries.

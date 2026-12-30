@@ -117,7 +117,7 @@ Pour effectuer une recherche sur le champ url, saisissez ce qui suit :
 
 ::
 
-   url:https\:\/\/fess.codelibs.org\/ja\/15.9\/*
+   url:https\:\/\/fess.codelibs.org\/fr\/15.9\/*
    url:"https://fess.codelibs.org/fr/15.9/*"
 
 La première méthode permet d'utiliser des requêtes avec caractères génériques, vous pouvez donc également écrire par exemple ``url:*\/\/fess.codelibs.org\/*``. Les caractères « : » et « / » contenus dans l'URL sont des caractères spéciaux de la syntaxe de requête ; veuillez les échapper avec ``\`` (voir :doc:`special-char`). La seconde méthode ne permet pas d'utiliser des requêtes avec caractères génériques, mais un terme se terminant par ``*`` est traité comme une recherche par préfixe (correspondance en début de chaîne).

@@ -57,7 +57,7 @@ url 필드에 대해 검색하는 경우 다음과 같이 입력합니다.
 
 ::
 
-   url:https\:\/\/fess.codelibs.org\/ja\/15.7\/*
+   url:https\:\/\/fess.codelibs.org\/ko\/15.7\/*
    url:"https://fess.codelibs.org/ko/15.7/*"
 
 전자는 와일드카드 쿼리를 사용할 수 있으므로 ``url:*\/\/fess.codelibs.org\/*`` 와 같은 작성도 가능합니다. url 내의 ":"와 "/"는 예약어이므로 이스케이프해야 합니다. 후자는 와일드카드 쿼리를 사용할 수 없지만 접두사 쿼리를 사용할 수 있습니다.
