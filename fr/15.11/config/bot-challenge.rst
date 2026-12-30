@@ -89,7 +89,7 @@ Utilisez pour ``bot.challenge.secret`` une valeur différente de ``app.cipher.ke
 Thèmes
 ======
 
-Le thème ``bootstrap`` fourni recharge la page pour passer le défi lorsque l'API de recherche renvoie ``challenge_required`` (au plus une fois toutes les 10 secondes).
+Le thème ``standard`` fourni recharge la page pour passer le défi lorsque l'API de recherche renvoie ``challenge_required`` (au plus une fois toutes les 10 secondes).
 
 Si vous utilisez votre propre thème SPA, le même traitement est nécessaire. Lorsque la réponse de l'API de recherche (y compris l'API de chat) est HTTP 403 et que son corps est ``{"error":"challenge_required","challenge_url":"..."}``, rechargez la page en laissant ouverte l'adresse de la page de recherche, ou naviguez vers ``challenge_url``.
 

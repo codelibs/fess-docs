@@ -89,7 +89,7 @@
 テーマ
 ======
 
-同梱の ``bootstrap`` テーマは、検索 API が ``challenge_required`` を返すと、ページを再読み込みしてチャレンジを通します（10 秒に 1 回まで）。
+同梱の ``standard`` テーマは、検索 API が ``challenge_required`` を返すと、ページを再読み込みしてチャレンジを通します（10 秒に 1 回まで）。
 
 独自の SPA テーマを使う場合は、同じ処理が必要です。検索 API（チャット API を含む）の応答が HTTP 403 で本文が ``{"error":"challenge_required","challenge_url":"..."}`` のときに、検索ページのアドレスを開いたままページを再読み込みするか、 ``challenge_url`` へ移動してください。
 

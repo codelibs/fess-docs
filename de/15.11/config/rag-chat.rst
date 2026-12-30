@@ -621,7 +621,7 @@ KI-Zusammenfassung
 
    Die KI-Zusammenfassung ist wie der KI-Suchmodus experimentell (siehe :doc:`experimental-features`).
 
-Die KI-Zusammenfassung schreibt aus den obersten Treffern einer Suche eine kurze Antwort mit Quellenangaben wie ``[1]``, die ein Theme oberhalb der Suchergebnisse anzeigen kann. Sie ist eine eigene Funktion neben dem Chat: Sie legt keine Sitzung an, ruft das LLM nur einmal auf und benötigt ``rag.chat.enabled`` nicht. Sie wird über ``POST /api/v2/search/summary`` genutzt (siehe :doc:`../api/api-summary`). Das Theme muss sie unterstützen; das mitgelieferte Theme ``bootstrap`` tut das nicht, das Theme ``helpdesk`` aus dem Repository `fess-themes <https://github.com/codelibs/fess-themes>`__ (ab 15.11.6) schon.
+Die KI-Zusammenfassung schreibt aus den obersten Treffern einer Suche eine kurze Antwort mit Quellenangaben wie ``[1]``, die ein Theme oberhalb der Suchergebnisse anzeigen kann. Sie ist eine eigene Funktion neben dem Chat: Sie legt keine Sitzung an, ruft das LLM nur einmal auf und benötigt ``rag.chat.enabled`` nicht. Sie wird über ``POST /api/v2/search/summary`` genutzt (siehe :doc:`../api/api-summary`). Das Theme muss sie unterstützen; das mitgelieferte Theme ``standard`` tut das nicht, das Theme ``helpdesk`` aus dem Repository `fess-themes <https://github.com/codelibs/fess-themes>`__ (ab 15.11.6) schon.
 
 KI-Zusammenfassung aktivieren
 -----------------------------

@@ -418,11 +418,13 @@ ZIP 版
 
    .. warning::
 
-      ``app/themes/`` ディレクトリ全体はコピーしないでください。このディレクトリには |Fess| に
-      同梱のテーマ ``bootstrap`` も入っており、15.11 のものに上書きすると、15.11 の検索画面が
-      15.8 版のテーマに置き換わります。コピーするのは自分で作成したテーマのディレクトリだけにして
-      ください。 |Fess| プロジェクトが公開しているテーマは、 ``bin/fess-setup install theme <name>``
-      で 15.11 向けのビルドをインストールしてください（ :doc:`fess-setup` を参照）。
+      ``app/themes/`` ディレクトリ全体はコピーしないでください。このディレクトリには旧バージョンの
+      |Fess| に同梱のテーマ ``bootstrap`` も入っていますが、15.11 の同梱テーマは ``standard`` です。
+      コピーするのは自分で作成したテーマのディレクトリだけにしてください。 ``standard`` という名前の
+      テーマは、同梱のテーマを上書きしないように、先に名前を変えてください
+      （ :ref:`upgrade-1511-bundled-theme-name` を参照）。 |Fess| プロジェクトが公開しているテーマは、
+      ``bin/fess-setup install theme <name>`` で 15.11 向けのビルドをインストールしてください
+      （ :doc:`fess-setup` を参照）。
 
    .. warning::
 
@@ -798,12 +800,25 @@ ZIP、RPM、DEB の配布物にはプラグインの JAR が含まれないた�
 削除された設定が ``true`` のまま残っている場合と、非推奨の ``rank.fusion.mode=legacy`` を設定した場合は、
 起動時に警告ログを出力します。値の説明は :ref:`rank-fusion-mode` を参照してください。
 
+.. _upgrade-1511-bundled-theme-name:
+
+同梱の検索テーマの名前は ``standard`` になる
+--------------------------------------------
+
+同梱の検索テーマの名前が ``bootstrap`` から ``standard`` に変わりました。テーマは ``app/themes/standard/`` にあり、 ``GET /api/v2/ui/config`` は ``theme.name`` として ``standard`` を、 ``theme.display_name`` と ``site_name`` として ``Fess Standard`` を返します。 ``theme.default=bootstrap`` 、仮想ホストキー ``bootstrap`` 、 ``/themes/bootstrap/`` で始まる URL は引き続き動作し、 ``standard`` テーマを選びます。 ``bootstrap`` という名前は予約されているため、この名前のテーマはアップロードもインストールもできません。インストール先に残った ``themes/bootstrap/`` ディレクトリは、 ``standard`` テーマがある間は読み込まれず、削除できます（ ``theme.yml`` が残っている場合は、 ``fess.log`` に警告が出力されます）。アップグレードの前に、次の点を確認してください。
+
+- 同梱のテーマのファイルを直接変更していた場合や、コンテナーで独自のディレクトリやファイルを ``themes/bootstrap/`` にマウントしていた場合、その変更は使われなくなります。テーマを独自の名前でコピーするか、変更を ``themes/standard/`` に適用してください。RPM/DEB 版のアップグレードは、パッケージに含まれていたファイルを、変更の有無にかかわらず削除するため、アップグレードの前にコピーしておいてください。
+- ``standard`` という名前の独自のテーマがある場合は、先にバックアップして名前を変えてください。そのディレクトリは同梱のテーマが使います。RPM/DEB 版のアップグレードは、同じ名前のファイルを上書きします。
+- ``standard`` を仮想ホストキーに使っている場合、 ``theme.default`` が別のテーマを指定していても、そのホストには同梱のテーマが表示されます。このキーは、そのホストで検索・表示する内容も決めます。キーの名前を変える場合は、そのキーを指定しているクロール設定、ラベル、タグ、キーマッチ、関連コンテンツ、関連クエリーも変更し、クロールし直してください。
+- ``app/themes`` が以前のリリースのファイルを保持するボリュームの場合、そこには ``standard`` テーマがないため、15.10 の ``bootstrap`` テーマが使われ続けます。15.11 の配布物の ``themes/standard/`` をボリュームにコピーしてください。
+- 1 つのロードバランサーの背後で 15.10 と 15.11 のノードが動いている間、15.11 のノードから返されたページのファイルが 15.10 のノードに要求されると、15.10 のノードには ``/themes/standard/`` がないため、ページは空白のままになります。各クライアントを 1 つのノードに固定する（スティッキーセッション）か、すべてのノードをまとめてアップグレードしてください。
+
 .. _upgrade-1511-themes:
 
 テーマをインストールし直す
 --------------------------
 
-`fess-themes <https://github.com/codelibs/fess-themes>`__ のテーマなど、インストールしたテーマは |Fess| をアップグレードしても更新されません（配布物に含まれるのは、同梱のテーマ ``bootstrap`` だけです）。インストールしたテーマは、それぞれ 15.11 向けのビルドをインストールし直してください（ ``bin/fess-setup install theme <名前>`` 、または「システム」→「テーマ」→「インストール」で一覧の最新のバージョン）。15.10 向けのテーマを残すと、次のようになります。
+`fess-themes <https://github.com/codelibs/fess-themes>`__ のテーマなど、インストールしたテーマは |Fess| をアップグレードしても更新されません（配布物に含まれるのは、同梱のテーマ ``standard`` だけです）。インストールしたテーマは、それぞれ 15.11 向けのビルドをインストールし直してください（ ``bin/fess-setup install theme <名前>`` 、または「システム」→「テーマ」→「インストール」で一覧の最新のバージョン）。15.10 向けのテーマを残すと、次のようになります。
 
 - 検索結果の折り畳みを有効にしている場合、まとめられた残りのドキュメントへのリンクが表示されません。 ``query.collapse.inner.hits.name`` が ``similar_docs`` のままの場合はリンクが表示されますが、検索は絞り込まれません（ :ref:`upgrade-1511-result-collapsing` を参照）。
 - パスワードの変更が必要なセッションに対応していません。新しいパスワードの入力画面を閉じるかページを再読み込みすると、ログインしているように見えたまま検索が失敗します（ :ref:`upgrade-1511-password-change` を参照）。
@@ -814,7 +829,7 @@ ZIP、RPM、DEB の配布物にはプラグインの JAR が含まれないた�
 ``theme.yml`` は 1 つの項目に 1 つの値だけ
 ------------------------------------------
 
-``theme.yml`` の ``author`` などの項目にリストやマッピングを指定しているテーマ、または YAML のエイリアスでリストやマッピングを再利用しているテーマは、読み込まれなくなります。 ``fess.log`` に ``Skipping malformed theme`` と出力され、読み込まれなかったテーマが既定のテーマだった場合は ``bootstrap`` が使われます。そのような ``theme.yml`` を含む ZIP ファイルは、「テーマ」画面でインストールされません。項目を 1 つの値に直してください。リストにできるのは ``supportedLocales`` だけです。
+``theme.yml`` の ``author`` などの項目にリストやマッピングを指定しているテーマ、または YAML のエイリアスでリストやマッピングを再利用しているテーマは、読み込まれなくなります。 ``fess.log`` に ``Skipping malformed theme`` と出力され、読み込まれなかったテーマが既定のテーマだった場合は ``standard`` が使われます。そのような ``theme.yml`` を含む ZIP ファイルは、「テーマ」画面でインストールされません。項目を 1 つの値に直してください。リストにできるのは ``supportedLocales`` だけです。
 
 .. _upgrade-1511-plugin-catalog:
 
@@ -972,7 +987,7 @@ classic API プラグインが login.required に従う
 AI要約（Experimental）
 ----------------------
 
-AI要約は 15.11 の新しい Experimental の機能で、既定では無効です。 ``POST /api/v2/search/summary`` が検索の上位ヒットの短い要約を返します。要約を画面に表示できるのは、それに対応したテーマだけです。同梱の ``bootstrap`` テーマは対応しておらず、 `fess-themes <https://github.com/codelibs/fess-themes>`__ リポジトリの ``helpdesk`` テーマ（15.11.6 以降）は対応しています。利用するには ``rag.summary.enabled=true`` と LLM プラグイン（ ``rag.llm.name`` ）が必要です。 ``rag.chat.enabled`` は不要です。無効の間、このエンドポイントは ``400`` の ``invalid_request`` を返し、 ``GET /api/v2/ui/config`` の ``features.ai_summary_enabled`` は ``false`` になります。有効にすると、起動時に ``fess.log`` へ警告を出力します。詳細は :ref:`rag-summary` と :doc:`../api/api-summary` を参照してください。
+AI要約は 15.11 の新しい Experimental の機能で、既定では無効です。 ``POST /api/v2/search/summary`` が検索の上位ヒットの短い要約を返します。要約を画面に表示できるのは、それに対応したテーマだけです。同梱の ``standard`` テーマは対応しておらず、 `fess-themes <https://github.com/codelibs/fess-themes>`__ リポジトリの ``helpdesk`` テーマ（15.11.6 以降）は対応しています。利用するには ``rag.summary.enabled=true`` と LLM プラグイン（ ``rag.llm.name`` ）が必要です。 ``rag.chat.enabled`` は不要です。無効の間、このエンドポイントは ``400`` の ``invalid_request`` を返し、 ``GET /api/v2/ui/config`` の ``features.ai_summary_enabled`` は ``false`` になります。有効にすると、起動時に ``fess.log`` へ警告を出力します。詳細は :ref:`rag-summary` と :doc:`../api/api-summary` を参照してください。
 
 AI要約は AI検索モード（チャット）とは別の機能です。LLM の呼び出しには LLM プラグインの ``searchsummary`` プロンプトタイプの設定（ ``rag.llm.<name>.searchsummary.*`` ）が使われ、チャットの ``summary`` プロンプトタイプは使われません。そのため、 ``searchsummary`` の既定値を持つ 15.11 の LLM プラグインを使ってください。 ``rag.chat.permissions`` と ``rag.chat.labels`` は適用されません。利用状況は ``rag.summary.log.enabled=false`` にしない限り記録され、検索ログ画面の「AI要約」タブに表示されます。
 
@@ -1160,7 +1175,7 @@ robots.txt の Request-rate と Visit-time
 
 15.11 の管理画面は、Bootstrap、AdminLTE、jQuery、Popper、moment.js、日付・時刻のピッカー、フォームの検証ライブラリを同梱しなくなりました。独自の ``css/admin/admin.css`` と ``js/admin/admin.js`` （素の JavaScript）と Font Awesome 7 Free を使い、OS のダークまたはライトの設定に従います。データと設定は変わりません。取り除かれたライブラリに依存する管理画面のページ、テーマの調整、スクリプトを追加している場合は、修正してください。管理画面のページでは ``$`` 、 ``jQuery`` 、 ``moment`` 、 ``.modal()`` 、 ``.tooltip()`` 、 ``.daterangepicker()`` 、 ``.timepicker()`` は定義されていません。Bootstrap の ``data-toggle`` （ ``modal`` 、 ``collapse`` 、 ``tab`` ）、 ``data-target`` 、 ``data-dismiss="modal"`` は引き続き使えます。ツールチップはブラウザの ``title`` の表示になり、 ``admin.css`` が定義していない Bootstrap のクラスは効果がありません。「検索ログ」画面の期間は、ブラウザの日時入力 2 つで指定します。サーバーに送られる値は変わりません。
 
-検索テーマは、Bootstrap、Popper、Font Awesome を Web アプリケーションのルートから受け取らなくなりました。 ``css/bootstrap.min.css`` 、 ``css/font-awesome.min.css`` 、 ``css/fonts/`` 、 ``js/bootstrap.min.js`` 、 ``js/popper.min.js`` は削除され、 ``404`` を返します。同梱のテーマ ``bootstrap`` は、 ``themes/bootstrap/assets/vendor/`` に自分用のコピー（Bootstrap 5.3.9、Popper 2.11.8、Font Awesome Free 7.3.1）を持ち、アイコンを表示する ``fess-themes`` リポジトリのテーマも同様です。Font Awesome 7 は、バージョン 5 と 6 のアイコン名を引き継ぎ、 ``v4-shims.min.css`` を読み込むと古い ``-o`` の名前（ ``fa fa-star-o`` ）も表示します。フォントは ``woff2`` だけが同梱されます。
+検索テーマは、Bootstrap、Popper、Font Awesome を Web アプリケーションのルートから受け取らなくなりました。 ``css/bootstrap.min.css`` 、 ``css/font-awesome.min.css`` 、 ``css/fonts/`` 、 ``js/bootstrap.min.js`` 、 ``js/popper.min.js`` は削除され、 ``404`` を返します。同梱のテーマ ``standard`` は、 ``themes/standard/assets/vendor/`` に自分用のコピー（Bootstrap 5.3.9、Popper 2.11.8、Font Awesome Free 7.3.1）を持ち、アイコンを表示する ``fess-themes`` リポジトリのテーマも同様です。Font Awesome 7 は、バージョン 5 と 6 のアイコン名を引き継ぎ、 ``v4-shims.min.css`` を読み込むと古い ``-o`` の名前（ ``fa fa-star-o`` ）も表示します。フォントは ``woff2`` だけが同梱されます。
 
 削除されたファイルをリンクしたままのテーマは、スタイル、スクリプト、アイコンを失います。15.9 で自分で作成またはアップロードしたテーマを、アップグレードの手順に従って 15.11 へコピーした場合も同じです（ :doc:`../dev/theme-development` を参照）。
 
@@ -1209,7 +1224,7 @@ robots.txt の Request-rate と Visit-time
 - パスワードのハッシュアルゴリズムがコンポーネントになりました。保存された ``{id}hash`` の値と ``app.password.algorithm`` の ID は、DI コンポーネント ``<id>PasswordEncoder`` として解決されます（ |Fess| は ``bcryptPasswordEncoder`` を登録します）。プラグインは、独自の長さの制限を持つ別のアルゴリズムを提供できます（ :ref:`webapp-plugin-password-encoder` を参照）。 ``app.password.algorithm`` が ``bcrypt`` の間は何も変わりません。コンポーネントのない ID を指定した場合（たとえばプラグインの jar を削除したあとなど）、 |Fess| は起動し、別の ID のハッシュを持つユーザーはログインできますが、その ID のハッシュを持つユーザーはログインできず、パスワードの設定は ``app.password.algorithm`` を示すエラーで失敗します。 ``index.user.initial_password`` がアルゴリズムの受け付ける長さ（BCrypt では 72 バイト）を超えている新規インストールは起動しません。ユーザーインデックスを作る前に、プロパティ名を示すメッセージで停止します。 ``admin`` ユーザーがすでにあるインストールでは、警告を記録するだけです。
 - 新しい設定 ``authentication.local.username.policy`` （既定は ``preserved`` ）があります。 |Fess| は、15.9 までと同じく、ローカルユーザーの名前を入力されたとおりに比較するため、 ``Alice`` と ``alice`` は 2 人のユーザーです。 ``mapped`` にすると、ユーザー管理画面または Admin API でのローカルユーザーの作成と名前の変更は、文字幅、大文字小文字、Unicode の合成の違いを無視したときに、名前がほかのユーザーの名前と同じになる場合や、 ``authentication.admin.users`` のエントリの別の表記になる場合に拒否されます。ログイン、ユーザー ID、保存される名前、パーミッション、インデックス済みの文書は変わりません。詳細と制限は :ref:`local-username-policy` を参照してください。
 - スクリプト、スタイルシート、SVG ファイルのうち 1 KB 以上のものは、既定で gzip 圧縮して送信されます。15.9 は何も圧縮しませんでした。ページと JSON は圧縮されません。 ``tomcat_config.properties`` の ``tomcat.compression`` （ ``on`` または ``off`` ）と ``tomcat.compression.mime`` （一覧に追加する種別。カンマ区切り）で制御します。15.9 から引き継いだ ``tomcat_config.properties`` にはどちらのキーもないため、圧縮は有効です。|Fess| の前段にあるリバースプロキシが自分で応答を圧縮する場合は、 ``tomcat.compression=off`` を設定してください。
-- 同梱の ``bootstrap`` テーマのファイルは、 ``Cache-Control: no-cache`` と ``ETag`` を付けて送信されます。ブラウザは ``If-None-Match`` で再確認し、ファイルが変わっていなければ ``304`` を受け取ります。15.9 までは ``max-age=86400`` が付いていたため、更新したファイルがブラウザに最長 24 時間残ることがありました。
+- 同梱の ``standard`` テーマのファイルは、 ``Cache-Control: no-cache`` と ``ETag`` を付けて送信されます。ブラウザは ``If-None-Match`` で再確認し、ファイルが変わっていなければ ``304`` を受け取ります。15.9 までは ``max-age=86400`` が付いていたため、更新したファイルがブラウザに最長 24 時間残ることがありました。
 - 設定は、 ``-D`` オプションの代わりに環境変数でも指定できます。 ``fess_config.properties`` のキーは ``FESS_CONFIG_<KEY>`` 、 ``system.properties`` のキーは ``FESS_SYSTEM_<KEY>`` です（キーは大文字にし、英数字以外の文字は ``_`` に置き換えます。 ``search_engine.password`` は ``FESS_CONFIG_SEARCH_ENGINE_PASSWORD`` ）。値を持つ ``-D`` オプションが環境変数より優先され、環境変数は ``fess_config.properties`` より優先されます。 ``system.properties`` にすでにあるキーは上書きされません。環境変数は ``-D`` オプションと違って ``ps`` や ``docker top`` に表示されず、システム情報では値がマスクされます。15.9.0 では、「全般」画面を保存すると、既定値のままの値も含めて「全般」の設定が ``system.properties`` に書き込まれ、そこに保存されたキーは ``FESS_SYSTEM_<KEY>`` より優先されます。このため、アップグレード後は、15.9.0 で「全般」画面の保存によって保存されたキーには ``FESS_SYSTEM_*`` 環境変数が効かず、その行を ``system.properties`` から削除するまでその状態が続きます。15.11 は「全般」画面を保存するとき、 ``system.properties`` にまだないキーについて、 ``-Dfess.system.<key>`` または ``FESS_SYSTEM_<KEY>`` から来た値のままの欄は書き込みません。画面で値を変更すると、その値が保存され、以後はそれが優先されます。
 - シークレット（パスワード、API キー、秘密鍵）を ``-Dfess.config.<key>`` または ``-Dfess.system.<key>`` のオプションで渡すと、15.11 は起動時に、そのキーと代わりに使う環境変数の名前を示す警告を ``fess.log`` に出力します。値は出力しません。
 - 環境変数 ``FESS_SESSION_STORE=opensearch`` を指定すると、HTTP セッションを検索エンジンに保存し、複数のノードで共有します。既定では無効です（ :ref:`セッション用のインデックス fess_config.session <upgrade-1510-session-index>` と :doc:`../config/session-store` を参照）。
@@ -1878,7 +1893,7 @@ jcifs の既定値のままになります。
 検索画面はテーマに
 ----------------------
 
-別のテーマを選んでいない限り、検索画面は |Fess| に同梱のテーマ ``bootstrap`` で表示されます。
+別のテーマを選んでいない限り、検索画面は |Fess| に同梱のテーマ ``standard`` で表示されます。
 対象は ``/`` 、 ``/search`` 、 ``/advance`` 、 ``/help`` 、 ``/profile`` 、 ``/cache`` 、 ``/chat`` と
 エラーページです。15.8 までは、既定のテーマを設定していなければ、これらのページは JSP でした。
 
@@ -1887,7 +1902,7 @@ jcifs の既定値のままになります。
 設定ファイルには何も書き込まれず、ログにも何も出ません。JSP の検索画面に戻す設定はありません。
 15.8 で既定のテーマを設定していた場合、その設定は引き継がれます。そのテーマは 15.11 向けのビルドを
 インストールしてください（ ``bin/fess-setup install theme <name>`` ）。インストールされていないテーマを
-既定に指定していると、 ``fess.log`` に警告を出して ``bootstrap`` で表示します。
+既定に指定していると、 ``fess.log`` に警告を出して ``standard`` で表示します。
 
 管理画面の「ページのデザイン」や JAR テーマプラグインで検索画面の JSP、CSS、画像を変更していた場合、
 その変更は表示されなくなります。変更はテーマで行ってください。同梱のテーマを複製して変更するか

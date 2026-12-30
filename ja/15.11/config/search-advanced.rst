@@ -372,7 +372,7 @@ CSV、JSON、データベースから読んだ値は、スクリプトで変換�
 
 .. note::
 
-   |Fess| に同梱の検索画面（テーマ ``bootstrap`` ）が表示するファセットは ``label`` （と
+   |Fess| に同梱の検索画面（テーマ ``standard`` ）が表示するファセットは ``label`` （と
    ``query.facet.queries`` のファセットクエリー）だけで、ソートのメニューにも標準のフィールドしか
    ありません。ほかのフィールドのファセットは、API または独自のテーマで使ってください。範囲検索と、
    検索ボックスに ``sort:price.desc`` と書いたソートは、検索画面でも使えます。
@@ -497,7 +497,7 @@ JSON形式のAPI検索時に、OpenSearchへ渡すプリファレンス(検索�
 
 この設定は次の場所で使われます。
 
-- 同梱の検索画面（テーマ ``bootstrap`` ）は、 ``/api/v2/ui/config`` の ``result_link_schemes`` から一覧を受け取ります（ :doc:`../api/api-uiconfig` を参照）。許可されないスキームの URL を持つ検索結果は、リンクになりません。
+- 同梱の検索画面（テーマ ``standard`` ）は、 ``/api/v2/ui/config`` の ``result_link_schemes`` から一覧を受け取ります（ :doc:`../api/api-uiconfig` を参照）。許可されないスキームの URL を持つ検索結果は、リンクになりません。
 - ``/go/`` は、「表示」のパスマッピングを適用した後の URL のスキームを確認します。許可されないスキームの場合は ``404`` を返し、 ``fess.log`` に ``The scheme of the redirect URL is not allowed by search.result.link.schemes`` の警告を出力します。
 - 管理画面の「検索」の、タイトルのリンクにも同じ一覧が使われます。
 - fess-themes の ``docsearch`` テーマも ``result_link_schemes`` に従います。ほかのテーマには、許可するスキームを自分で固定して持つものがあります。そのようなテーマでは、この設定を変えてもリンクになるかどうかは変わらないため、使っているテーマで確認してください。

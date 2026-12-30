@@ -376,7 +376,7 @@ Después, los campos se pueden utilizar a través de la API de búsqueda::
 
 .. note::
 
-   La pantalla de búsqueda incluida con |Fess| (el tema ``bootstrap``) solo muestra la
+   La pantalla de búsqueda incluida con |Fess| (el tema ``standard``) solo muestra la
    faceta ``label`` (y las consultas de faceta de ``query.facet.queries``), y su menú de ordenación
    solo ofrece los campos estándar. Las facetas sobre otros campos están disponibles a través de la
    API o en un tema propio. Una búsqueda por rango, y una ordenación escrita en el cuadro de búsqueda
@@ -502,7 +502,7 @@ El valor predeterminado es la lista siguiente, que coincide con los esquemas que
 
 La lista se usa en estos lugares.
 
-- La pantalla de búsqueda incluida (el tema ``bootstrap``) recibe la lista como ``result_link_schemes`` de ``/api/v2/ui/config`` (consulte :doc:`../api/api-uiconfig`). Un resultado de búsqueda cuya URL tiene un esquema no permitido no se convierte en enlace.
+- La pantalla de búsqueda incluida (el tema ``standard``) recibe la lista como ``result_link_schemes`` de ``/api/v2/ui/config`` (consulte :doc:`../api/api-uiconfig`). Un resultado de búsqueda cuya URL tiene un esquema no permitido no se convierte en enlace.
 - ``/go/`` comprueba el esquema de la URL después de aplicar los mapeos de ruta de «Visualización». Para un esquema no permitido responde ``404`` y escribe en ``fess.log`` la advertencia ``The scheme of the redirect URL is not allowed by search.result.link.schemes``.
 - Los enlaces de título de «Búsqueda» («Lista de búsqueda») en la pantalla de administración usan la misma lista.
 - El tema ``docsearch`` de fess-themes también sigue ``result_link_schemes``. Otros temas mantienen su propia lista fija de esquemas. Con un tema así, cambiar este ajuste no cambia si un resultado se convierte en enlace, así que compruébelo con el tema que utilice.

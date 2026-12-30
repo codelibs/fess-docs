@@ -197,7 +197,7 @@ Una vez completado el inicio, acceda a las siguientes URL:
 - **Pantalla de búsqueda**: http://localhost:8080/
 - **Pantalla de administración**: http://localhost:8080/admin
 
-La pantalla de búsqueda es ``bootstrap``, el tema incluido con |Fess|. Para cambiar su aspecto,
+La pantalla de búsqueda es ``standard``, el tema incluido con |Fess|. Para cambiar su aspecto,
 consulte :doc:`../admin/theme-guide`.
 
 Cuenta de administrador predeterminada:

@@ -378,7 +378,7 @@ Danach lassen sich die Felder über die Such-API verwenden::
 
 .. note::
 
-   Die mit |Fess| mitgelieferte Suchoberfläche (das Theme ``bootstrap``) zeigt nur die
+   Die mit |Fess| mitgelieferte Suchoberfläche (das Theme ``standard``) zeigt nur die
    Facette ``label`` an (sowie die Facettenabfragen von ``query.facet.queries``), und ihr
    Sortiermenü bietet nur die Standardfelder. Facetten auf anderen Feldern stehen über die API
    oder in einem eigenen Theme zur Verfügung. Eine Bereichssuche und eine im Suchfeld als
@@ -504,7 +504,7 @@ Der Standardwert ist die folgende Liste, die den Schemata entspricht, die die mi
 
 Die Liste wird an diesen Stellen verwendet.
 
-- Die mitgelieferte Suchoberfläche (das Theme ``bootstrap``) erhält die Liste als ``result_link_schemes`` von ``/api/v2/ui/config`` (siehe :doc:`../api/api-uiconfig`). Ein Suchergebnis, dessen URL ein nicht zugelassenes Schema hat, wird nicht zum Link.
+- Die mitgelieferte Suchoberfläche (das Theme ``standard``) erhält die Liste als ``result_link_schemes`` von ``/api/v2/ui/config`` (siehe :doc:`../api/api-uiconfig`). Ein Suchergebnis, dessen URL ein nicht zugelassenes Schema hat, wird nicht zum Link.
 - ``/go/`` prüft das Schema der URL, nachdem die Pfadzuordnungen für „Anzeige“ angewendet wurden. Bei einem nicht zugelassenen Schema antwortet es mit ``404`` und schreibt die Warnung ``The scheme of the redirect URL is not allowed by search.result.link.schemes`` in ``fess.log``.
 - Die Titellinks von „Suche“ („Suchliste“) in der Verwaltungsoberfläche verwenden dieselbe Liste.
 - Das Theme ``docsearch`` von fess-themes folgt ebenfalls ``result_link_schemes``. Einige andere Themes behalten ihre eigene feste Liste von Schemata. Bei einem solchen Theme ändert diese Einstellung nicht, ob ein Ergebnis zum Link wird; prüfen Sie es daher mit dem Theme, das Sie verwenden.

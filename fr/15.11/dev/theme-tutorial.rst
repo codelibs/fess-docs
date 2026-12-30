@@ -9,7 +9,7 @@ Aperçu
 
 L'écran de recherche de |Fess| est affiché par un thème qui utilise l'API ``/api/v2/*``. Vous pouvez créer votre propre thème de deux façons.
 
-- Copiez le thème fourni ``bootstrap`` et modifiez la copie. C'est la façon la plus simple si vous ne changez que l'apparence ou les textes (voir :ref:`theme-customize-bundled`).
+- Copiez le thème fourni ``standard`` et modifiez la copie. C'est la façon la plus simple si vous ne changez que l'apparence ou les textes (voir :ref:`theme-customize-bundled`).
 - Écrivez-en un à partir de zéro. Cette page l'explique avec un thème minimal.
 
 Dans les deux cas, vérifiez `Ce qu'un thème doit gérer`_. Si vous utilisez un thème créé pour une version antérieure de |Fess|, vérifiez aussi `Utiliser un thème créé pour 15.10 ou antérieur`_. Pour la structure des répertoires, les champs de ``theme.yml``, l'empaquetage et la publication, voir :doc:`theme-development`.

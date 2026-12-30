@@ -376,7 +376,7 @@ The fields can then be used through the search API::
 
 .. note::
 
-   The search screen bundled with |Fess| (the theme ``bootstrap``) draws only the ``label``
+   The search screen bundled with |Fess| (the theme ``standard``) draws only the ``label``
    facet (and the facet queries of ``query.facet.queries``), and its sort menu offers only the
    standard fields. Facets on other fields are available through the API or in a theme of your
    own. A range search, and a sort written in the search box as ``sort:price.desc``, work on the
@@ -502,7 +502,7 @@ The default is the list below, which is the same as the schemes the bundled sear
 
 The list is used in these places.
 
-- The bundled search screen (the ``bootstrap`` theme) receives the list as ``result_link_schemes`` of ``/api/v2/ui/config`` (see :doc:`../api/api-uiconfig`). A search result whose URL has a scheme that is not allowed does not become a link.
+- The bundled search screen (the ``standard`` theme) receives the list as ``result_link_schemes`` of ``/api/v2/ui/config`` (see :doc:`../api/api-uiconfig`). A search result whose URL has a scheme that is not allowed does not become a link.
 - ``/go/`` checks the scheme of the URL after the "Displaying" path mappings are applied. For a scheme that is not allowed it answers ``404`` and writes a warning ``The scheme of the redirect URL is not allowed by search.result.link.schemes`` to ``fess.log``.
 - The title links of "Search" ("Search List") in the admin console use the same list.
 - The ``docsearch`` theme of fess-themes also follows ``result_link_schemes``. Some other themes keep their own fixed list of schemes. For such a theme, changing this setting does not change whether a result becomes a link, so check it with the theme you use.

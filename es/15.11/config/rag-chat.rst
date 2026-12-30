@@ -623,7 +623,7 @@ Resumen con IA
 
    El resumen con IA es experimental, igual que el modo de búsqueda con IA (consulte :doc:`experimental-features`).
 
-El resumen con IA redacta una respuesta breve a partir de los primeros resultados de una búsqueda, con citas como ``[1]``, para que un tema pueda mostrarla encima de los resultados de búsqueda. Es una función independiente del chat: no crea ninguna sesión, hace una sola llamada al LLM y no necesita ``rag.chat.enabled``. Se utiliza mediante ``POST /api/v2/search/summary`` (consulte :doc:`../api/api-summary`). El tema debe admitirlo; el tema ``bootstrap`` incluido no lo admite, y el tema ``helpdesk`` del repositorio `fess-themes <https://github.com/codelibs/fess-themes>`__ (15.11.6 o posterior) sí.
+El resumen con IA redacta una respuesta breve a partir de los primeros resultados de una búsqueda, con citas como ``[1]``, para que un tema pueda mostrarla encima de los resultados de búsqueda. Es una función independiente del chat: no crea ninguna sesión, hace una sola llamada al LLM y no necesita ``rag.chat.enabled``. Se utiliza mediante ``POST /api/v2/search/summary`` (consulte :doc:`../api/api-summary`). El tema debe admitirlo; el tema ``standard`` incluido no lo admite, y el tema ``helpdesk`` del repositorio `fess-themes <https://github.com/codelibs/fess-themes>`__ (15.11.6 o posterior) sí.
 
 Habilitar el resumen con IA
 ---------------------------

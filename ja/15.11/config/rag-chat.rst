@@ -626,7 +626,7 @@ AI要約
 
    AI要約は、AI検索モードと同様に Experimental です（ :doc:`experimental-features` を参照）。
 
-AI要約は、検索の上位ヒットから短い回答を書き出し、 ``[1]`` のような出典を付けます。テーマは、これを検索結果の上に表示できます。チャットとは別の機能で、セッションを作らず、LLM の呼び出しは 1 回で、 ``rag.chat.enabled`` も不要です。 ``POST /api/v2/search/summary`` から使います（ :doc:`../api/api-summary` を参照）。テーマが対応している必要があります。同梱の ``bootstrap`` テーマは対応しておらず、 `fess-themes <https://github.com/codelibs/fess-themes>`__ リポジトリの ``helpdesk`` テーマ（15.11.6 以降）は対応しています。
+AI要約は、検索の上位ヒットから短い回答を書き出し、 ``[1]`` のような出典を付けます。テーマは、これを検索結果の上に表示できます。チャットとは別の機能で、セッションを作らず、LLM の呼び出しは 1 回で、 ``rag.chat.enabled`` も不要です。 ``POST /api/v2/search/summary`` から使います（ :doc:`../api/api-summary` を参照）。テーマが対応している必要があります。同梱の ``standard`` テーマは対応しておらず、 `fess-themes <https://github.com/codelibs/fess-themes>`__ リポジトリの ``helpdesk`` テーマ（15.11.6 以降）は対応しています。
 
 AI要約を有効にする
 ------------------

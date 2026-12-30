@@ -282,7 +282,7 @@ cURL 예
 테마
 ====
 
-요약을 표시할 수 있는 것은 이를 지원하는 테마뿐입니다. 기본 제공 ``bootstrap`` 테마는 지원하지 않습니다. `fess-themes <https://github.com/codelibs/fess-themes>`__ 저장소의 ``helpdesk`` 테마(15.11.6 이상)는 ``features.ai_summary_enabled`` 가 ``true`` 일 때 검색 결과 위에 카드로 요약을 표시하며, ``no_answer`` , ``error`` , 그리고 30초 이내에 텍스트가 도착하지 않을 때는 카드를 지웁니다. 테마를 도입하는 방법은 :doc:`../admin/theme-guide` 를 참조하십시오.
+요약을 표시할 수 있는 것은 이를 지원하는 테마뿐입니다. 기본 제공 ``standard`` 테마는 지원하지 않습니다. `fess-themes <https://github.com/codelibs/fess-themes>`__ 저장소의 ``helpdesk`` 테마(15.11.6 이상)는 ``features.ai_summary_enabled`` 가 ``true`` 일 때 검색 결과 위에 카드로 요약을 표시하며, ``no_answer`` , ``error`` , 그리고 30초 이내에 텍스트가 도착하지 않을 때는 카드를 지웁니다. 테마를 도입하는 방법은 :doc:`../admin/theme-guide` 를 참조하십시오.
 
 참고 정보
 =========

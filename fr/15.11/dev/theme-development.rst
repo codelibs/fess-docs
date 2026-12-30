@@ -10,7 +10,7 @@ thème est une SPA (Single Page Application, application monopage)
 indépendante qui utilise l'API ``/api/v2/*``. Les thèmes sont distribués sous
 forme de fichiers ZIP, téléversés puis activés depuis l'écran
 d'administration. Lorsqu'aucun thème n'est sélectionné, |Fess| utilise
-``bootstrap``, le thème fourni avec lui.
+``standard``, le thème fourni avec lui.
 
 Pour modifier l'apparence de l'écran de recherche, installez un autre thème
 (voir :doc:`../admin/theme-guide`) ou créez le vôtre : le plus rapide est de
@@ -276,17 +276,23 @@ Le mécanisme d'activation est le suivant.
 Personnalisation du thème fourni
 --------------------------------
 
-Le thème fourni ``bootstrap`` se trouve dans ``app/themes/bootstrap/`` de
-l'installation de |Fess| (``/usr/share/fess/app/themes/bootstrap/`` pour les
+Le thème fourni ``standard`` se trouve dans ``app/themes/standard/`` de
+l'installation de |Fess| (``/usr/share/fess/app/themes/standard/`` pour les
 paquets RPM/DEB). Ne le modifiez pas sur place : une mise à niveau, ou
-l'installation d'un thème nommé ``bootstrap``, le remplace. Il ne peut pas
+l'installation d'un thème nommé ``standard``, le remplace. Il ne peut pas
 être supprimé. Copiez-le plutôt sous un nouveau nom.
+
+Jusqu'à la 15.10, le thème fourni s'appelait ``bootstrap``.
+``theme.default=bootstrap``, une clé d'hôte virtuel ``bootstrap`` et les
+URL sous ``/themes/bootstrap/`` le sélectionnent toujours. Le nom
+``bootstrap`` est réservé : un thème de ce nom ne peut être ni téléversé
+ni installé.
 
 1. Copiez le répertoire, par exemple vers ``mytheme`` :
 
    ::
 
-       $ cp -r app/themes/bootstrap /tmp/mytheme
+       $ cp -r app/themes/standard /tmp/mytheme
 
 2. Dans ``theme.yml``, remplacez ``name`` par ``mytheme`` et modifiez
    ``displayName``. ``name`` doit correspondre au nom du répertoire.

@@ -89,7 +89,7 @@ Use a value for ``bot.challenge.secret`` that is different from ``app.cipher.key
 Themes
 ======
 
-When the search API returns ``challenge_required``, the bundled ``bootstrap`` theme reloads the page to pass the challenge (at most once every 10 seconds).
+When the search API returns ``challenge_required``, the bundled ``standard`` theme reloads the page to pass the challenge (at most once every 10 seconds).
 
 If you use your own SPA theme, you need the same handling. When a response from the search API (including the chat API) is HTTP 403 and its body is ``{"error":"challenge_required","challenge_url":"..."}``, reload the page while keeping the address of the search page open, or navigate to ``challenge_url``.
 

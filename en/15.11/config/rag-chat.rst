@@ -625,7 +625,7 @@ AI Summary
 
    The AI summary is experimental, like the AI search mode (see :doc:`experimental-features`).
 
-The AI summary writes a short answer from the top hits of a search, with citations such as ``[1]``, so that a theme can show it above the search results. It is a separate feature from the chat: it creates no session, makes one LLM call, and does not need ``rag.chat.enabled``. It is used through ``POST /api/v2/search/summary`` (see :doc:`../api/api-summary`). The theme must support it; the bundled ``bootstrap`` theme does not, and the ``helpdesk`` theme of the `fess-themes <https://github.com/codelibs/fess-themes>`__ repository (15.11.6 or later) does.
+The AI summary writes a short answer from the top hits of a search, with citations such as ``[1]``, so that a theme can show it above the search results. It is a separate feature from the chat: it creates no session, makes one LLM call, and does not need ``rag.chat.enabled``. It is used through ``POST /api/v2/search/summary`` (see :doc:`../api/api-summary`). The theme must support it; the bundled ``standard`` theme does not, and the ``helpdesk`` theme of the `fess-themes <https://github.com/codelibs/fess-themes>`__ repository (15.11.6 or later) does.
 
 Enabling the AI Summary
 -----------------------

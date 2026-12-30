@@ -9,7 +9,7 @@ Overview
 
 The |Fess| search screen is shown by a theme that uses the ``/api/v2/*`` API. You can make your own theme in either of two ways.
 
-- Copy the bundled ``bootstrap`` theme and change the copy. This is the easiest way when you only change the look or the wording (see :ref:`theme-customize-bundled`).
+- Copy the bundled ``standard`` theme and change the copy. This is the easiest way when you only change the look or the wording (see :ref:`theme-customize-bundled`).
 - Write one from scratch. This page explains it with a minimal theme.
 
 In both cases, check `What a Theme Has to Handle`_. If you use a theme made for an earlier |Fess|, also check `Using a Theme Made for 15.10 or Earlier`_. For the directory layout, the ``theme.yml`` fields, packaging and publishing, see :doc:`theme-development`.

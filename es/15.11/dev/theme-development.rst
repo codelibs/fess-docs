@@ -10,7 +10,7 @@ Un tema es una SPA (Single Page Application, aplicación de
 página única) independiente que utiliza la API ``/api/v2/*``. El tema
 se distribuye como un archivo ZIP, que se sube y se activa desde la
 pantalla de administración. Cuando no hay ningún tema seleccionado,
-|Fess| utiliza ``bootstrap``, el tema incluido con él.
+|Fess| utiliza ``standard``, el tema incluido con él.
 
 Para cambiar el aspecto de la pantalla de búsqueda, instale otro tema
 (consulte :doc:`../admin/theme-guide`) o cree el suyo propio: la forma
@@ -285,15 +285,21 @@ El mecanismo de activación es el siguiente.
 Personalización del Tema Incluido
 ---------------------------------
 
-El tema incluido ``bootstrap`` se encuentra en ``app/themes/bootstrap/``
-de la instalación de |Fess| (``/usr/share/fess/app/themes/bootstrap/``
+El tema incluido ``standard`` se encuentra en ``app/themes/standard/``
+de la instalación de |Fess| (``/usr/share/fess/app/themes/standard/``
 en los paquetes RPM/DEB). No lo edite directamente: una actualización,
-o la instalación de un tema llamado ``bootstrap``, lo reemplaza. No se
+o la instalación de un tema llamado ``standard``, lo reemplaza. No se
 puede eliminar. En su lugar, cópielo con otro nombre.
+
+Hasta 15.10, el tema incluido se llamaba ``bootstrap``.
+``theme.default=bootstrap``, una clave de host virtual ``bootstrap`` y
+las URL de ``/themes/bootstrap/`` siguen seleccionándolo. El nombre
+``bootstrap`` está reservado: un tema con ese nombre no se puede subir
+ni instalar.
 
 1. Copie el directorio, por ejemplo a ``mytheme``::
 
-       $ cp -r app/themes/bootstrap /tmp/mytheme
+       $ cp -r app/themes/standard /tmp/mytheme
 
 2. En ``theme.yml``, cambie ``name`` a ``mytheme`` y cambie
    ``displayName``. ``name`` debe coincidir con el nombre del

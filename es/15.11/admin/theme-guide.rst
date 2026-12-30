@@ -7,7 +7,9 @@ Descripción general
 
 La función de temas gestiona los temas, que agrupan el aspecto visual de la pantalla de búsqueda (conjunto de activos estáticos como HTML, CSS y JavaScript). Los temas se suben como archivos ZIP y se extraen en el directorio de temas del servidor (predeterminado: ``themes``, modificable con ``theme.directory.path``). En la raíz de cada tema debe colocarse el manifiesto ``theme.yml``, que describe los metadatos del tema.
 
-La pantalla de búsqueda es siempre un tema. Cuando no hay ningún tema predeterminado configurado, |Fess| utiliza ``bootstrap``, el tema incluido con él. El tema incluido no se puede eliminar. Al instalar un tema llamado ``bootstrap``, este reemplaza al incluido, lo que permite actualizar la pantalla de búsqueda estándar sin una nueva versión de |Fess|. Para hacer cambios propios, cópielo con otro nombre (consulte :ref:`theme-customize-bundled`).
+La pantalla de búsqueda es siempre un tema. Cuando no hay ningún tema predeterminado configurado, |Fess| utiliza ``standard``, el tema incluido con él. El tema incluido no se puede eliminar. Al instalar un tema llamado ``standard``, este reemplaza al incluido, lo que permite actualizar la pantalla de búsqueda estándar sin una nueva versión de |Fess|. Para hacer cambios propios, cópielo con otro nombre (consulte :ref:`theme-customize-bundled`).
+
+Hasta 15.10, el tema incluido se llamaba ``bootstrap``. ``theme.default=bootstrap``, una clave de host virtual ``bootstrap`` y las URL de ``/themes/bootstrap/`` siguen seleccionándolo. El nombre ``bootstrap`` está reservado: un tema con ese nombre no se puede subir ni instalar.
 
 .. note::
    Los temas basados en JSP (plugins de tema JAR ``fess-theme-*``) se eliminaron en 15.9. Para cambiar el aspecto, utilice un tema (consulte :ref:`upgrade-159-static-theme`).
@@ -75,7 +77,7 @@ Tabla: Columnas de la lista de temas
 Establecer el tema predeterminado
 ----------------------------------
 
-Seleccione un tema en el menú desplegable [Tema predeterminado] de la parte superior de la página de lista y haga clic en el botón [Establecer] para configurar el tema predeterminado que se aplica a la pantalla de búsqueda. Al seleccionar [(sin predeterminado)] y confirmar la configuración, se cancela la asignación del tema predeterminado y se vuelve a utilizar el tema incluido ``bootstrap``. Una vez guardado, la información del tema se recarga y los cambios se aplican de inmediato.
+Seleccione un tema en el menú desplegable [Tema predeterminado] de la parte superior de la página de lista y haga clic en el botón [Establecer] para configurar el tema predeterminado que se aplica a la pantalla de búsqueda. Al seleccionar [(sin predeterminado)] y confirmar la configuración, se cancela la asignación del tema predeterminado y se vuelve a utilizar el tema incluido ``standard``. Una vez guardado, la información del tema se recarga y los cambios se aplican de inmediato.
 
 
 Instalar desde el repositorio

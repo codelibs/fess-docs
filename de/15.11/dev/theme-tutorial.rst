@@ -9,7 +9,7 @@ Ein eigenes Theme erstellen
 
 Die Suchoberfläche von |Fess| wird von einem Theme dargestellt, das die ``/api/v2/*`` API nutzt. Ein eigenes Theme können Sie auf zwei Wegen erstellen.
 
-- Kopieren Sie das mitgelieferte Theme ``bootstrap`` und ändern Sie die Kopie. Das ist der einfachste Weg, wenn Sie nur Aussehen oder Texte ändern (siehe :ref:`theme-customize-bundled`).
+- Kopieren Sie das mitgelieferte Theme ``standard`` und ändern Sie die Kopie. Das ist der einfachste Weg, wenn Sie nur Aussehen oder Texte ändern (siehe :ref:`theme-customize-bundled`).
 - Schreiben Sie eines von Grund auf. Diese Seite erklärt das anhand eines minimalen Themes.
 
 Prüfen Sie in beiden Fällen `Was ein Theme behandeln muss`_. Wenn Sie ein Theme verwenden, das für ein früheres |Fess| erstellt wurde, prüfen Sie auch `Ein Theme für 15.10 oder früher verwenden`_. Zur Verzeichnisstruktur, zu den Feldern von ``theme.yml``, zum Paketieren und Veröffentlichen siehe :doc:`theme-development`.

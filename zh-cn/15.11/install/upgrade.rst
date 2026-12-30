@@ -378,7 +378,7 @@ ZIP 版
 
    .. warning::
 
-      请不要复制整个 ``app/themes/`` 目录。其中还包含 |Fess| 内置的主题 ``bootstrap``，将其覆盖到 15.11 的主题上，会使 15.11 的搜索界面被 15.8 版本的主题替换。只复制自己创建的主题目录。对于 |Fess| 项目发布的主题，请改为使用
+      请不要复制整个 ``app/themes/`` 目录。其中还包含旧版本 |Fess| 内置的主题 ``bootstrap``，而 15.11 内置的主题是 ``standard``。只复制自己创建的主题目录；名为 ``standard`` 的主题请先改名，以免覆盖内置主题（参阅 :ref:`upgrade-1511-bundled-theme-name`）。对于 |Fess| 项目发布的主题，请改为使用
       ``bin/fess-setup install theme <name>`` 安装面向 15.11 的构建（参阅 :doc:`fess-setup`）。
 
    .. warning::
@@ -710,12 +710,25 @@ Docker 版::
 如果已移除的设置仍为 ``true`` ，或设置了已弃用的 ``rank.fusion.mode=legacy`` ，启动时会输出警告日志。
 各值的说明请参阅 :ref:`rank-fusion-mode` 。
 
+.. _upgrade-1511-bundled-theme-name:
+
+内置搜索主题现在名为 ``standard``
+---------------------------------
+
+内置搜索主题的名称已由 ``bootstrap`` 改为 ``standard``\ 。它位于 ``app/themes/standard/``\ ，``GET /api/v2/ui/config`` 返回的 ``theme.name`` 为 ``standard``\ ，``theme.display_name`` 和 ``site_name`` 为 ``Fess Standard``\ 。``theme.default=bootstrap``\ 、虚拟主机键 ``bootstrap`` 以及 ``/themes/bootstrap/`` 下的 URL 仍然有效：它们会选中 ``standard`` 主题。名称 ``bootstrap`` 已被保留，因此使用该名称的主题既不能上传，也不能安装。只要存在 ``standard`` 主题，安装目录中残留的 ``themes/bootstrap/`` 目录就不会被加载，可以将其删除（如果其中仍有 ``theme.yml``\ ，``fess.log`` 会就此输出警告）。升级前请确认以下事项。
+
+- 如果您直接修改过内置主题的文件，或在容器中将自己的目录或文件挂载到 ``themes/bootstrap/`` 上，这些更改将不再生效。请以自己的名称复制该主题，或将更改应用到 ``themes/standard/``\ 。RPM 或 DEB 升级会删除软件包自带的文件（无论是否修改过），因此请在升级前先复制。
+- 如果您有自己的名为 ``standard`` 的主题，请先备份并改名：内置主题会使用该目录，RPM 或 DEB 升级会覆盖同名文件。
+- 如果您将 ``standard`` 用作虚拟主机键，即使 ``theme.default`` 指定了其他主题，该主机也会显示内置主题。该键还决定该主机搜索和显示的内容，因此如果要改名，请在指定了该键的爬取配置、标签、用户标签、关键词匹配、相关内容和相关查询中一并修改，然后重新爬取。
+- 如果 ``app/themes`` 是保留了旧版本文件的卷，则其中没有 ``standard`` 主题，15.10 的 ``bootstrap`` 主题会继续使用。请将 15.11 发行包中的 ``themes/standard/`` 复制到该卷中。
+- 当 15.10 和 15.11 节点在同一个负载均衡器之后同时运行时，如果 15.11 节点返回的页面的文件被请求到 15.10 节点，由于 15.10 节点没有 ``/themes/standard/``\ ，页面会一直空白。请将每个客户端固定到同一节点（粘性会话），或同时升级所有节点。
+
 .. _upgrade-1511-themes:
 
 重新安装主题
 ------------
 
-升级 |Fess| 不会更新您安装的主题（例如 `fess-themes <https://github.com/codelibs/fess-themes>`__ 中的主题），发行包中只包含内置主题 ``bootstrap``。请为每个这样的主题安装面向 15.11 的构建（``bin/fess-setup install theme <name>``，或在“系统”→“主题”→“安装”中选择列表里最新的版本）。保留 15.10 版主题时的表现如下。
+升级 |Fess| 不会更新您安装的主题（例如 `fess-themes <https://github.com/codelibs/fess-themes>`__ 中的主题），发行包中只包含内置主题 ``standard``。请为每个这样的主题安装面向 15.11 的构建（``bin/fess-setup install theme <name>``，或在“系统”→“主题”→“安装”中选择列表里最新的版本）。保留 15.10 版主题时的表现如下。
 
 - 启用折叠搜索结果时，不显示指向同组其余文档的链接。当 ``query.collapse.inner.hits.name`` 仍为 ``similar_docs`` 时，链接会显示，但不会缩小搜索范围（请参阅 :ref:`upgrade-1511-result-collapsing`）。
 - 不处理必须修改密码的会话：关闭新密码输入步骤或重新加载页面后，页面看起来仍处于登录状态，但搜索会失败（请参阅 :ref:`upgrade-1511-password-change`）。
@@ -726,7 +739,7 @@ Docker 版::
 ``theme.yml`` 的每个字段只接受一个值
 ------------------------------------
 
-如果 ``theme.yml`` 为 ``author`` 等字段指定了列表或映射，或者通过 YAML 别名重复使用了列表或映射，该主题将不再被加载。``fess.log`` 中会输出 ``Skipping malformed theme``，如果被跳过的主题是默认主题，则使用 ``bootstrap`` 主题。包含此类 ``theme.yml`` 的 ZIP 文件无法在“主题”页面中安装。请将该字段改为单个值。只有 ``supportedLocales`` 是列表。
+如果 ``theme.yml`` 为 ``author`` 等字段指定了列表或映射，或者通过 YAML 别名重复使用了列表或映射，该主题将不再被加载。``fess.log`` 中会输出 ``Skipping malformed theme``，如果被跳过的主题是默认主题，则使用 ``standard`` 主题。包含此类 ``theme.yml`` 的 ZIP 文件无法在“主题”页面中安装。请将该字段改为单个值。只有 ``supportedLocales`` 是列表。
 
 .. _upgrade-1511-plugin-catalog:
 
@@ -880,7 +893,7 @@ classic API 插件遵循 login.required
 AI 摘要（Experimental）
 -----------------------
 
-AI 摘要是 15.11 新增的 Experimental 功能，默认禁用。``POST /api/v2/search/summary`` 返回搜索排名靠前结果的简短摘要。只有支持该功能的主题才能显示摘要：内置的 ``bootstrap`` 主题不支持，`fess-themes <https://github.com/codelibs/fess-themes>`__ 仓库中的 ``helpdesk`` 主题（15.11.6 及以上）支持。启用它需要 ``rag.summary.enabled=true`` 和 LLM 插件（``rag.llm.name``），不需要 ``rag.chat.enabled``。禁用期间，该端点返回 ``400`` ``invalid_request``，``GET /api/v2/ui/config`` 的 ``features.ai_summary_enabled`` 为 ``false``。启用后，启动时会向 ``fess.log`` 输出警告。详情请参阅 :ref:`rag-summary` 和 :doc:`../api/api-summary`。
+AI 摘要是 15.11 新增的 Experimental 功能，默认禁用。``POST /api/v2/search/summary`` 返回搜索排名靠前结果的简短摘要。只有支持该功能的主题才能显示摘要：内置的 ``standard`` 主题不支持，`fess-themes <https://github.com/codelibs/fess-themes>`__ 仓库中的 ``helpdesk`` 主题（15.11.6 及以上）支持。启用它需要 ``rag.summary.enabled=true`` 和 LLM 插件（``rag.llm.name``），不需要 ``rag.chat.enabled``。禁用期间，该端点返回 ``400`` ``invalid_request``，``GET /api/v2/ui/config`` 的 ``features.ai_summary_enabled`` 为 ``false``。启用后，启动时会向 ``fess.log`` 输出警告。详情请参阅 :ref:`rag-summary` 和 :doc:`../api/api-summary`。
 
 AI 摘要是独立于 AI 搜索模式（聊天）的功能：调用 LLM 时使用 LLM 插件的 ``searchsummary`` 提示词类型的设置（ ``rag.llm.<name>.searchsummary.*`` ），而不是聊天的 ``summary`` 提示词类型，因此请使用为其提供默认值的 15.11 版 LLM 插件。 ``rag.chat.permissions`` 和 ``rag.chat.labels`` 不适用于它。除非设置 ``rag.summary.log.enabled=false`` ，否则其使用情况会被记录，并显示在搜索日志页面的“AI 摘要”标签页中。
 
@@ -1066,7 +1079,7 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过“�
 
 15.11 的管理界面不再内置 Bootstrap、AdminLTE、jQuery、Popper、moment.js、日期和时间选择器以及表单验证库。它使用自己的 ``css/admin/admin.css`` 和 ``js/admin/admin.js`` （原生 JavaScript）以及 Font Awesome 7 Free，并遵循操作系统的深色或浅色设置。数据和设置不受影响。如果您添加了依赖已移除库的管理界面、主题调整或脚本，请修改它们：在管理界面中，``$``、``jQuery``、``moment``、``.modal()``、``.tooltip()``、``.daterangepicker()`` 和 ``.timepicker()`` 均未定义。Bootstrap 的 ``data-toggle`` （``modal``、``collapse``、``tab``）、``data-target`` 和 ``data-dismiss="modal"`` 属性仍然可用，工具提示是浏览器的 ``title`` 文本，``admin.css`` 未定义的 Bootstrap 类没有任何效果。“搜索日志”页面的期间由浏览器的两个日期时间输入框指定；发送给服务器的值不变。
 
-搜索主题不再从 Web 应用程序的根目录获取 Bootstrap、Popper 和 Font Awesome。``css/bootstrap.min.css``、``css/font-awesome.min.css``、``css/fonts/``、``js/bootstrap.min.js`` 和 ``js/popper.min.js`` 已被删除，访问时返回 ``404``。内置主题 ``bootstrap`` 在 ``themes/bootstrap/assets/vendor/`` 下带有自己的副本（Bootstrap 5.3.9、Popper 2.11.8、Font Awesome Free 7.3.1），``fess-themes`` 仓库中显示图标的主题也是如此。Font Awesome 7 沿用版本 5 和 6 的图标名称，并在加载 ``v4-shims.min.css`` 后也显示旧的 ``-o`` 名称（``fa fa-star-o``），只附带 ``woff2`` 字体。
+搜索主题不再从 Web 应用程序的根目录获取 Bootstrap、Popper 和 Font Awesome。``css/bootstrap.min.css``、``css/font-awesome.min.css``、``css/fonts/``、``js/bootstrap.min.js`` 和 ``js/popper.min.js`` 已被删除，访问时返回 ``404``。内置主题 ``standard`` 在 ``themes/standard/assets/vendor/`` 下带有自己的副本（Bootstrap 5.3.9、Popper 2.11.8、Font Awesome Free 7.3.1），``fess-themes`` 仓库中显示图标的主题也是如此。Font Awesome 7 沿用版本 5 和 6 的图标名称，并在加载 ``v4-shims.min.css`` 后也显示旧的 ``-o`` 名称（``fa fa-star-o``），只附带 ``woff2`` 字体。
 
 仍链接已删除文件的主题会丢失样式、脚本或图标。在 15.9 中自行创建或上传的主题，按升级步骤复制到 15.11 时也是如此（参见 :doc:`../dev/theme-development`）：
 
@@ -1115,7 +1128,7 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过“�
 - 密码哈希算法现在是一个组件。保存的 ``{id}hash`` 值中的 ID 和 ``app.password.algorithm`` 中的 ID 会被解析为 DI 组件 ``<id>PasswordEncoder`` （|Fess| 注册了 ``bcryptPasswordEncoder``），因此插件可以提供带有自身长度限制的其他算法（参见 :ref:`webapp-plugin-password-encoder`）。只要 ``app.password.algorithm`` 为 ``bcrypt``，就没有任何变化。如果它指定了没有组件的 ID（例如删除插件 jar 之后），|Fess| 仍会启动，哈希带有其他 ID 的用户仍可登录，但哈希带有该 ID 的用户无法登录，设置密码也会失败，并给出指明 ``app.password.algorithm`` 的错误。``index.user.initial_password`` 超过算法接受的长度（BCrypt 为 72 字节）的全新安装无法启动：它会在创建用户索引之前停止，并给出指明该属性的消息。已存在 ``admin`` 用户的安装只会记录一条警告。
 - 新增设置 ``authentication.local.username.policy`` （默认 ``preserved``）。与 15.9 相同，|Fess| 仍按输入原样比较本地用户的名称，因此 ``Alice`` 和 ``alice`` 是两个用户。设为 ``mapped`` 后，在用户管理界面或通过 Admin API 创建或重命名本地用户时，如果忽略字符宽度、大小写和 Unicode 组合方式后名称与其他用户的名称相同，或是 ``authentication.admin.users`` 中某个条目的另一种写法，就会被拒绝。登录、用户 ID、保存的名称、权限和已建立索引的文档都不会改变。详细信息和限制请参见 :ref:`local-username-policy`。
 - 1 KB 及以上的脚本、样式和 SVG 文件现在默认以 gzip 压缩后发送；15.9 不压缩任何内容。页面和 JSON 不会被压缩。可通过 ``tomcat_config.properties`` 中的 ``tomcat.compression`` （``on`` 或 ``off``）和 ``tomcat.compression.mime`` （添加到列表中的类型，以逗号分隔）进行控制。沿用自 15.9 的 ``tomcat_config.properties`` 中没有这两个键，因此压缩处于开启状态。如果 |Fess| 前面的反向代理自行压缩响应，请设置 ``tomcat.compression=off``。
-- 内置 ``bootstrap`` 主题的文件以 ``Cache-Control: no-cache`` 和 ``ETag`` 发送，文件未变化时，浏览器会携带 ``If-None-Match`` 再次请求并得到 ``304``。直到 15.9，它们带有 ``max-age=86400``，因此浏览器会将已更新的文件保留最长 24 小时。
+- 内置 ``standard`` 主题的文件以 ``Cache-Control: no-cache`` 和 ``ETag`` 发送，文件未变化时，浏览器会携带 ``If-None-Match`` 再次请求并得到 ``304``。直到 15.9，它们带有 ``max-age=86400``，因此浏览器会将已更新的文件保留最长 24 小时。
 - 设置可以通过环境变量而不是 ``-D`` 选项来指定：``fess_config.properties`` 的键使用 ``FESS_CONFIG_<KEY>``，``system.properties`` 的键使用 ``FESS_SYSTEM_<KEY>`` （键使用大写，字母和数字以外的每个字符都替换为 ``_``；``search_engine.password`` 对应 ``FESS_CONFIG_SEARCH_ENGINE_PASSWORD``）。有值的 ``-D`` 选项优先于环境变量，环境变量优先于 ``fess_config.properties``；``system.properties`` 中已有的键不会被覆盖。与 ``-D`` 选项不同，环境变量不会被 ``ps`` 或 ``docker top`` 显示，系统信息也会屏蔽其值。在 15.9.0 中，保存通用页面时会把其中的所有设置（包括保持默认值的值）写入 ``system.properties``，而保存在那里的键优先于 ``FESS_SYSTEM_<KEY>``。因此升级后，对于 15.9.0 中保存通用页面时存入的键，``FESS_SYSTEM_*`` 环境变量不起作用，直到从 ``system.properties`` 中删除这些行为止。15.11 在保存通用页面时，对于 ``system.properties`` 中尚未包含的键，如果字段保持为来自 ``-Dfess.system.<key>`` 或 ``FESS_SYSTEM_<KEY>`` 的值，则不会写入；在页面上更改的值会被保存，并从此优先。
 - 当机密值（密码、API 密钥或私钥）以 ``-Dfess.config.<key>`` 或 ``-Dfess.system.<key>`` 选项给出时，15.11 会在启动时向 ``fess.log`` 输出一条警告，其中包含键名和应改用的变量，但不包含值。
 - 环境变量 ``FESS_SESSION_STORE=opensearch`` 会把 HTTP 会话保存在搜索引擎中，以便多个节点共享。默认关闭（请参阅 :ref:`用于会话的 fess_config.session 索引 <upgrade-1510-session-index>` 和 :doc:`../config/session-store`）。
@@ -1669,12 +1682,12 @@ SMB 爬取一直以 jcifs 的默认值运行。15.11 传递新名称：
 搜索界面现已改为主题
 ------------------------
 
-除非选择了其他主题，搜索界面由 |Fess| 内置的主题 ``bootstrap`` 提供。这适用于 ``/``、
+除非选择了其他主题，搜索界面由 |Fess| 内置的主题 ``standard`` 提供。这适用于 ``/``、
 ``/search``、``/advance``、``/help``、``/profile``、``/cache``、``/chat`` 以及错误页面。在 15.8
 及之前的版本中，除非设置了默认主题，这些页面都是 JSP。
 
 升级时同样会进行切换。从未设置过默认主题的 15.8 环境，``system.properties`` 中没有
-``theme.default``，因此升级后会显示主题；不会向配置写入任何内容，也不会输出任何日志。没有可以恢复 JSP 搜索界面的设置。如果在 15.8 中设置了默认主题，该设置会被保留；请安装该主题面向 15.11 的构建（``bin/fess-setup install theme <name>``），因为若默认主题指定的是未安装的主题，将回退到 ``bootstrap``，并在 ``fess.log`` 中输出警告。
+``theme.default``，因此升级后会显示主题；不会向配置写入任何内容，也不会输出任何日志。没有可以恢复 JSP 搜索界面的设置。如果在 15.8 中设置了默认主题，该设置会被保留；请安装该主题面向 15.11 的构建（``bin/fess-setup install theme <name>``），因为若默认主题指定的是未安装的主题，将回退到 ``standard``，并在 ``fess.log`` 中输出警告。
 
 如果通过管理界面的“页面设计”或 JAR 主题插件修改过搜索界面的 JSP、CSS 或图片，这些修改将不再显示。请在主题中进行修改：按照 :ref:`theme-customize-bundled` 的说明复制内置主题并修改副本，或者从管理界面的“系统”→“主题”或使用 ``bin/fess-setup install theme <name>``
 安装已发布的主题。按虚拟主机区分的外观现在是以虚拟主机命名的主题；参阅

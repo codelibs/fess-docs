@@ -89,7 +89,7 @@ Utilice para ``bot.challenge.secret`` un valor distinto de ``app.cipher.key``. E
 Temas
 =====
 
-El tema ``bootstrap`` incluido vuelve a cargar la página para superar el desafío cuando la API de búsqueda devuelve ``challenge_required`` (como máximo una vez cada 10 segundos).
+El tema ``standard`` incluido vuelve a cargar la página para superar el desafío cuando la API de búsqueda devuelve ``challenge_required`` (como máximo una vez cada 10 segundos).
 
 Si utiliza un tema SPA propio, necesita el mismo tratamiento. Cuando la respuesta de la API de búsqueda (incluida la API de chat) es HTTP 403 y el cuerpo es ``{"error":"challenge_required","challenge_url":"..."}``, vuelva a cargar la página manteniendo abierta la dirección de la página de búsqueda, o navegue a ``challenge_url``.
 

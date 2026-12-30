@@ -9,7 +9,7 @@ In |Fess| 15.9 ist die Suchoberfläche immer ein Theme. Ein
 Theme ist eine eigenständige SPA (Single-Page-Anwendung),
 die die ``/api/v2/*`` API nutzt. Themes werden als ZIP-Dateien
 verteilt, über die Verwaltungsoberfläche hochgeladen und dort
-aktiviert. Ist kein Theme ausgewählt, verwendet |Fess| ``bootstrap``,
+aktiviert. Ist kein Theme ausgewählt, verwendet |Fess| ``standard``,
 das mitgelieferte Theme.
 
 Um das Aussehen der Suchoberfläche zu ändern, installieren Sie entweder
@@ -285,16 +285,22 @@ Der Aktivierungsmechanismus funktioniert wie folgt.
 Mitgeliefertes Theme anpassen
 -----------------------------
 
-Das mitgelieferte Theme ``bootstrap`` liegt in ``app/themes/bootstrap/``
-der |Fess|-Installation (``/usr/share/fess/app/themes/bootstrap/`` bei
+Das mitgelieferte Theme ``standard`` liegt in ``app/themes/standard/``
+der |Fess|-Installation (``/usr/share/fess/app/themes/standard/`` bei
 den RPM/DEB-Paketen). Bearbeiten Sie es nicht direkt: Ein Upgrade oder
-die Installation eines Themes namens ``bootstrap`` ersetzt es. Löschen
+die Installation eines Themes namens ``standard`` ersetzt es. Löschen
 lässt es sich nicht. Kopieren Sie es stattdessen unter einem neuen
 Namen.
 
+Bis 15.10 hieß das mitgelieferte Theme ``bootstrap``.
+``theme.default=bootstrap``, ein virtueller Host-Key ``bootstrap`` und
+URLs unter ``/themes/bootstrap/`` wählen es weiterhin aus. Der Name
+``bootstrap`` ist reserviert: Ein Theme mit diesem Namen kann weder
+hochgeladen noch installiert werden.
+
 1. Kopieren Sie das Verzeichnis, zum Beispiel nach ``mytheme``::
 
-       $ cp -r app/themes/bootstrap /tmp/mytheme
+       $ cp -r app/themes/standard /tmp/mytheme
 
 2. Ändern Sie in ``theme.yml`` den Wert ``name`` in ``mytheme`` und
    ändern Sie ``displayName``. ``name`` muss mit dem Verzeichnisnamen

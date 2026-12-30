@@ -8,7 +8,7 @@
 |Fess| 15.9 の検索画面は、常にテーマで表示されます。テーマは ``/api/v2/*`` API を
 利用する独立した SPA(シングルページアプリケーション)です。テーマは ZIP ファイルとして
 配布し、管理画面からアップロードして有効化します。テーマを選んでいない場合は、|Fess| に
-同梱のテーマ ``bootstrap`` が使われます。
+同梱のテーマ ``standard`` が使われます。
 
 検索画面の見た目を変えるには、別のテーマをインストールするか(:doc:`../admin/theme-guide`
 を参照)、独自のテーマを作ります。独自のテーマは、同梱のテーマを複製して変更するのが
@@ -237,15 +237,21 @@
 同梱テーマのカスタマイズ
 ------------------------
 
-同梱のテーマ ``bootstrap`` は、|Fess| のインストール先の ``app/themes/bootstrap/``
-(RPM/DEB パッケージでは ``/usr/share/fess/app/themes/bootstrap/``)にあります。
-直接編集しないでください。アップグレードや、``bootstrap`` という名前のテーマの
+同梱のテーマ ``standard`` は、|Fess| のインストール先の ``app/themes/standard/``
+(RPM/DEB パッケージでは ``/usr/share/fess/app/themes/standard/``)にあります。
+直接編集しないでください。アップグレードや、``standard`` という名前のテーマの
 インストールで置き換わります。削除はできません。自分で変更するには、別の名前で複製して
 使います。
 
+同梱のテーマの名前は、15.10 までは ``bootstrap`` でした。
+``theme.default=bootstrap`` 、仮想ホストキー ``bootstrap`` 、
+``/themes/bootstrap/`` の URL は、引き続き同梱のテーマを選びます。
+``bootstrap`` という名前は予約されているため、この名前のテーマは
+アップロードもインストールもできません。
+
 1. ディレクトリを複製します。例えば ``mytheme`` とします::
 
-       $ cp -r app/themes/bootstrap /tmp/mytheme
+       $ cp -r app/themes/standard /tmp/mytheme
 
 2. ``theme.yml`` の ``name`` を ``mytheme`` に変え、``displayName`` も変えます。
    ``name`` はディレクトリ名と一致させます。

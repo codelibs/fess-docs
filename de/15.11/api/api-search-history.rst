@@ -114,7 +114,7 @@ Tabelle: Fehlerantwort
 Im mitgelieferten Theme
 =======================
 
-Im mitgelieferten Theme ``bootstrap`` sieht ein angemeldeter Benutzer die letzten Suchen in der
+Im mitgelieferten Theme ``standard`` sieht ein angemeldeter Benutzer die letzten Suchen in der
 Vorschlagsliste, wenn er in das leere Suchfeld klickt oder darin die Pfeil-nach-unten-Taste drückt.
 Ein ausgewählter Eintrag führt dieselbe Suche erneut aus, einschließlich Bedingungen wie Labels.
 Suchprotokolle, die vor |Fess| 15.9 aufgezeichnet wurden, enthalten keine Bedingungen und werden nicht

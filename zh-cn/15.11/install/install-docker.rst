@@ -195,7 +195,7 @@ Compose 文件及启动步骤由 `docker-fess <https://github.com/codelibs/docke
 - **搜索界面**：http://localhost:8080/
 - **管理界面**：http://localhost:8080/admin
 
-搜索界面使用 |Fess| 内置的主题 ``bootstrap`` 。要更改其外观，请参阅 :doc:`../admin/theme-guide` 。
+搜索界面使用 |Fess| 内置的主题 ``standard`` 。要更改其外观，请参阅 :doc:`../admin/theme-guide` 。
 
 默认管理员账号：
 

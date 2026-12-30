@@ -8,7 +8,7 @@
 |Fess| 15.9 에서는 검색 화면이 항상 테마로 표시됩니다. 테마는
 ``/api/v2/*`` API 를 이용하는 독립된 SPA(싱글 페이지 애플리케이션)입니다.
 테마는 ZIP 파일로 배포하고, 관리 화면에서 업로드하여 활성화합니다. 테마를
-선택하지 않은 경우에는 |Fess| 에 번들된 테마 ``bootstrap`` 이 사용됩니다.
+선택하지 않은 경우에는 |Fess| 에 번들된 테마 ``standard`` 가 사용됩니다.
 
 검색 화면의 외관을 변경하려면 다른 테마를 설치하거나
 (:doc:`../admin/theme-guide` 참조) 직접 만듭니다. 가장 빠른 방법은 번들된
@@ -241,15 +241,21 @@
 번들 테마 커스터마이징
 ----------------------
 
-번들 테마 ``bootstrap`` 은 |Fess| 설치 디렉터리의 ``app/themes/bootstrap/`` 에
-있습니다(RPM/DEB 패키지의 경우 ``/usr/share/fess/app/themes/bootstrap/``).
-그 자리에서 편집하지 마십시오. 업그레이드하거나 ``bootstrap`` 이라는 이름의
+번들 테마 ``standard`` 는 |Fess| 설치 디렉터리의 ``app/themes/standard/`` 에
+있습니다(RPM/DEB 패키지의 경우 ``/usr/share/fess/app/themes/standard/``).
+그 자리에서 편집하지 마십시오. 업그레이드하거나 ``standard`` 라는 이름의
 테마를 설치하면 교체됩니다. 삭제할 수는 없습니다. 대신 다른 이름으로
 복사하십시오.
 
+번들 테마의 이름은 15.10까지 ``bootstrap`` 이었습니다.
+``theme.default=bootstrap`` , 가상 호스트 키 ``bootstrap`` ,
+``/themes/bootstrap/`` URL은 계속해서 번들 테마를 선택합니다.
+``bootstrap`` 이라는 이름은 예약되어 있으므로, 이 이름의 테마는
+업로드하거나 설치할 수 없습니다.
+
 1. 디렉터리를 복사합니다. 예를 들어 ``mytheme`` 로 복사합니다::
 
-       $ cp -r app/themes/bootstrap /tmp/mytheme
+       $ cp -r app/themes/standard /tmp/mytheme
 
 2. ``theme.yml`` 에서 ``name`` 을 ``mytheme`` 로 변경하고 ``displayName`` 도
    변경합니다. ``name`` 은 디렉터리 이름과 일치해야 합니다.

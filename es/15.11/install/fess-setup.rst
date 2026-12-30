@@ -407,7 +407,7 @@ Elimina de ``app/themes`` los temas indicados y conserva cada uno como copia de 
 el periodo de retención. Un nombre que no esté instalado se informa y no cambia el código de
 salida.
 
-Si el tema eliminado era el predeterminado, |Fess| vuelve al tema ``bootstrap`` incluido hasta que
+Si el tema eliminado era el predeterminado, |Fess| vuelve al tema ``standard`` incluido hasta que
 se elija otro.
 
 Comprobación de una Instalación

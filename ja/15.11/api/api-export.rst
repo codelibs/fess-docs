@@ -8,7 +8,7 @@
 
 .. note::
 
-   エクスポートはデフォルトで無効です。利用するには ``fess_config.properties`` で ``api.search.export=true`` を設定してください。有効な場合、同梱の ``bootstrap`` テーマでは検索結果の件数の横にエクスポートのメニュー（CSV / JSON）が表示されます。 ``/api/v2/ui/config`` の ``features.search_export`` で状態を確認できます。
+   エクスポートはデフォルトで無効です。利用するには ``fess_config.properties`` で ``api.search.export=true`` を設定してください。有効な場合、同梱の ``standard`` テーマでは検索結果の件数の横にエクスポートのメニュー（CSV / JSON）が表示されます。 ``/api/v2/ui/config`` の ``features.search_export`` で状態を確認できます。
 
 検索結果のダウンロード
 ======================

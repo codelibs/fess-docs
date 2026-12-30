@@ -89,7 +89,7 @@
 主题
 ====
 
-内置的 ``bootstrap`` 主题在搜索 API 返回 ``challenge_required`` 时，会重新加载页面以通过挑战（最多每 10 秒 1 次）。
+内置的 ``standard`` 主题在搜索 API 返回 ``challenge_required`` 时，会重新加载页面以通过挑战（最多每 10 秒 1 次）。
 
 使用自己的 SPA 主题时，需要同样的处理。当搜索 API（包括聊天 API）的响应为 HTTP 403 且正文为 ``{"error":"challenge_required","challenge_url":"..."}`` 时，请在保持打开搜索页面地址的状态下重新加载页面，或跳转到 ``challenge_url`` 。
 

@@ -617,7 +617,7 @@ AI 摘要
 
    与 AI 搜索模式一样，AI 摘要也是实验性（Experimental）功能（请参阅 :doc:`experimental-features` ）。
 
-AI 摘要根据搜索的前几条命中结果写出一段简短的回答，并标注 ``[1]`` 这样的出处，主题可以将其显示在搜索结果上方。它是独立于聊天的功能：不创建会话，只调用一次 LLM，也不需要 ``rag.chat.enabled`` 。通过 ``POST /api/v2/search/summary`` 使用（请参阅 :doc:`../api/api-summary` ）。主题必须支持它：内置的 ``bootstrap`` 主题不支持， `fess-themes <https://github.com/codelibs/fess-themes>`__ 仓库中的 ``helpdesk`` 主题（15.11.6 及以上）支持。
+AI 摘要根据搜索的前几条命中结果写出一段简短的回答，并标注 ``[1]`` 这样的出处，主题可以将其显示在搜索结果上方。它是独立于聊天的功能：不创建会话，只调用一次 LLM，也不需要 ``rag.chat.enabled`` 。通过 ``POST /api/v2/search/summary`` 使用（请参阅 :doc:`../api/api-summary` ）。主题必须支持它：内置的 ``standard`` 主题不支持， `fess-themes <https://github.com/codelibs/fess-themes>`__ 仓库中的 ``helpdesk`` 主题（15.11.6 及以上）支持。
 
 启用 AI 摘要
 ------------

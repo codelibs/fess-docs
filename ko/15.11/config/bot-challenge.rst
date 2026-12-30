@@ -89,7 +89,7 @@
 테마
 ====
 
-번들 ``bootstrap`` 테마는 검색 API가 ``challenge_required`` 를 반환하면 페이지를 다시 로드하여 챌린지를 통과합니다(10초에 1회까지).
+번들 ``standard`` 테마는 검색 API가 ``challenge_required`` 를 반환하면 페이지를 다시 로드하여 챌린지를 통과합니다(10초에 1회까지).
 
 독자적인 SPA 테마를 사용하는 경우에는 같은 처리가 필요합니다. 검색 API(채팅 API 포함)의 응답이 HTTP 403이고 본문이 ``{"error":"challenge_required","challenge_url":"..."}`` 일 때, 검색 페이지의 주소를 연 채로 페이지를 다시 로드하거나 ``challenge_url`` 로 이동해 주십시오.
 
