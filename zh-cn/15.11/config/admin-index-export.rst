@@ -47,7 +47,7 @@
      - ``/var/lib/fess/export``
      - 导出文件的保存目录
    * - ``index.export.exclude.fields``
-     - ``cache,tag``
+     - ``cache,tag,content_chunk_vector``
      - 要从导出中排除的字段（逗号分隔）
    * - ``index.export.scroll.size``
      - ``100``
@@ -61,7 +61,7 @@
 ::
 
     index.export.path=/data/fess/export
-    index.export.exclude.fields=cache,boost,role
+    index.export.exclude.fields=cache,tag,content_chunk_vector,boost,role
     index.export.scroll.size=200
 
 .. note::

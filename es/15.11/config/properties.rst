@@ -2540,7 +2540,7 @@ Web
     - ``/var/lib/fess/export``
   * - index.export.exclude.fields
     - Campos de documento, separados por comas, que se omiten en los archivos que escribe el trabajo de exportación del índice.
-    - ``cache,tag``
+    - ``cache,tag,content_chunk_vector``
   * - index.export.scroll.size
     - Número de documentos que se obtienen por solicitud de scroll en el trabajo de exportación del índice.
     - ``100``

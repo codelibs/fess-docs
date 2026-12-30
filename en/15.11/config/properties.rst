@@ -2540,7 +2540,7 @@ Web
     - ``/var/lib/fess/export``
   * - index.export.exclude.fields
     - Comma-separated document fields omitted from files written by the index export job.
-    - ``cache,tag``
+    - ``cache,tag,content_chunk_vector``
   * - index.export.scroll.size
     - Number of documents fetched per scroll request by the index export job.
     - ``100``

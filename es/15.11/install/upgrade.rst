@@ -1034,6 +1034,8 @@ A un ``fess_config.properties`` heredado de 15.10 (copiado en el procedimiento Z
 
 También cambió el valor incluido de ``query.collapse.inner.hits.name``. Un archivo heredado conserva ``similar_docs``; cámbielo a ``collapsed_docs`` (consulte :ref:`upgrade-1511-result-collapsing`).
 
+También cambió el valor incluido de ``index.export.exclude.fields``. Con un archivo heredado, el trabajo Index Exporter escribe los vectores de los fragmentos en sus archivos; añada ``content_chunk_vector`` al valor.
+
 También cambió el valor incluido de ``app.encrypt.property.pattern``: ahora empieza por ``(?i)``, de modo que coincide con los nombres de parámetro sin distinguir mayúsculas de minúsculas. Un archivo heredado conserva el valor antiguo y, entonces, parámetros como ``client.proxyPassword`` y ``client.secretKey`` se siguen guardando sin cifrar. Defina ``app.encrypt.property.pattern=(?i).*password|.*passphrase|.*key|.*token|.*secret``, reinicie |Fess| y vuelva a guardar cada configuración de rastreo o de autenticación que tenga un parámetro así para cifrar los valores que guardó 15.10.
 
 .. _upgrade-1511-ai-summary:
@@ -1145,6 +1147,10 @@ El procedimiento ZIP del Paso 3 copia ``fess_config.properties`` de la instalaci
      - ``.*password|.*passphrase|.*key|.*token|.*secret``
      - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
      - Un parámetro como ``client.proxyPassword`` o ``client.secretKey`` se guarda sin cifrar. Defina el valor de 15.11 y vuelva a guardar la configuración que tiene el parámetro.
+   * - ``index.export.exclude.fields``
+     - ``cache,tag``
+     - ``cache,tag,content_chunk_vector``
+     - Los archivos que escribe el trabajo Index Exporter contienen los vectores de los fragmentos (``content_chunk_vector``). Añada ``content_chunk_vector`` al valor.
 
 Después de 15.9 también se añadieron a ``fess_config.properties`` las claves siguientes. 15.10 añadió ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.document.ocr.pdf.max.size``, ``crawler.metadata.content.image.includes``, ``crawler.progress.interval``, ``job.stop.processes.on.shutdown``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled``, ``search.result.link.schemes`` y ``thumbnail.fetch.other.host.enabled``. Las claves que añadió 15.11 se indican en :ref:`upgrade-1511-carried-over-config`. En un archivo heredado de 15.9 faltan todas, por lo que 15.11 usa el valor que incluye para cada una y escribe una advertencia la primera vez que lee la clave, una vez por clave. La advertencia va al registro del proceso que lee la clave: ``fess.log`` para la aplicación web y, por ejemplo, ``fess-crawler.log`` para un rastreo. Una clave que nada lee en su configuración (por ejemplo ``passkey.rp.id``, ``passkey.origins`` y ``passkey.rp.name`` mientras las passkeys están desactivadas) no genera ninguna advertencia. No se rompe nada; añada las claves del archivo de 15.11 para que dejen de aparecer las advertencias.
 
@@ -1848,9 +1854,9 @@ Revise al menos las claves siguientes.
      - La página "Información del sistema" → "Copia de seguridad" no ofrece ``chat_log.ndjson``.
    * - ``index.export.exclude.fields``
      - ``cache``
-     - ``cache,tag``
-     - El campo ``tag``, que contiene las etiquetas de usuario, ya no se excluye de los archivos que
-       escribe el trabajo Index Exporter.
+     - ``cache,tag,content_chunk_vector``
+     - El campo ``tag``, que contiene las etiquetas de usuario, y el campo ``content_chunk_vector``, que
+       contiene los vectores de los fragmentos, no se excluyen de los archivos que escribe el trabajo Index Exporter.
    * - ``crawler.default.script``, ``theme.allowed.archive.extensions``,
        ``theme.assets.cache.max.age``, ``theme.assets.precompressed``,
        ``rag.chat.message.max.length``, ``supported.uploaded.js.extentions``,

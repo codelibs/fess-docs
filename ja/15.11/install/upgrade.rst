@@ -980,6 +980,8 @@ classic API プラグインが login.required に従う
 
 また、 ``query.collapse.inner.hits.name`` は同梱の値が変わりました。引き継いだファイルは ``similar_docs`` のままになるため、 ``collapsed_docs`` に変更してください（ :ref:`upgrade-1511-result-collapsing` を参照）。
 
+``index.export.exclude.fields`` も同梱の値が変わりました。引き継いだファイルでは、Index Export ジョブが書き出すファイルにチャンクのベクトルが含まれるため、値に ``content_chunk_vector`` を追加してください。
+
 ``app.encrypt.property.pattern`` も同梱の値が変わりました。先頭に ``(?i)`` が付き、パラメーター名を大文字小文字の区別なく照合します。引き継いだファイルは古い値のままになるため、 ``client.proxyPassword`` や ``client.secretKey`` のようなパラメーターは暗号化されずに保存されます。 ``app.encrypt.property.pattern=(?i).*password|.*passphrase|.*key|.*token|.*secret`` を設定して |Fess| を再起動し、15.10 で保存した値を暗号化するために、該当するパラメーターを持つクロール設定や認証設定を再度保存してください。
 
 .. _upgrade-1511-ai-summary:
@@ -1091,6 +1093,10 @@ AI要約がレート制限された場合（LLM によるもの、または ``ap
      - ``.*password|.*passphrase|.*key|.*token|.*secret``
      - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
      - ``client.proxyPassword`` や ``client.secretKey`` のようなパラメーターが暗号化されずに保存されます。15.11 の値を設定し、そのパラメーターを持つ設定を再度保存してください。
+   * - ``index.export.exclude.fields``
+     - ``cache,tag``
+     - ``cache,tag,content_chunk_vector``
+     - Index Export ジョブが書き出すファイルに、チャンクのベクトル（ ``content_chunk_vector`` ）が含まれます。値に ``content_chunk_vector`` を追加してください。
 
 ``fess_config.properties`` には、15.9 より後に次のキーも追加されています。15.10 で追加されたキーは ``api.search.similar`` 、 ``api.search.similar.rate.limit.per.minute`` 、 ``authentication.local.username.policy`` 、 ``crawler.document.ocr.pdf.max.size`` 、 ``crawler.metadata.content.image.includes`` 、 ``crawler.progress.interval`` 、 ``job.stop.processes.on.shutdown`` 、 ``passkey.enabled`` 、 ``passkey.origins`` 、 ``passkey.rp.id`` 、 ``passkey.rp.name`` 、 ``password.changed.check.interval`` 、 ``query.boost.fuzzy.cjk.enabled`` 、 ``query.boost.fuzzy.digit.enabled`` 、 ``search.result.link.schemes`` 、 ``thumbnail.fetch.other.host.enabled`` です。15.11 で追加されたキーは :ref:`upgrade-1511-carried-over-config` に記載しています。15.9 から引き継いだファイルにはこれらがないため、15.11 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、警告を出力します。警告の出力先は、そのキーを読み込むプロセスのログです。Web アプリケーションは ``fess.log`` 、クロールは ``fess-crawler.log`` などです。設定で使われないキー（たとえばパスキーが無効のときの ``passkey.rp.id`` 、 ``passkey.origins`` 、 ``passkey.rp.name`` ）は警告を出力しません。動作に問題はありません。警告を止めるには、15.11 のファイルからキーを追加してください。
 
@@ -1767,9 +1773,9 @@ DEB 版でも、確認で自分のファイルを残した場合は同様です�
      - 「システム情報」→「バックアップ」ページに ``chat_log.ndjson`` が表示されません。
    * - ``index.export.exclude.fields``
      - ``cache``
-     - ``cache,tag``
-     - ユーザータグを保持する ``tag`` フィールドが、Index Export ジョブが書き出すファイルから
-       除外されなくなります。
+     - ``cache,tag,content_chunk_vector``
+     - ユーザータグを保持する ``tag`` フィールドと、チャンクのベクトルを保持する ``content_chunk_vector`` フィールドが、
+       Index Export ジョブが書き出すファイルから除外されません。
    * - ``crawler.default.script``\ 、\ ``theme.allowed.archive.extensions``\ 、
        ``theme.assets.cache.max.age``\ 、\ ``theme.assets.precompressed``\ 、
        ``rag.chat.message.max.length``\ 、\ ``supported.uploaded.js.extentions``\ 、
