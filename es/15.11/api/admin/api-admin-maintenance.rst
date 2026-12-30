@@ -210,7 +210,7 @@ Reconstruir los índices de configuración
 
 Vuelve a crear los índices de configuración con las asignaciones más recientes. Los datos guardados se conservan.
 
-Mientras se reconstruyen los índices de configuración o de usuarios (``rebuild_config_index`` o ``rebuild_user_index``), las solicitudes a la Admin API que modifican algo (``POST``, ``PUT``, ``DELETE``) se rechazan con HTTP ``503``, salvo las operaciones de esta página y ``PUT /api/admin/scheduler/{id}/stop``. También se rechazan los cambios en la pantalla de administración y los cambios de contraseña, claves de acceso, favoritos y etiquetas mediante la API v2. Durante ese tiempo no se inician trabajos. La reconstrucción solo de los índices de registro no rechaza los cambios.
+Mientras se reconstruyen los índices de configuración o de usuarios (``rebuild_config_index`` o ``rebuild_user_index``), las solicitudes a la Admin API que modifican algo (``POST``, ``PUT``, ``DELETE``) se rechazan con HTTP ``503``, salvo las operaciones de esta página y ``PUT /api/admin/scheduler/{id}/stop``. También se rechazan los cambios en la pantalla de administración y los cambios de contraseña, passkeys, favoritos y etiquetas de usuario mediante la API v2. Durante ese tiempo no se inician trabajos. La reconstrucción solo de los índices de registro no rechaza los cambios.
 
 Solicitud
 ---------

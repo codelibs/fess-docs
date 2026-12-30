@@ -56,7 +56,7 @@ Rebuild Config Index
 You can rebuild configuration indices (fess_config, fess_user, fess_log) with the latest mappings.
 This operation runs in the background. Please back up your configuration before executing.
 
-While fess_config or fess_user is being rebuilt, changes to settings and users are not accepted. Changes on the admin screens and through the Admin API are rejected (the Admin API returns HTTP 503), except stopping a job and the maintenance operations. Password, passkey, favorite and tag changes through the v2 API also get 503. Jobs are not started during this time. Search, chat and login keep working. Make the change again after the rebuild has finished.
+While fess_config or fess_user is being rebuilt, changes to settings and users are not accepted. Changes on the admin screens and through the Admin API are rejected (the Admin API returns HTTP 503), except stopping a job and the maintenance operations. Password, passkey, favorite and tag changes through the v2 API also get 503. The password change that the login screen asks for is refused too. Jobs are not started during this time. Search, chat and signing in with a password keep working; a passkey sign-in can fail. Make the change again after the rebuild has finished.
 
 Target Indices
 ::::::::::::::
