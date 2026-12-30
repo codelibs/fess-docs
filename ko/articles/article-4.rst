@@ -67,7 +67,7 @@ FSS JS Generator에서는 검색 폼의 배색이나 글꼴을 지정할 수 있
    * - 검색 결과 페이지
      - https://www.n2sm.net/search.html
    * - FSS JS
-     - https://www.n2sm.net/js/fess-ss.min.js
+     - /js/fess-ss.min.js (`FSS JS Generator <https://fss-generator.codelibs.org/>`__\ 에서 생성하여 배치)
    * - |Fess| 서버
      - https://nss833024.n2search.net/
 
@@ -80,8 +80,8 @@ JavaScript 태그의 삽입은 search.html 내에서 검색 결과를 표시하�
       var fess = document.createElement('script');
       fess.type = 'text/javascript';
       fess.async = true;
-      // FSS JS의 URL을 src에 설정합니다
-      fess.src = 'https://www.n2sm.net/js/fess-ss.min.js';
+      // https://fss-generator.codelibs.org/ 에서 생성하여 배치한 FSS JS의 URL을 src에 설정합니다
+      fess.src = '/js/fess-ss.min.js';
       fess.charset = 'utf-8';
       fess.setAttribute('id', 'fess-ss');
       // Fess의 검색 API URL을 fess-url에 설정합니다

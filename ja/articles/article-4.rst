@@ -67,7 +67,7 @@ FSS JS Generatorでは検索フォームの配色や文字のフォントを指�
    * - 検索結果ページ
      - https://www.n2sm.net/search.html
    * - FSS JS
-     - https://www.n2sm.net/js/fess-ss.min.js
+     - /js/fess-ss.min.js（`FSS JS Generator <https://fss-generator.codelibs.org/>`__\ で生成して配置）
    * - |Fess|\ サーバ
      - https://nss833024.n2search.net/
 
@@ -80,8 +80,8 @@ javascriptタグの埋め込みはsearch.html内の検索結果を表示した�
       var fess = document.createElement('script');
       fess.type = 'text/javascript';
       fess.async = true;
-      // FSS JSのURLをsrcに設定します
-      fess.src = 'https://www.n2sm.net/js/fess-ss.min.js';
+      // FSS JS Generator（https://fss-generator.codelibs.org/）で生成して配置したFSS JSのURLをsrcに設定します
+      fess.src = '/js/fess-ss.min.js';
       fess.charset = 'utf-8';
       fess.setAttribute('id', 'fess-ss');
       // Fessの検索APIのURLをfess-urlに設定します
