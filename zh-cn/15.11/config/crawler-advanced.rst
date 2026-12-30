@@ -44,11 +44,15 @@
    * - ``system.properties`` 的键
      - ``-Dfess.system.<key>=value``
      - ``FESS_SYSTEM_<KEY>``
+   * - ``tomcat_config.properties`` 的键 ``tomcat.<name>``
+     - ``-Dfess.tomcat.<name>=value``
+     - ``FESS_TOMCAT_<NAME>``
 
 变量名由前缀（``FESS_CONFIG_`` 或 ``FESS_SYSTEM_``）加上大写的键构成，其中字母和数字以外的每个字符都替换为 ``_``。例如，``http.proxy.password`` 对应 ``FESS_CONFIG_HTTP_PROXY_PASSWORD``，``rag.llm.gemini.api.key`` 对应 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY``，``rag.llm.name`` 对应 ``FESS_SYSTEM_RAG_LLM_NAME``。
 
 - ``fess_config.properties`` 的键按以下顺序读取：``-D`` 选项、环境变量、``fess_config.properties``、|Fess| 内置的默认值。
 - 对于 ``system.properties`` 的键，如果 ``system.properties`` 中有值（包括在管理界面“系统 > 通用”中设置的值），则使用该值。仅当 ``system.properties`` 中没有值时，``-D`` 选项和环境变量才生效，且 ``-D`` 选项优先。
+- ``tomcat_config.properties`` 的键按 ``-D`` 选项、环境变量、文件的顺序读取。 ``tomcat.sessionTimeout`` 对应的环境变量是 ``FESS_TOMCAT_SESSIONTIMEOUT`` 。这些选项不会带到 |Fess| 启动的进程的命令行中。
 - 空的环境变量视为未设置。值为空的 ``-D`` 选项不会遮盖已设置的环境变量。
 - 环境变量会被 |Fess| 启动的子进程（例如爬虫）继承。
 - 对于不支持 ``-D`` 选项的设置，环境变量同样不生效。

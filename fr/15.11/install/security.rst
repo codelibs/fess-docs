@@ -266,14 +266,14 @@ Une session HTTP, connexion comprise, expire après 30 minutes sans requête. Po
 - Paquet ZIP : ``lib/classes/tomcat_config.properties`` dans le répertoire décompressé
 - Paquet RPM/DEB : ``/etc/fess/tomcat_config.properties``
 
-Vous pouvez aussi l'indiquer avec l'option JVM ``-Dtomcat.sessionTimeout=60``, qui est prioritaire sur le fichier. Avec Docker, ajoutez cette option à ``FESS_JAVA_OPTS``.
+Une clé de ``tomcat_config.properties`` peut aussi être indiquée par la propriété système ``fess.<clé>`` ou par une variable d'environnement, par exemple l'option JVM ``-Dfess.tomcat.sessionTimeout=60`` ou la variable ``FESS_TOMCAT_SESSIONTIMEOUT=60``. Le nom de la variable est ``fess.<clé>`` en majuscules, les ``.`` étant remplacés par ``_``. La propriété système est prioritaire sur la variable, et la variable sur le fichier. Avec Docker, utilisez la variable d'environnement. Pour savoir où définir les variables d'environnement, voir :ref:`config-env-override`.
 
 .. _session-cookie-name:
 
 Nom du cookie de session
 ------------------------
 
-Le cookie de session s'appelle ``JSESSIONID``. Un navigateur partage les cookies entre les ports d'un même nom d'hôte : lorsque des installations distinctes de |Fess| s'exécutent sur un seul nom d'hôte, la connexion à l'une met fin à votre session sur une autre. Dans ce cas, donnez à chacune son propre nom avec ``tomcat.sessionCookieName`` dans ``tomcat_config.properties`` (ou avec l'option JVM ``-Dtomcat.sessionCookieName``). Donnez le même nom aux nœuds d'un même cluster.
+Le cookie de session s'appelle ``JSESSIONID``. Un navigateur partage les cookies entre les ports d'un même nom d'hôte : lorsque des installations distinctes de |Fess| s'exécutent sur un seul nom d'hôte, la connexion à l'une met fin à votre session sur une autre. Dans ce cas, donnez à chacune son propre nom avec ``tomcat.sessionCookieName`` dans ``tomcat_config.properties`` (ou avec l'option JVM ``-Dfess.tomcat.sessionCookieName``). Donnez le même nom aux nœuds d'un même cluster.
 
 ``tomcat.sessionTrackingModes`` (par défaut : ``cookie``) définit la manière dont une session est suivie.
 

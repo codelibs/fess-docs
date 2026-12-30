@@ -44,11 +44,15 @@
    * - ``system.properties`` の項目
      - ``-Dfess.system.<キー>=値``
      - ``FESS_SYSTEM_<キー>``
+   * - ``tomcat_config.properties`` のキー ``tomcat.<名前>``
+     - ``-Dfess.tomcat.<名前>=値``
+     - ``FESS_TOMCAT_<名前>``
 
 環境変数の名前は、プレフィックス（ ``FESS_CONFIG_`` または ``FESS_SYSTEM_`` ）の後に、キーを大文字にし、英数字以外の文字をすべて ``_`` に置き換えたものを続けて作ります。たとえば、 ``http.proxy.password`` は ``FESS_CONFIG_HTTP_PROXY_PASSWORD`` 、 ``rag.llm.gemini.api.key`` は ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` 、 ``rag.llm.name`` は ``FESS_SYSTEM_RAG_LLM_NAME`` です。
 
 - ``fess_config.properties`` の項目は、 ``-D`` オプション、環境変数、 ``fess_config.properties`` 、 |Fess| に同梱の既定値の順に参照されます。
 - ``system.properties`` の項目は、 ``system.properties`` （管理画面の「システム > 全般」で設定した値を含みます）に値があれば、その値が使われます。 ``-D`` オプションと環境変数は、 ``system.properties`` に値がない場合の値として使われ、 ``-D`` オプションが優先されます。
+- ``tomcat_config.properties`` のキーは、 ``-D`` オプション、環境変数、ファイルの順に読み込みます。 ``tomcat.sessionTimeout`` の環境変数は ``FESS_TOMCAT_SESSIONTIMEOUT`` です。このオプションは、 |Fess| が起動するプロセスのコマンドラインには引き継がれません。
 - 空の環境変数は、設定されていないものとして扱われます。値が空の ``-D`` オプションは、設定されている環境変数を隠しません。
 - 環境変数は、クローラーなど |Fess| が起動する子プロセスにも引き継がれます。
 - ``-D`` オプションが効かない設定には、環境変数も効きません。

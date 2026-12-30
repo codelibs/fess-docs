@@ -44,11 +44,15 @@ A setting of ``fess_config.properties`` can be overridden at startup with a JVM 
    * - A key of ``system.properties``
      - ``-Dfess.system.<key>=value``
      - ``FESS_SYSTEM_<KEY>``
+   * - A key ``tomcat.<name>`` of ``tomcat_config.properties``
+     - ``-Dfess.tomcat.<name>=value``
+     - ``FESS_TOMCAT_<NAME>``
 
 The name of the variable is the prefix (``FESS_CONFIG_`` or ``FESS_SYSTEM_``) followed by the key in upper case, with every character other than a letter or a digit replaced by ``_``. For example, ``http.proxy.password`` is ``FESS_CONFIG_HTTP_PROXY_PASSWORD``, ``rag.llm.gemini.api.key`` is ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` and ``rag.llm.name`` is ``FESS_SYSTEM_RAG_LLM_NAME``.
 
 - A key of ``fess_config.properties`` is read from the ``-D`` option, then the environment variable, then ``fess_config.properties``, then the default shipped with |Fess|.
 - For a key of ``system.properties``, a value in ``system.properties`` (including one set on Administration > System > General) is used when there is one. The ``-D`` option and the environment variable apply only when ``system.properties`` has no value, and the ``-D`` option takes precedence.
+- A key of ``tomcat_config.properties`` is read from the ``-D`` option, then the environment variable, then the file. The variable of ``tomcat.sessionTimeout`` is ``FESS_TOMCAT_SESSIONTIMEOUT``. These options are not repeated on the command line of the processes that |Fess| starts.
 - An empty environment variable counts as not set. A ``-D`` option with an empty value does not hide an environment variable that is set.
 - The variables are inherited by the processes that |Fess| starts, such as the crawler.
 - A setting for which the ``-D`` option is not honoured does not honour the environment variable either.

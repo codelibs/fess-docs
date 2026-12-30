@@ -44,11 +44,15 @@ Un paramètre de ``fess_config.properties`` peut être remplacé au démarrage p
    * - Une clé de ``system.properties``
      - ``-Dfess.system.<key>=value``
      - ``FESS_SYSTEM_<KEY>``
+   * - Une clé ``tomcat.<name>`` de ``tomcat_config.properties``
+     - ``-Dfess.tomcat.<name>=value``
+     - ``FESS_TOMCAT_<NAME>``
 
 Le nom de la variable est le préfixe (``FESS_CONFIG_`` ou ``FESS_SYSTEM_``) suivi de la clé en majuscules, où chaque caractère autre qu'une lettre ou un chiffre est remplacé par ``_``. Par exemple, ``http.proxy.password`` devient ``FESS_CONFIG_HTTP_PROXY_PASSWORD``, ``rag.llm.gemini.api.key`` devient ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` et ``rag.llm.name`` devient ``FESS_SYSTEM_RAG_LLM_NAME``.
 
 - Une clé de ``fess_config.properties`` est lue dans l'option ``-D``, puis dans la variable d'environnement, puis dans ``fess_config.properties``, puis dans la valeur par défaut fournie avec |Fess|.
 - Pour une clé de ``system.properties``, une valeur présente dans ``system.properties`` (y compris celle définie sous Administration > Système > Général) est utilisée lorsqu'il y en a une. L'option ``-D`` et la variable d'environnement ne s'appliquent que lorsque ``system.properties`` n'a pas de valeur, et l'option ``-D`` est prioritaire.
+- Une clé de ``tomcat_config.properties`` est lue depuis l'option ``-D``, puis la variable d'environnement, puis le fichier. La variable de ``tomcat.sessionTimeout`` est ``FESS_TOMCAT_SESSIONTIMEOUT``. Ces options ne sont pas reprises sur la ligne de commande des processus que |Fess| démarre.
 - Une variable d'environnement vide est considérée comme non définie. Une option ``-D`` à valeur vide ne masque pas une variable d'environnement définie.
 - Les variables sont héritées par les processus que |Fess| démarre, tels que le robot d'exploration.
 - Un paramètre pour lequel l'option ``-D`` n'est pas prise en compte ne prend pas non plus en compte la variable d'environnement.

@@ -242,14 +242,14 @@ Eine HTTP-Sitzung einschließlich der Anmeldung läuft nach 30 Minuten ohne Anfr
 - ZIP-Paket: ``lib/classes/tomcat_config.properties`` im entpackten Verzeichnis
 - RPM/DEB-Paket: ``/etc/fess/tomcat_config.properties``
 
-Sie können den Wert auch als JVM-Option ``-Dtomcat.sessionTimeout=60`` angeben; sie hat Vorrang vor der Datei. Unter Docker fügen Sie diese Option zu ``FESS_JAVA_OPTS`` hinzu.
+Ein Schlüssel aus ``tomcat_config.properties`` kann auch über die Systemeigenschaft ``fess.<Schlüssel>`` oder über eine Umgebungsvariable angegeben werden, zum Beispiel mit der JVM-Option ``-Dfess.tomcat.sessionTimeout=60`` oder der Variable ``FESS_TOMCAT_SESSIONTIMEOUT=60``. Der Variablenname ist ``fess.<Schlüssel>`` in Großbuchstaben, wobei ``.`` durch ``_`` ersetzt wird. Die Systemeigenschaft hat Vorrang vor der Variable und die Variable vor der Datei. Unter Docker verwenden Sie die Umgebungsvariable. Wo Umgebungsvariablen gesetzt werden, steht unter :ref:`config-env-override`.
 
 .. _session-cookie-name:
 
 Name des Sitzungs-Cookies
 -------------------------
 
-Das Sitzungs-Cookie heißt ``JSESSIONID``. Ein Browser teilt Cookies zwischen den Ports eines Hostnamens. Laufen getrennte |Fess|-Installationen unter einem Hostnamen, beendet daher die Anmeldung an einer davon Ihre Sitzung an einer anderen. Geben Sie in diesem Fall jeder mit ``tomcat.sessionCookieName`` in ``tomcat_config.properties`` (oder mit der JVM-Option ``-Dtomcat.sessionCookieName``) einen eigenen Namen. Die Knoten eines Clusters erhalten denselben Namen.
+Das Sitzungs-Cookie heißt ``JSESSIONID``. Ein Browser teilt Cookies zwischen den Ports eines Hostnamens. Laufen getrennte |Fess|-Installationen unter einem Hostnamen, beendet daher die Anmeldung an einer davon Ihre Sitzung an einer anderen. Geben Sie in diesem Fall jeder mit ``tomcat.sessionCookieName`` in ``tomcat_config.properties`` (oder mit der JVM-Option ``-Dfess.tomcat.sessionCookieName``) einen eigenen Namen. Die Knoten eines Clusters erhalten denselben Namen.
 
 ``tomcat.sessionTrackingModes`` (Standard: ``cookie``) legt fest, wie eine Sitzung verfolgt wird.
 
