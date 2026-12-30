@@ -233,16 +233,23 @@ Nginx에서 액세스 제한 예::
 세션 타임아웃
 -------------
 
-HTTP 세션(로그인 상태 포함)은 30분 동안 요청이 없으면 만료됩니다. 변경하려면 ``fess_config.properties`` 의 ``session.timeout`` 에 분 단위 값을 지정하고 |Fess| 를 재시작합니다::
+HTTP 세션(로그인 상태 포함)은 30분 동안 요청이 없으면 만료됩니다. 변경하려면 ``tomcat_config.properties`` 의 ``tomcat.sessionTimeout`` 에 분 단위 값을 지정하고 |Fess| 를 재시작합니다::
 
-    session.timeout=60
+    tomcat.sessionTimeout=60
 
-Docker에서는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.config.session.timeout=60`` 을 추가하여 지정할 수 있습니다.
+``tomcat_config.properties`` 의 위치는 다음과 같습니다.
+
+- ZIP 버전: 압축을 푼 디렉터리의 ``lib/classes/tomcat_config.properties``
+- RPM / DEB 버전: ``/etc/fess/tomcat_config.properties``
+
+JVM 옵션 ``-Dtomcat.sessionTimeout=60`` 으로도 지정할 수 있으며, 파일의 값보다 우선합니다. Docker에서는 이 옵션을 ``FESS_JAVA_OPTS`` 에 추가하십시오.
+
+.. _session-cookie-name:
 
 세션 쿠키 이름
 --------------
 
-세션 쿠키의 이름은 ``JSESSIONID`` 입니다. 브라우저는 같은 호스트 이름의 쿠키를 포트 간에 공유하므로, 하나의 호스트 이름에서 여러 |Fess| 를 실행하는 경우에는 ``session.cookie.name`` 으로 각각 다른 이름을 지정하십시오. 지정하지 않으면 한쪽에 로그인할 때 다른 쪽의 세션이 끊깁니다.
+세션 쿠키의 이름은 ``JSESSIONID`` 입니다. 브라우저는 같은 호스트 이름의 쿠키를 포트 간에 공유하므로, 서로 다른 |Fess| 를 하나의 호스트 이름에서 실행하면 한쪽에 로그인할 때 다른 쪽의 세션이 끊깁니다. 이 경우에는 ``tomcat_config.properties`` 의 ``tomcat.sessionCookieName`` (또는 JVM 옵션 ``-Dtomcat.sessionCookieName``)으로 각각 다른 이름을 지정하십시오. 하나의 클러스터를 이루는 노드에는 같은 이름을 지정합니다.
 
 감사 로그
 ------------

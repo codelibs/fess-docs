@@ -27,7 +27,7 @@ Set ``FESS_SESSION_STORE=opensearch`` on every node as follows, then restart |Fe
           environment:
             - "FESS_SESSION_STORE=opensearch"
 
-To change the session timeout, see :ref:`session-timeout`. Use the same value on every node.
+To change the session timeout, see :ref:`session-timeout`. Use the same value on every node. The session cookie name (:ref:`session-cookie-name`) must also be the same on every node.
 
 Saving and Failures
 ===================

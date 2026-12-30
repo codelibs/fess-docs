@@ -233,16 +233,23 @@ Befolgen Sie das Prinzip der geringsten Rechte: Gewähren Sie die Administratorr
 Sitzungs-Timeout
 ----------------
 
-Eine HTTP-Sitzung einschließlich der Anmeldung läuft nach 30 Minuten ohne Anfrage ab. Um das zu ändern, setzen Sie ``session.timeout`` (in Minuten) in ``fess_config.properties`` und starten |Fess| neu::
+Eine HTTP-Sitzung einschließlich der Anmeldung läuft nach 30 Minuten ohne Anfrage ab. Um das zu ändern, setzen Sie ``tomcat.sessionTimeout`` (in Minuten) in ``tomcat_config.properties`` und starten |Fess| neu::
 
-    session.timeout=60
+    tomcat.sessionTimeout=60
 
-Unter Docker können Sie den Wert setzen, indem Sie ``-Dfess.config.session.timeout=60`` zu ``FESS_JAVA_OPTS`` hinzufügen.
+``tomcat_config.properties`` liegt an folgendem Ort.
+
+- ZIP-Paket: ``lib/classes/tomcat_config.properties`` im entpackten Verzeichnis
+- RPM/DEB-Paket: ``/etc/fess/tomcat_config.properties``
+
+Sie können den Wert auch als JVM-Option ``-Dtomcat.sessionTimeout=60`` angeben; sie hat Vorrang vor der Datei. Unter Docker fügen Sie diese Option zu ``FESS_JAVA_OPTS`` hinzu.
+
+.. _session-cookie-name:
 
 Name des Sitzungs-Cookies
 -------------------------
 
-Das Sitzungs-Cookie heißt ``JSESSIONID``. Ein Browser teilt Cookies zwischen den Ports eines Hostnamens. Wenn Sie mehrere |Fess| unter einem Hostnamen betreiben, geben Sie daher jedem mit ``session.cookie.name`` einen eigenen Namen. Andernfalls beendet die Anmeldung an einem davon Ihre Sitzung an einem anderen.
+Das Sitzungs-Cookie heißt ``JSESSIONID``. Ein Browser teilt Cookies zwischen den Ports eines Hostnamens. Laufen getrennte |Fess|-Installationen unter einem Hostnamen, beendet daher die Anmeldung an einer davon Ihre Sitzung an einer anderen. Geben Sie in diesem Fall jeder mit ``tomcat.sessionCookieName`` in ``tomcat_config.properties`` (oder mit der JVM-Option ``-Dtomcat.sessionCookieName``) einen eigenen Namen. Die Knoten eines Clusters erhalten denselben Namen.
 
 Audit-Protokollierung
 ----------------------

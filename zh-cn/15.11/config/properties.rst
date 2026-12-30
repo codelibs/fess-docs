@@ -1701,12 +1701,6 @@ Web
   * - session.cookie.secure
     - 是否在启动时为会话 Cookie（JSESSIONID）添加 Secure 属性。留空（默认）时使用 Tomcat 的自动行为（仅对 HTTPS 请求添加 Secure）。生产环境的 HTTPS 部署请设置为 true，尤其是在反向代理处终止 TLS 时。为 true 时，Cookie 不会通过 HTTP 发送，因此纯 HTTP 下无法建立会话；本地主机开发时请保持留空。使用 SameSite=none 时也需要 Secure 属性。更改此值需要重启。
     - (empty)
-  * - session.cookie.name
-    - 会话 Cookie 的名称。为空（默认）时为 JSESSIONID。浏览器会在同一主机的不同端口之间共享 Cookie，因此在一个主机名上运行多个 |Fess| 时，请为每个实例指定不同的名称。修改此值需要重新启动。
-    - (empty)
-  * - session.timeout
-    - HTTP 会话（包括登录状态）在此分钟数内没有请求时失效。为空（默认）时为 30 分钟。修改此值需要重新启动。
-    - (empty)
   * - cookie.search.parameter.keys
     - SSO 登录前要存储到 Cookie 中的请求参数键的逗号分隔列表。
     - ``q,num,sort``

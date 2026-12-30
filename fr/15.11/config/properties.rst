@@ -1701,12 +1701,6 @@ Web
   * - session.cookie.secure
     - Indique s'il faut ajouter l'attribut Secure au cookie de session (JSESSIONID) au démarrage. Lorsqu'il est vide (par défaut), le comportement automatique de Tomcat est utilisé (Secure n'est ajouté que pour les requêtes HTTPS). Définissez-le à true pour les déploiements HTTPS en production, en particulier lorsque TLS est terminé au niveau d'un reverse proxy. Lorsqu'il vaut true, le cookie n'est pas envoyé via HTTP, de sorte que les sessions ne seront pas établies en HTTP simple ; laissez-le vide pour le développement en localhost. L'attribut Secure est aussi requis lorsque SameSite=none est utilisé. La modification de cette valeur nécessite un redémarrage.
     - (empty)
-  * - session.cookie.name
-    - Nom du cookie de session. S'il est vide (valeur par défaut), c'est JSESSIONID. Un navigateur partage les cookies entre les ports d'un même hôte : donnez à chacun son propre nom lorsque plusieurs |Fess| s'exécutent sur un seul nom d'hôte. La modification de cette valeur nécessite un redémarrage.
-    - (empty)
-  * - session.timeout
-    - Nombre de minutes sans requête au bout desquelles une session HTTP, connexion comprise, expire. Si la valeur est vide (par défaut), le délai est de 30 minutes. La modification de cette valeur nécessite un redémarrage.
-    - (empty)
   * - cookie.search.parameter.keys
     - Liste séparée par des virgules des clés de paramètres de requête à stocker dans des cookies avant la connexion SSO.
     - ``q,num,sort``

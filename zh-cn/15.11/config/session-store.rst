@@ -27,7 +27,7 @@
           environment:
             - "FESS_SESSION_STORE=opensearch"
 
-修改会话超时时间的方法请参阅 :ref:`session-timeout`。请在所有节点上使用相同的值。
+修改会话超时时间的方法请参阅 :ref:`session-timeout`。请在所有节点上使用相同的值。会话 Cookie 的名称（:ref:`session-cookie-name` ）在所有节点上也必须相同。
 
 保存时机与故障时的行为
 ======================

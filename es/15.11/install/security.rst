@@ -233,16 +233,23 @@ Siguiendo el principio de mínimo privilegio, otorgue el rol de administrador (`
 Tiempo de espera de la sesión
 -----------------------------
 
-Una sesión HTTP, incluido el inicio de sesión, caduca tras 30 minutos sin solicitudes. Para cambiarlo, establezca ``session.timeout`` (en minutos) en ``fess_config.properties`` y reinicie |Fess|::
+Una sesión HTTP, incluido el inicio de sesión, caduca tras 30 minutos sin solicitudes. Para cambiarlo, establezca ``tomcat.sessionTimeout`` (en minutos) en ``tomcat_config.properties`` y reinicie |Fess|::
 
-    session.timeout=60
+    tomcat.sessionTimeout=60
 
-Con Docker, puede establecerlo añadiendo ``-Dfess.config.session.timeout=60`` a ``FESS_JAVA_OPTS``.
+``tomcat_config.properties`` está en la siguiente ubicación.
+
+- Paquete ZIP: ``lib/classes/tomcat_config.properties`` en el directorio descomprimido
+- Paquete RPM/DEB: ``/etc/fess/tomcat_config.properties``
+
+También puede indicarlo con la opción de JVM ``-Dtomcat.sessionTimeout=60``, que tiene prioridad sobre el archivo. Con Docker, añada esta opción a ``FESS_JAVA_OPTS``.
+
+.. _session-cookie-name:
 
 Nombre de la cookie de sesión
 -----------------------------
 
-La cookie de sesión se llama ``JSESSIONID``. Un navegador comparte las cookies entre los puertos de un mismo nombre de host, así que cuando ejecute varios |Fess| en un solo nombre de host, dé a cada uno su propio nombre con ``session.cookie.name``. De lo contrario, al iniciar sesión en uno se pierde la sesión en otro.
+La cookie de sesión se llama ``JSESSIONID``. Un navegador comparte las cookies entre los puertos de un mismo nombre de host, así que cuando se ejecutan instalaciones distintas de |Fess| en un solo nombre de host, al iniciar sesión en una se pierde la sesión en otra. En ese caso, dé a cada una su propio nombre con ``tomcat.sessionCookieName`` en ``tomcat_config.properties`` (o con la opción de JVM ``-Dtomcat.sessionCookieName``). Dé el mismo nombre a los nodos de un mismo clúster.
 
 Registro de Auditoría
 ----------------------

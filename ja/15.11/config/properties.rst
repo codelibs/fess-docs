@@ -1701,12 +1701,6 @@ Web
   * - session.cookie.secure
     - 起動時にセッションCookie（JSESSIONID）にSecure属性を追加するかどうか。空欄（デフォルト）の場合はTomcatの自動動作が使用されます（SecureはHTTPSリクエストにのみ追加されます）。本番のHTTPSデプロイでは、特にTLSをリバースプロキシで終端している場合は、trueに設定してください。trueの場合、CookieはHTTPでは送信されないため、平文のHTTPではセッションが確立されません。localhostでの開発では空欄のままにしてください。SameSite=noneを使用する場合も、Secure属性が必要です。この値を変更するには再起動が必要です。
     - (empty)
-  * - session.cookie.name
-    - セッションCookieの名前です。空（デフォルト）の場合はJSESSIONIDです。ブラウザは同じホストのCookieをポート間で共有するため、1つのホスト名で複数の\ |Fess|\ を動かす場合は、それぞれに別の名前を指定してください。変更には再起動が必要です。
-    - (empty)
-  * - session.timeout
-    - リクエストがない状態がこの時間（分）続くと、ログインを含むHTTPセッションが無効になります。空（デフォルト）の場合は30分です。変更には再起動が必要です。
-    - (empty)
   * - cookie.search.parameter.keys
     - SSOログイン前にCookieに保存するリクエストパラメーターキーのカンマ区切りリスト。
     - ``q,num,sort``

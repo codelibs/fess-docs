@@ -233,16 +233,23 @@ Nginx でのアクセス制限例::
 セッションの有効期限
 --------------------
 
-HTTP セッション（ログイン状態を含む）は、30 分間リクエストがないと無効になります。変更するには、 ``fess_config.properties`` の ``session.timeout`` に分単位の値を指定して |Fess| を再起動します::
+HTTP セッション（ログイン状態を含む）は、30 分間リクエストがないと無効になります。変更するには、 ``tomcat_config.properties`` の ``tomcat.sessionTimeout`` に分単位の値を指定して |Fess| を再起動します::
 
-    session.timeout=60
+    tomcat.sessionTimeout=60
 
-Docker では、 ``FESS_JAVA_OPTS`` に ``-Dfess.config.session.timeout=60`` を追加して指定できます。
+``tomcat_config.properties`` は次の場所にあります。
+
+- ZIP 版: 展開したディレクトリの ``lib/classes/tomcat_config.properties``
+- RPM / DEB 版: ``/etc/fess/tomcat_config.properties``
+
+JVM オプション ``-Dtomcat.sessionTimeout=60`` でも指定でき、ファイルの値より優先されます。Docker では、このオプションを ``FESS_JAVA_OPTS`` に追加してください。
+
+.. _session-cookie-name:
 
 セッション Cookie の名前
 ------------------------
 
-セッション Cookie の名前は ``JSESSIONID`` です。ブラウザは同じホスト名の Cookie をポート間で共有するため、1 つのホスト名で複数の |Fess| を動かす場合は、 ``session.cookie.name`` でそれぞれに別の名前を指定してください。指定しないと、一方にログインしたときにもう一方のセッションが失われます。
+セッション Cookie の名前は ``JSESSIONID`` です。ブラウザは同じホスト名の Cookie をポート間で共有するため、別々の |Fess| を 1 つのホスト名で動かすと、一方にログインしたときにもう一方のセッションが失われます。その場合は、 ``tomcat_config.properties`` の ``tomcat.sessionCookieName`` （または JVM オプション ``-Dtomcat.sessionCookieName`` ）で、それぞれに別の名前を指定してください。1 つのクラスタを構成するノードには、同じ名前を指定します。
 
 監査ログ
 --------

@@ -27,7 +27,7 @@ Setzen Sie ``FESS_SESSION_STORE=opensearch`` auf jedem Knoten wie folgt und star
           environment:
             - "FESS_SESSION_STORE=opensearch"
 
-Wie Sie den Sitzungs-Timeout ändern, lesen Sie unter :ref:`session-timeout`. Verwenden Sie auf allen Knoten denselben Wert.
+Wie Sie den Sitzungs-Timeout ändern, lesen Sie unter :ref:`session-timeout`. Verwenden Sie auf allen Knoten denselben Wert. Auch der Name des Sitzungs-Cookies (:ref:`session-cookie-name`) muss auf allen Knoten gleich sein.
 
 Speichern und Fehlerfälle
 =========================

@@ -1338,12 +1338,6 @@ msgstr "Modos de seguimiento de sesión del contenedor de servlets, separados po
 msgid "Whether to add the Secure attribute to the session cookie (JSESSIONID) at startup. When blank (default), Tomcat's automatic behavior is used (Secure is added only for HTTPS requests). Set to true for production HTTPS deployments, especially when TLS is terminated at a reverse proxy. When true, the cookie is not sent over HTTP, so sessions will not be established for plain HTTP; keep it blank for localhost development. The Secure attribute is also required when SameSite=none is used. Changing this value requires a restart."
 msgstr "Indica si se añade el atributo Secure a la cookie de sesión (JSESSIONID) al iniciar. Cuando está en blanco (valor predeterminado), se usa el comportamiento automático de Tomcat (Secure solo se añade en las solicitudes HTTPS). Establézcalo en true para los despliegues de producción con HTTPS, especialmente cuando TLS termina en un proxy inverso. Cuando es true, la cookie no se envía por HTTP, por lo que no se establecerán sesiones con HTTP plano; manténgalo en blanco para el desarrollo en localhost. El atributo Secure también es obligatorio cuando se usa SameSite=none. Cambiar este valor requiere un reinicio."
 
-msgid "Name of the session cookie. When blank (default), it is JSESSIONID. A browser shares cookies between the ports of a host, so give each one its own name when several Fess run on one host name. Changing this value requires a restart."
-msgstr "Nombre de la cookie de sesión. Si está vacío (valor predeterminado), es JSESSIONID. Un navegador comparte las cookies entre los puertos de un mismo host, así que dé a cada uno su propio nombre cuando varios Fess se ejecuten en un solo nombre de host. Cambiar este valor requiere reiniciar."
-
-msgid "Minutes without a request after which an HTTP session, including the login, expires. When blank (default), it is 30 minutes. Changing this value requires a restart."
-msgstr "Minutos sin solicitudes tras los cuales caduca una sesión HTTP, incluido el inicio de sesión. Si está vacío (valor predeterminado), son 30 minutos. Cambiar este valor requiere reiniciar."
-
 msgid "Comma-separated list of request parameter keys to store in cookies before SSO login."
 msgstr "Lista separada por comas de las claves de parámetros de solicitud que se almacenan en cookies antes del inicio de sesión SSO."
 

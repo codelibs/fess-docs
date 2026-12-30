@@ -257,16 +257,23 @@ Conformément au principe du moindre privilège, accordez le rôle administrateu
 Délai d'expiration de session
 -----------------------------
 
-Une session HTTP, connexion comprise, expire après 30 minutes sans requête. Pour modifier ce délai, définissez ``session.timeout`` (en minutes) dans ``fess_config.properties``, puis redémarrez |Fess|::
+Une session HTTP, connexion comprise, expire après 30 minutes sans requête. Pour modifier ce délai, définissez ``tomcat.sessionTimeout`` (en minutes) dans ``tomcat_config.properties``, puis redémarrez |Fess|::
 
-    session.timeout=60
+    tomcat.sessionTimeout=60
 
-Avec Docker, vous pouvez le définir en ajoutant ``-Dfess.config.session.timeout=60`` à ``FESS_JAVA_OPTS``.
+``tomcat_config.properties`` se trouve à l'emplacement suivant.
+
+- Paquet ZIP : ``lib/classes/tomcat_config.properties`` dans le répertoire décompressé
+- Paquet RPM/DEB : ``/etc/fess/tomcat_config.properties``
+
+Vous pouvez aussi l'indiquer avec l'option JVM ``-Dtomcat.sessionTimeout=60``, qui est prioritaire sur le fichier. Avec Docker, ajoutez cette option à ``FESS_JAVA_OPTS``.
+
+.. _session-cookie-name:
 
 Nom du cookie de session
 ------------------------
 
-Le cookie de session s'appelle ``JSESSIONID``. Un navigateur partage les cookies entre les ports d'un même nom d'hôte : si vous exécutez plusieurs |Fess| sur un seul nom d'hôte, donnez à chacun son propre nom avec ``session.cookie.name``. Sinon, la connexion à l'un met fin à votre session sur un autre.
+Le cookie de session s'appelle ``JSESSIONID``. Un navigateur partage les cookies entre les ports d'un même nom d'hôte : lorsque des installations distinctes de |Fess| s'exécutent sur un seul nom d'hôte, la connexion à l'une met fin à votre session sur une autre. Dans ce cas, donnez à chacune son propre nom avec ``tomcat.sessionCookieName`` dans ``tomcat_config.properties`` (ou avec l'option JVM ``-Dtomcat.sessionCookieName``). Donnez le même nom aux nœuds d'un même cluster.
 
 Journalisation d'audit
 ------------------------

@@ -27,7 +27,7 @@ SSO 플러그인을 추가하거나 삭제하면 저장된 모든 세션이 무�
           environment:
             - "FESS_SESSION_STORE=opensearch"
 
-세션 타임아웃을 변경하는 방법은 :ref:`session-timeout` 을 참조하십시오. 모든 노드에서 같은 값을 사용하십시오.
+세션 타임아웃을 변경하는 방법은 :ref:`session-timeout` 을 참조하십시오. 모든 노드에서 같은 값을 사용하십시오. 세션 쿠키 이름(:ref:`session-cookie-name`)도 모든 노드에서 같아야 합니다.
 
 저장 시점과 장애 시 동작
 ========================

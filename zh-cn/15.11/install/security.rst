@@ -233,16 +233,23 @@ Nginx 访问限制示例::
 会话超时时间
 ------------
 
-HTTP会话（包括登录状态）在30分钟内没有请求时会失效。如需修改，请在 ``fess_config.properties`` 的 ``session.timeout`` 中以分钟为单位指定，然后重新启动 |Fess| 。示例如下::
+HTTP会话（包括登录状态）在30分钟内没有请求时会失效。如需修改，请在 ``tomcat_config.properties`` 的 ``tomcat.sessionTimeout`` 中以分钟为单位指定，然后重新启动 |Fess| 。示例如下::
 
-    session.timeout=60
+    tomcat.sessionTimeout=60
 
-使用 Docker 时，可以在 ``FESS_JAVA_OPTS`` 中添加 ``-Dfess.config.session.timeout=60`` 来指定。
+``tomcat_config.properties`` 位于以下位置。
+
+- ZIP版：解压目录中的 ``lib/classes/tomcat_config.properties``
+- RPM/DEB版：``/etc/fess/tomcat_config.properties``
+
+也可以用 JVM 选项 ``-Dtomcat.sessionTimeout=60`` 指定，其优先级高于文件中的值。使用 Docker 时，请将该选项添加到 ``FESS_JAVA_OPTS`` 中。
+
+.. _session-cookie-name:
 
 会话 Cookie 名称
 ----------------
 
-会话 Cookie 的名称为 ``JSESSIONID`` 。浏览器会在同一主机名的不同端口之间共享 Cookie，因此在一个主机名上运行多个 |Fess| 时，请用 ``session.cookie.name`` 为每个实例指定不同的名称。否则，登录其中一个会使另一个的会话丢失。
+会话 Cookie 的名称为 ``JSESSIONID`` 。浏览器会在同一主机名的不同端口之间共享 Cookie，因此在一个主机名上运行多套独立的 |Fess| 时，登录其中一套会使另一套的会话丢失。这种情况下，请在 ``tomcat_config.properties`` 中用 ``tomcat.sessionCookieName`` （或 JVM 选项 ``-Dtomcat.sessionCookieName`` ）为每套指定不同的名称。同一集群的各节点请使用相同的名称。
 
 审计日志
 --------

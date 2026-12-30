@@ -233,16 +233,23 @@ Following the principle of least privilege, grant the administrator role (``admi
 Session Timeout
 ---------------
 
-An HTTP session, including the login, expires after 30 minutes without a request. To change this, set ``session.timeout`` (in minutes) in ``fess_config.properties`` and restart |Fess|::
+An HTTP session, including the login, expires after 30 minutes without a request. To change this, set ``tomcat.sessionTimeout`` (in minutes) in ``tomcat_config.properties`` and restart |Fess|::
 
-    session.timeout=60
+    tomcat.sessionTimeout=60
 
-With Docker, you can set it by adding ``-Dfess.config.session.timeout=60`` to ``FESS_JAVA_OPTS``.
+``tomcat_config.properties`` is at the following location.
+
+- ZIP package: ``lib/classes/tomcat_config.properties`` in the extracted directory
+- RPM/DEB package: ``/etc/fess/tomcat_config.properties``
+
+You can also give it as the JVM option ``-Dtomcat.sessionTimeout=60``, which takes precedence over the file. With Docker, add this option to ``FESS_JAVA_OPTS``.
+
+.. _session-cookie-name:
 
 Session Cookie Name
 -------------------
 
-The session cookie is named ``JSESSIONID``. A browser shares cookies between the ports of a host name, so when you run several |Fess| on one host name, give each its own name with ``session.cookie.name``. Otherwise, logging in to one of them ends your session on another.
+The session cookie is named ``JSESSIONID``. A browser shares cookies between the ports of a host name, so when separate |Fess| installations run on one host name, logging in to one of them ends your session on another. In that case, give each its own name with ``tomcat.sessionCookieName`` in ``tomcat_config.properties`` (or the JVM option ``-Dtomcat.sessionCookieName``). Give the nodes of one cluster the same name.
 
 Audit Logging
 -------------

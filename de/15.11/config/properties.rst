@@ -1701,12 +1701,6 @@ Web
   * - session.cookie.secure
     - Gibt an, ob dem Sitzungs-Cookie (JSESSIONID) beim Start das Attribut Secure hinzugefügt wird. Bei leerem Wert (Standard) wird das automatische Verhalten von Tomcat verwendet (Secure wird nur bei HTTPS-Anfragen hinzugefügt). Setzen Sie ihn für HTTPS-Produktivumgebungen auf true, insbesondere wenn TLS an einem Reverse Proxy terminiert wird. Bei true wird das Cookie nicht über HTTP gesendet, sodass für reines HTTP keine Sitzungen aufgebaut werden; lassen Sie ihn für die Localhost-Entwicklung leer. Das Attribut Secure ist auch erforderlich, wenn SameSite=none verwendet wird. Eine Änderung dieses Werts erfordert einen Neustart.
     - (empty)
-  * - session.cookie.name
-    - Name des Sitzungs-Cookies. Ist er leer (Standard), lautet er JSESSIONID. Ein Browser teilt Cookies zwischen den Ports eines Hosts; geben Sie daher jedem einen eigenen Namen, wenn mehrere |Fess| unter einem Hostnamen laufen. Eine Änderung dieses Werts erfordert einen Neustart.
-    - (empty)
-  * - session.timeout
-    - Minuten ohne Anfrage, nach denen eine HTTP-Sitzung einschließlich der Anmeldung abläuft. Ist der Wert leer (Standard), sind es 30 Minuten. Eine Änderung dieses Werts erfordert einen Neustart.
-    - (empty)
   * - cookie.search.parameter.keys
     - Kommagetrennte Liste von Anfrageparameter-Schlüsseln, die vor dem SSO-Login in Cookies gespeichert werden.
     - ``q,num,sort``
