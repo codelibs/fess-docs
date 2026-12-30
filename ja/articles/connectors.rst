@@ -146,6 +146,12 @@ Google ドライブ、Dropbox、データベース、CSV ファイル、JSON フ
 
 データストアプラグインを自作するか（:doc:`guide-17`）、API で文書を登録します（:doc:`guide-11`）。
 
+導入支援・商用サポート
+======================
+
+導入の支援や商用のサポートが必要な場合は、N2SM 社に相談できます。
+SaaS の文書をまとめて検索する商用版は、\ `N2 Search の SharePoint・Box・Google ドライブ横断検索 <https://www.n2sm.net/campaign/n2search-saas/?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ja-article-connectors>`__ で案内しています。
+
 次に読むもの
 ============
 
