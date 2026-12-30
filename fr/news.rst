@@ -572,73 +572,73 @@ Pour le détail de chaque version, consultez la `page des versions sur GitHub <h
     `Version Fess 10.0.0 beta1 <https://github.com/codelibs/fess/releases/tag/fess-10.0.0-beta1>`__
 
 2015-10-01
-    Version Fess 9.4.2
+    `Version Fess 9.4.2 <https://github.com/codelibs/fess/releases/tag/fess-9.4.2>`__
 
 2015-09-02
     `N2 Search 9.4.1.0 sur AWS Marketplace <https://aws.amazon.com/marketplace/pp/B014JFU5EW>`__
 
 2015-05-21
-    Version Fess 9.4.0
+    `Version Fess 9.4.0 <https://github.com/codelibs/fess/releases/tag/fess-9.4.0>`__
 
 2015-02-06
-    Version Fess 9.3.3
+    `Version Fess 9.3.3 <https://github.com/codelibs/fess/releases/tag/fess-9.3.3>`__
 
 2014
 ----
 
 2014-11-06
-    Version Fess 9.3
+    `Version Fess 9.3 <https://github.com/codelibs/fess/releases/tag/fess-9.3.0>`__
 
 2014-06-28
-    Version Fess 9.2
+    `Version Fess 9.2 <https://github.com/codelibs/fess/releases/tag/fess-9.2.0>`__
 
 2014-03-26
-    Version Fess 9.1
+    `Version Fess 9.1 <https://github.com/codelibs/fess/releases/tag/fess-9.1.0>`__
 
 2014-02-07
-    Version Fess 9.0.0
+    `Version Fess 9.0.0 <https://github.com/codelibs/fess/releases/tag/fess-9.0.0>`__
 
 2013
 ----
 
 2013-09-07
-    Version Fess 8.2.0
+    `Version Fess 8.2.0 <https://web.archive.org/web/20140128115228/http://sourceforge.jp:80/projects/fess/news/24407>`__
 
 2013-05-13
-    Version Fess 8.1.0
+    `Version Fess 8.1.0 <https://web.archive.org/web/20130718190518/http://sourceforge.jp/projects/fess/news/24242>`__
 
 2013-02-23
-    Version Fess 8.0.0
+    `Version Fess 8.0.0 <https://web.archive.org/web/20130425024833/http://sourceforge.jp:80/projects/fess/news/24130>`__
 
 2012
 ----
 
 2012-11-27
-    Version Fess 7.0.2
+    `Version Fess 7.0.2 <https://web.archive.org/web/20130425023738/http://sourceforge.jp/projects/fess/news/23798>`__
 
 2012-09-09
-    Version Fess 7.0.1
+    `Version Fess 7.0.1 <https://web.archive.org/web/20130425023735/http://sourceforge.jp/projects/fess/news/23471>`__
 
 2012-08-03
-    Version Fess 7.0.0
+    `Version Fess 7.0.0 <https://web.archive.org/web/20140928141159/http://sourceforge.jp/projects/fess/news/23346>`__
 
 2012-03-02
-    Version Fess 6.0.0
+    `Version Fess 6.0.0 <https://web.archive.org/web/20120404163952/http://sourceforge.jp:80/forum/forum.php?forum_id=28523>`__
 
 2011
 ----
 
 2011-12-30
-    Version Fess 5.0.1
+    `Version Fess 5.0.1 <https://web.archive.org/web/20120103091353/http://sourceforge.jp/forum/forum.php?forum_id=27975>`__
 
 2011-12-15
-    Version Fess 5.0
+    `Version Fess 5.0 <https://web.archive.org/web/20120103171329/http://sourceforge.jp/forum/forum.php?forum_id=27851>`__
 
 2011-08-12
-    Versions de Java prises en charge par Fess 4.1
+    `Versions de Java prises en charge par Fess 4.1 <https://web.archive.org/web/20110913071229/http://sourceforge.jp:80/forum/forum.php?forum_id=26861>`__
 
 2011-07-24
-    Version Fess 4.1.0
+    `Version Fess 4.1.0 <https://web.archive.org/web/20110914070624/http://sourceforge.jp:80/forum/forum.php?forum_id=26670>`__
 
 2011-01-12
     Publication de «\ `Créer un serveur de recherche basé sur Apache Solr avec Fess ～ Édition REST API <http://codezine.jp/article/detail/5667>`__\ »
@@ -647,61 +647,61 @@ Pour le détail de chaque version, consultez la `page des versions sur GitHub <h
 ----
 
 2010-12-19
-    Version Fess 4.0.0
+    `Version Fess 4.0.0 <https://web.archive.org/web/20110111022353/http://sourceforge.jp:80/forum/forum.php?forum_id=24913>`__
 
 2010-12-16
     Publication de «\ `Créer un serveur de recherche basé sur Apache Solr avec Fess ～ Édition Recherche basée sur les rôles <http://codezine.jp/article/detail/5605>`__\ »
 
 2010-11-08
-    Version Fess 4.0.0 beta
+    `Version Fess 4.0.0 beta <https://web.archive.org/web/20120404163924/http://sourceforge.jp:80/forum/forum.php?forum_id=24538>`__
 
 2010-08-31
-    Version Fess 3.1.3
+    `Version Fess 3.1.3 <https://web.archive.org/web/20100906062222/http://sourceforge.jp:80/forum/forum.php?forum_id=23991>`__
 
 2010-07-08
-    Version Fess 3.1.2
+    `Version Fess 3.1.2 <https://web.archive.org/web/20100907192132/http://sourceforge.jp:80/forum/forum.php?forum_id=23534>`__
 
 2010-07-08
     Version du `client Fess pour application iPhone 1.0.0 <itms://itunes.apple.com/us/app/fess/id379788332?mt=8>`__\
 
 2010-06-13
-    Présentation de |Fess| lors de 『Java Cloud Meeting Tokyo 2010 x Seasar Conference 2010』\
+    Présentation de |Fess| lors de `『Java Cloud Meeting Tokyo 2010 x Seasar Conference 2010』 <https://web.archive.org/web/20110614203940/http://event.seasarfoundation.org:80/jcmt2010/2010/05/26/fess/>`__\
 
 2010-06-09
-    Version Fess 3.1.1
+    `Version Fess 3.1.1 <https://web.archive.org/web/20100907192126/http://sourceforge.jp:80/forum/forum.php?forum_id=23266>`__
 
 2010-05-30
-    Version Fess 3.1.0
+    `Version Fess 3.1.0 <https://web.archive.org/web/20100907192121/http://sourceforge.jp:80/forum/forum.php?forum_id=23147>`__
 
 2010-03-18
-    Présentation de Fess lors du Séminaire gratuit d'introduction à『N2 Search (Fess)』\
+    Présentation de Fess lors du `Séminaire gratuit d'introduction à『N2 Search (Fess)』 <https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=fr-news-seminar>`__\
 
 2010-03-11
     Présentation de |Fess| lors de la `2e réunion d'étude Solr <http://atnd.org/events/3142>`__\
 
 2010-01-16
-    Version Fess 2.0.0
+    `Version Fess 2.0.0 <https://web.archive.org/web/20100403063208/http://sourceforge.jp:80/forum/forum.php?forum_id=21723>`__
 
 2009
 ----
 
 2009-12-09
-    Version Fess 1.1.2
+    `Version Fess 1.1.2 <https://web.archive.org/web/20100403061219/http://sourceforge.jp:80/forum/forum.php?forum_id=21350>`__
 
 2009-11-20
-    Publication d'un article explicatif dans Mycom Journal
+    `Publication d'un article explicatif dans Mycom Journal <https://web.archive.org/web/20100403062146/http://sourceforge.jp:80/forum/forum.php?forum_id=21124>`__
 
 2009-11-12
-    Publication d'un article explicatif sur l'introduction dans CodeZine
+    `Publication d'un article explicatif sur l'introduction dans CodeZine <https://web.archive.org/web/20100412081814/http://sourceforge.jp:80/forum/forum.php?forum_id=21021>`__
 
 2009-10-29
-    Version Fess 1.1.1
+    `Version Fess 1.1.1 <https://web.archive.org/web/20100403062141/http://sourceforge.jp:80/forum/forum.php?forum_id=20819>`__
 
 2009-10-10
-    Version Fess 1.1.0
+    `Version Fess 1.1.0 <https://web.archive.org/web/20100403060800/http://sourceforge.jp:80/forum/forum.php?forum_id=20548>`__
 
 2009-09-10
-    Présentation de Fess à Seasar Conference 2009 Autumn
+    `Présentation de Fess à Seasar Conference 2009 Autumn <https://web.archive.org/web/20100408033802/http://sourceforge.jp:80/forum/forum.php?forum_id=20202>`__
 
 2009-09-10
-    Version Fess 1.0.0
+    `Version Fess 1.0.0 <https://web.archive.org/web/20100403061214/http://sourceforge.jp:80/forum/forum.php?forum_id=20201>`__
