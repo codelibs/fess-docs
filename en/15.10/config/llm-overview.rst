@@ -158,7 +158,7 @@ In addition to enabling AI search mode and configuring session and history-relat
 
     # Example of provider-specific settings (for OpenAI)
     rag.llm.openai.api.key=sk-...
-    rag.llm.openai.answer.temperature=0.7
+    rag.llm.openai.model=gpt-5.4-mini
 
 For detailed configuration of each provider, please refer to the following documentation.
 

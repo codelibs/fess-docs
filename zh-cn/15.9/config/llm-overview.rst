@@ -150,7 +150,7 @@ fess_config.properties
 
     # 提供商专属配置示例（以OpenAI为例）
     rag.llm.openai.api.key=sk-...
-    rag.llm.openai.answer.temperature=0.7
+    rag.llm.openai.model=gpt-5.4-mini
 
 有关各提供商的详细配置，请参阅以下文档。
 

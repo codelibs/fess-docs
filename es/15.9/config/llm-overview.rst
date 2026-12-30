@@ -154,7 +154,7 @@ Además de habilitar el modo de búsqueda IA y configurar sesiones e historial, 
 
     # Ejemplo de configuración específica del proveedor (en el caso de OpenAI)
     rag.llm.openai.api.key=sk-...
-    rag.llm.openai.answer.temperature=0.7
+    rag.llm.openai.model=gpt-5.4-mini
 
 Para la configuración detallada de cada proveedor, consulte los siguientes documentos.
 

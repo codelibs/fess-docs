@@ -492,7 +492,7 @@ systemd 환경
 
 ::
 
-    FESS_JAVA_OPTS="-Dfess.config.rag.chat.enabled=true -Dfess.system.rag.llm.name=openai"
+    FESS_JAVA_OPTS="-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=gpt-5.4-mini -Dfess.system.rag.llm.name=openai"
     FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=sk-...
 
 HTTP 프록시 경유 사용

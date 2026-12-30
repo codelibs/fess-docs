@@ -163,7 +163,7 @@ AI検索モードの有効化、セッション・履歴関連の設定に加え
 
     # プロバイダー固有設定の例（OpenAIの場合）
     rag.llm.openai.api.key=sk-...
-    rag.llm.openai.answer.temperature=0.7
+    rag.llm.openai.model=gpt-5.4-mini
 
 各プロバイダーの詳細な設定については、以下のドキュメントを参照してください。
 

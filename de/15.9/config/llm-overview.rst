@@ -154,7 +154,7 @@ Diese Datei dient der Aktivierung des KI-Suchmodus, der Sitzungs- und Verlaufsko
 
     # Beispiel für anbieterspezifische Einstellungen (OpenAI)
     rag.llm.openai.api.key=sk-...
-    rag.llm.openai.answer.temperature=0.7
+    rag.llm.openai.model=gpt-5.4-mini
 
 Detaillierte Einstellungen für jeden Anbieter finden Sie in den folgenden Dokumenten.
 

@@ -452,7 +452,7 @@ systemd环境
 
 ::
 
-    FESS_JAVA_OPTS="-Dfess.config.rag.chat.enabled=true -Dfess.system.rag.llm.name=gemini"
+    FESS_JAVA_OPTS="-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.gemini.model=gemini-3.5-flash-lite -Dfess.system.rag.llm.name=gemini"
     FESS_CONFIG_RAG_LLM_GEMINI_API_KEY=AIzaSy...
 
 通过 HTTP 代理使用

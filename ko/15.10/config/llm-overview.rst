@@ -162,7 +162,7 @@ fess_config.properties
 
     # 프로바이더 고유 설정 예（OpenAI의 경우）
     rag.llm.openai.api.key=sk-...
-    rag.llm.openai.answer.temperature=0.7
+    rag.llm.openai.model=gpt-5.4-mini
 
 각 프로바이더의 상세 설정은 다음 문서를 참조하세요.
 

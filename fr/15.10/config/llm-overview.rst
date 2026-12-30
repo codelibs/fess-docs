@@ -159,7 +159,7 @@ Ce fichier permet d'activer le mode de recherche IA, de configurer les sessions 
 
     # Exemple de configuration spécifique au fournisseur (cas OpenAI)
     rag.llm.openai.api.key=sk-...
-    rag.llm.openai.answer.temperature=0.7
+    rag.llm.openai.model=gpt-5.4-mini
 
 Pour la configuration détaillée de chaque fournisseur, consultez les documents suivants.
 
