@@ -242,14 +242,14 @@ An HTTP session, including the login, expires after 30 minutes without a request
 - ZIP package: ``lib/classes/tomcat_config.properties`` in the extracted directory
 - RPM/DEB package: ``/etc/fess/tomcat_config.properties``
 
-You can also give it as the JVM option ``-Dtomcat.sessionTimeout=60``, which takes precedence over the file. With Docker, add this option to ``FESS_JAVA_OPTS``.
+A key of ``tomcat_config.properties`` can also be given by the system property ``fess.<key>`` or by an environment variable, such as the JVM option ``-Dfess.tomcat.sessionTimeout=60`` or the variable ``FESS_TOMCAT_SESSIONTIMEOUT=60``. The variable name is ``fess.<key>`` in upper case with ``.`` replaced by ``_``. The system property takes precedence over the variable, and the variable over the file. With Docker, use the environment variable.
 
 .. _session-cookie-name:
 
 Session Cookie Name
 -------------------
 
-The session cookie is named ``JSESSIONID``. A browser shares cookies between the ports of a host name, so when separate |Fess| installations run on one host name, logging in to one of them ends your session on another. In that case, give each its own name with ``tomcat.sessionCookieName`` in ``tomcat_config.properties`` (or the JVM option ``-Dtomcat.sessionCookieName``). Give the nodes of one cluster the same name.
+The session cookie is named ``JSESSIONID``. A browser shares cookies between the ports of a host name, so when separate |Fess| installations run on one host name, logging in to one of them ends your session on another. In that case, give each its own name with ``tomcat.sessionCookieName`` in ``tomcat_config.properties`` (or the JVM option ``-Dfess.tomcat.sessionCookieName``). Give the nodes of one cluster the same name.
 
 ``tomcat.sessionTrackingModes`` (default: ``cookie``) sets how a session is tracked.
 

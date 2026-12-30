@@ -242,14 +242,14 @@ HTTP会话（包括登录状态）在30分钟内没有请求时会失效。如�
 - ZIP版：解压目录中的 ``lib/classes/tomcat_config.properties``
 - RPM/DEB版：``/etc/fess/tomcat_config.properties``
 
-也可以用 JVM 选项 ``-Dtomcat.sessionTimeout=60`` 指定，其优先级高于文件中的值。使用 Docker 时，请将该选项添加到 ``FESS_JAVA_OPTS`` 中。
+``tomcat_config.properties`` 的键也可以通过系统属性 ``fess.<键>`` 或环境变量指定，例如 JVM 选项 ``-Dfess.tomcat.sessionTimeout=60`` 或环境变量 ``FESS_TOMCAT_SESSIONTIMEOUT=60`` 。环境变量名是将 ``fess.<键>`` 转为大写并把 ``.`` 替换为 ``_`` 。优先顺序为系统属性、环境变量、文件。使用 Docker 时请用环境变量指定。
 
 .. _session-cookie-name:
 
 会话 Cookie 名称
 ----------------
 
-会话 Cookie 的名称为 ``JSESSIONID`` 。浏览器会在同一主机名的不同端口之间共享 Cookie，因此在一个主机名上运行多套独立的 |Fess| 时，登录其中一套会使另一套的会话丢失。这种情况下，请在 ``tomcat_config.properties`` 中用 ``tomcat.sessionCookieName`` （或 JVM 选项 ``-Dtomcat.sessionCookieName`` ）为每套指定不同的名称。同一集群的各节点请使用相同的名称。
+会话 Cookie 的名称为 ``JSESSIONID`` 。浏览器会在同一主机名的不同端口之间共享 Cookie，因此在一个主机名上运行多套独立的 |Fess| 时，登录其中一套会使另一套的会话丢失。这种情况下，请在 ``tomcat_config.properties`` 中用 ``tomcat.sessionCookieName`` （或 JVM 选项 ``-Dfess.tomcat.sessionCookieName`` ）为每套指定不同的名称。同一集群的各节点请使用相同的名称。
 
 会话的跟踪方式由 ``tomcat.sessionTrackingModes`` （默认值 ``cookie`` ）指定。
 

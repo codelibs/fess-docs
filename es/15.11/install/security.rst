@@ -242,14 +242,14 @@ Una sesión HTTP, incluido el inicio de sesión, caduca tras 30 minutos sin soli
 - Paquete ZIP: ``lib/classes/tomcat_config.properties`` en el directorio descomprimido
 - Paquete RPM/DEB: ``/etc/fess/tomcat_config.properties``
 
-También puede indicarlo con la opción de JVM ``-Dtomcat.sessionTimeout=60``, que tiene prioridad sobre el archivo. Con Docker, añada esta opción a ``FESS_JAVA_OPTS``.
+Una clave de ``tomcat_config.properties`` también se puede indicar con la propiedad del sistema ``fess.<clave>`` o con una variable de entorno, por ejemplo con la opción de JVM ``-Dfess.tomcat.sessionTimeout=60`` o la variable ``FESS_TOMCAT_SESSIONTIMEOUT=60``. El nombre de la variable es ``fess.<clave>`` en mayúsculas, sustituyendo ``.`` por ``_``. La propiedad del sistema tiene prioridad sobre la variable, y la variable sobre el archivo. Con Docker, use la variable de entorno.
 
 .. _session-cookie-name:
 
 Nombre de la cookie de sesión
 -----------------------------
 
-La cookie de sesión se llama ``JSESSIONID``. Un navegador comparte las cookies entre los puertos de un mismo nombre de host, así que cuando se ejecutan instalaciones distintas de |Fess| en un solo nombre de host, al iniciar sesión en una se pierde la sesión en otra. En ese caso, dé a cada una su propio nombre con ``tomcat.sessionCookieName`` en ``tomcat_config.properties`` (o con la opción de JVM ``-Dtomcat.sessionCookieName``). Dé el mismo nombre a los nodos de un mismo clúster.
+La cookie de sesión se llama ``JSESSIONID``. Un navegador comparte las cookies entre los puertos de un mismo nombre de host, así que cuando se ejecutan instalaciones distintas de |Fess| en un solo nombre de host, al iniciar sesión en una se pierde la sesión en otra. En ese caso, dé a cada una su propio nombre con ``tomcat.sessionCookieName`` en ``tomcat_config.properties`` (o con la opción de JVM ``-Dfess.tomcat.sessionCookieName``). Dé el mismo nombre a los nodos de un mismo clúster.
 
 ``tomcat.sessionTrackingModes`` (valor predeterminado: ``cookie``) define cómo se realiza el seguimiento de una sesión.
 
