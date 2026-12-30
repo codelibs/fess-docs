@@ -24,9 +24,7 @@
 
 本製品に関する技術的質問で、ドキュメント内に解決策が得られない場合は、次にアクセスしてください。
 
--  公開フォーラム: http://sourceforge.jp/forum/?group_id=18580
-
--  メーリングリスト: http://sourceforge.jp/mail/?group_id=18580
+-  公開フォーラム: https://discuss.codelibs.org/c/fessja/
 
 商用サポート
 ------------
@@ -50,4 +48,4 @@ Inc. <https://www.n2sm.net/>`__\ にご相談ください。
 |Fess| 
 プロジェクトは、このドキュメントの改善に努めており、読者からのコメントおよび提案などを歓迎しています。
 
--  メーリングリスト: http://sourceforge.jp/mail/?group_id=18580
+-  公開フォーラム: https://discuss.codelibs.org/c/fessja/

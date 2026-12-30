@@ -16,7 +16,7 @@ Download
 --------
 
 |Fess| 
-Server\ `Here <http://sourceforge.jp/projects/fess/releases/>`__\ From
+Server\ `Here <https://github.com/codelibs/fess/releases>`__\ From
 the download.
 
 Setting

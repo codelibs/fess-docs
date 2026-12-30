@@ -18,7 +18,7 @@
 ダウンロード
 ============
 
-http://sourceforge.jp/projects/fess/releases/ から最新の |Fess| 
+https://github.com/codelibs/fess/releases から最新の |Fess| 
 パッケージをダウンロードします。
 
 インストール

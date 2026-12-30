@@ -338,7 +338,7 @@ Por ejemplo, genere el archivo test.csv en el directorio /home/taro/csv con el s
 La codificación del archivo debe ser Shift_JIS.
 
 Describa las rutas con la misma notación que cuando especifica rutas objetivo de rastreo en el rastreo de archivos.
-Especifique como "file:/[ruta]" o "smb://[ruta]" de la siguiente manera.
+Especifique como "``file:/[ruta]``" o "``smb://[ruta]``" de la siguiente manera.
 
 ::
 

@@ -34,7 +34,7 @@ Condición
 :::::::::
 
 Especifique la condición de los documentos que desea posicionar en la parte superior.
-Por ejemplo, si desea mostrar en la parte superior las URL que contienen https://www.n2sm.net/, describa url.matches("https://www.n2sm.net/.\*").
+Por ejemplo, si desea mostrar en la parte superior las URL que contienen https://www.n2sm.net/, describa ``url.matches("https://www.n2sm.net/.*")``.
 Las condiciones se escriben en la sintaxis del motor de scripting especificado en «Tipo de Script» a continuación.
 
 Expresión de impulso

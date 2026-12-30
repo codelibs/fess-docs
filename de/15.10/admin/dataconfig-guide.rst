@@ -339,7 +339,7 @@ Erstellen Sie beispielsweise eine test.csv-Datei im Verzeichnis /home/taro/csv m
 Die Dateikodierung sollte Shift_JIS sein.
 
 Pfade werden in derselben Notation wie bei der Angabe von Crawl-Zielpfaden beim Datei-Crawling beschrieben.
-Geben Sie wie folgt „file:/[Pfad]" oder „smb://[Pfad]" an:
+Geben Sie wie folgt „``file:/[Pfad]``" oder „``smb://[Pfad]``" an:
 
 ::
 

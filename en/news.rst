@@ -665,7 +665,7 @@ See the `GitHub releases page <https://github.com/codelibs/fess/releases>`__ for
     `Fess Client for iPhone 1.0.0 <itms://itunes.apple.com/us/app/fess/id379788332?mt=8>`__\ Released
 
 2010-06-13
-    `Java Cloud Meeting Tokyo 2010 x Seasar Conference 2010 <http://event.seasarfoundation.org/jcmt2010/2010/05/26/fess/>`__\ Presenting |Fess|
+    Java Cloud Meeting Tokyo 2010 x Seasar Conference 2010\ Presenting |Fess|
 
 2010-06-09
     |Fess| 3.1.1 Released
@@ -674,7 +674,7 @@ See the `GitHub releases page <https://github.com/codelibs/fess/releases>`__ for
     |Fess| 3.1.0 Released
 
 2010-03-18
-    `N2 Search (Fess) Free Introductory Seminar <https://www.n2sm.net/products/n2search-seminar.html>`__\ Presenting Fess
+    N2 Search (Fess) Free Introductory Seminar\ Presenting Fess
 
 2010-03-11
     `2nd Solr Study Session <http://atnd.org/events/3142>`__\ Presenting |Fess|

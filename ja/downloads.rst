@@ -9,6 +9,14 @@
 Docker
 ======
 
+Docker なら、次のコマンド 1 つで起動できます。インストールスクリプトは |Fess| と OpenSearch を起動し、検索を試せるように |Fess| のドキュメントを最大 50 ページ登録して、URL と管理者パスワードを表示します。
+
+.. code-block:: bash
+
+    curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash -s -- --sample
+
+Docker Compose 2.24.4 以降が必要です。手順を追った起動方法や ZIP パッケージを使う方法は :doc:`quick-start` を参照してください。
+
 Dockerイメージは以下を参照してください。
 
 * `ghcr.io/codelibs/fess <https://github.com/orgs/codelibs/packages/container/package/fess>`_
@@ -30,7 +38,7 @@ Dockerイメージは以下を参照してください。
      - `OpenSearch 3.10.1 <https://github.com/opensearch-project/OpenSearch/releases/tag/3.10.1>`_
    * - `Fess 15.9.0 <https://github.com/codelibs/fess/releases/tag/fess-15.9.0>`_
      - `21 <https://adoptium.net/temurin/releases?version=21>`_
-     - `OpenSearch 3.9.0 <https://opensearch.org/versions/opensearch-3-9-0.html>`_
+     - `OpenSearch 3.9.0 <https://github.com/opensearch-project/OpenSearch/releases/tag/3.9.0>`_
    * - `Fess 15.8.0 <https://github.com/codelibs/fess/releases/tag/fess-15.8.0>`_
      - `21 <https://adoptium.net/temurin/releases?version=21>`_
      - `OpenSearch 3.8.0 <https://github.com/opensearch-project/OpenSearch/releases/tag/3.8.0>`_
@@ -56,7 +64,7 @@ Dockerイメージは以下を参照してください。
      - `21 <https://adoptium.net/temurin/releases?version=21>`_
      - `OpenSearch 3.1.0 <https://opensearch.org/versions/opensearch-3-1-0.html>`_
 
-インストール方法についてはインストールガイドを参照してください。
+インストール方法については :doc:`インストールガイド <15.10/install/index>` を参照してください。
 
 過去のリリース (EOL)
 ====================
@@ -288,10 +296,6 @@ Dockerイメージは以下を参照してください。
    * - `Fess 10.0.4 <https://github.com/codelibs/fess/releases/tag/fess-10.0.4>`_
      -
      - `Elasticsearch 2.1.2 <https://www.elastic.co/jp/downloads/past-releases/elasticsearch-2-1-2>`_
-
-|Fess| 9.xまでのリリース物はOSDNよりダウンロードができます。
-
-* `Fess 〜9.x <https://osdn.jp/projects/fess/releases/p9987>`_
 
 その他
 ======
