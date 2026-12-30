@@ -39,7 +39,7 @@ Rank Fusion，无需为了让语义搜索器参与其中而进行 AI 搜索模�
    * - OpenAI
      - ``openai``
      - ``fess-llm-openai``
-     - OpenAI 公司的云 API。可使用 GPT-5 等模型。
+     - OpenAI 公司的云 API。可使用 GPT-5.4 等模型。
    * - Google Gemini
      - ``gemini``
      - ``fess-llm-gemini``
@@ -80,6 +80,11 @@ Rank Fusion，无需为了让语义搜索器参与其中而进行 AI 搜索模�
      - ``https://bedrock-runtime.<region>.amazonaws.com``
      - ``Authorization: Bearer`` （ ``rag.llm.bedrock.api.key`` ）或 AWS SigV4（AWS 凭据）
      - 云端 — 问题及检索到的文档会被发送至所配置 AWS 区域中的 Amazon Bedrock
+
+.. note::
+
+   15.10.0 的 ``fess-llm-openai`` 和 ``fess-llm-gemini`` 的默认模型（上表中的 ``gpt-5-mini`` 和 ``gemini-3.1-flash-lite-preview`` ）已被提供方停止提供。
+   必须通过 ``rag.llm.openai.model`` 或 ``rag.llm.gemini.model`` 指定模型（例如 ``gpt-5.4-mini`` 、 ``gemini-3.5-flash-lite`` ）。
 
 .. note::
 

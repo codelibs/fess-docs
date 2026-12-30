@@ -25,11 +25,14 @@ Unterstützte Modelle
 
 Hauptsächlich verfügbare Modelle bei Gemini:
 
-- ``gemini-3.1-flash-lite-preview`` - Schnelles Modell, leichtgewichtig und kostengünstig (Standard)
-- ``gemini-3-flash-preview`` - Standard-Flash-Modell
-- ``gemini-3.1-pro`` / ``gemini-3-pro`` - Modelle mit hoher Schlussfolgerungsfähigkeit
-- ``gemini-2.5-flash`` - Stabile Version des schnellen Modells
-- ``gemini-2.5-pro`` - Stabile Version des Schlussfolgerungsmodells
+- ``gemini-3.5-flash-lite`` - Schnelles Modell, leichtgewichtig und kostengünstig
+- ``gemini-3.6-flash`` - Stabiles Flash-Modell
+- ``gemini-3-flash-preview`` - Flash-Modell (Preview)
+- ``gemini-3.1-pro-preview`` - Modell mit hoher Schlussfolgerungsfähigkeit (Preview)
+
+.. note::
+   Google hat ``gemini-3.1-flash-lite-preview``, das Standardmodell des Plugins 15.10.0, am 25.05.2026 eingestellt.
+   Sie müssen das Modell mit ``rag.llm.gemini.model`` festlegen (z. B. ``gemini-3.5-flash-lite``).
 
 .. note::
    Aktuelle Informationen zu verfügbaren Modellen finden Sie unter `Google AI for Developers <https://ai.google.dev/models/gemini>`__.
@@ -118,7 +121,7 @@ Minimalkonfiguration
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Zu verwendendes Modell
-    rag.llm.gemini.model=gemini-3.1-flash-lite-preview
+    rag.llm.gemini.model=gemini-3.5-flash-lite
 
 Empfohlene Konfiguration (Produktionsumgebung)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -372,8 +375,8 @@ Das Thinking-Budget wird pro Prompttyp in ``fess_config.properties`` konfigurier
 Mapping nach Modellgeneration
 -----------------------------
 
-- **Gemini 2.x** (z. B. ``gemini-2.5-flash``): Der konfigurierte Ganzzahlwert wird unverändert als ``thinkingConfig.thinkingBudget`` gesendet. Bei ``0`` wird das Thinking vollständig deaktiviert.
-- **Gemini 3.x** (z. B. ``gemini-3.1-flash-lite-preview``): Der Ganzzahlwert wird in den Aufzählungswert ``thinkingConfig.thinkingLevel`` (``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH``) eingruppiert und gesendet.
+- **Gemini 2.x** (z. B. ``gemini-2.5-flash-lite``): Der konfigurierte Ganzzahlwert wird unverändert als ``thinkingConfig.thinkingBudget`` gesendet. Bei ``0`` wird das Thinking vollständig deaktiviert.
+- **Gemini 3.x** (z. B. ``gemini-3.5-flash-lite``): Der Ganzzahlwert wird in den Aufzählungswert ``thinkingConfig.thinkingLevel`` (``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH``) eingruppiert und gesendet.
 
 Das Bucket-Mapping für Gemini 3.x ist wie folgt:
 
@@ -386,7 +389,7 @@ Das Bucket-Mapping für Gemini 3.x ist wie folgt:
      - Hinweise
    * - ``<=0``
      - ``MINIMAL`` oder ``LOW``
-     - Bei Flash- / Flash-Lite-Modellen ``MINIMAL``; bei Pro-Modellen, die ``MINIMAL`` nicht unterstützen (``gemini-3-pro`` / ``gemini-3.1-pro``), ``LOW``.
+     - Bei Flash- / Flash-Lite-Modellen ``MINIMAL``; bei Pro-Modellen, die ``MINIMAL`` nicht unterstützen (``gemini-3.1-pro-preview``), ``LOW``.
    * - ``<=4096``
      - ``MEDIUM``
      -
@@ -506,34 +509,30 @@ Richtlinien zur Modellauswahl je nach Verwendungszweck.
      - Geschwindigkeit
      - Qualität
      - Anwendungsfall
-   * - ``gemini-3.1-flash-lite-preview``
+   * - ``gemini-3.5-flash-lite``
      - Schnell
      - Hoch
-     - Leichtgewichtig und kostengünstig (Standard, unterstützt ``thinkingLevel=MINIMAL``)
+     - Leichtgewichtig und kostengünstig (unterstützt ``thinkingLevel=MINIMAL``)
+   * - ``gemini-3.6-flash``
+     - Schnell
+     - Sehr hoch
+     - Stabile Version (unterstützt ``thinkingLevel=MINIMAL``)
    * - ``gemini-3-flash-preview``
      - Schnell
      - Sehr hoch
      - Allgemeiner Einsatz (unterstützt ``thinkingLevel=MINIMAL``)
-   * - ``gemini-3.1-pro`` / ``gemini-3-pro``
+   * - ``gemini-3.1-pro-preview``
      - Mittel
      - Sehr hoch
      - Komplexe Schlussfolgerungen (``MINIMAL`` nicht unterstützt; mindestens ``LOW``)
-   * - ``gemini-2.5-flash``
-     - Schnell
-     - Hoch
-     - Stabile Version, kostenorientiert
-   * - ``gemini-2.5-pro``
-     - Mittel
-     - Hoch
-     - Stabile Version, langer Kontext
 
 Kontextfenster
 --------------
 
 Gemini-Modelle unterstützen sehr lange Kontextfenster:
 
-- **Gemini 3 Flash / 2.5 Flash**: Bis zu 1 Million Token
-- **Gemini 3.1 Pro / 2.5 Pro**: Bis zu 1 Million Token (3.1 Pro) / 2 Millionen Token (2.5 Pro)
+- **Gemini 3 Flash**: Bis zu 1 Million Token
+- **Gemini 3.1 Pro**: Bis zu 1 Million Token
 
 Diese Eigenschaft ermöglicht es, mehr Suchergebnisse in den Kontext einzubeziehen.
 
@@ -560,12 +559,6 @@ Die Google AI API wird nutzungsbasiert abgerechnet (mit Gratiskontingent).
    * - Gemini 3.1 Pro Preview
      - $2.00
      - $12.00
-   * - Gemini 2.5 Flash
-     - $0.075
-     - $0.30
-   * - Gemini 2.5 Pro
-     - $1.25
-     - $5.00
 
 .. note::
    Aktuelle Preise und Informationen zum Gratiskontingent finden Sie unter `Google AI Pricing <https://ai.google.dev/pricing>`__.

@@ -25,11 +25,14 @@ Supported Models
 
 Main models available with Gemini:
 
-- ``gemini-3.1-flash-lite-preview`` - Lightweight, low-cost fast model (default)
-- ``gemini-3-flash-preview`` - Standard Flash model
-- ``gemini-3.1-pro`` / ``gemini-3-pro`` - High reasoning models
-- ``gemini-2.5-flash`` - Stable fast model
-- ``gemini-2.5-pro`` - Stable high reasoning model
+- ``gemini-3.5-flash-lite`` - Lightweight, low-cost fast model
+- ``gemini-3.6-flash`` - Stable Flash model
+- ``gemini-3-flash-preview`` - Flash model (preview)
+- ``gemini-3.1-pro-preview`` - High reasoning model (preview)
+
+.. note::
+   Google shut down ``gemini-3.1-flash-lite-preview``, the default model of the 15.10.0 plugin, on 2026-05-25.
+   You must set the model with ``rag.llm.gemini.model`` (for example, ``gemini-3.5-flash-lite``).
 
 .. note::
    For the latest information on available models, see `Google AI for Developers <https://ai.google.dev/models/gemini>`__.
@@ -118,7 +121,7 @@ Minimal Configuration
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Model to use
-    rag.llm.gemini.model=gemini-3.1-flash-lite-preview
+    rag.llm.gemini.model=gemini-3.5-flash-lite
 
 Recommended Configuration (Production)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -371,8 +374,8 @@ The thinking budget is configured per prompt type in ``fess_config.properties``.
 Mapping by Model Generation
 ----------------------------
 
-- **Gemini 2.x** (e.g. ``gemini-2.5-flash``): the configured integer is sent as-is in ``thinkingConfig.thinkingBudget``. Setting ``0`` disables thinking entirely.
-- **Gemini 3.x** (e.g. ``gemini-3.1-flash-lite-preview``): the integer is bucketed into one of the ``thinkingConfig.thinkingLevel`` enum values (``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH``).
+- **Gemini 2.x** (e.g. ``gemini-2.5-flash-lite``): the configured integer is sent as-is in ``thinkingConfig.thinkingBudget``. Setting ``0`` disables thinking entirely.
+- **Gemini 3.x** (e.g. ``gemini-3.5-flash-lite``): the integer is bucketed into one of the ``thinkingConfig.thinkingLevel`` enum values (``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH``).
 
 The bucket mapping for Gemini 3.x is as follows:
 
@@ -385,7 +388,7 @@ The bucket mapping for Gemini 3.x is as follows:
      - Notes
    * - ``<=0``
      - ``MINIMAL`` or ``LOW``
-     - ``MINIMAL`` on Flash / Flash-Lite models, ``LOW`` on Pro-class models that do not support ``MINIMAL`` (``gemini-3-pro`` / ``gemini-3.1-pro``)
+     - ``MINIMAL`` on Flash / Flash-Lite models, ``LOW`` on Pro-class models that do not support ``MINIMAL`` (``gemini-3.1-pro-preview``)
    * - ``<=4096``
      - ``MEDIUM``
      -
@@ -505,34 +508,30 @@ Guidelines for selecting models based on intended use.
      - Speed
      - Quality
      - Use Case
-   * - ``gemini-3.1-flash-lite-preview``
+   * - ``gemini-3.5-flash-lite``
      - Fast
      - High
-     - Lightweight, low cost (default; supports ``thinkingLevel=MINIMAL``)
+     - Lightweight, low cost (supports ``thinkingLevel=MINIMAL``)
+   * - ``gemini-3.6-flash``
+     - Fast
+     - Highest
+     - Stable (supports ``thinkingLevel=MINIMAL``)
    * - ``gemini-3-flash-preview``
      - Fast
      - Highest
      - General use (supports ``thinkingLevel=MINIMAL``)
-   * - ``gemini-3.1-pro`` / ``gemini-3-pro``
+   * - ``gemini-3.1-pro-preview``
      - Medium
      - Highest
      - Complex reasoning (does not support ``MINIMAL``; minimum is ``LOW``)
-   * - ``gemini-2.5-flash``
-     - Fast
-     - High
-     - Stable version, cost-focused
-   * - ``gemini-2.5-pro``
-     - Medium
-     - High
-     - Stable version, long context
 
 Context Window
 --------------
 
 Gemini models support very long context windows:
 
-- **Gemini 3 Flash / 2.5 Flash**: Up to 1 million tokens
-- **Gemini 3.1 Pro / 2.5 Pro**: Up to 1 million tokens (3.1 Pro) / 2 million tokens (2.5 Pro)
+- **Gemini 3 Flash**: Up to 1 million tokens
+- **Gemini 3.1 Pro**: Up to 1 million tokens
 
 You can leverage this feature to include more search results in the context.
 
@@ -559,12 +558,6 @@ Google AI API is billed based on usage (free tier available).
    * - Gemini 3.1 Pro Preview
      - $2.00
      - $12.00
-   * - Gemini 2.5 Flash
-     - $0.075
-     - $0.30
-   * - Gemini 2.5 Pro
-     - $1.25
-     - $5.00
 
 .. note::
    For the latest pricing and free tier information, see `Google AI Pricing <https://ai.google.dev/pricing>`__.

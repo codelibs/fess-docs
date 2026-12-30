@@ -8,7 +8,7 @@ Aperçu
 Cette page explique comment configurer le plugin ``fess-llm-openai`` afin que |Fess| puisse utiliser OpenAI pour son **mode de recherche IA (RAG : Retrieval-Augmented Generation)** — qui répond à des questions en langage naturel à partir de votre index de recherche d'entreprise, avec citation des sources. |Fess| appelle l'API OpenAI pour exécuter le RAG sur vos documents explorés avec les modèles GPT.
 
 OpenAI est un service cloud fournissant des grands modèles de langage (LLM) haute performance,
-dont GPT-4. |Fess| peut utiliser l'API OpenAI pour réaliser la fonctionnalité de mode de recherche IA.
+dont GPT-5.4. |Fess| peut utiliser l'API OpenAI pour réaliser la fonctionnalité de mode de recherche IA.
 
 L'utilisation d'OpenAI permet de générer des réponses de haute qualité avec les modèles d'IA les plus avancés.
 
@@ -25,12 +25,13 @@ Modèles pris en charge
 
 Principaux modèles disponibles avec OpenAI :
 
-- ``gpt-5`` - Dernier modèle haute performance
-- ``gpt-5-mini`` - Version allégée de GPT-5 (bon rapport coût-efficacité)
-- ``gpt-4o`` - Modèle multimodal haute performance
-- ``gpt-4o-mini`` - Version allégée de GPT-4o
-- ``o3-mini`` - Modèle léger spécialisé dans le raisonnement
-- ``o4-mini`` - Modèle léger de nouvelle génération spécialisé dans le raisonnement
+- ``gpt-5.4`` - Modèle haute performance
+- ``gpt-5.4-mini`` - Version allégée de GPT-5.4 (bon rapport coût-efficacité)
+
+.. note::
+   OpenAI a arrêté ``gpt-5``, ``gpt-5-mini`` et ``gpt-5-nano`` le 11/12/2026.
+   Le modèle par défaut du plugin 15.10.0 est ``gpt-5-mini`` : vous devez donc indiquer le modèle avec ``rag.llm.openai.model`` (par exemple ``gpt-5.4-mini``).
+   De plus, le plugin 15.10.0 ne reconnaît pas les modèles de la série ``gpt-6`` comme des modèles de raisonnement (il envoie ``max_tokens`` et ``temperature``).
 
 .. note::
    Pour les derniers modèles disponibles, consultez `OpenAI Models <https://platform.openai.com/docs/models>`__.
@@ -107,7 +108,7 @@ Configuration minimale
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Modèle à utiliser
-    rag.llm.openai.model=gpt-5-mini
+    rag.llm.openai.model=gpt-5.4-mini
 
 Configuration recommandée (environnement de production)
 -----------------------------------------------------------
@@ -130,7 +131,7 @@ Configuration recommandée (environnement de production)
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Configuration du modèle (utiliser un modèle haute performance)
-    rag.llm.openai.model=gpt-4o
+    rag.llm.openai.model=gpt-5.4
 
     # Point de terminaison API (généralement pas besoin de modifier)
     rag.llm.openai.api.url=https://api.openai.com/v1
@@ -421,7 +422,7 @@ Lors de l'utilisation de modèles de raisonnement, les paramètres supplémentai
      - Description
      - Valeur par défaut
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
-     - Paramètre d'effort de raisonnement pour les modèles de série o (``low``, ``medium``, ``high``)
+     - Paramètre d'effort de raisonnement pour les modèles de raisonnement (``low``, ``medium``, ``high``)
      - ``low`` (intent/evaluation/docnotfound/unclear/noresults/queryregeneration), non défini (autres)
    * - ``rag.llm.openai.{promptType}.top.p``
      - Seuil de probabilité pour la sélection de tokens (0.0 à 1.0)
@@ -435,19 +436,16 @@ Lors de l'utilisation de modèles de raisonnement, les paramètres supplémentai
 
 ``{promptType}`` peut être ``intent``, ``evaluation``, ``answer``, ``summary``, etc.
 
+Par défaut, ``top.p``, ``frequency.penalty`` et ``presence.penalty`` ne sont pas envoyés aux modèles de raisonnement.
+
 Exemple de configuration
 ----------------------------
 
 ::
 
-    # Configurer l'effort de raisonnement sur high pour la génération de réponse avec o3-mini
-    rag.llm.openai.model=o3-mini
+    # Configurer l'effort de raisonnement sur high pour la génération de réponse avec gpt-5.4
+    rag.llm.openai.model=gpt-5.4
     rag.llm.openai.answer.reasoning.effort=high
-
-    # Configurer top_p et les pénalités pour la génération de réponse avec gpt-5
-    rag.llm.openai.model=gpt-5
-    rag.llm.openai.answer.top.p=0.9
-    rag.llm.openai.answer.frequency.penalty=0.5
 
 Configuration via options JVM
 =================================
@@ -563,26 +561,14 @@ Guide pour la sélection du modèle selon l'usage.
      - Coût
      - Qualité
      - Usage
-   * - ``gpt-5-mini``
+   * - ``gpt-5.4-mini``
      - Moyen
      - Élevée
      - Usage équilibré (recommandé)
-   * - ``gpt-4o-mini``
-     - Bas-Moyen
-     - Élevée
-     - Usage prioritaire au coût
-   * - ``gpt-5``
+   * - ``gpt-5.4``
      - Élevé
      - Maximale
      - Raisonnement complexe, haute qualité requise
-   * - ``gpt-4o``
-     - Moyen-Élevé
-     - Maximale
-     - Lorsque la prise en charge multimodale est requise
-   * - ``o3-mini`` / ``o4-mini``
-     - Moyen
-     - Maximale
-     - Tâches de raisonnement comme les mathématiques et la programmation
 
 Estimation des coûts
 ------------------------
@@ -664,7 +650,7 @@ Timeout
 
     rag.llm.openai.timeout=180000
 
-2. Envisager un modèle plus rapide (gpt-5-mini, etc.)
+2. Envisager un modèle plus rapide (gpt-5.4-mini, etc.)
 
 Configuration de débogage
 ------------------------------

@@ -36,7 +36,7 @@ Unterstützte Anbieter
    * - OpenAI
      - ``openai``
      - ``fess-llm-openai``
-     - Cloud-API von OpenAI. Ermöglicht die Nutzung von Modellen wie GPT-5.
+     - Cloud-API von OpenAI. Ermöglicht die Nutzung von Modellen wie GPT-5.4.
    * - Google Gemini
      - ``gemini``
      - ``fess-llm-gemini``
@@ -77,6 +77,11 @@ Anbietervergleich
      - ``https://bedrock-runtime.<region>.amazonaws.com``
      - ``Authorization: Bearer`` (``rag.llm.bedrock.api.key``) oder AWS SigV4 (AWS-Zugangsdaten)
      - Cloud — die Frage und die abgerufenen Dokumente werden an Amazon Bedrock in der konfigurierten AWS-Region gesendet
+
+.. note::
+
+   Die Standardmodelle von ``fess-llm-openai`` und ``fess-llm-gemini`` 15.10.0 (``gpt-5-mini`` und ``gemini-3.1-flash-lite-preview`` in der Tabelle oben) wurden von den Anbietern eingestellt.
+   Sie müssen das Modell mit ``rag.llm.openai.model`` bzw. ``rag.llm.gemini.model`` festlegen (z. B. ``gpt-5.4-mini`` bzw. ``gemini-3.5-flash-lite``).
 
 .. note::
 

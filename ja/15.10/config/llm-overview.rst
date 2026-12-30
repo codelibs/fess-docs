@@ -41,7 +41,7 @@ AI検索モードの検索ステップを含むすべての検索でRank Fusion�
    * - OpenAI
      - ``openai``
      - ``fess-llm-openai``
-     - OpenAI社のクラウドAPI。GPT-5などのモデルを利用可能。
+     - OpenAI社のクラウドAPI。GPT-5.4などのモデルを利用可能。
    * - Google Gemini
      - ``gemini``
      - ``fess-llm-gemini``
@@ -82,6 +82,11 @@ AI検索モードの検索ステップを含むすべての検索でRank Fusion�
      - ``https://bedrock-runtime.<region>.amazonaws.com``
      - ``Authorization: Bearer`` （ ``rag.llm.bedrock.api.key`` ）またはAWS SigV4（AWS認証情報）
      - クラウド — 質問と取得されたドキュメントが設定したAWSリージョンのAmazon Bedrockに送信されます
+
+.. note::
+
+   15.10.0 の ``fess-llm-openai`` と ``fess-llm-gemini`` の既定モデル（上の表の ``gpt-5-mini`` と ``gemini-3.1-flash-lite-preview`` ）は、提供元が提供を終了しています。
+   ``rag.llm.openai.model`` または ``rag.llm.gemini.model`` でモデルを必ず指定してください（例: ``gpt-5.4-mini`` 、 ``gemini-3.5-flash-lite`` ）。
 
 .. note::
 
