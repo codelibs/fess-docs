@@ -182,10 +182,12 @@ Puede descargar un archivo zip de diagnóstico. El zip contiene los siguientes a
 - ``fess_basic_config.bulk`` (contenido de los índices de configuración, como la configuración de rastreo, la de autenticación y las etiquetas; no incluye los tokens de acceso de la API de administración)
 - ``es_cat_*.txt`` y ``es_*.json`` (salida de las API ``_cat`` de OpenSearch y estado del clúster, los nodos y las tareas)
 
+Subir el ``fess_basic_config.bulk`` de este zip no restaura nada; para migrar la configuración, use los archivos que se descargan en la página :doc:`backup-guide`.
+
 En ``system.properties`` y ``fess_config.properties``, los valores secretos se sustituyen por ``XXXXXXXX`` con la misma regla que usa la pantalla Información del Sistema. Esto incluye, por ejemplo, la clave secreta del almacenamiento, las URL de webhook (Slack y Google Chat), los secretos de cliente de SSO, las claves de API de LLM y de embedding, y la clave de cifrado de la aplicación (``app.cipher.key``). Las claves se conservan, por lo que sigue siendo posible ver qué ajustes existen.
 
 .. note::
 
-   Los archivos de registro no se enmascaran. En ``fess_basic_config.bulk`` solo se sustituyen por ``XXXXXXXX`` los valores de los encabezados de solicitud y las contraseñas de la autenticación web y de archivos, y los tokens de acceso no se incluyen. Todo lo demás se escribe tal como está almacenado. Revise el contenido antes de enviar el zip fuera de su organización.
+   Los archivos de registro no se enmascaran. En ``fess_basic_config.bulk`` se sustituyen por ``XXXXXXXX`` los siguientes valores: los de los encabezados de solicitud, las contraseñas de la autenticación web y de archivos, los valores de las líneas ``name=value`` de los parámetros y de los scripts de almacén de datos (las líneas con otro formato, por completo), los scripts de los trabajos programados, el script usado como reemplazo en un mapeo de rutas (después del nombre del motor) y los valores de los parámetros de consulta de las URL y rutas de las configuraciones de rastreo, los mapeos de rutas y las etiquetas. La información de usuario (``user:password@``) de esas URL y rutas se elimina. Los tokens de acceso no se incluyen. Todo lo demás se escribe tal como está almacenado. Revise el contenido antes de enviar el zip fuera de su organización.
 
 .. |image0| image:: ../../../resources/images/es/15.11/admin/maintenance-1.png

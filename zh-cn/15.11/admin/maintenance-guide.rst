@@ -184,10 +184,12 @@
 - ``fess_basic_config.bulk`` （爬取设置、认证设置、标签等配置索引的内容。不包含管理 API 的访问令牌）
 - ``es_cat_*.txt`` 和 ``es_*.json`` （OpenSearch ``_cat`` API 的输出，以及集群、节点、任务等的状态）
 
+此 zip 中的 ``fess_basic_config.bulk`` 即使上传也不会恢复任何内容，因此迁移设置时请使用在 :doc:`backup-guide` 页面下载的文件。
+
 在 ``system.properties`` 和 ``fess_config.properties`` 中，会按照与系统信息页面相同的规则，将机密值替换为 ``XXXXXXXX`` 。例如存储的密钥、Webhook URL（Slack 和 Google Chat）、SSO 客户端密钥、LLM 和嵌入的 API 密钥、应用程序的加密密钥（ ``app.cipher.key`` ）等。键会保留，因此仍可看出存在哪些设置。
 
 .. note::
 
-   日志文件不会被屏蔽。在 ``fess_basic_config.bulk`` 中，只有请求头的值以及Web认证和文件认证的密码会替换为 ``XXXXXXXX``。访问令牌不会输出。其他内容按存储的原样输出。将 zip 发送到外部之前，请先确认其内容。
+   日志文件不会被屏蔽。在 ``fess_basic_config.bulk`` 中，以下内容会替换为 ``XXXXXXXX``：请求头的值、Web认证和文件认证的密码、参数和数据存储脚本中 ``name=value`` 格式行的值（其他格式的行整行替换）、计划作业的脚本、用作路径映射替换内容的脚本（引擎名称之后的部分），以及爬取设置、路径映射和标签的URL与路径中的查询参数值。这些URL和路径中的用户信息（ ``user:password@`` ）会被删除。访问令牌不会输出。其他内容按存储的原样输出。将 zip 发送到外部之前，请先确认其内容。
 
 .. |image0| image:: ../../../resources/images/zh-cn/15.11/admin/maintenance-1.png

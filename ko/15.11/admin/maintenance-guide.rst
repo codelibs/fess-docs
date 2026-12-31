@@ -184,10 +184,12 @@ fess_crawler 인덱스(크롤링 정보)를 삭제할 수 있습니다.
 - ``fess_basic_config.bulk`` (크롤링 설정, 인증 설정, 라벨 등 설정 인덱스의 내용. 관리 API의 액세스 토큰은 포함되지 않습니다)
 - ``es_cat_*.txt`` 와 ``es_*.json`` (OpenSearch ``_cat`` API의 출력과 클러스터, 노드, 태스크 등의 상태)
 
+이 zip의 ``fess_basic_config.bulk`` 는 업로드해도 복원되지 않으므로, 설정을 옮길 때는 :doc:`backup-guide` 에서 다운로드한 파일을 사용하십시오.
+
 ``system.properties`` 와 ``fess_config.properties`` 에서는 시스템 정보 화면과 같은 규칙으로 비밀 값을 ``XXXXXXXX`` 로 바꿉니다. 스토리지 비밀 키, Webhook URL(Slack, Google Chat), SSO 클라이언트 시크릿, LLM 및 임베딩 API 키, 애플리케이션 암호화 키(``app.cipher.key``) 등이 대상입니다. 키는 남으므로 어떤 설정이 있는지는 알 수 있습니다.
 
 .. note::
 
-   로그 파일은 마스킹되지 않습니다. ``fess_basic_config.bulk`` 에서 ``XXXXXXXX`` 로 바뀌는 것은 요청 헤더의 값과 웹 인증 및 파일 인증의 비밀번호뿐입니다. 액세스 토큰은 출력되지 않습니다. 그 밖의 내용은 저장된 그대로 출력됩니다. zip을 외부로 보내기 전에 내용을 확인하십시오.
+   로그 파일은 마스킹되지 않습니다. ``fess_basic_config.bulk`` 에서는 다음 값을 ``XXXXXXXX`` 로 바꿉니다. 요청 헤더의 값, 웹 인증 및 파일 인증의 비밀번호, 매개변수와 데이터 스토어 스크립트에서 ``name=value`` 형식인 행의 값(다른 형식의 행은 행 전체), 스케줄 작업의 스크립트, 경로 매핑의 치환에 지정한 스크립트(엔진 이름 뒤), 크롤 설정·경로 매핑·라벨의 URL과 경로에 포함된 쿼리 매개변수의 값입니다. 이 URL과 경로의 사용자 정보( ``user:password@`` )는 삭제합니다. 액세스 토큰은 출력되지 않습니다. 그 밖의 내용은 저장된 그대로 출력됩니다. zip을 외부로 보내기 전에 내용을 확인하십시오.
 
 .. |image0| image:: ../../../resources/images/ko/15.11/admin/maintenance-1.png

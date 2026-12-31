@@ -182,10 +182,12 @@ Vous pouvez télécharger un fichier zip de diagnostic. Le zip contient les fich
 - ``fess_basic_config.bulk`` (contenu des index de configuration, tels que les paramètres d'exploration, d'authentification et les étiquettes ; les jetons d'accès de l'API d'administration n'y figurent pas)
 - ``es_cat_*.txt`` et ``es_*.json`` (sortie des API ``_cat`` d'OpenSearch et état du cluster, des nœuds et des tâches)
 
+Le téléversement du ``fess_basic_config.bulk`` de ce zip ne restaure rien ; pour migrer la configuration, utilisez les fichiers téléchargés depuis la page :doc:`backup-guide`.
+
 Dans ``system.properties`` et ``fess_config.properties``, les valeurs secrètes sont remplacées par ``XXXXXXXX`` selon la même règle que l'écran Informations système. Cela concerne par exemple la clé secrète de stockage, les URL de webhook (Slack et Google Chat), les secrets client SSO, les clés d'API des LLM et d'embedding, ainsi que la clé de chiffrement de l'application (``app.cipher.key``). Les clés sont conservées : on voit donc toujours quels paramètres existent.
 
 .. note::
 
-   Les fichiers journaux ne sont pas masqués. Dans ``fess_basic_config.bulk``, seules les valeurs des en-têtes de requête et les mots de passe des authentifications Web et fichier sont remplacés par ``XXXXXXXX``, et les jetons d'accès ne sont pas inclus. Tout le reste est écrit tel qu'il est enregistré. Vérifiez le contenu avant d'envoyer le zip en dehors de votre organisation.
+   Les fichiers journaux ne sont pas masqués. Dans ``fess_basic_config.bulk``, les éléments suivants sont remplacés par ``XXXXXXXX`` : les valeurs des en-têtes de requête, les mots de passe des authentifications Web et fichier, les valeurs des lignes ``name=value`` des paramètres et des scripts de magasin de données (les lignes d'une autre forme en entier), les scripts des tâches planifiées, un script utilisé comme remplacement d'un mappage de chemin (après le nom du moteur), ainsi que les valeurs des paramètres de requête des URL et chemins des configurations d'exploration, des mappages de chemin et des étiquettes. Les informations utilisateur (``user:password@``) de ces URL et chemins sont supprimées. Les jetons d'accès ne sont pas inclus. Tout le reste est écrit tel qu'il est enregistré. Vérifiez le contenu avant d'envoyer le zip en dehors de votre organisation.
 
 .. |image0| image:: ../../../resources/images/fr/15.11/admin/maintenance-1.png

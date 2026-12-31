@@ -182,10 +182,12 @@ Sie können eine ZIP-Datei für die Diagnose herunterladen. Die ZIP-Datei enthä
 - ``fess_basic_config.bulk`` (Inhalt der Konfigurationsindizes, etwa Crawl-Einstellungen, Authentifizierungseinstellungen und Labels; die Zugriffstoken der Admin-API sind nicht enthalten)
 - ``es_cat_*.txt`` und ``es_*.json`` (Ausgabe der ``_cat``-APIs von OpenSearch sowie der Zustand von Cluster, Knoten und Tasks)
 
+Das Hochladen der ``fess_basic_config.bulk`` aus dieser ZIP-Datei stellt nichts wieder her; verwenden Sie zum Übertragen der Einstellungen die Dateien, die Sie auf der Seite :doc:`backup-guide` herunterladen.
+
 In ``system.properties`` und ``fess_config.properties`` werden geheime Werte nach derselben Regel wie in der Ansicht Systeminformationen durch ``XXXXXXXX`` ersetzt. Dazu gehören zum Beispiel der geheime Speicherschlüssel, Webhook-URLs (Slack und Google Chat), SSO-Client-Secrets, API-Schlüssel für LLM und Embedding sowie der Verschlüsselungsschlüssel der Anwendung (``app.cipher.key``). Die Schlüssel bleiben erhalten, sodass weiterhin erkennbar ist, welche Einstellungen vorhanden sind.
 
 .. note::
 
-   Protokolldateien werden nicht maskiert. In ``fess_basic_config.bulk`` werden nur die Werte von Anforderungsheadern und die Passwörter der Web-Authentifizierung und der Datei-Authentifizierung durch ``XXXXXXXX`` ersetzt, und Zugriffstoken werden nicht ausgegeben. Alles andere wird so ausgegeben, wie es gespeichert ist. Prüfen Sie den Inhalt, bevor Sie die ZIP-Datei an Dritte weitergeben.
+   Protokolldateien werden nicht maskiert. In ``fess_basic_config.bulk`` werden die folgenden Werte durch ``XXXXXXXX`` ersetzt: die Werte von Anforderungsheadern, die Passwörter der Web-Authentifizierung und der Datei-Authentifizierung, die Werte der ``name=value``-Zeilen in Parametern und Datenspeicher-Skripten (Zeilen in anderer Form vollständig), die Skripte geplanter Jobs, ein als Ersetzung einer Pfadzuordnung verwendetes Skript (nach dem Namen der Engine) sowie die Werte von Abfrageparametern in den URLs und Pfaden der Crawl-Einstellungen, Pfadzuordnungen und Labels. Die Benutzerinformationen (``user:password@``) in diesen URLs und Pfaden werden entfernt. Zugriffstoken werden nicht ausgegeben. Alles andere wird so ausgegeben, wie es gespeichert ist. Prüfen Sie den Inhalt, bevor Sie die ZIP-Datei an Dritte weitergeben.
 
 .. |image0| image:: ../../../resources/images/de/15.11/admin/maintenance-1.png
