@@ -490,7 +490,7 @@ Soporte de Plataformas
      - \-
    * - macOS
      - Totalmente soportado
-     - Instalar herramientas externas via Homebrew
+     - Instalar herramientas externas vía Homebrew
    * - Windows
      - No soportado
      - Debido a la dependencia del script bash

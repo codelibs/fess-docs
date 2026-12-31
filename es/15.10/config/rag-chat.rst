@@ -20,7 +20,7 @@ y la selección del proveedor LLM (``rag.llm.name``) se realiza desde ``system.p
 Pipeline de recuperación
 ========================
 
-El modo de búsqueda IA obtiene sus documentos de origen a través del pipeline estándar de búsqueda de |Fess| (rank fusión), con el control de acceso basado en roles y etiquetas habitual de |Fess|. Por defecto se usa búsqueda por palabras clave (BM25); el LLM no realiza por sí mismo la búsqueda, el ranking ni el embedding de los documentos.
+El modo de búsqueda IA obtiene sus documentos de origen a través del pipeline estándar de búsqueda de |Fess| (rank fusion), con el control de acceso basado en roles y etiquetas habitual de |Fess|. Por defecto se usa búsqueda por palabras clave (BM25); el LLM no realiza por sí mismo la búsqueda, el ranking ni el embedding de los documentos.
 
 Los dos tipos de solicitud ejecutan pipelines ligeramente distintos:
 
@@ -465,7 +465,7 @@ Ejemplo de solicitud:
          -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
-         -d '{"message":"Por favor explicame como instalar Fess"}'
+         -d '{"message":"Por favor explícame cómo instalar Fess"}'
 
 Ejemplo de respuesta:
 
@@ -509,7 +509,7 @@ Ejemplo de solicitud:
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
          --no-buffer \
-         -d '{"message":"Por favor explicame las características de Fess"}'
+         -d '{"message":"Por favor explícame las características de Fess"}'
 
 Eventos SSE:
 

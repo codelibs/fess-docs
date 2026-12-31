@@ -56,8 +56,8 @@ Mécanisme de surveillance
 
 Lorsque le contrôle de charge est activé (l'un ou l'autre des seuils est inférieur à 100), LoadControlMonitorTarget surveille périodiquement l'utilisation CPU du cluster OpenSearch.
 
-- Récupère les statistiques OS de tous les noeuds du cluster OpenSearch
-- Enregistre l'utilisation CPU la plus élevée parmi tous les noeuds
+- Récupère les statistiques OS de tous les nœuds du cluster OpenSearch
+- Enregistre l'utilisation CPU la plus élevée parmi tous les nœuds
 - Surveille à l'intervalle spécifié par ``load.control.monitor.interval`` (défaut : 1 seconde)
 - La surveillance démarre de manière différée lors de la première requête
 

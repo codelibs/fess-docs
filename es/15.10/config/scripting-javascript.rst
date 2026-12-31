@@ -73,14 +73,14 @@ estructuras de control.
    Esta es la única diferencia de la migración que no produce ningún error, ninguna línea de
    registro ni ningún síntoma más allá de un campo que se queda vacío en silencio: un mapeo de
    data store cuyo script devuelve ``null`` simplemente no establece ese campo. Escriba cada
-   línea ``campo=expresion`` de un data store como una expresión pura sin punto y coma final, y
+   línea ``campo=expresión`` de un data store como una expresión pura sin punto y coma final, y
    dé a todo script de trabajo programado un ``return`` explícito.
 
 Sintaxis básica
 ===============
 
 Una línea sin punto y coma final es a continuación una **expresión** y puede usarse en
-cualquier sitio, incluida una línea ``campo=expresion`` de un data store. Las declaraciones
+cualquier sitio, incluida una línea ``campo=expresión`` de un data store. Las declaraciones
 ( ``let`` / ``const`` ), los bloques ``if`` y los bucles son **sentencias**: solo pueden
 usarse allí donde se evalúa el script completo, como en un trabajo programado, y el script
 debe contener un ``return`` explícito para producir un valor. Consulte "Cómo se evalúan los
@@ -191,7 +191,7 @@ Scripts de Data Store
 Ejemplos de scripts en configuración de data store.
 
 .. note::
-   En los scripts de data store, cada línea ``campo=expresion`` se evalúa de forma independiente como una única expresión.
+   En los scripts de data store, cada línea ``campo=expresión`` se evalúa de forma independiente como una única expresión.
    Por lo tanto, no se pueden usar declaraciones de variables como ``let`` / ``const`` ni estructuras de control multilínea que establezcan varios campos a la vez (como bloques ``if``).
    Al usar clases Java, escríbalas como una única expresión con el nombre de clase completamente calificado (FQCN), y use el operador ternario por campo para los valores condicionales (por ejemplo, ``url=data.published ? data.url : null`` ).
    Además, el nombre de variable ``data`` usado aquí es solo un ejemplo; el nombre de variable real depende del conector de data store utilizado. Consulte :doc:`../admin/dataconfig-guide` para más detalles.

@@ -227,7 +227,7 @@ Response-Felder (oberste Ebene)
    * - ``file_fescriptor.open``
      - Anzahl der aktuell geöffneten Dateideskriptoren.
    * - ``file_fescriptor.max``
-     - Maximale Anzahl der öffenbaren Dateideskriptoren.
+     - Maximale Anzahl der Dateideskriptoren, die geöffnet werden können.
    * - ``cpu.percent``
      - CPU-Auslastung des Prozesses in Prozent (%).
    * - ``cpu.total``
