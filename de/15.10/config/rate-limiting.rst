@@ -32,7 +32,7 @@ Konfiguration
     # Maximale Anfragen pro Fenster (Standard: 100)
     rate.limit.requests.per.window=100
 
-    # Fenstergroesse (Millisekunden) (Standard: 60000)
+    # Fenstergröße (Millisekunden) (Standard: 60000)
     rate.limit.window.ms=60000
 
 Verhalten
@@ -191,7 +191,7 @@ Alle in ``app/WEB-INF/classes/fess_config.properties`` konfigurierbaren Eigensch
      - Maximale Anfragen pro Fenster
      - ``100``
    * - ``rate.limit.window.ms``
-     - Fenstergroesse (Millisekunden)
+     - Fenstergröße (Millisekunden)
      - ``60000``
    * - ``rate.limit.block.duration.ms``
      - IP-Blockierungsdauer bei Überschreitung (Millisekunden)
@@ -302,7 +302,7 @@ Legitime Anfragen werden blockiert
 
 1. ``rate.limit.requests.per.window`` erhöhen
 2. Bestimmte IPs zur Whitelist hinzufügen (``rate.limit.whitelist.ips``)
-3. Fenstergroesse (``rate.limit.window.ms``) anpassen
+3. Fenstergröße (``rate.limit.window.ms``) anpassen
 
 Rate-Limiting funktioniert nicht
 --------------------------------
