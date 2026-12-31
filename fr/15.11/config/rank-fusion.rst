@@ -455,12 +455,13 @@ Lorsqu'une réponse réduite doit contenir un résultat par groupe, laissez la r
 ``minhash`` et documents découpés en chunks
 -------------------------------------------
 
-La tâche du planificateur **Content Chunk Vector Indexer** (voir :doc:`search-semantic`) stocke le texte d'un document dans ``content`` sous forme de plusieurs chunks, et chaque chunk reçoit sa propre signature de contenu similaire dans ``content_minhash_bits``. Un document dont les chunks diffèrent possède donc plusieurs valeurs dans ce champ, et une réduction par ``minhash`` ne peut pas regrouper selon un champ à plusieurs valeurs. Lorsqu'une recherche avec ``minhash`` trouve un tel document, le moteur de recherche refuse la réduction, avec ou sans recherche hybride :
+La tâche du planificateur **Content Chunk Vector Indexer** (voir :doc:`search-semantic`) stocke le texte d'un document dans ``content`` sous forme de plusieurs chunks, et chaque chunk reçoit sa propre signature de contenu similaire dans ``content_minhash_bits``. Un document dont les chunks diffèrent possède donc plusieurs valeurs dans ce champ, et une réduction par ``minhash`` ne peut pas regrouper selon un champ à plusieurs valeurs. Lorsqu'une recherche avec ``minhash`` trouve un tel document, le moteur de recherche refuse la réduction, avec ou sans recherche hybride. |Fess| relance alors la même recherche sans réduction :
 
-- Lorsque |Fess| effectue la fusion, ou que la recherche est limitée aux mots-clés : avec un seul shard, ou lorsque chaque shard contient un document correspondant, la recherche échoue (``400`` ``invalid_request`` dans l'API de recherche v2) ; avec plusieurs shards, les shards qui contiennent un document correspondant échouent et la réponse est renvoyée avec ``partial`` à ``true``, sans les résultats de ces shards. L'erreur n'est consignée qu'au niveau DEBUG.
-- Lorsque la fusion est effectuée côté moteur de recherche (voir :ref:`rank-fusion-engine`) : la réduction couvre aussi les voisins que trouve la recherche sémantique, de sorte que la plupart des recherches trouvent un tel document et échouent avec ``400`` ``invalid_request``, y compris avec plusieurs shards.
+- Les résultats de cette recherche sont renvoyés sans aucune réduction, et aucun résultat ne porte ``collapsed_docs_count`` ni ``collapsed_docs_group``.
+- Chaque recherche de ce type demande deux requêtes au moteur de recherche. Un avertissement (WARN) n'est consigné que la première fois après le démarrage de |Fess|.
+- Lorsque la fusion est effectuée côté moteur de recherche (voir :ref:`rank-fusion-engine`) : la réduction couvre aussi les voisins que trouve la recherche sémantique, de sorte que la plupart des recherches trouvent un tel document et ne sont pas réduites.
 
-Une recherche qui ne trouve aucun document de ce type, un document découpé en un seul chunk ou dont les chunks contiennent le même texte, et ``host`` ne sont pas concernés. Choisissez ``host`` ou ``none`` lorsque l'index contient des documents découpés en chunks.
+Une recherche qui ne trouve aucun document de ce type est réduite comme d'habitude, et ``host`` n'est pas concerné. Un document découpé en un seul chunk, ou dont les chunks contiennent le même texte, n'est pas un document de ce type. Choisissez ``host`` ou ``none`` lorsque l'index contient des documents découpés en chunks, car ``minhash`` ne réduit pas les recherches qui les trouvent.
 
 Exemples d'utilisation
 =======================
