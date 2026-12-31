@@ -2,6 +2,8 @@
 Búsqueda open source en servidores de archivos
 ==============================================
 
+Con |Fess|, un servidor de búsqueda gratuito y de código abierto, puede buscar en el texto de varios servidores de archivos y NAS (SMB) y filtrar según los permisos de acceso.
+
 Introducción
 ============
 

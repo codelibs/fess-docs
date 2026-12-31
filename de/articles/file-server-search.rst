@@ -2,6 +2,8 @@
 Fileserver-Suche im Unternehmen mit Open Source
 ===============================================
 
+Mit |Fess|, einem kostenlosen Open-Source-Suchserver, durchsuchen Sie mehrere Fileserver und NAS-Freigaben (SMB) im Volltext – auf Wunsch gefiltert nach Zugriffsrechten.
+
 Einleitung
 ==========
 
