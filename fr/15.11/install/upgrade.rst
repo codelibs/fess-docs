@@ -449,8 +449,10 @@ Version ZIP
       Sans le ``tomcat_config.properties`` de l'ancienne installation, ``tomcat.sameSiteCookies``
       revient silencieusement à la valeur par défaut ``lax`` et la connexion SAML cesse de
       fonctionner (voir :ref:`upgrade-159-saml`). Le fichier fourni avec 15.11 ne diffère
-      de celui de 15.8.0 et 15.9.0 que par les lignes en commentaire ``tomcat.compression`` et
-      ``tomcat.compression.mime`` ; l'ancien fichier peut donc toujours être copié tel quel.
+      de celui de 15.8.0 et 15.9.0 que par des lignes de commentaire, dont les lignes
+      ``tomcat.sessionTimeout``, ``tomcat.sessionCookieName``, ``tomcat.sessionCookieSecure``,
+      ``tomcat.sessionTrackingModes``, ``tomcat.compression`` et ``tomcat.compression.mime``
+      mises en commentaire ; l'ancien fichier peut donc toujours être copié tel quel.
 
    .. warning::
 

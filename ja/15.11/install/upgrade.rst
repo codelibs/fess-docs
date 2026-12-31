@@ -404,9 +404,10 @@ ZIP 版
 
       旧バージョンの ``tomcat_config.properties`` をコピーしないと、 ``tomcat.sameSiteCookies`` は
       何も知らせずに既定値の ``lax`` に戻り、SAML ログインが動作しなくなります
-      （ :ref:`upgrade-159-saml` を参照）。15.11 に同梱のファイルが 15.8.0 と 15.9.0 のものと異なるのは、
-      コメントアウトされた ``tomcat.compression`` と ``tomcat.compression.mime`` の行だけなので、
-      旧バージョンのファイルはそのままコピーできます。
+      （ :ref:`upgrade-159-saml` を参照）。15.11 に同梱のファイルが 15.8.0 と 15.9.0 のものと異なるのは
+      コメント行（コメントアウトされた ``tomcat.sessionTimeout`` 、 ``tomcat.sessionCookieName`` 、
+      ``tomcat.sessionCookieSecure`` 、 ``tomcat.sessionTrackingModes`` 、 ``tomcat.compression`` 、
+      ``tomcat.compression.mime`` の行を含みます）だけなので、旧バージョンのファイルはそのままコピーできます。
 
    .. warning::
 
