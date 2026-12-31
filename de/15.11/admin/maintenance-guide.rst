@@ -182,6 +182,8 @@ Sie können eine ZIP-Datei für die Diagnose herunterladen. Die ZIP-Datei enthä
 - ``fess_basic_config.bulk`` (Inhalt der Konfigurationsindizes, etwa Crawl-Einstellungen, Authentifizierungseinstellungen und Labels; die Zugriffstoken der Admin-API sind nicht enthalten)
 - ``es_cat_*.txt`` und ``es_*.json`` (Ausgabe der ``_cat``-APIs von OpenSearch sowie der Zustand von Cluster, Knoten und Tasks)
 
+Das Hochladen der ``fess_basic_config.bulk`` aus dieser ZIP-Datei stellt nichts wieder her; verwenden Sie zum Übertragen der Einstellungen die Dateien, die Sie auf der Seite :doc:`backup-guide` herunterladen.
+
 In ``system.properties`` und ``fess_config.properties`` werden geheime Werte nach derselben Regel wie in der Ansicht Systeminformationen durch ``XXXXXXXX`` ersetzt. Dazu gehören zum Beispiel der geheime Speicherschlüssel, Webhook-URLs (Slack und Google Chat), SSO-Client-Secrets, API-Schlüssel für LLM und Embedding sowie der Verschlüsselungsschlüssel der Anwendung (``app.cipher.key``). Die Schlüssel bleiben erhalten, sodass weiterhin erkennbar ist, welche Einstellungen vorhanden sind.
 
 .. note::

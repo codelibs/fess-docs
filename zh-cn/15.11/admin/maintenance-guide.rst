@@ -184,6 +184,8 @@
 - ``fess_basic_config.bulk`` （爬取设置、认证设置、标签等配置索引的内容。不包含管理 API 的访问令牌）
 - ``es_cat_*.txt`` 和 ``es_*.json`` （OpenSearch ``_cat`` API 的输出，以及集群、节点、任务等的状态）
 
+此 zip 中的 ``fess_basic_config.bulk`` 即使上传也不会恢复任何内容，因此迁移设置时请使用在 :doc:`backup-guide` 页面下载的文件。
+
 在 ``system.properties`` 和 ``fess_config.properties`` 中，会按照与系统信息页面相同的规则，将机密值替换为 ``XXXXXXXX`` 。例如存储的密钥、Webhook URL（Slack 和 Google Chat）、SSO 客户端密钥、LLM 和嵌入的 API 密钥、应用程序的加密密钥（ ``app.cipher.key`` ）等。键会保留，因此仍可看出存在哪些设置。
 
 .. note::

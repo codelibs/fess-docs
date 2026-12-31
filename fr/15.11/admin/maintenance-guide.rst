@@ -182,6 +182,8 @@ Vous pouvez télécharger un fichier zip de diagnostic. Le zip contient les fich
 - ``fess_basic_config.bulk`` (contenu des index de configuration, tels que les paramètres d'exploration, d'authentification et les étiquettes ; les jetons d'accès de l'API d'administration n'y figurent pas)
 - ``es_cat_*.txt`` et ``es_*.json`` (sortie des API ``_cat`` d'OpenSearch et état du cluster, des nœuds et des tâches)
 
+Le téléversement du ``fess_basic_config.bulk`` de ce zip ne restaure rien ; pour migrer la configuration, utilisez les fichiers téléchargés depuis la page :doc:`backup-guide`.
+
 Dans ``system.properties`` et ``fess_config.properties``, les valeurs secrètes sont remplacées par ``XXXXXXXX`` selon la même règle que l'écran Informations système. Cela concerne par exemple la clé secrète de stockage, les URL de webhook (Slack et Google Chat), les secrets client SSO, les clés d'API des LLM et d'embedding, ainsi que la clé de chiffrement de l'application (``app.cipher.key``). Les clés sont conservées : on voit donc toujours quels paramètres existent.
 
 .. note::
