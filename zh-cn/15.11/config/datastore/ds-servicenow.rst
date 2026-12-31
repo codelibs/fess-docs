@@ -267,7 +267,7 @@ ServiceNow端设置
 
 当脚本使用 ``servicenow.roles`` 时，如果数据存储配置中未指定，则适用 ``keep_expires_docs=false`` 。爬取成功时，本次爬取未读取到的文档会被删除。带有已被撤销访问权限用户角色的旧文档也会被删除。成员关系的变更在下一次成功的爬取时生效。
 
-不使用 ``servicenow.roles`` 时，适用 |Fess| 的默认行为，从ServiceNow中移除的内容在文档过期前（常规设置的“删除旧文档”，默认3天）仍可搜索。
+不使用 ``servicenow.roles`` 时，适用 |Fess| 的默认行为，从ServiceNow中移除的内容在文档过期前（通用设置的“删除旧文档”，默认3天）仍可搜索。
 
 .. warning::
 

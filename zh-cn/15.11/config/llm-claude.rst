@@ -49,7 +49,7 @@ Claude 集成功能以插件形式提供。
 基本配置
 ========
 
-``system.properties``\ （也可在管理画面 > 系统 > 常规 中设置）:
+``system.properties``\ （也可在管理画面 > 系统 > 通用 中设置）:
 
 ::
 
@@ -213,7 +213,7 @@ Docker环境
           - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.system.rag.llm.name=claude"
           - "FESS_CONFIG_RAG_LLM_CLAUDE_API_KEY=${ANTHROPIC_API_KEY:-}"
 
-没有用于 Claude 的 Compose overlay 文件，请将上述设置添加到 ``compose.yaml`` 中。 ``-Dfess.system.rag.llm.name=claude`` 是尚未保存任何值的首次启动时使用的默认值。启动后也可在管理画面“系统 > 常规”中修改。
+没有用于 Claude 的 Compose overlay 文件，请将上述设置添加到 ``compose.yaml`` 中。 ``-Dfess.system.rag.llm.name=claude`` 是尚未保存任何值的首次启动时使用的默认值。启动后也可在管理画面“系统 > 通用”中修改。
 
 systemd环境
 -----------
