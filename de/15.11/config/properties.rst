@@ -1095,7 +1095,7 @@ Index
       | ``application/rtf=rtf``
       | ``application/vnd.ms-htmlhelp=chm``
       | ``application/zip=zip``
-      | ``application/x-7z-comressed=7z``
+      | ``application/x-7z-compressed=7z``
       | ``application/x-bzip=bz``
       | ``application/x-bzip2=bz2``
       | ``application/x-tar=tar``
