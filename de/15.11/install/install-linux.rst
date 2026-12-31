@@ -220,7 +220,7 @@ Schritt 2: Installation von |Fess|
 
    .. note::
 
-      Wählen Sie ein Verzeichnis ohne Leerzeichen im Pfad (auch unter macOS). Enthält der Pfad ein Leerzeichen, startet ``bin/fess`` nicht und gibt ``Could not find or load main class`` aus.
+      Wählen Sie ein Verzeichnis ohne Leerzeichen im Pfad (auch unter macOS). ``bin/fess`` startet auch dann, wenn der Pfad ein Leerzeichen enthält. Werte, die Sie ``bin/fess`` als Argument übergeben (z. B. mit ``-p`` oder ``-D``) oder selbst in ``FESS_JAVA_OPTS`` eintragen, werden jedoch weiterhin an Leerzeichen getrennt.
 
 2. Konfiguration von |Fess|
 

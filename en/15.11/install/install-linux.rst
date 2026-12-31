@@ -217,7 +217,7 @@ Step 2: Install |Fess|
 
    .. note::
 
-      Select a directory that does not contain spaces in the path, on macOS as well. If the path contains a space, ``bin/fess`` does not start and prints ``Could not find or load main class``.
+      Select a directory that does not contain spaces in the path, on macOS as well. ``bin/fess`` starts even if the path contains a space, but a value that you pass to ``bin/fess`` as an argument, such as with ``-p`` or ``-D``, or write into ``FESS_JAVA_OPTS`` yourself is still split at a space.
 
 2. Configure |Fess|
 
