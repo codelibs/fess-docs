@@ -1641,9 +1641,6 @@ Web
   * - form.admin.max.input.size
     - 管理フォームの最大入力サイズ。
     - ``10000``
-  * - form.admin.label.in.config.enabled
-    - 管理設定フォームでラベルを有効にするかどうか。
-    - ``false``
   * - form.admin.default.template.name
     - 管理フォームのデフォルトのテンプレート名。
     - ``__TEMPLATE__``

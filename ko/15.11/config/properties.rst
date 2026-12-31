@@ -1641,9 +1641,6 @@ HTTP
   * - form.admin.max.input.size
     - 관리 폼의 최대 입력 크기.
     - ``10000``
-  * - form.admin.label.in.config.enabled
-    - 관리 설정 폼의 라벨 활성화 여부.
-    - ``false``
   * - form.admin.default.template.name
     - 관리 폼의 기본 템플릿 이름.
     - ``__TEMPLATE__``
