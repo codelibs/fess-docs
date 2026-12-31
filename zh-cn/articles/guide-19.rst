@@ -88,6 +88,11 @@ AI 搜索模式不使用专用的向量索引。
      - ``us.amazon.nova-2-lite-v1:0``
      - ``rag.llm.bedrock.region``\ （默认 ``us-east-1``\ ），以及 ``rag.llm.bedrock.api.key`` 或 AWS 凭证。发送目的地是指定区域的 Amazon Bedrock
 
+.. note::
+
+   表中 OpenAI 和 Gemini 的默认模型已被提供方停止提供（ ``gpt-5-mini`` 于 2026-12-11， ``gemini-3.1-flash-lite-preview`` 于 2026-05-25）。
+   使用这两个提供商时必须指定模型（例如 ``gpt-5.4-mini`` 、 ``gemini-3.5-flash-lite`` ）。下文的 docker-fess Compose 文件会指定这两个模型。
+
 模型可以通过 ``rag.llm.<提供商>.model`` 更改。
 
 OpenAI 和 Gemini 只需准备 API 密钥即可开始使用，但问题和文档会发送到各自的服务。

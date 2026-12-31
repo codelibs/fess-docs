@@ -7,7 +7,7 @@ OpenAI 설정 (AI 검색 / RAG)
 
 이 페이지에서는 |Fess|\ 가 OpenAI를 **AI 검색 모드(RAG: Retrieval-Augmented Generation)** — 검색 인덱스를 기반으로 자연어 질문에 출처를 인용하여 답변하는 기능 — 에 사용할 수 있도록 ``fess-llm-openai`` 플러그인을 설정하는 방법을 설명합니다. |Fess|\ 는 OpenAI API를 호출하여 GPT 모델로 크롤링한 문서에 대해 RAG를 수행합니다.
 
-OpenAI는 GPT-4를 비롯한 고성능 대규모 언어 모델(LLM)을 제공하는 클라우드 서비스입니다.
+OpenAI는 GPT-5.4를 비롯한 고성능 대규모 언어 모델(LLM)을 제공하는 클라우드 서비스입니다.
 |Fess|\ 에서는 OpenAI API를 사용하여 AI 검색 모드 기능을 구현할 수 있습니다.
 
 OpenAI를 사용하면 최첨단 AI 모델을 통한 고품질 응답 생성이 가능합니다.
@@ -25,12 +25,14 @@ OpenAI를 사용하면 최첨단 AI 모델을 통한 고품질 응답 생성이 
 
 OpenAI에서 이용 가능한 주요 모델:
 
-- ``gpt-5`` - 최신 고성능 모델
-- ``gpt-5-mini`` - GPT-5의 경량 버전(비용 효율적)
-- ``gpt-4o`` - 고성능 멀티모달 모델
-- ``gpt-4o-mini`` - GPT-4o의 경량 버전
-- ``o3-mini`` - 추론 특화 경량 모델
-- ``o4-mini`` - 차세대 추론 특화 경량 모델
+- ``gpt-5.4`` - 고성능 모델
+- ``gpt-5.4-mini`` - GPT-5.4의 경량 버전(비용 효율적)
+
+.. note::
+   OpenAI는 2026-12-11에 ``gpt-5`` , ``gpt-5-mini`` , ``gpt-5-nano`` 의 제공을 종료했습니다.
+   15.9.0 플러그인의 기본 모델은 ``gpt-5-mini`` 이므로 ``rag.llm.openai.model`` 로 모델을 반드시 지정해 주십시오(예: ``gpt-5.4-mini`` ).
+   또한 15.9.0 플러그인은 ``gpt-6`` 계열 모델을 추론 모델로 자동 판정하지 않습니다(``max_tokens`` 와 ``temperature`` 를 전송합니다).
+   사용하려면 ``rag.llm.openai.reasoning.model.enabled=true`` 를 설정해 주십시오.
 
 .. note::
    이용 가능한 모델의 최신 정보는 `OpenAI Models <https://platform.openai.com/docs/models>`__\ 에서 확인할 수 있습니다.
@@ -100,7 +102,7 @@ OpenAI 연계 기능은 플러그인으로 제공됩니다. 사용하려면 ``fe
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 사용할 모델
-    rag.llm.openai.model=gpt-5-mini
+    rag.llm.openai.model=gpt-5.4-mini
 
 ``system.properties``\ (관리 화면 > 시스템 > 전반 에서도 설정 가능):
 
@@ -123,7 +125,7 @@ OpenAI 연계 기능은 플러그인으로 제공됩니다. 사용하려면 ``fe
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 모델 설정(고성능 모델 사용)
-    rag.llm.openai.model=gpt-4o
+    rag.llm.openai.model=gpt-5.4
 
     # API 엔드포인트(일반적으로 변경 불필요)
     rag.llm.openai.api.url=https://api.openai.com/v1
@@ -421,7 +423,7 @@ o1/o3/o4계열 또는 gpt-5계열 추론 모델을 사용하는 경우, |Fess|\ 
      - 설명
      - 기본값
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
-     - o계열 모델의 추론 effort 설정(``low``, ``medium``, ``high``)
+     - 추론 모델의 추론 effort 설정(``low``, ``medium``, ``high``)
      - ``low``\ (intent/evaluation/docnotfound/unclear/noresults/queryregeneration), 미설정(기타)
    * - ``rag.llm.openai.{promptType}.top.p``
      - 토큰 선택의 확률 임계값(0.0~1.0)
@@ -435,19 +437,16 @@ o1/o3/o4계열 또는 gpt-5계열 추론 모델을 사용하는 경우, |Fess|\ 
 
 ``{promptType}``\ 에는 ``intent``, ``evaluation``, ``answer``, ``summary`` 등의 프롬프트 타입이 들어갑니다.
 
+``top.p`` , ``frequency.penalty`` , ``presence.penalty`` 는 기본적으로 추론 모델에는 전송되지 않습니다.
+
 설정 예
 ------
 
 ::
 
-    # o3-mini로 답변 생성 시 추론 effort를 high로 설정
-    rag.llm.openai.model=o3-mini
+    # gpt-5.4로 답변 생성 시 추론 effort를 high로 설정
+    rag.llm.openai.model=gpt-5.4
     rag.llm.openai.answer.reasoning.effort=high
-
-    # gpt-5로 답변 생성 시 top_p와 페널티 설정
-    rag.llm.openai.model=gpt-5
-    rag.llm.openai.answer.top.p=0.9
-    rag.llm.openai.answer.frequency.penalty=0.5
 
 JVM 옵션 설정
 =============
@@ -464,6 +463,7 @@ OpenAI용 오버레이 ``compose-openai.yaml`` 이 포함되어 있습니다. �
 ::
 
     export OPENAI_API_KEY="sk-..."
+    export OPENAI_MODEL="gpt-5.4-mini"
     docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 ``compose-openai.yaml`` 의 내용 (동등 구성을 직접 작성할 때의 참고):
@@ -474,7 +474,9 @@ OpenAI용 오버레이 ``compose-openai.yaml`` 이 포함되어 있습니다. �
       fess01:
         environment:
           - "FESS_PLUGINS=fess-llm-openai:15.9.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.api.key=${OPENAI_API_KEY:-} -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.api.key=${OPENAI_API_KEY:-} -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5.4-mini} -Dfess.system.rag.llm.name=openai"
+
+docker-fess v15.9.0의 ``compose-openai.yaml`` 자체의 모델 기본값은 ``gpt-5-mini`` 입니다. 위 블록에서는 ``gpt-5.4-mini`` 로 바꾸었습니다.
 
 요점:
 
@@ -492,7 +494,7 @@ systemd 환경
 
 ::
 
-    FESS_JAVA_OPTS="-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.api.key=sk-... -Dfess.system.rag.llm.name=openai"
+    FESS_JAVA_OPTS="-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.api.key=sk-... -Dfess.config.rag.llm.openai.model=gpt-5.4-mini -Dfess.system.rag.llm.name=openai"
 
 HTTP 프록시 경유 사용
 =====================
@@ -561,26 +563,14 @@ Microsoft Azure를 통해 OpenAI 모델을 사용하는 경우 API 엔드포인�
      - 비용
      - 품질
      - 용도
-   * - ``gpt-5-mini``
+   * - ``gpt-5.4-mini``
      - 중간
      - 높음
      - 균형 잡힌 용도(권장)
-   * - ``gpt-4o-mini``
-     - 낮음~중간
-     - 높음
-     - 비용 중시 용도
-   * - ``gpt-5``
+   * - ``gpt-5.4``
      - 높음
      - 최고
      - 복잡한 추론, 고품질이 필요한 경우
-   * - ``gpt-4o``
-     - 중간~높음
-     - 최고
-     - 멀티모달 지원이 필요한 경우
-   * - ``o3-mini`` / ``o4-mini``
-     - 중간
-     - 최고
-     - 수학, 코딩 등의 추론 태스크
 
 비용 기준
 ------------
@@ -662,7 +652,7 @@ OpenAI 계정의 Tier에 따라 ``rag.llm.openai.max.concurrent.requests`` 를 �
 
     rag.llm.openai.timeout=180000
 
-2. 더 빠른 모델(gpt-5-mini 등) 검토
+2. 더 빠른 모델(gpt-5.4-mini 등) 검토
 
 디버그 설정
 ------------

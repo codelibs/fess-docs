@@ -26,10 +26,9 @@ Modèles pris en charge
 Principaux modèles disponibles avec Gemini :
 
 - ``gemini-3.5-flash-lite`` - Modèle rapide léger et à faible coût (par défaut)
-- ``gemini-3-flash-preview`` - Modèle Flash standard
-- ``gemini-3.1-pro`` / ``gemini-3-pro`` - Modèles de raisonnement avancé
-- ``gemini-2.5-flash`` - Version stable du modèle rapide
-- ``gemini-2.5-pro`` - Version stable du modèle de raisonnement
+- ``gemini-3.6-flash`` - Version stable du modèle Flash
+- ``gemini-3-flash-preview`` - Modèle Flash (préversion)
+- ``gemini-3.1-pro-preview`` - Modèle de raisonnement avancé (préversion)
 
 .. note::
    Pour les derniers modèles disponibles, consultez `Google AI for Developers <https://ai.google.dev/models/gemini>`__.
@@ -143,7 +142,7 @@ Configuration recommandée (environnement de production)
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Configuration du modèle (utiliser le modèle rapide)
-    rag.llm.gemini.model=gemini-3-flash-preview
+    rag.llm.gemini.model=gemini-3.6-flash
 
     # Point de terminaison API (généralement pas besoin de modifier)
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta
@@ -406,8 +405,8 @@ Le budget de réflexion se configure par type de prompt dans ``fess_config.prope
 Mappage selon la génération du modèle
 ---------------------------------------
 
-- **Gemini 2.x** (par exemple ``gemini-2.5-flash``) : la valeur entière configurée est envoyée telle quelle en tant que ``thinkingConfig.thinkingBudget``. Spécifier ``0`` désactive complètement la réflexion.
-- **Gemini 3.x** (par exemple ``gemini-3.1-flash-lite-preview``) : la valeur entière est regroupée en compartiments et envoyée comme valeur énumérée de ``thinkingConfig.thinkingLevel`` (``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH``).
+- **Gemini 2.x** (par exemple ``gemini-2.5-flash-lite``) : la valeur entière configurée est envoyée telle quelle en tant que ``thinkingConfig.thinkingBudget``. Spécifier ``0`` désactive complètement la réflexion.
+- **Gemini 3.x** (par exemple ``gemini-3.5-flash-lite``) : la valeur entière est regroupée en compartiments et envoyée comme valeur énumérée de ``thinkingConfig.thinkingLevel`` (``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH``).
 
 Le mappage des compartiments pour Gemini 3.x est le suivant :
 
@@ -420,7 +419,7 @@ Le mappage des compartiments pour Gemini 3.x est le suivant :
      - Remarques
    * - ``<=0``
      - ``MINIMAL`` ou ``LOW``
-     - ``MINIMAL`` pour les modèles Flash / Flash-Lite ; ``LOW`` pour les modèles de la famille Pro qui ne prennent pas en charge ``MINIMAL`` (``gemini-3-pro`` / ``gemini-3.1-pro``)
+     - ``MINIMAL`` pour ``gemini-3-flash``, ``gemini-3.1-flash-lite``, ``gemini-3.5-flash-lite`` et ``gemini-3.6-flash`` (y compris les ID avec un suffixe tel que ``-preview``) ; ``LOW`` pour tous les autres modèles Gemini 3 (par exemple ``gemini-3.8-flash`` et ``gemini-3.1-pro-preview``)
    * - ``<=4096``
      - ``MEDIUM``
      -
@@ -590,30 +589,26 @@ Guide pour la sélection du modèle selon l'usage.
      - Rapide
      - Élevée
      - Léger et à faible coût (par défaut, prend en charge ``thinkingLevel=MINIMAL``)
+   * - ``gemini-3.6-flash``
+     - Rapide
+     - Maximale
+     - Version stable (prend en charge ``thinkingLevel=MINIMAL``)
    * - ``gemini-3-flash-preview``
      - Rapide
      - Maximale
      - Usage général (prend en charge ``thinkingLevel=MINIMAL``)
-   * - ``gemini-3.1-pro`` / ``gemini-3-pro``
+   * - ``gemini-3.1-pro-preview``
      - Moyenne
      - Maximale
      - Raisonnement complexe (``MINIMAL`` non pris en charge ; au minimum ``LOW``)
-   * - ``gemini-2.5-flash``
-     - Rapide
-     - Élevée
-     - Version stable, priorité au coût
-   * - ``gemini-2.5-pro``
-     - Moyenne
-     - Élevée
-     - Version stable, long contexte
 
 Fenêtre de contexte
 --------------------
 
 Les modèles Gemini prennent en charge des fenêtres de contexte très longues :
 
-- **Gemini 3 Flash / 2.5 Flash** : Maximum 1 million de jetons
-- **Gemini 3.1 Pro / 2.5 Pro** : Maximum 1 million de jetons (3.1 Pro) / 2 millions de jetons (2.5 Pro)
+- **Gemini 3 Flash** : Maximum 1 million de jetons
+- **Gemini 3.1 Pro** : Maximum 1 million de jetons
 
 Cette caractéristique permet d'inclure davantage de résultats de recherche dans le contexte.
 
@@ -640,12 +635,6 @@ L'API Google AI est facturée à l'usage (avec une offre gratuite).
    * - Gemini 3.1 Pro Preview
      - $2.00
      - $12.00
-   * - Gemini 2.5 Flash
-     - $0.075
-     - $0.30
-   * - Gemini 2.5 Pro
-     - $1.25
-     - $5.00
 
 .. note::
    Pour les derniers prix et informations sur l'offre gratuite, consultez `Google AI Pricing <https://ai.google.dev/pricing>`__.

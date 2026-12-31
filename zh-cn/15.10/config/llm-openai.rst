@@ -7,7 +7,7 @@ OpenAI配置（AI 搜索 / RAG）
 
 本页说明如何配置 ``fess-llm-openai`` 插件，以便 |Fess| 使用 OpenAI 实现其\ **AI搜索模式（RAG：Retrieval-Augmented Generation）** —— 基于引用来源，直接从您的企业搜索索引回答自然语言问题。|Fess| 会调用 OpenAI API，使用 GPT 模型对已爬取的文档执行 RAG。
 
-OpenAI是提供GPT-4等高性能大型语言模型（LLM）的云服务。
+OpenAI是提供GPT-5.4等高性能大型语言模型（LLM）的云服务。
 |Fess| 可以使用OpenAI API实现AI搜索模式功能。
 
 使用OpenAI，可以通过最先进的AI模型生成高质量的回答。
@@ -25,12 +25,14 @@ OpenAI是提供GPT-4等高性能大型语言模型（LLM）的云服务。
 
 OpenAI可用的主要模型:
 
-- ``gpt-5`` - 最新高性能模型
-- ``gpt-5-mini`` - GPT-5的轻量版（成本效益高）
-- ``gpt-4o`` - 高性能多模态模型
-- ``gpt-4o-mini`` - GPT-4o的轻量版
-- ``o3-mini`` - 推理特化的轻量模型
-- ``o4-mini`` - 下一代推理特化轻量模型
+- ``gpt-5.4`` - 高性能模型
+- ``gpt-5.4-mini`` - GPT-5.4的轻量版（成本效益高）
+
+.. note::
+   OpenAI 已于 2026-12-11 停止提供 ``gpt-5`` 、 ``gpt-5-mini`` 和 ``gpt-5-nano`` 。
+   15.10.0 插件的默认模型是 ``gpt-5-mini`` ，因此必须通过 ``rag.llm.openai.model`` 指定模型（例如 ``gpt-5.4-mini`` ）。
+   另外，15.10.0 插件不会将 ``gpt-6`` 系列模型自动判定为推理模型（会发送 ``max_tokens`` 和 ``temperature`` ）。
+   如需使用，请设置 ``rag.llm.openai.reasoning.model.enabled=true`` 。
 
 .. note::
    可用模型的最新信息请查阅 `OpenAI Models <https://platform.openai.com/docs/models>`__
@@ -100,7 +102,7 @@ OpenAI集成功能以插件形式提供。使用前需要安装 ``fess-llm-opena
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 使用的模型
-    rag.llm.openai.model=gpt-5-mini
+    rag.llm.openai.model=gpt-5.4-mini
 
 ``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）:
 
@@ -123,7 +125,7 @@ OpenAI集成功能以插件形式提供。使用前需要安装 ``fess-llm-opena
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 模型设置（使用高性能模型）
-    rag.llm.openai.model=gpt-4o
+    rag.llm.openai.model=gpt-5.4
 
     # API端点（通常无需更改）
     rag.llm.openai.api.url=https://api.openai.com/v1
@@ -421,7 +423,7 @@ OpenAI官方端点（ ``https://api.openai.com`` ）通过 ``Authorization: Bear
      - 说明
      - 默认值
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
-     - o系列模型的推理effort设置（``low``、``medium``、``high``）
+     - 推理模型的推理effort设置（``low``、``medium``、``high``）
      - ``low``\ （intent/evaluation/docnotfound/unclear/noresults/queryregeneration），未设置（其他）
    * - ``rag.llm.openai.{promptType}.top.p``
      - token选择的概率阈值（0.0〜1.0）
@@ -435,19 +437,16 @@ OpenAI官方端点（ ``https://api.openai.com`` ）通过 ``Authorization: Bear
 
 ``{promptType}`` 可以是 ``intent``、``evaluation``、``answer``、``summary`` 等提示词类型。
 
+``top.p`` 、 ``frequency.penalty`` 、 ``presence.penalty`` 默认不会发送给推理模型。
+
 配置示例
 ------
 
 ::
 
-    # 对o3-mini在生成回答时将推理effort设置为high
-    rag.llm.openai.model=o3-mini
+    # 对gpt-5.4在生成回答时将推理effort设置为high
+    rag.llm.openai.model=gpt-5.4
     rag.llm.openai.answer.reasoning.effort=high
-
-    # 对gpt-5在生成回答时设置top_p和惩罚
-    rag.llm.openai.model=gpt-5
-    rag.llm.openai.answer.top.p=0.9
-    rag.llm.openai.answer.frequency.penalty=0.5
 
 通过 JVM 选项配置
 =================
@@ -493,7 +492,7 @@ systemd环境
 
 ::
 
-    FESS_JAVA_OPTS="-Dfess.config.rag.chat.enabled=true -Dfess.system.rag.llm.name=openai"
+    FESS_JAVA_OPTS="-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=gpt-5.4-mini -Dfess.system.rag.llm.name=openai"
     FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=sk-...
 
 通过 HTTP 代理使用
@@ -563,26 +562,14 @@ OpenAI客户端会共享 |Fess| 整体的HTTP代理配置。请在 ``fess_config
      - 成本
      - 质量
      - 用途
-   * - ``gpt-5-mini``
+   * - ``gpt-5.4-mini``
      - 中
      - 高
      - 均衡用途（推荐）
-   * - ``gpt-4o-mini``
-     - 低〜中
-     - 高
-     - 成本优先的用途
-   * - ``gpt-5``
+   * - ``gpt-5.4``
      - 高
      - 最高
      - 复杂推理、需要高质量
-   * - ``gpt-4o``
-     - 中〜高
-     - 最高
-     - 需要多模态支持
-   * - ``o3-mini`` / ``o4-mini``
-     - 中
-     - 最高
-     - 数学、编程等推理任务
 
 成本估算
 ------------
@@ -664,7 +651,7 @@ OpenAI API端的限制因账户Tier而异:
 
     rag.llm.openai.timeout=180000
 
-2. 考虑使用更快的模型（如gpt-5-mini等）
+2. 考虑使用更快的模型（如gpt-5.4-mini等）
 
 调试设置
 ------------

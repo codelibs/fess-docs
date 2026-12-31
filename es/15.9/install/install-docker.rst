@@ -239,17 +239,20 @@ especifica explícitamente, y se configura el destino de conexión (``rag.llm.ol
 Ejemplo de uso de Gemini::
 
     $ export GEMINI_API_KEY="AIzaSy..."
+    $ export GEMINI_MODEL="gemini-3.5-flash-lite"
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-gemini.yaml up -d
 
 Ejemplo de uso de OpenAI::
 
     $ export OPENAI_API_KEY="sk-..."
+    $ export OPENAI_MODEL="gpt-5.4-mini"
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 .. note::
 
    El modelo utilizado se puede cambiar mediante las variables de entorno ``GEMINI_MODEL`` y ``OPENAI_MODEL``
    (los valores predeterminados son ``gemini-2.5-flash`` y ``gpt-5-mini``, respectivamente).
+   OpenAI retiró ``gpt-5-mini`` el 11-12-2026 y Google ha declarado obsoleto ``gemini-2.5-flash`` (las solicitudes se redirigen a ``gemini-3.5-flash-lite``), por lo que debe especificar el modelo como en los ejemplos anteriores.
 
 Ejemplo de uso de Ollama::
 

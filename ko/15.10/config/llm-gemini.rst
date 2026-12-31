@@ -25,11 +25,16 @@ Gemini를 사용하면 Google의 최신 AI 기술을 활용한 고품질 응답 
 
 Gemini에서 이용 가능한 주요 모델:
 
-- ``gemini-3.1-flash-lite-preview`` - 경량·저비용의 고속 모델(기본값)
-- ``gemini-3-flash-preview`` - 표준 Flash 모델
-- ``gemini-3.1-pro`` / ``gemini-3-pro`` - 고추론 모델
-- ``gemini-2.5-flash`` - 안정 버전의 고속 모델
-- ``gemini-2.5-pro`` - 안정 버전의 고추론 모델
+- ``gemini-3.5-flash-lite`` - 경량·저비용의 고속 모델
+- ``gemini-3.6-flash`` - 안정 버전의 Flash 모델
+- ``gemini-3-flash-preview`` - Flash 모델(프리뷰)
+- ``gemini-3.1-pro-preview`` - 고추론 모델(프리뷰)
+
+.. note::
+   15.10.0 플러그인의 기본 모델인 ``gemini-3.1-flash-lite-preview`` 는 Google이 2026-05-25에 제공을 종료했습니다.
+   ``rag.llm.gemini.model`` 로 모델을 반드시 지정해 주십시오(예: ``gemini-3.5-flash-lite`` ).
+   또한 15.10.0 플러그인은 ID에 ``flash`` 가 포함된 Gemini 3 모델에 ``MINIMAL`` 을 전송합니다. ``gemini-3.8-flash`` 는 ``MINIMAL`` 을 지원하지 않으므로, 사용하려면 ``rag.llm.gemini.thinking.minimal.enabled=false`` 를 설정해 주십시오.
+   ``gemini-4`` 계열 ID는 인식하지 못하므로, 사용하려면 ``rag.llm.gemini.thinking.level.enabled=true`` 를 설정해 주십시오.
 
 .. note::
    이용 가능한 모델의 최신 정보는 `Google AI for Developers <https://ai.google.dev/models/gemini>`__\ 에서 확인할 수 있습니다.
@@ -118,7 +123,7 @@ LLM 프로바이더 이름(``rag.llm.name``)은 관리 화면(관리 화면 > �
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 사용할 모델
-    rag.llm.gemini.model=gemini-3.1-flash-lite-preview
+    rag.llm.gemini.model=gemini-3.5-flash-lite
 
 권장 구성(프로덕션 환경)
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -141,7 +146,7 @@ LLM 프로바이더 이름(``rag.llm.name``)은 관리 화면(관리 화면 > �
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 모델 설정(고속 모델 사용)
-    rag.llm.gemini.model=gemini-3-flash-preview
+    rag.llm.gemini.model=gemini-3.6-flash
 
     # API 엔드포인트(일반적으로 변경 불필요)
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta
@@ -372,8 +377,8 @@ Gemini에서는 사고 모델(Thinking Model)을 지원합니다.
 모델 세대별 매핑
 ----------------
 
-- **Gemini 2.x** (예: ``gemini-2.5-flash``): 설정한 정수 값을 그대로 ``thinkingConfig.thinkingBudget``\ 으로 전송합니다. ``0``\ 을 지정하면 사고가 완전히 비활성화됩니다.
-- **Gemini 3.x** (예: ``gemini-3.1-flash-lite-preview``): 정수 값을 ``thinkingConfig.thinkingLevel``\ 의 열거 값(``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH``)으로 버킷화하여 전송합니다.
+- **Gemini 2.x** (예: ``gemini-2.5-flash-lite``): 설정한 정수 값을 그대로 ``thinkingConfig.thinkingBudget``\ 으로 전송합니다. ``0``\ 을 지정하면 사고가 완전히 비활성화됩니다.
+- **Gemini 3.x** (예: ``gemini-3.5-flash-lite``): 정수 값을 ``thinkingConfig.thinkingLevel``\ 의 열거 값(``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH``)으로 버킷화하여 전송합니다.
 
 Gemini 3.x의 버킷 매핑은 다음과 같습니다:
 
@@ -386,7 +391,7 @@ Gemini 3.x의 버킷 매핑은 다음과 같습니다:
      - 비고
    * - ``<=0``
      - ``MINIMAL`` 또는 ``LOW``
-     - Flash / Flash-Lite 모델에서는 ``MINIMAL``, ``MINIMAL``\ 을 지원하지 않는 Pro 계열 모델(``gemini-3-pro`` / ``gemini-3.1-pro``)에서는 ``LOW``
+     - Flash / Flash-Lite 모델에서는 ``MINIMAL``, ``MINIMAL``\ 을 지원하지 않는 Pro 계열 모델(``gemini-3.1-pro-preview``)에서는 ``LOW``
    * - ``<=4096``
      - ``MEDIUM``
      -
@@ -446,7 +451,7 @@ systemd 환경
 
 ::
 
-    FESS_JAVA_OPTS="-Dfess.config.rag.chat.enabled=true -Dfess.system.rag.llm.name=gemini"
+    FESS_JAVA_OPTS="-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.gemini.model=gemini-3.5-flash-lite -Dfess.system.rag.llm.name=gemini"
     FESS_CONFIG_RAG_LLM_GEMINI_API_KEY=AIzaSy...
 
 HTTP 프록시 경유 사용
@@ -506,34 +511,30 @@ Vertex AI를 사용하는 경우 API 엔드포인트와 인증 방법이 다릅�
      - 속도
      - 품질
      - 용도
-   * - ``gemini-3.1-flash-lite-preview``
+   * - ``gemini-3.5-flash-lite``
      - 고속
      - 높음
-     - 경량·저비용(기본값, ``thinkingLevel=MINIMAL`` 지원)
+     - 경량·저비용(``thinkingLevel=MINIMAL`` 지원)
+   * - ``gemini-3.6-flash``
+     - 고속
+     - 최고
+     - 안정 버전( ``thinkingLevel=MINIMAL`` 지원)
    * - ``gemini-3-flash-preview``
      - 고속
      - 최고
      - 일반적인 용도(``thinkingLevel=MINIMAL`` 지원)
-   * - ``gemini-3.1-pro`` / ``gemini-3-pro``
+   * - ``gemini-3.1-pro-preview``
      - 중속
      - 최고
      - 복잡한 추론(``MINIMAL`` 미지원·최소 ``LOW``)
-   * - ``gemini-2.5-flash``
-     - 고속
-     - 높음
-     - 안정 버전, 비용 중시
-   * - ``gemini-2.5-pro``
-     - 중속
-     - 높음
-     - 안정 버전, 긴 컨텍스트
 
 컨텍스트 윈도우
 ---------------
 
 Gemini 모델은 매우 긴 컨텍스트 윈도우를 지원합니다:
 
-- **Gemini 3 Flash / 2.5 Flash**: 최대 100만 토큰
-- **Gemini 3.1 Pro / 2.5 Pro**: 최대 100만 토큰(3.1 Pro) / 200만 토큰(2.5 Pro)
+- **Gemini 3 Flash**: 최대 100만 토큰
+- **Gemini 3.1 Pro**: 최대 100만 토큰
 
 이 특징을 활용하여 더 많은 검색 결과를 컨텍스트에 포함할 수 있습니다.
 
@@ -560,12 +561,6 @@ Google AI API는 사용량에 따라 요금이 부과됩니다(무료 할당량 
    * - Gemini 3.1 Pro Preview
      - $2.00
      - $12.00
-   * - Gemini 2.5 Flash
-     - $0.075
-     - $0.30
-   * - Gemini 2.5 Pro
-     - $1.25
-     - $5.00
 
 .. note::
    최신 가격 및 무료 할당량 정보는 `Google AI Pricing <https://ai.google.dev/pricing>`__\ 에서 확인하세요.

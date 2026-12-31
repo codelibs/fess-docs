@@ -235,17 +235,20 @@ Ollama では ``rag.llm.name`` の既定値 (``ollama``) がそのまま使わ�
 Gemini を使う例::
 
     $ export GEMINI_API_KEY="AIzaSy..."
+    $ export GEMINI_MODEL="gemini-3.5-flash-lite"
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-gemini.yaml up -d
 
 OpenAI を使う例::
 
     $ export OPENAI_API_KEY="sk-..."
+    $ export OPENAI_MODEL="gpt-5.4-mini"
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 .. note::
 
    使用するモデルは、``GEMINI_MODEL`` および ``OPENAI_MODEL`` 環境変数で変更できます
    （既定値はそれぞれ ``gemini-2.5-flash`` と ``gpt-5-mini`` です）。
+   ``gpt-5-mini`` は OpenAI が 2026-12-11 に提供を終了し、 ``gemini-2.5-flash`` は Google が非推奨にしているため（リクエストは ``gemini-3.5-flash-lite`` に振り替えられます）、上の例のようにモデルを指定してください。
 
 Ollama を使う例::
 

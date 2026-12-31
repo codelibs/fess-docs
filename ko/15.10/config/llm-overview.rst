@@ -41,7 +41,7 @@ AI 검색 모드는 전용 벡터 인덱스가 아닌 |Fess|\ 의 표준 검색 
    * - OpenAI
      - ``openai``
      - ``fess-llm-openai``
-     - OpenAI사의 클라우드 API. GPT-5 등의 모델 이용 가능.
+     - OpenAI사의 클라우드 API. GPT-5.4 등의 모델 이용 가능.
    * - Google Gemini
      - ``gemini``
      - ``fess-llm-gemini``
@@ -82,6 +82,11 @@ AI 검색 모드는 전용 벡터 인덱스가 아닌 |Fess|\ 의 표준 검색 
      - ``https://bedrock-runtime.<region>.amazonaws.com``
      - ``Authorization: Bearer`` ( ``rag.llm.bedrock.api.key`` ) 또는 AWS SigV4(AWS 인증 정보)
      - 클라우드 — 질문과 취득된 문서가 설정된 AWS 리전의 Amazon Bedrock으로 전송됩니다
+
+.. note::
+
+   15.10.0의 ``fess-llm-openai`` 와 ``fess-llm-gemini`` 의 기본 모델(위 표의 ``gpt-5-mini`` 와 ``gemini-3.1-flash-lite-preview`` )은 제공사가 제공을 종료했습니다.
+   ``rag.llm.openai.model`` 또는 ``rag.llm.gemini.model`` 로 모델을 반드시 지정해 주십시오(예: ``gpt-5.4-mini`` , ``gemini-3.5-flash-lite`` ).
 
 .. note::
 
@@ -157,7 +162,7 @@ fess_config.properties
 
     # 프로바이더 고유 설정 예（OpenAI의 경우）
     rag.llm.openai.api.key=sk-...
-    rag.llm.openai.answer.temperature=0.7
+    rag.llm.openai.model=gpt-5.4-mini
 
 각 프로바이더의 상세 설정은 다음 문서를 참조하세요.
 

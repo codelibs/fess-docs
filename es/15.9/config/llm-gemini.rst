@@ -25,11 +25,16 @@ Modelos compatibles
 
 Principales modelos disponibles en Gemini:
 
-- ``gemini-3.1-flash-lite-preview`` - Modelo rápido ligero y de bajo costo (predeterminado)
-- ``gemini-3-flash-preview`` - Modelo Flash estándar
-- ``gemini-3.1-pro`` / ``gemini-3-pro`` - Modelos de alto razonamiento
-- ``gemini-2.5-flash`` - Modelo rápido versión estable
-- ``gemini-2.5-pro`` - Modelo de alto razonamiento versión estable
+- ``gemini-3.5-flash-lite`` - Modelo rápido ligero y de bajo costo
+- ``gemini-3.6-flash`` - Modelo Flash versión estable
+- ``gemini-3-flash-preview`` - Modelo Flash (vista previa)
+- ``gemini-3.1-pro-preview`` - Modelo de alto razonamiento (vista previa)
+
+.. note::
+   Google retiró ``gemini-3.1-flash-lite-preview``, el modelo predeterminado del plugin 15.9.0, el 25-05-2026.
+   Debe especificar el modelo con ``rag.llm.gemini.model`` (por ejemplo, ``gemini-3.5-flash-lite``).
+   Además, el plugin 15.9.0 envía ``MINIMAL`` a cualquier modelo Gemini 3 cuyo ID contenga ``flash``; ``gemini-3.8-flash`` no admite ``MINIMAL``, así que configure ``rag.llm.gemini.thinking.minimal.enabled=false`` para utilizarlo.
+   No reconoce los ID ``gemini-4``; para utilizarlos, configure ``rag.llm.gemini.thinking.level.enabled=true``.
 
 .. note::
    Para la información más reciente sobre modelos disponibles, consulte `Google AI for Developers <https://ai.google.dev/models/gemini>`__.
@@ -118,7 +123,7 @@ Configuración mínima
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Modelo a usar
-    rag.llm.gemini.model=gemini-3.1-flash-lite-preview
+    rag.llm.gemini.model=gemini-3.5-flash-lite
 
 Configuración recomendada (entorno de producción)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -141,7 +146,7 @@ Configuración recomendada (entorno de producción)
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Configuracion del modelo (usar modelo rapido)
-    rag.llm.gemini.model=gemini-3-flash-preview
+    rag.llm.gemini.model=gemini-3.6-flash
 
     # Endpoint de API (normalmente no necesita cambios)
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta
@@ -372,8 +377,8 @@ El presupuesto de pensamiento se configura por tipo de prompt en ``fess_config.p
 Mapeo según la generación del modelo
 ------------------------------------
 
-- **Gemini 2.x** (por ejemplo, ``gemini-2.5-flash``): el valor entero configurado se envía tal cual como ``thinkingConfig.thinkingBudget``. Si se especifica ``0``, el pensamiento se desactiva por completo.
-- **Gemini 3.x** (por ejemplo, ``gemini-3.1-flash-lite-preview``): el valor entero se agrupa en los valores enumerados de ``thinkingConfig.thinkingLevel`` (``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH``) antes de enviarse.
+- **Gemini 2.x** (por ejemplo, ``gemini-2.5-flash-lite``): el valor entero configurado se envía tal cual como ``thinkingConfig.thinkingBudget``. Si se especifica ``0``, el pensamiento se desactiva por completo.
+- **Gemini 3.x** (por ejemplo, ``gemini-3.5-flash-lite``): el valor entero se agrupa en los valores enumerados de ``thinkingConfig.thinkingLevel`` (``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH``) antes de enviarse.
 
 El mapeo de buckets para Gemini 3.x es el siguiente:
 
@@ -386,7 +391,7 @@ El mapeo de buckets para Gemini 3.x es el siguiente:
      - Notas
    * - ``<=0``
      - ``MINIMAL`` o ``LOW``
-     - ``MINIMAL`` para los modelos Flash / Flash-Lite; ``LOW`` para los modelos Pro que no admiten ``MINIMAL`` (``gemini-3-pro`` / ``gemini-3.1-pro``)
+     - ``MINIMAL`` para los modelos Flash / Flash-Lite; ``LOW`` para los modelos Pro que no admiten ``MINIMAL`` (``gemini-3.1-pro-preview``)
    * - ``<=4096``
      - ``MEDIUM``
      -
@@ -418,6 +423,7 @@ incluye un overlay Gemini (``compose-gemini.yaml``). Pasos mínimos:
 ::
 
     export GEMINI_API_KEY="AIzaSy..."
+    export GEMINI_MODEL="gemini-3.5-flash-lite"
     docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-gemini.yaml up -d
 
 Contenido de ``compose-gemini.yaml`` (referencia para una configuración equivalente):
@@ -428,7 +434,9 @@ Contenido de ``compose-gemini.yaml`` (referencia para una configuración equival
       fess01:
         environment:
           - "FESS_PLUGINS=fess-llm-gemini:15.9.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.gemini.api.key=${GEMINI_API_KEY:-} -Dfess.config.rag.llm.gemini.model=${GEMINI_MODEL:-gemini-3.1-flash-lite-preview} -Dfess.system.rag.llm.name=gemini"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.gemini.api.key=${GEMINI_API_KEY:-} -Dfess.config.rag.llm.gemini.model=${GEMINI_MODEL:-gemini-3.5-flash-lite} -Dfess.system.rag.llm.name=gemini"
+
+En docker-fess v15.9.0, el propio ``compose-gemini.yaml`` usa ``gemini-2.5-flash`` como valor predeterminado; en el bloque anterior se ha sustituido por ``gemini-3.5-flash-lite``.
 
 Notas:
 
@@ -446,7 +454,7 @@ Agregue a ``FESS_JAVA_OPTS`` en ``/etc/sysconfig/fess`` (o ``/etc/default/fess``
 
 ::
 
-    FESS_JAVA_OPTS="-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.gemini.api.key=AIzaSy... -Dfess.system.rag.llm.name=gemini"
+    FESS_JAVA_OPTS="-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.gemini.api.key=AIzaSy... -Dfess.config.rag.llm.gemini.model=gemini-3.5-flash-lite -Dfess.system.rag.llm.name=gemini"
 
 Uso a través de proxy HTTP
 ==========================
@@ -505,34 +513,30 @@ Guía para la selección de modelos según el propósito de uso.
      - Velocidad
      - Calidad
      - Uso
-   * - ``gemini-3.1-flash-lite-preview``
+   * - ``gemini-3.5-flash-lite``
      - Rápido
      - Alta
-     - Ligero y de bajo costo (predeterminado, admite ``thinkingLevel=MINIMAL``)
+     - Ligero y de bajo costo (admite ``thinkingLevel=MINIMAL``)
+   * - ``gemini-3.6-flash``
+     - Rápido
+     - Máxima
+     - Versión estable (admite ``thinkingLevel=MINIMAL``)
    * - ``gemini-3-flash-preview``
      - Rápido
      - Máxima
      - Uso general (admite ``thinkingLevel=MINIMAL``)
-   * - ``gemini-3.1-pro`` / ``gemini-3-pro``
+   * - ``gemini-3.1-pro-preview``
      - Medio
      - Máxima
      - Razonamiento complejo (no admite ``MINIMAL``; mínimo ``LOW``)
-   * - ``gemini-2.5-flash``
-     - Rápido
-     - Alta
-     - Versión estable, énfasis en costos
-   * - ``gemini-2.5-pro``
-     - Medio
-     - Alta
-     - Versión estable, contexto largo
 
 Ventana de contexto
 -------------------
 
 Los modelos Gemini soportan ventanas de contexto muy largas:
 
-- **Gemini 3 Flash / 2.5 Flash**: Hasta 1 millón de tokens
-- **Gemini 3.1 Pro / 2.5 Pro**: Hasta 1 millón de tokens (3.1 Pro) / 2 millones de tokens (2.5 Pro)
+- **Gemini 3 Flash**: Hasta 1 millón de tokens
+- **Gemini 3.1 Pro**: Hasta 1 millón de tokens
 
 Aprovechando esta característica, puede incluir más resultados de búsqueda en el contexto.
 
@@ -559,12 +563,6 @@ La API de Google AI cobra según el uso (con cuota gratuita disponible).
    * - Gemini 3.1 Pro Preview
      - $2.00
      - $12.00
-   * - Gemini 2.5 Flash
-     - $0.075
-     - $0.30
-   * - Gemini 2.5 Pro
-     - $1.25
-     - $5.00
 
 .. note::
    Para los precios más recientes e información sobre la cuota gratuita, consulte `Google AI Pricing <https://ai.google.dev/pricing>`__.

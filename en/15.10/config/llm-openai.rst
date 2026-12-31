@@ -7,7 +7,7 @@ Overview
 
 This page explains how to configure the ``fess-llm-openai`` plugin so |Fess| can use OpenAI for its **AI search mode (RAG: Retrieval-Augmented Generation)** — answering natural-language questions from your enterprise search index with cited sources. |Fess| calls the OpenAI API to run RAG over your crawled documents with GPT models.
 
-OpenAI is a cloud service that provides high-performance Large Language Models (LLM), including GPT-4.
+OpenAI is a cloud service that provides high-performance Large Language Models (LLM), including GPT-5.4.
 |Fess| can use the OpenAI API to implement AI mode functionality.
 
 Using OpenAI enables high-quality response generation powered by state-of-the-art AI models.
@@ -25,12 +25,14 @@ Supported Models
 
 Main models available with OpenAI:
 
-- ``gpt-5`` - Latest high-performance model
-- ``gpt-5-mini`` - Lightweight version of GPT-5 (cost-efficient)
-- ``gpt-4o`` - High-performance multimodal model
-- ``gpt-4o-mini`` - Lightweight version of GPT-4o
-- ``o3-mini`` - Lightweight reasoning-focused model
-- ``o4-mini`` - Next-generation lightweight reasoning model
+- ``gpt-5.4`` - High-performance model
+- ``gpt-5.4-mini`` - Lightweight version of GPT-5.4 (cost-efficient)
+
+.. note::
+   OpenAI shut down ``gpt-5``, ``gpt-5-mini`` and ``gpt-5-nano`` on 2026-12-11.
+   The default model of the 15.10.0 plugin is ``gpt-5-mini``, so you must set the model with ``rag.llm.openai.model`` (for example, ``gpt-5.4-mini``).
+   Also, the 15.10.0 plugin does not detect ``gpt-6`` series models as reasoning models (it sends ``max_tokens`` and ``temperature``).
+   To use them, set ``rag.llm.openai.reasoning.model.enabled=true``.
 
 .. note::
    For the latest information on available models, see `OpenAI Models <https://platform.openai.com/docs/models>`__.
@@ -100,7 +102,7 @@ Minimal Configuration
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Model to use
-    rag.llm.openai.model=gpt-5-mini
+    rag.llm.openai.model=gpt-5.4-mini
 
 ``system.properties`` (also configurable from Administration > System > General):
 
@@ -123,7 +125,7 @@ Recommended Configuration (Production)
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Model setting (use high-performance model)
-    rag.llm.openai.model=gpt-4o
+    rag.llm.openai.model=gpt-5.4
 
     # API endpoint (usually no change needed)
     rag.llm.openai.api.url=https://api.openai.com/v1
@@ -421,7 +423,7 @@ When using reasoning models, the following additional parameters can be configur
      - Description
      - Default
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
-     - Reasoning effort setting for o-series models (``low``, ``medium``, ``high``)
+     - Reasoning effort setting for reasoning models (``low``, ``medium``, ``high``)
      - ``low`` (intent/evaluation/docnotfound/unclear/noresults/queryregeneration), not set (others)
    * - ``rag.llm.openai.{promptType}.top.p``
      - Token selection probability threshold (0.0 to 1.0)
@@ -435,19 +437,16 @@ When using reasoning models, the following additional parameters can be configur
 
 ``{promptType}`` can be ``intent``, ``evaluation``, ``answer``, ``summary``, etc.
 
+By default, ``top.p``, ``frequency.penalty`` and ``presence.penalty`` are not sent to reasoning models.
+
 Configuration Examples
 ----------------------
 
 ::
 
-    # Set reasoning effort to high for answer generation with o3-mini
-    rag.llm.openai.model=o3-mini
+    # Set reasoning effort to high for answer generation with gpt-5.4
+    rag.llm.openai.model=gpt-5.4
     rag.llm.openai.answer.reasoning.effort=high
-
-    # Set top_p and penalties for answer generation with gpt-5
-    rag.llm.openai.model=gpt-5
-    rag.llm.openai.answer.top.p=0.9
-    rag.llm.openai.answer.frequency.penalty=0.5
 
 Configuration via JVM Options
 =============================
@@ -493,7 +492,7 @@ Append to ``/etc/sysconfig/fess`` (or ``/etc/default/fess``). Write the API key 
 
 ::
 
-    FESS_JAVA_OPTS="-Dfess.config.rag.chat.enabled=true -Dfess.system.rag.llm.name=openai"
+    FESS_JAVA_OPTS="-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=gpt-5.4-mini -Dfess.system.rag.llm.name=openai"
     FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=sk-...
 
 Using HTTP Proxy
@@ -563,26 +562,14 @@ Guidelines for selecting models based on intended use.
      - Cost
      - Quality
      - Use Case
-   * - ``gpt-5-mini``
+   * - ``gpt-5.4-mini``
      - Medium
      - High
      - Balanced use cases (recommended)
-   * - ``gpt-4o-mini``
-     - Low-Medium
-     - High
-     - Cost-focused use cases
-   * - ``gpt-5``
+   * - ``gpt-5.4``
      - High
      - Highest
      - Complex reasoning, when high quality is needed
-   * - ``gpt-4o``
-     - Medium-High
-     - Highest
-     - When multimodal support is needed
-   * - ``o3-mini`` / ``o4-mini``
-     - Medium
-     - Highest
-     - Reasoning tasks such as math and coding
 
 Cost Reference
 --------------
@@ -664,7 +651,7 @@ Timeout
 
     rag.llm.openai.timeout=180000
 
-2. Consider using a faster model (e.g., gpt-5-mini)
+2. Consider using a faster model (e.g., gpt-5.4-mini)
 
 Debug Settings
 --------------

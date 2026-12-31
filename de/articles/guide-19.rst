@@ -88,6 +88,11 @@ Welcher Anbieter verwendet wird, legen Sie mit ``rag.llm.name`` fest.
      - ``us.amazon.nova-2-lite-v1:0``
      - ``rag.llm.bedrock.region`` (Standard ``us-east-1``) sowie ``rag.llm.bedrock.api.key`` oder AWS-Anmeldedaten. Die Daten gehen an Amazon Bedrock in der angegebenen Region
 
+.. note::
+
+   Die in der Tabelle genannten Standardmodelle von OpenAI und Gemini wurden von den Anbietern eingestellt (``gpt-5-mini`` am 11.12.2026, ``gemini-3.1-flash-lite-preview`` am 25.05.2026).
+   Bei diesen beiden Anbietern müssen Sie das Modell festlegen (z. B. ``gpt-5.4-mini`` bzw. ``gemini-3.5-flash-lite``). Die unten beschriebenen Compose-Dateien von docker-fess legen diese beiden Modelle fest.
+
 Das Modell lässt sich mit ``rag.llm.<Anbieter>.model`` ändern.
 
 Bei OpenAI und Gemini genügt ein API-Schlüssel für den Einstieg, allerdings werden Fragen und Dokumente an den jeweiligen Dienst gesendet.

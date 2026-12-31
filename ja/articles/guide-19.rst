@@ -88,6 +88,11 @@ LLM プロバイダーを選ぶ
      - ``us.amazon.nova-2-lite-v1:0``
      - ``rag.llm.bedrock.region``\ （既定 ``us-east-1``\ ）と、``rag.llm.bedrock.api.key`` または AWS 認証情報。送り先は指定したリージョンの Amazon Bedrock です
 
+.. note::
+
+   表の OpenAI と Gemini の既定モデルは、提供元が提供を終了しています（ ``gpt-5-mini`` は 2026-12-11、 ``gemini-3.1-flash-lite-preview`` は 2026-05-25）。
+   この 2 つのプロバイダーでは、モデルを必ず指定してください（例: ``gpt-5.4-mini`` 、 ``gemini-3.5-flash-lite`` ）。後述の docker-fess の Compose ファイルは、この 2 つのモデルを指定します。
+
 モデルは ``rag.llm.<プロバイダー>.model`` で変えられます。
 
 OpenAI と Gemini は API キーを用意するだけで始められますが、質問と文書がそれぞれのサービスに送られます。
