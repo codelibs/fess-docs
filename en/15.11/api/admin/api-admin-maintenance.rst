@@ -280,7 +280,7 @@ The response is an ``application/octet-stream`` file named ``log<yyyyMMddHHmm>.z
 
 .. warning::
 
-   The log files are not masked. In ``fess_basic_config.bulk``, only the values of request headers and the passwords of web and file authentication are replaced with ``XXXXXXXX``, and access tokens are left out of the file; everything else is written as stored. Check the contents before you send the zip file to others.
+   The log files are not masked. In ``fess_basic_config.bulk``, the following are replaced with ``XXXXXXXX``: the values of request headers, the passwords of web and file authentication, the values of the ``name=value`` lines of parameters and data store scripts (a line of another form as a whole), the scripts of scheduled jobs, and the query parameter values in the URLs and paths of crawl settings, path mappings and labels. The user information (``user:password@``) in those URLs and paths is removed. Access tokens are left out of the file. Everything else is written as stored. Check the contents before you send the zip file to others.
 
 Error Responses
 ===============

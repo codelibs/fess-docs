@@ -186,6 +186,6 @@ En ``system.properties`` y ``fess_config.properties``, los valores secretos se s
 
 .. note::
 
-   Los archivos de registro no se enmascaran. En ``fess_basic_config.bulk`` solo se sustituyen por ``XXXXXXXX`` los valores de los encabezados de solicitud y las contraseñas de la autenticación web y de archivos, y los tokens de acceso no se incluyen. Todo lo demás se escribe tal como está almacenado. Revise el contenido antes de enviar el zip fuera de su organización.
+   Los archivos de registro no se enmascaran. En ``fess_basic_config.bulk`` se sustituyen por ``XXXXXXXX`` los siguientes valores: los de los encabezados de solicitud, las contraseñas de la autenticación web y de archivos, los valores de las líneas ``name=value`` de los parámetros y de los scripts de almacén de datos (las líneas con otro formato, por completo), los scripts de los trabajos programados y los valores de los parámetros de consulta de las URL y rutas de las configuraciones de rastreo, los mapeos de rutas y las etiquetas. La información de usuario (``user:password@``) de esas URL y rutas se elimina. Los tokens de acceso no se incluyen. Todo lo demás se escribe tal como está almacenado. Revise el contenido antes de enviar el zip fuera de su organización.
 
 .. |image0| image:: ../../../resources/images/es/15.11/admin/maintenance-1.png
