@@ -130,7 +130,7 @@ Les modes compat et strict
      - Disponible sous le nom ``container``
      - Non disponible (``container`` vaut ``null``)
    * - Classes
-     - ``@n.importe.Classe@methode(...)`` atteint n'importe quelle classe
+     - ``@n.importe.Classe@méthode(...)`` atteint n'importe quelle classe
      - Seules les classes de ``script.ognl.allowed.classes`` sont accessibles
    * - Membres
      - Aucune restriction, si ce n'est qu'OGNL lui-même refuse d'appeler les méthodes d'objets tels que

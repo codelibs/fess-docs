@@ -38,7 +38,7 @@ autorisé. Mais comme il ne peut pas être compilé en tant qu'expression, il es
 réinterprété comme un bloc d'instructions et s'exécute comme un script valide.
 
 Aux endroits où chaque ligne est traitée comme une expression unique, comme dans les
-scripts Data Store, un script compose de plusieurs instructions ne peut pas être utilisé.
+scripts Data Store, un script composé de plusieurs instructions ne peut pas être utilisé.
 Aux endroits où l'ensemble du script est évalué, comme dans les tâches planifiées, vous
 pouvez librement utiliser des instructions multi-lignes, des déclarations de variables
 ``let`` / ``const`` et des structures de contrôle.

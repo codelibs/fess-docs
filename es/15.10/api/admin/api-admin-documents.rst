@@ -234,7 +234,7 @@ Registro Masivo de Documentos
              {
                "url": "https://example.com/page1",
                "title": "Página de ejemplo 1",
-               "content": "Este es el texto del cuerpo de la pagina 1."
+               "content": "Este es el texto del cuerpo de la página 1."
              }
            ]
          }'

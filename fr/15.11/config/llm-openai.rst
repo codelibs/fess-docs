@@ -288,7 +288,7 @@ Types de prompt disponibles :
 Valeurs par défaut
 --------------------
 
-Valeurs par défaut pour chaque type de prompt. La configuration de temperature est ignorée pour les modèles de raisonnement (série o1/o3/o4/gpt-5/gpt-6).
+Valeurs par défaut pour chaque type de prompt. La configuration de température est ignorée pour les modèles de raisonnement (série o1/o3/o4/gpt-5/gpt-6).
 
 .. list-table::
    :header-rows: 1

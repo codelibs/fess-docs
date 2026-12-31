@@ -129,7 +129,7 @@ Scripts de Data Store
 Ejemplos de scripts en configuración de data store.
 
 .. note::
-   En los scripts de data store, cada línea ``campo=expresion`` se evalúa de forma independiente como una única expresión.
+   En los scripts de data store, cada línea ``campo=expresión`` se evalúa de forma independiente como una única expresión.
    Por lo tanto, no se pueden usar sentencias ``import``, declaraciones ``def`` multilínea ni estructuras de control multilínea que establezcan varios campos a la vez (como bloques ``if``).
    Al usar clases Java, escríbalas como una única expresión con el nombre de clase completamente calificado (FQCN), y use el operador ternario por campo para los valores condicionales (por ejemplo, ``url=data.published ? data.url : null`` ).
    Además, el nombre de variable ``data`` usado aquí es solo un ejemplo; el nombre de variable real depende del conector de data store utilizado. Consulte :doc:`../admin/dataconfig-guide` para más detalles.

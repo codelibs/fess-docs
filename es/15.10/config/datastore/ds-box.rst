@@ -143,7 +143,7 @@ Parámetros de rastreo (opcionales)
      - Indica si se debe continuar el procesamiento cuando ocurre un error
    * - ``filter_term``
      - (ninguno)
-     - Condición de filtro para acotar los usuarios de la empresa a rastrear. Si no se específica, se incluyen todos los usuarios de la empresa.
+     - Condición de filtro para acotar los usuarios de la empresa a rastrear. Si no se especifica, se incluyen todos los usuarios de la empresa.
    * - ``fields``
      - (todos los campos)
      - Especificación de los campos a obtener desde la API de Box

@@ -5,8 +5,8 @@ Script-Engine-Plugin
 Übersicht
 =========
 
-Durch die Entwicklung eines Script-Engine-Plugins konnen Sie |Fess| Unterstutzung
-fur neue Skriptsprachen hinzufugen.
+Durch die Entwicklung eines Script-Engine-Plugins können Sie |Fess| Unterstützung
+für neue Skriptsprachen hinzufügen.
 
 Grundimplementierung
 ====================
@@ -47,7 +47,7 @@ Registrierung
 Verwendungsbeispiel
 ===================
 
-Auswahl als Skripttyp in der Administrationsoberflache:
+Auswahl als Skripttyp in der Administrationsoberfläche:
 
 ::
 

@@ -600,7 +600,7 @@ de recherche, et accéder à ``/chat`` redirige vers la page d'accueil.
 3. ``rag.llm.name`` correspond-il à un plugin installé ?
 
    - La valeur par défaut est ``ollama``. Si seul le plugin Gemini est installé, vous devez explicitement le définir à ``gemini`` (de même ``openai`` pour le plugin OpenAI)
-   - Méthode (a) : modifier ``rag.llm.name`` depuis Administration > Système > General (section RAG) et enregistrer
+   - Méthode (a) : modifier ``rag.llm.name`` depuis Administration > Système > Général (section RAG) et enregistrer
    - Méthode (b) : inclure ``-Dfess.system.rag.llm.name=gemini`` dans ``FESS_JAVA_OPTS`` au démarrage. N'agit que comme valeur par défaut initiale avant qu'une valeur ne soit persistée dans OpenSearch
 
 4. Un WARN comme ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` se répète-t-il dans le journal ?
@@ -622,7 +622,7 @@ de recherche, et accéder à ``/chat`` redirige vers la page d'accueil.
 
 .. note::
 
-   La page "General" n'expose pas de case à cocher pour ``rag.chat.enabled`` (par conception).
+   La page "Général" n'expose pas de case à cocher pour ``rag.chat.enabled`` (par conception).
    Cette propriété de la famille FessConfig ne peut être définie qu'à travers
    ``fess_config.properties`` ou ``-Dfess.config.rag.chat.enabled=true``.
 

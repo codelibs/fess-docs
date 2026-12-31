@@ -816,7 +816,7 @@ El plugin ``fess-webapp-semantic-search``, que proporcionaba la búsqueda semán
 habilitar la búsqueda vectorial* anteriores, también debe hacer lo siguiente.
 
 1. **Eliminar el plugin**: elimine ``fess-webapp-semantic-search-*.jar`` de
-   ``app/WEB-INF/plugin/`` (en Docker, excúyalo de ``FESS_PLUGINS``).
+   ``app/WEB-INF/plugin/`` (en Docker, exclúyalo de ``FESS_PLUGINS``).
 
 2. **Eliminar la configuración antigua**: elimine todas las opciones de inicio
    ``-Dfess.semantic_search.*``. Además, si había especificado
