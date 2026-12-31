@@ -1278,9 +1278,6 @@ msgstr "Web"
 msgid "Maximum input size for admin forms."
 msgstr "管理フォームの最大入力サイズ。"
 
-msgid "Whether to enable label in admin config forms."
-msgstr "管理設定フォームでラベルを有効にするかどうか。"
-
 msgid "Default template name for admin forms."
 msgstr "管理フォームのデフォルトのテンプレート名。"
 
