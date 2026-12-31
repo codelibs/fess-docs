@@ -267,7 +267,7 @@ Contenido Eliminado y Acceso Revocado
 
 Cuando un script usa ``servicenow.roles``, se aplica ``keep_expires_docs=false`` salvo que se especifique en la configuración del almacén de datos. Cuando un rastreo tiene éxito, se eliminan los documentos que el rastreo no leyó. También se eliminan los documentos antiguos que llevan el rol de un usuario cuyo acceso se ha revocado. Un cambio de pertenencia surte efecto en el siguiente rastreo con éxito.
 
-Cuando no se usa ``servicenow.roles``, se aplica el comportamiento predeterminado de |Fess|, y el contenido retirado de ServiceNow sigue pudiendo buscarse hasta que el documento caduque (ajuste «Eliminar documentos antiguos» de la página General, tres días de forma predeterminada).
+Cuando no se usa ``servicenow.roles``, se aplica el comportamiento predeterminado de |Fess|, y el contenido retirado de ServiceNow sigue pudiendo buscarse hasta que el documento caduque (ajuste «Eliminar documentos anteriores» de la página General, tres días de forma predeterminada).
 
 .. warning::
 
