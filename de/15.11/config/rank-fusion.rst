@@ -436,12 +436,13 @@ Muss eine zusammengefasste Antwort einen Treffer pro Gruppe enthalten, lassen Si
 ``minhash`` und in Chunks aufgeteilte Dokumente
 -----------------------------------------------
 
-Der Scheduler-Job **Content Chunk Vector Indexer** (siehe :doc:`search-semantic`) speichert den Text eines Dokuments in ``content`` als mehrere Chunks, und jeder Chunk erhält in ``content_minhash_bits`` eine eigene Signatur für ähnliche Inhalte. Ein Dokument, dessen Chunks sich unterscheiden, hat dort daher mehr als einen Wert, und ein Zusammenfassen nach ``minhash`` kann nicht nach einem Feld mit mehr als einem Wert gruppieren. Trifft eine Suche mit ``minhash`` auf ein solches Dokument, lehnt die Suchmaschine das Zusammenfassen ab, mit oder ohne Hybridsuche:
+Der Scheduler-Job **Content Chunk Vector Indexer** (siehe :doc:`search-semantic`) speichert den Text eines Dokuments in ``content`` als mehrere Chunks, und jeder Chunk erhält in ``content_minhash_bits`` eine eigene Signatur für ähnliche Inhalte. Ein Dokument, dessen Chunks sich unterscheiden, hat dort daher mehr als einen Wert, und ein Zusammenfassen nach ``minhash`` kann nicht nach einem Feld mit mehr als einem Wert gruppieren. Trifft eine Suche mit ``minhash`` auf ein solches Dokument, lehnt die Suchmaschine das Zusammenfassen ab, mit oder ohne Hybridsuche. |Fess| sendet dieselbe Suche dann erneut, ohne zusammenzufassen:
 
-- Führt |Fess| die Fusion durch oder ist die Suche eine reine Schlüsselwortsuche: Bei einem einzigen Shard oder wenn jeder Shard ein passendes Dokument enthält, schlägt die Suche fehl (``400`` ``invalid_request`` in der Such-API v2); bei mehreren Shards schlagen die Shards, die ein passendes Dokument enthalten, fehl, und die Antwort wird mit ``partial`` auf ``true`` zurückgegeben, ohne die Treffer dieser Shards. Der Fehler wird nur auf DEBUG-Ebene protokolliert.
-- Führt die Suchmaschine die Fusion durch (siehe :ref:`rank-fusion-engine`): Das Zusammenfassen erfasst auch die Nachbarn, die die semantische Suche findet, sodass die meisten Suchen auf ein solches Dokument treffen und mit ``400`` ``invalid_request`` fehlschlagen, auch bei mehreren Shards.
+- Die Ergebnisse dieser Suche werden ganz ohne Zusammenfassen zurückgegeben, und kein Treffer trägt ``collapsed_docs_count`` oder ``collapsed_docs_group``.
+- Jede solche Suche benötigt zwei Anfragen an die Suchmaschine. Eine Warnung (WARN) wird nur beim ersten Mal nach dem Start von |Fess| protokolliert.
+- Führt die Suchmaschine die Fusion durch (siehe :ref:`rank-fusion-engine`): Das Zusammenfassen erfasst auch die Nachbarn, die die semantische Suche findet, sodass die meisten Suchen auf ein solches Dokument treffen und nicht zusammengefasst werden.
 
-Eine Suche, die auf kein solches Dokument trifft, ein Dokument, das in nur einen Chunk aufgeteilt ist oder dessen Chunks denselben Text haben, sowie ``host`` sind nicht betroffen. Wählen Sie ``host`` oder ``none``, wenn der Index in Chunks aufgeteilte Dokumente enthält.
+Eine Suche, die auf kein solches Dokument trifft, wird wie gewohnt zusammengefasst, und ``host`` ist nicht betroffen. Ein Dokument, das in nur einen Chunk aufgeteilt ist oder dessen Chunks denselben Text haben, ist kein solches Dokument. Wählen Sie ``host`` oder ``none``, wenn der Index in Chunks aufgeteilte Dokumente enthält, denn ``minhash`` fasst die Suchen, die auf diese Dokumente treffen, nicht zusammen.
 
 Anwendungsbeispiele
 ===================

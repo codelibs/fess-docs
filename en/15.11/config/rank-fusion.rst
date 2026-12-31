@@ -415,12 +415,13 @@ When a collapsed answer must hold one hit per group, leave semantic search off f
 ``minhash`` and chunked documents
 ---------------------------------
 
-The content chunk job (see :doc:`search-semantic`) stores the text of a document in ``content`` as several chunks, and each chunk gets its own similar-content signature in ``content_minhash_bits``. A document whose chunks differ therefore has more than one value there, and a collapse by ``minhash`` cannot group by a field with more than one value. When a search with ``minhash`` matches such a document, the search engine refuses the collapse, with or without hybrid search:
+The content chunk job (see :doc:`search-semantic`) stores the text of a document in ``content`` as several chunks, and each chunk gets its own similar-content signature in ``content_minhash_bits``. A document whose chunks differ therefore has more than one value there, and a collapse by ``minhash`` cannot group by a field with more than one value. When a search with ``minhash`` matches such a document, the search engine refuses the collapse, with or without hybrid search. |Fess| then sends the same search again without collapsing:
 
-- When |Fess| performs the fusion, or the search is keyword-only: with one shard, or when every shard holds a matching document, the search fails (``400`` ``invalid_request`` in the v2 search API); with several shards, the shards that hold a matching document fail and the answer is returned with ``partial`` set, without the hits of those shards. The error is logged only at DEBUG level.
-- When the search engine performs the fusion (see :ref:`rank-fusion-engine`): the collapse also covers the neighbours that semantic search finds, so most searches match such a document and fail with ``400`` ``invalid_request``, also with several shards.
+- The results of that search are returned without any collapsing, and no hit carries ``collapsed_docs_count`` or ``collapsed_docs_group``.
+- Each such search takes two requests to the search engine. A warning (WARN) is logged only the first time after |Fess| starts.
+- When the search engine performs the fusion (see :ref:`rank-fusion-engine`): the collapse also covers the neighbours that semantic search finds, so most searches match such a document and are not collapsed.
 
-A search that matches no such document, a document that is split into a single chunk or whose chunks are the same text, and ``host`` are not affected. Choose ``host`` or ``none`` when the index holds chunked documents.
+A search that matches no such document is collapsed as usual, and ``host`` is not affected. A document that is split into a single chunk, or whose chunks are the same text, is not such a document. Choose ``host`` or ``none`` when the index holds chunked documents, because ``minhash`` does not collapse the searches that reach them.
 
 Usage Examples
 ==============
