@@ -90,7 +90,9 @@ Especifique si desea habilitar el proxy de archivos para los resultados de búsq
 Usar configuración regional del navegador
 ::::::::::::::::::::::::::::::::::::::::::
 
-Especifique si desea usar la configuración regional del navegador para la búsqueda.
+En esta versión, activar o desactivar esta opción no cambia el comportamiento de la búsqueda ni de las sugerencias.
+Independientemente de esta opción, la búsqueda utiliza el idioma del navegador cuando la solicitud no incluye el parámetro ``lang``.
+Si se define ``query.default.languages``, ese valor tiene prioridad (consulte :doc:`../config/search-advanced`).
 
 Tipo de SSO
 :::::::::::
