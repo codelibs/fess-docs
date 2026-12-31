@@ -408,6 +408,8 @@ Mapeo según la generación del modelo
 - **Gemini 2.x** (por ejemplo, ``gemini-2.5-flash-lite``): el valor entero configurado se envía tal cual como ``thinkingConfig.thinkingBudget``. Si se especifica ``0``, el pensamiento se desactiva por completo.
 - **Gemini 3.x** (por ejemplo, ``gemini-3.5-flash-lite``): el valor entero se agrupa en los valores enumerados de ``thinkingConfig.thinkingLevel`` (``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH``) antes de enviarse.
 
+El plugin no reconoce los ID ``gemini-4`` y envía ``thinkingBudget`` para ellos, igual que para Gemini 2.x. Para utilizarlos, configure ``rag.llm.gemini.thinking.level.enabled=true``.
+
 El mapeo de intervalos para Gemini 3.x es el siguiente:
 
 .. list-table::

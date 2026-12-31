@@ -408,6 +408,8 @@ Gemini에서는 사고 모델(Thinking Model)을 지원합니다.
 - **Gemini 2.x** (예: ``gemini-2.5-flash-lite``): 설정한 정수 값을 그대로 ``thinkingConfig.thinkingBudget``\ 으로 전송합니다. ``0``\ 을 지정하면 사고가 완전히 비활성화됩니다.
 - **Gemini 3.x** (예: ``gemini-3.5-flash-lite``): 정수 값을 ``thinkingConfig.thinkingLevel``\ 의 열거 값(``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH``)으로 버킷화하여 전송합니다.
 
+``gemini-4`` 계열 ID는 인식하지 못하며, Gemini 2.x와 마찬가지로 ``thinkingBudget``\ 을 전송합니다. 사용하려면 ``rag.llm.gemini.thinking.level.enabled=true`` 를 설정해 주십시오.
+
 Gemini 3.x의 버킷 매핑은 다음과 같습니다:
 
 .. list-table::

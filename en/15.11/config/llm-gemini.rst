@@ -407,6 +407,8 @@ Mapping by Model Generation
 - **Gemini 2.x** (e.g. ``gemini-2.5-flash-lite``): the configured integer is sent as-is in ``thinkingConfig.thinkingBudget``. Setting ``0`` disables thinking entirely.
 - **Gemini 3.x** (e.g. ``gemini-3.5-flash-lite``): the integer is bucketed into one of the ``thinkingConfig.thinkingLevel`` enum values (``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH``).
 
+The plugin does not recognize ``gemini-4`` IDs and sends ``thinkingBudget`` for them, as for Gemini 2.x. To use them, set ``rag.llm.gemini.thinking.level.enabled=true``.
+
 The bucket mapping for Gemini 3.x is as follows:
 
 .. list-table::
