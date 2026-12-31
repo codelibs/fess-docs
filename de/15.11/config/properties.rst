@@ -1641,9 +1641,6 @@ Web
   * - form.admin.max.input.size
     - Maximale Eingabegröße für Admin-Formulare.
     - ``10000``
-  * - form.admin.label.in.config.enabled
-    - Gibt an, ob Label in Admin-Konfigurationsformularen aktiviert werden soll.
-    - ``false``
   * - form.admin.default.template.name
     - Standard-Vorlagenname für Admin-Formulare.
     - ``__TEMPLATE__``

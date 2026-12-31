@@ -1641,9 +1641,6 @@ Web
   * - form.admin.max.input.size
     - Taille maximale de saisie pour les formulaires d'administration.
     - ``10000``
-  * - form.admin.label.in.config.enabled
-    - Indique s'il faut activer les étiquettes dans les formulaires de configuration d'administration.
-    - ``false``
   * - form.admin.default.template.name
     - Nom de modèle par défaut pour les formulaires d'administration.
     - ``__TEMPLATE__``

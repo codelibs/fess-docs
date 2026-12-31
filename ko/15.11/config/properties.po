@@ -1278,9 +1278,6 @@ msgstr "웹"
 msgid "Maximum input size for admin forms."
 msgstr "관리 폼의 최대 입력 크기."
 
-msgid "Whether to enable label in admin config forms."
-msgstr "관리 설정 폼의 라벨 활성화 여부."
-
 msgid "Default template name for admin forms."
 msgstr "관리 폼의 기본 템플릿 이름."
 

@@ -1278,9 +1278,6 @@ msgstr "Web"
 msgid "Maximum input size for admin forms."
 msgstr "Tamaño máximo de entrada de los formularios de administración."
 
-msgid "Whether to enable label in admin config forms."
-msgstr "Indica si se habilita la etiqueta en los formularios de configuración de administración."
-
 msgid "Default template name for admin forms."
 msgstr "Nombre de plantilla predeterminado de los formularios de administración."
 

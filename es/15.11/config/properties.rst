@@ -1641,9 +1641,6 @@ Web
   * - form.admin.max.input.size
     - Tamaño máximo de entrada de los formularios de administración.
     - ``10000``
-  * - form.admin.label.in.config.enabled
-    - Indica si se habilita la etiqueta en los formularios de configuración de administración.
-    - ``false``
   * - form.admin.default.template.name
     - Nombre de plantilla predeterminado de los formularios de administración.
     - ``__TEMPLATE__``

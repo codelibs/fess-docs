@@ -1641,9 +1641,6 @@ Web
   * - form.admin.max.input.size
     - 管理表单的最大输入大小。
     - ``10000``
-  * - form.admin.label.in.config.enabled
-    - 管理配置表单中是否启用标签。
-    - ``false``
   * - form.admin.default.template.name
     - 管理表单的默认模板名称。
     - ``__TEMPLATE__``

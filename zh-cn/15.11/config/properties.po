@@ -1278,9 +1278,6 @@ msgstr "Web"
 msgid "Maximum input size for admin forms."
 msgstr "管理表单的最大输入大小。"
 
-msgid "Whether to enable label in admin config forms."
-msgstr "管理配置表单中是否启用标签。"
-
 msgid "Default template name for admin forms."
 msgstr "管理表单的默认模板名称。"
 
