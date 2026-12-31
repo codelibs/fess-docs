@@ -325,11 +325,11 @@ Le jeton créé est utilisé pour l'authentification lors d'appels à l'API de r
 
 .. code-block:: bash
 
-    # Utiliser le jeton comme en-tete Authorization
+    # Utiliser le jeton comme en-tête Authorization
     curl "http://localhost:8080/api/v2/search?q=test" \
          -H "Authorization: Bearer your_token_here"
 
-    # Utiliser le jeton comme parametre de requete (necessite la configuration de api.access.token.request.parameter)
+    # Utiliser le jeton comme paramètre de requête (nécessite la configuration de api.access.token.request.parameter)
     curl "http://localhost:8080/api/v2/search?q=test&token=your_token_here"
 
 Informations complémentaires

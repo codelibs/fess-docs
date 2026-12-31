@@ -331,7 +331,7 @@ El token creado se utiliza para la autenticación al invocar la API de búsqueda
     curl "http://localhost:8080/api/v2/search?q=test" \
          -H "Authorization: Bearer your_token_here"
 
-    # Usar el token como parametro de consulta (requiere configurar api.access.token.request.parameter)
+    # Usar el token como parámetro de consulta (requiere configurar api.access.token.request.parameter)
     curl "http://localhost:8080/api/v2/search?q=test&token=your_token_here"
 
 Información de Referencia

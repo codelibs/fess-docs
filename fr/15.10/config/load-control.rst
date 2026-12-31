@@ -29,19 +29,19 @@ Définissez les propriétés suivantes dans ``fess_config.properties`` :
 
 ::
 
-    # Seuil d'utilisation CPU pour les requetes web (%)
-    # Les requetes sont rejetees lorsque l'utilisation CPU d'OpenSearch atteint ou depasse cette valeur
-    # Definir a 100 pour desactiver (defaut : 100)
+    # Seuil d'utilisation CPU pour les requêtes web (%)
+    # Les requêtes sont rejetées lorsque l'utilisation CPU d'OpenSearch atteint ou dépasse cette valeur
+    # Définir à 100 pour désactiver (défaut : 100)
     web.load.control=100
 
-    # Seuil d'utilisation CPU pour les requetes API (%)
-    # Les requetes sont rejetees lorsque l'utilisation CPU d'OpenSearch atteint ou depasse cette valeur
-    # Definir a 100 pour desactiver (defaut : 100)
+    # Seuil d'utilisation CPU pour les requêtes API (%)
+    # Les requêtes sont rejetées lorsque l'utilisation CPU d'OpenSearch atteint ou dépasse cette valeur
+    # Définir à 100 pour désactiver (défaut : 100)
     api.load.control=100
 
     # Intervalle de surveillance de l'utilisation CPU (secondes)
-    # Intervalle pour recuperer l'utilisation CPU du cluster OpenSearch
-    # Defaut : 1
+    # Intervalle pour récupérer l'utilisation CPU du cluster OpenSearch
+    # Défaut : 1
     load.control.monitor.interval=1
 
 .. note::
@@ -125,7 +125,7 @@ Configuration qui limite uniquement les requêtes de recherche web sans restrein
 
 ::
 
-    # Web : Rejeter les requetes lorsque l'utilisation CPU est de 80% ou plus
+    # Web : Rejeter les requêtes lorsque l'utilisation CPU est de 80% ou plus
     web.load.control=80
 
     # API : Aucune restriction
@@ -141,10 +141,10 @@ Exemple avec des seuils différents pour le web et l'API :
 
 ::
 
-    # Web : Rejeter les requetes lorsque l'utilisation CPU est de 70% ou plus
+    # Web : Rejeter les requêtes lorsque l'utilisation CPU est de 70% ou plus
     web.load.control=70
 
-    # API : Rejeter les requetes lorsque l'utilisation CPU est de 80% ou plus
+    # API : Rejeter les requêtes lorsque l'utilisation CPU est de 80% ou plus
     api.load.control=80
 
     # Intervalle de surveillance : 2 secondes
@@ -199,9 +199,9 @@ Configuration
 
 ::
 
-    # Seuil d'utilisation CPU du controle de charge adaptatif (%)
-    # Met en pause les taches en arriere-plan lorsque l'utilisation CPU systeme atteint ou depasse cette valeur
-    # Definir a 0 ou moins pour desactiver (defaut : 50)
+    # Seuil d'utilisation CPU du contrôle de charge adaptatif (%)
+    # Met en pause les tâches en arrière-plan lorsque l'utilisation CPU système atteint ou dépasse cette valeur
+    # Définir à 0 ou moins pour désactiver (défaut : 50)
     adaptive.load.control=50
 
 Comportement

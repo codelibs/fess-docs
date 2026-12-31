@@ -48,7 +48,7 @@ Método 2: Colocar el archivo JAR directamente
     # Descargar desde el repositorio de CodeLibs
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-db/X.X.X/fess-ds-db-X.X.X.jar
 
-    # Colocar el archivo (el mismo directorio en el que instala la consola de administracion)
+    # Colocar el archivo (el mismo directorio en el que instala la consola de administración)
     cp fess-ds-db-X.X.X.jar $FESS_HOME/app/WEB-INF/plugin/
     # o bien
     cp fess-ds-db-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
@@ -131,13 +131,13 @@ Lista de Parámetros
      - Requerido
      - Descripción
    * - ``driver``
-     - Si
+     - Sí
      - Nombre de la clase del controlador JDBC (si no se especifica, se produce ``DataStoreException``)
    * - ``url``
-     - Si
+     - Sí
      - URL de conexión JDBC (obligatorio para la conexión)
    * - ``sql``
-     - Si
+     - Sí
      - Consulta SQL para obtener datos (si no se especifica, se produce ``DataStoreException``)
    * - ``username``
      - No
@@ -236,7 +236,7 @@ NULL se convierten en cadenas vacías.
 .. note::
    CLOB y NCLOB se leen enteros en memoria, sin límite de tamaño. Para columnas de texto muy
    grandes, considere truncarlas en el SQL con ``SUBSTRING`` o similar. La ruta que pasa por
-   el extractor si respeta la longitud máxima de contenido del rastreador.
+   el extractor sí respeta la longitud máxima de contenido del rastreador.
 
 Para extraer correctamente el texto de datos BLOB o flujos binarios, es necesario
 determinar el tipo de dato (tipo MIME). La determinación sigue el siguiente orden de
@@ -276,7 +276,7 @@ Método para obtener solo registros actualizados:
 
 ::
 
-    # Filtrar por fecha de actualizacion
+    # Filtrar por fecha de actualización
     sql=SELECT * FROM articles WHERE updated_at >= '2024-01-01 00:00:00'
 
     # Especificar rango por ID
@@ -312,10 +312,10 @@ Las URLs de documentos se generan en el script:
 
 ::
 
-    # Patron fijo
+    # Patrón fijo
     url="https://example.com/article/" + id
 
-    # Combinacion de multiples campos
+    # Combinación de múltiples campos
     url="https://example.com/" + category + "/" + slug
 
     # Usar URL almacenada en la base de datos
@@ -420,7 +420,7 @@ Script:
 
     url="https://shop.example.com/product/" + id
     title=name
-    content=description + " Categoria: " + category + " Precio: " + price + " EUR"
+    content=description + " Categoría: " + category + " Precio: " + price + " EUR"
     last_modified=updated_at
 
 Artículos de Base de Conocimientos
@@ -499,7 +499,7 @@ Solo Fallan Algunas Filas
 
 Una fila que falla no detiene el rastreo; queda registrada en "Sistema" -> "URL con Errores".
 Se usa la URL del documento cuando los scripts la generaron, y
-``datastore://<id de la configuracion del almacen de datos>/<numero de fila>`` cuando no.
+``datastore://<id de la configuración del almacén de datos>/<número de fila>`` cuando no.
 
 Los Documentos No Aparecen en los Resultados de Búsqueda
 ---------------------------------------------------------

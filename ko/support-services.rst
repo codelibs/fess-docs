@@ -34,7 +34,7 @@ Fess 개발자가 근무하는 `N2SM, Inc. <https://www.n2sm.net/en.html?utm_sou
 
 - 클러스터 구성
 
-- 기업 검색/사내 검색을 위한 검색 결과 최적화
+- 엔터프라이즈 검색/사내 검색을 위한 검색 결과 최적화
 
 - Fess/OpenSearch 서버 튜닝
 

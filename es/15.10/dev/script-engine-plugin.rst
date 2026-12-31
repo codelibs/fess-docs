@@ -29,7 +29,7 @@ Implemente la interfaz ``ScriptEngine``:
 
         @Override
         public Object evaluate(String script, Map<String, Object> params) {
-            // Logica de evaluacion del script
+            // Lógica de evaluación del script
             return executeScript(script, params);
         }
     }

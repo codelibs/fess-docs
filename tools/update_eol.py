@@ -65,9 +65,9 @@ LABELS = {
     "es": {
         "supported_header": ["|Fess|", "Fecha de EOL", "Estado"],
         "eol_header": ["|Fess|", "Fecha de EOL"],
-        "release": "🟢 Ultima (Recomendada)",
+        "release": "🟢 Última (Recomendada)",
         "supported": "🟢 Con soporte",
-        "nearing": "🟡 Proximo al fin de soporte",
+        "nearing": "🟡 Próximo al fin de soporte",
     },
     "fr": {
         "supported_header": ["|Fess|", "Date EOL", "Statut"],

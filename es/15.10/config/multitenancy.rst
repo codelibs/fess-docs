@@ -191,7 +191,7 @@ Subdominios al mismo servidor
     tenant1.example.com    A    192.168.1.100
     tenant2.example.com    A    192.168.1.100
 
-    # O comodin
+    # O comodín
     *.example.com          A    192.168.1.100
 
 Configuración de proxy inverso

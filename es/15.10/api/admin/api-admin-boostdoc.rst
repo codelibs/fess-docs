@@ -312,7 +312,7 @@ Ejemplos de Expresión de Condición (``url_expr``)
      - Aplica a documentos cuya URL comienza con la URL especificada
    * - ``url.matches("https://www\\.example\\.com/.*")``
      - Evalúa la URL mediante expresión regular (``String#matches``)
-   * - ``title.contains("Notas de la version")``
+   * - ``title.contains("Notas de la versión")``
      - Aplica a documentos que contienen una palabra específica en el título
 
 Ejemplos de Expresión de Valor de Impulso (``boost_expr``)

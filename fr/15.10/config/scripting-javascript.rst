@@ -156,7 +156,7 @@ Conditions
     }
 
     // Opérateur ternaire
-    data.count > 0 ? "Present" : "Absent"
+    data.count > 0 ? "Présent" : "Absent"
 
     // Valeur par défaut (opérateur OR logique ; JavaScript n'a pas d'opérateur Elvis)
     data.title || "Sans titre"
@@ -213,7 +213,7 @@ Génération d'URL
 
 ::
 
-    // Generation d'URL basee sur l'ID
+    // Génération d'URL basée sur l'ID
     url="https://example.com/article/" + data.id
 
     // Combinaison de plusieurs champs
@@ -230,7 +230,7 @@ Traitement du contenu
     // Suppression des balises HTML
     content=data.html_content.replace(/<[^>]+>/g, "")
 
-    // Concatenation de plusieurs champs
+    // Concaténation de plusieurs champs
     content=data.title + "\n" + data.description + "\n" + data.body
 
     // Limitation de longueur
@@ -241,7 +241,7 @@ Traitement des dates
 
 ::
 
-    // Analyse de date (expression unique utilisant FQCN ; l'interoperabilite Java utilise la meme notation qu'en Groovy)
+    // Analyse de date (expression unique utilisant FQCN ; l'interopérabilité Java utilise la même notation qu'en Groovy)
     last_modified=new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss").parse(data.date_string)
 
     // Conversion depuis un timestamp Unix (le suffixe L des littéraux long n'est pas nécessaire ; utilisez le FQCN java.util.Date)
@@ -324,10 +324,10 @@ Exécution séquentielle de plusieurs jobs
 
     const results = [];
 
-    // Mise a jour des suggestions
+    // Mise à jour des suggestions
     results.push(container.getComponent("suggestJob").logLevel("info").sessionId("SUGGEST").execute(executor));
 
-    // Execution du crawl
+    // Exécution du crawl
     results.push(container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor));
 
     return results.join("\n");
@@ -405,7 +405,7 @@ Exécution de recherche
 ::
 
     const searchHelper = container.getComponent("searchHelper");
-    // Configurer les parametres de recherche et executer
+    // Configurer les paramètres de recherche et exécuter
 
 Gestion des erreurs
 ====================

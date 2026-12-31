@@ -494,7 +494,7 @@ Ajuster la configuration des extracteurs :
     # Tous les fichiers
     extractors=.*:tikaExtractor,
 
-    # Ajouter des types MIME specifiques
+    # Ajouter des types MIME spécifiques
     extractors=text/.*:textExtractor,application/json:textExtractor,application/xml:textExtractor,
 
 Dépôts volumineux

@@ -6,7 +6,7 @@ Les connecteurs DataStore de |Fess| permettent de récupérer du contenu depuis 
 
 .. toctree::
    :maxdepth: 2
-   :caption: Apercu
+   :caption: Aperçu
 
    ds-overview
 
@@ -31,14 +31,14 @@ Les connecteurs DataStore de |Fess| permettent de récupérer du contenu depuis 
 
 .. toctree::
    :maxdepth: 2
-   :caption: Outils de developpement et operations
+   :caption: Outils de développement et opérations
 
    ds-git
    ds-salesforce
 
 .. toctree::
    :maxdepth: 2
-   :caption: Bases de donnees et fichiers
+   :caption: Bases de données et fichiers
 
    ds-database
    ds-csv

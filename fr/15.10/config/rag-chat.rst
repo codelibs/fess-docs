@@ -57,7 +57,7 @@ Configuration de base pour activer la fonctionnalité de mode de recherche IA.
 
 ::
 
-    # Activer la fonctionnalite de mode de recherche IA
+    # Activer la fonctionnalité de mode de recherche IA
     rag.chat.enabled=true
 
 Configuration du fournisseur (system.properties / administration)
@@ -67,13 +67,13 @@ La sélection du fournisseur LLM s'effectue via l'administration ou les proprié
 
 **Via l'administration** :
 
-Depuis l'écran de configuration Administration > Système > General, sélectionnez le fournisseur LLM à utiliser.
+Depuis l'écran de configuration Administration > Système > Général, sélectionnez le fournisseur LLM à utiliser.
 
 **Via system.properties** :
 
 ::
 
-    # Selectionner le fournisseur LLM (ollama, openai, gemini, bedrock)
+    # Sélectionner le fournisseur LLM (ollama, openai, gemini, bedrock)
     rag.llm.name=ollama
 
 Pour la configuration détaillée des fournisseurs LLM, consultez :
@@ -327,12 +327,12 @@ Le nombre de requêtes simultanées vers le LLM est contrôlé par fournisseur d
 
 ::
 
-    # Nombre maximum de requetes simultanees par fournisseur (defaut : 5)
+    # Nombre maximum de requêtes simultanées par fournisseur (défaut : 5)
     rag.llm.ollama.max.concurrent.requests=5
     rag.llm.openai.max.concurrent.requests=5
     rag.llm.gemini.max.concurrent.requests=5
 
-    # Timeout d'attente pour l'obtention d'un permis de concurrence (millisecondes, defaut : 30000)
+    # Timeout d'attente pour l'obtention d'un permis de concurrence (millisecondes, défaut : 30000)
     rag.llm.ollama.concurrency.wait.timeout=30000
 
 Considérations sur le contrôle de la concurrence
@@ -476,7 +476,7 @@ Exemple de réponse :
       "response": {
         "status": 0,
         "session_id": "abc123",
-        "content": "La methode d'installation de Fess est...",
+        "content": "La méthode d'installation de Fess est...",
         "sources": [
           {
             "rank": 1,
@@ -510,7 +510,7 @@ Exemple de requête :
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
          --no-buffer \
-         -d '{"message":"Quelles sont les caracteristiques de Fess ?"}'
+         -d '{"message":"Quelles sont les caractéristiques de Fess ?"}'
 
 Événements SSE :
 

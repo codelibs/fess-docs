@@ -105,7 +105,7 @@ persistida en OpenSearch). Las rutas de configuración difieren; no las mezcle.
    * - ``rag.llm.name``
      - SystemProperty
      - ``-Dfess.system.rag.llm.name=gemini`` (solo como valor inicial por defecto)
-     - Si (Configuración general)
+     - Sí (Configuración general)
    * - ``rag.llm.gemini.api.key``
      - FessConfig
      - ``-Dfess.config.rag.llm.gemini.api.key=...``
@@ -326,7 +326,7 @@ El número de solicitudes simultáneas al LLM se controla por proveedor en ``fes
 
 ::
 
-    # Numero maximo de solicitudes simultaneas por proveedor (predeterminado: 5)
+    # Número máximo de solicitudes simultáneas por proveedor (predeterminado: 5)
     rag.llm.ollama.max.concurrent.requests=5
     rag.llm.openai.max.concurrent.requests=5
     rag.llm.gemini.max.concurrent.requests=5
@@ -345,7 +345,7 @@ Consideraciones del control de concurrencia
 Modo de historial de conversación
 ==================================
 
-``rag.chat.history.assistant.content`` controla como se almacenan las respuestas del asistente en el historial de conversación.
+``rag.chat.history.assistant.content`` controla cómo se almacenan las respuestas del asistente en el historial de conversación.
 
 .. list-table::
    :header-rows: 1
@@ -439,7 +439,7 @@ Cuerpo de la solicitud (JSON):
      - Requerido
      - Descripción
    * - ``message``
-     - Si
+     - Sí
      - Mensaje del usuario
    * - ``session_id``
      - No

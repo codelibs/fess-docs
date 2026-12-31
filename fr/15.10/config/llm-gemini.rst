@@ -94,61 +94,61 @@ Ajoutez la configuration d'activation de la fonctionnalité de mode de recherche
 
 ::
 
-    # Activer la fonctionnalite de mode de recherche IA
+    # Activer la fonctionnalité de mode de recherche IA
     rag.chat.enabled=true
 
 Configuration du fournisseur LLM
 ----------------------------------
 
-Le nom du fournisseur LLM ( ``rag.llm.name`` ) se configure via l'administration (Administration > Système > General) ou dans ``system.properties``. Les paramètres spécifiques à Gemini se décrivent dans ``fess_config.properties``.
+Le nom du fournisseur LLM ( ``rag.llm.name`` ) se configure via l'administration (Administration > Système > Général) ou dans ``system.properties``. Les paramètres spécifiques à Gemini se décrivent dans ``fess_config.properties``.
 
 Configuration minimale
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-``system.properties`` (configurable également via Administration > Système > General) :
+``system.properties`` (configurable également via Administration > Système > Général) :
 
 ::
 
-    # Definir le fournisseur LLM sur Gemini
+    # Définir le fournisseur LLM sur Gemini
     rag.llm.name=gemini
 
 ``app/WEB-INF/conf/fess_config.properties`` :
 
 ::
 
-    # Activer la fonctionnalite de mode de recherche IA
+    # Activer la fonctionnalité de mode de recherche IA
     rag.chat.enabled=true
 
-    # Cle API Gemini
+    # Clé API Gemini
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
-    # Modele a utiliser
+    # Modèle à utiliser
     rag.llm.gemini.model=gemini-3.5-flash-lite
 
 Configuration recommandée (environnement de production)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``system.properties`` (configurable également via Administration > Système > General) :
+``system.properties`` (configurable également via Administration > Système > Général) :
 
 ::
 
-    # Definir le fournisseur LLM sur Gemini
+    # Définir le fournisseur LLM sur Gemini
     rag.llm.name=gemini
 
 ``app/WEB-INF/conf/fess_config.properties`` :
 
 ::
 
-    # Activer la fonctionnalite de mode de recherche IA
+    # Activer la fonctionnalité de mode de recherche IA
     rag.chat.enabled=true
 
-    # Cle API Gemini
+    # Clé API Gemini
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
-    # Configuration du modele (utiliser le modele rapide)
+    # Configuration du modèle (utiliser le modèle rapide)
     rag.llm.gemini.model=gemini-3.6-flash
 
-    # Point de terminaison API (generalement pas besoin de modifier)
+    # Point de terminaison API (généralement pas besoin de modifier)
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta
 
     # Configuration du timeout
@@ -339,19 +339,19 @@ Exemple de configuration
 
 ::
 
-    # Configuration de la temperature pour la generation de reponse
+    # Configuration de la température pour la génération de réponse
     rag.llm.gemini.answer.temperature=0.7
 
-    # Nombre maximum de tokens pour la generation de resume
+    # Nombre maximum de tokens pour la génération de résumé
     rag.llm.gemini.summary.max.tokens=2048
 
-    # Nombre maximum de caracteres du contexte pour la generation de reponse
+    # Nombre maximum de caractères du contexte pour la génération de réponse
     rag.llm.gemini.answer.context.max.chars=16000
 
-    # Nombre maximum de caracteres du contexte pour la generation de resume
+    # Nombre maximum de caractères du contexte pour la génération de résumé
     rag.llm.gemini.summary.context.max.chars=16000
 
-    # Nombre maximum de caracteres du contexte pour la generation de FAQ
+    # Nombre maximum de caractères du contexte pour la génération de FAQ
     rag.llm.gemini.faq.context.max.chars=10000
 
 .. note::
@@ -368,10 +368,10 @@ Le budget de réflexion se configure par type de prompt dans ``fess_config.prope
 
 ::
 
-    # Budget de reflexion pour la generation de reponse
+    # Budget de réflexion pour la génération de réponse
     rag.llm.gemini.answer.thinking.budget=1024
 
-    # Budget de reflexion pour la generation de resume
+    # Budget de réflexion pour la génération de résumé
     rag.llm.gemini.summary.thinking.budget=1024
 
 Mappage selon la génération du modèle
@@ -541,7 +541,7 @@ Cette caractéristique permet d'inclure davantage de résultats de recherche dan
 
 ::
 
-    # Inclure davantage de documents dans le contexte (a configurer dans fess_config.properties)
+    # Inclure davantage de documents dans le contexte (à configurer dans fess_config.properties)
     rag.llm.gemini.answer.context.max.chars=20000
 
 Estimation des coûts
@@ -574,7 +574,7 @@ Configurez la propriété suivante dans ``fess_config.properties``.
 
 ::
 
-    # Nombre maximum de requetes simultanees (par defaut : 5)
+    # Nombre maximum de requêtes simultanées (par défaut : 5)
     rag.llm.gemini.max.concurrent.requests=5
 
 Cette configuration permet d'éviter les requêtes excessives vers l'API Google AI et de prévenir les erreurs de limitation de débit.

@@ -33,11 +33,11 @@ Déclaration de variables
 
 ::
 
-    // Inference de type (def)
+    // Inférence de type (def)
     def name = "Fess"
     def count = 100
 
-    // Specification de type explicite
+    // Spécification de type explicite
     String title = "Document Title"
     int pageNum = 1
 
@@ -46,11 +46,11 @@ Manipulation de chaînes
 
 ::
 
-    // Interpolation de chaines (GString)
+    // Interpolation de chaînes (GString)
     def id = 123
     def url = "https://example.com/doc/${id}"
 
-    // Chaines multi-lignes
+    // Chaînes multi-lignes
     def content = """
     This is a
     multi-line string
@@ -58,7 +58,7 @@ Manipulation de chaînes
 
     // Remplacement
     title.replace("old", "new")
-    title.replaceAll(/\s+/, " ")  // Expression reguliere
+    title.replaceAll(/\s+/, " ")  // Expression régulière
 
     // Division et jointure
     def tags = "tag1,tag2,tag3".split(",")
@@ -96,13 +96,13 @@ Conditions
         return "Inactif"
     }
 
-    // Operateur ternaire
-    def result = data.count > 0 ? "Present" : "Absent"
+    // Opérateur ternaire
+    def result = data.count > 0 ? "Présent" : "Absent"
 
-    // Operateur Elvis (operateur de coalescence null)
+    // Opérateur Elvis (opérateur de coalescence null)
     def value = data.title ?: "Sans titre"
 
-    // Operateur de navigation securisee
+    // Opérateur de navigation sécurisée
     def length = data.content?.length() ?: 0
 
 Boucles
@@ -149,7 +149,7 @@ Génération d'URL
 
 ::
 
-    // Generation d'URL basee sur l'ID
+    // Génération d'URL basée sur l'ID
     url="https://example.com/article/" + data.id
 
     // Combinaison de plusieurs champs
@@ -166,7 +166,7 @@ Traitement du contenu
     // Suppression des balises HTML
     content=data.html_content.replaceAll(/<[^>]+>/, "")
 
-    // Concatenation de plusieurs champs
+    // Concaténation de plusieurs champs
     content=data.title + "\n" + data.description + "\n" + data.body
 
     // Limitation de longueur
@@ -253,10 +253,10 @@ Exécution séquentielle de plusieurs jobs
 
     def results = []
 
-    // Mise a jour des suggestions
+    // Mise à jour des suggestions
     results << container.getComponent("suggestJob").logLevel("info").sessionId("SUGGEST").execute(executor)
 
-    // Execution du crawl
+    // Exécution du crawl
     results << container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor)
 
     return results.join("\n")
@@ -328,7 +328,7 @@ Exécution de recherche
 ::
 
     def searchHelper = container.getComponent("searchHelper")
-    // Configurer les parametres de recherche et executer
+    // Configurer les paramètres de recherche et exécuter
 
 Gestion des erreurs
 ==================
@@ -371,7 +371,7 @@ Sortie de débogage
 
 ::
 
-    // Sortie console (developpement uniquement)
+    // Sortie console (développement uniquement)
     println "data.id = ${data.id}"
     println "data.title = ${data.title}"
 

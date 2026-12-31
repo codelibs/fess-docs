@@ -9,7 +9,7 @@ Descripción general
 
 **Control de carga de solicitudes HTTP** (``web.load.control`` / ``api.load.control``):
 
-- Monitoreo en tiempo real del uso de CPU del cluster de OpenSearch
+- Monitoreo en tiempo real del uso de CPU del clúster de OpenSearch
 - Umbrales independientes para solicitudes web y solicitudes API
 - Devuelve HTTP 429 (Too Many Requests) cuando se superan los umbrales
 - El panel de administración, el inicio de sesión, la comprobación de estado y los recursos estáticos están excluidos del control
@@ -40,7 +40,7 @@ Configure las siguientes propiedades en ``fess_config.properties``:
     api.load.control=100
 
     # Intervalo de monitoreo de uso de CPU (segundos)
-    # Intervalo para obtener el uso de CPU del cluster de OpenSearch
+    # Intervalo para obtener el uso de CPU del clúster de OpenSearch
     # Predeterminado: 1
     load.control.monitor.interval=1
 
@@ -54,9 +54,9 @@ Cómo funciona
 Mecanismo de monitoreo
 ----------------------
 
-Cuando el control de carga está habilitado (algún umbral es inferior a 100), LoadControlMonitorTarget monitorea periódicamente el uso de CPU del cluster de OpenSearch.
+Cuando el control de carga está habilitado (algún umbral es inferior a 100), LoadControlMonitorTarget monitorea periódicamente el uso de CPU del clúster de OpenSearch.
 
-- Obtiene estadísticas del SO de todos los nodos del cluster de OpenSearch
+- Obtiene estadísticas del SO de todos los nodos del clúster de OpenSearch
 - Registra el uso de CPU más alto entre todos los nodos
 - Monitorea en el intervalo especificado por ``load.control.monitor.interval`` (predeterminado: 1 segundo)
 - El monitoreo se inicia de forma diferida en la primera solicitud
@@ -127,7 +127,7 @@ Configuración que limita solo las solicitudes de búsqueda web sin restringir l
     # Web: Rechazar solicitudes cuando el uso de CPU es 80% o superior
     web.load.control=80
 
-    # API: Sin restriccion
+    # API: Sin restricción
     api.load.control=100
 
     # Intervalo de monitoreo: 1 segundo
@@ -151,7 +151,7 @@ Ejemplo con diferentes umbrales para web y API:
 
 .. note::
    Al establecer el umbral de API más alto que el de web, puede lograr un control escalonado
-   donde las solicitudes web se restringen primero durante alta carga, y las solicitudes API tambien
+   donde las solicitudes web se restringen primero durante alta carga, y las solicitudes API también
    se restringen cuando la carga aumenta aún más.
 
 Diferencia con el límite de tasa
@@ -266,11 +266,11 @@ Solicitudes legítimas son rechazadas
 
 1. Aumentar los valores de ``web.load.control`` o ``api.load.control``
 2. Ajustar ``load.control.monitor.interval`` para cambiar la frecuencia de monitoreo
-3. Aumentar los recursos del cluster de OpenSearch
+3. Aumentar los recursos del clúster de OpenSearch
 
 .. warning::
    Establecer umbrales demasiado bajos puede causar que las solicitudes sean rechazadas incluso bajo carga normal.
-   Verifique el uso normal de CPU de su cluster de OpenSearch antes de establecer umbrales apropiados.
+   Verifique el uso normal de CPU de su clúster de OpenSearch antes de establecer umbrales apropiados.
 
 El rastreo es lento
 -------------------

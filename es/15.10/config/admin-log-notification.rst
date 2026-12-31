@@ -26,8 +26,8 @@ La notificación de registros funciona según el siguiente flujo.
 5. Después del envío de la notificación, los eventos procesados se eliminan del índice.
 
 .. note::
-   Cada nodo notifica únicamente los registros que el mismo ha generado (los eventos se filtran por ``hostname``).
-   En una configuración en cluster, se envía una notificación individual por cada nodo.
+   Cada nodo notifica únicamente los registros que él mismo ha generado (los eventos se filtran por ``hostname``).
+   En una configuración en clúster, se envía una notificación individual por cada nodo.
 
 .. note::
    Para evitar bucles infinitos, se excluyen de la notificación los registros de los loggers

@@ -100,7 +100,7 @@ Méthode 1 : Placement direct du fichier JAR
 
 ::
 
-    # Telecharger depuis le dépôt CodeLibs (les versions 15.8.0 et ultérieures ne sont pas sur Maven Central)
+    # Télécharger depuis le dépôt CodeLibs (les versions 15.8.0 et ultérieures ne sont pas sur Maven Central)
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-gsuite/X.X.X/fess-ds-gsuite-X.X.X.jar
 
     # Placement
@@ -132,7 +132,7 @@ Configuration de base
      - Company Google Drive
    * - Nom du gestionnaire
      - GoogleDriveDataStore
-   * - Active
+   * - Activé
      - Oui
 
 Configuration des paramètres
@@ -822,7 +822,7 @@ Vérifier si les sauts de ligne sont correctement en ``\n`` :
     # Correct
     private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
 
-    # Incorrect (contient des sauts de ligne reels)
+    # Incorrect (contient des sauts de ligne réels)
     private_key=-----BEGIN PRIVATE KEY-----
     MIIEvgIBADANBgkqhkiG9w0BAQE...
     -----END PRIVATE KEY-----
