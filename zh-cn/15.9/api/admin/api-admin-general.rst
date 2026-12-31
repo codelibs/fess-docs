@@ -296,7 +296,7 @@ General API是用于管理 |Fess| 常规设置（系统整体配置）的API。
      - 用于通知的Google Chat Webhook URL
    * - ``search_use_browser_locale``
      - 否
-     - 搜索时是否使用浏览器语言区域设置
+     - 搜索时是否使用浏览器语言区域设置（在此版本中，该值会被保存，但不会改变任何行为）
    * - ``rag_llm_name``
      - 否
      - RAG所使用的LLM提供商名称

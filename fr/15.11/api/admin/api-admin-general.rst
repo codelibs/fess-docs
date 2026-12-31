@@ -317,7 +317,7 @@ spécifiés sous forme de chaînes ``"true"`` / ``"false"``.
      - URL de webhook Google Chat pour les notifications
    * - ``search_use_browser_locale``
      - Non
-     - Utiliser ou non la locale du navigateur pour la recherche
+     - Utiliser ou non la locale du navigateur pour la recherche (dans cette version, la valeur est enregistrée mais ne change rien)
    * - ``rag_llm_name``
      - Non
      - Nom du fournisseur LLM utilisé pour le RAG

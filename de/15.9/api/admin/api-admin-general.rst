@@ -316,7 +316,7 @@ Admin-Oberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true"`` /
      - Google-Chat-Webhook-URL für Benachrichtigungen
    * - ``search_use_browser_locale``
      - Nein
-     - Ob der Browser-Locale bei der Suche verwendet werden soll
+     - Ob der Browser-Locale bei der Suche verwendet werden soll (in dieser Version wird der Wert gespeichert, ändert aber nichts)
    * - ``rag_llm_name``
      - Nein
      - Name des LLM-Providers für RAG
