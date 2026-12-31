@@ -296,16 +296,16 @@ Rastree solo incidencias que coincidan con condiciones específicas:
 
 ::
 
-    # Solo un proyecto especifico
+    # Solo un proyecto específico
     jira.jql=project = "MYPROJECT"
 
-    # Excluir estados especificos
+    # Excluir estados específicos
     jira.jql=project = "MYPROJECT" AND status != "Closed"
 
     # Especificar periodo
     jira.jql=updated >= -30d
 
-    # Combinacion de multiples condiciones
+    # Combinación de múltiples condiciones
     jira.jql=project IN ("PROJ1", "PROJ2") AND updated >= -90d AND status != "Done"
 
 Para más detalles sobre JQL, consulte la `Documentación JQL de Atlassian <https://confluence.atlassian.com/jirasoftwarecloud/advanced-searching-764478330.html>`_.

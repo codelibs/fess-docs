@@ -88,7 +88,7 @@ Lista de parámetros
      - Requerido
      - Descripción
    * - ``uri``
-     - Si
+     - Sí
      - URI del repositorio Git (para clonar). No incluya credenciales (nombre de usuario, contraseña, token) en la URI; indíquelas con ``username`` y ``password``. ``uri`` no se cifra
    * - ``base_url``
      - No
@@ -494,7 +494,7 @@ Ajustar la configuración de extractores:
     # Todos los archivos como objetivo
     extractors=.*:tikaExtractor,
 
-    # Agregar tipos MIME especificos
+    # Agregar tipos MIME específicos
     extractors=text/.*:textExtractor,application/json:textExtractor,application/xml:textExtractor,
 
 Repositorio grande

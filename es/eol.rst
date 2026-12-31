@@ -33,21 +33,21 @@ La siguiente tabla muestra la ruta de actualización recomendada desde su versi�
      - Ruta recomendada
      - Notas
    * - 15.x a 15.10
-     - Actualizacion directa posible
-     - Consulte la `Guía de actualizacion <15.10/install/upgrade.html>`__
+     - Actualización directa posible
+     - Consulte la `Guía de actualización <15.10/install/upgrade.html>`__
    * - 14.x a 15.10
-     - Actualizacion directa posible
+     - Actualización directa posible
      - Preste atención a los cambios en los archivos de configuración
    * - 13.x a 15.10
      - Se recomienda pasar por 14.x
      - Actualice en orden: 13.x a 14.19, luego a 15.10
    * - 12.x o anterior a 15.10
-     - Se requiere actualizacion por etapas
+     - Se requiere actualización por etapas
      - Actualice de 1 a 2 versiones principales a la vez
 
 .. note::
 
-   Para procedimientos detallados de actualizacion, consulte la `Guía de actualizacion <15.10/install/upgrade.html>`__.
+   Para procedimientos detallados de actualización, consulte la `Guía de actualización <15.10/install/upgrade.html>`__.
    Para entornos a gran escala o configuraciones complejas, recomendamos consultar el `soporte comercial <support-services.html>`__.
 
 Recursos de migración
@@ -85,7 +85,7 @@ Versiones actualmente soportadas
      - Estado
    * - 15.10.x
      - 2028-06-01
-     - 🟢 Ultima (Recomendada)
+     - 🟢 Última (Recomendada)
    * - 15.9.x
      - 2028-04-01
      - 🟢 Con soporte

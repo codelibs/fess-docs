@@ -135,7 +135,7 @@ Configuration de base
      - Salesforce CRM
    * - Nom du gestionnaire
      - SalesforceDataStore
-   * - Active
+   * - Activé
      - Oui
 
 Configuration des paramètres
@@ -328,13 +328,13 @@ Création du certificat :
 
 ::
 
-    # Generation de la cle privee
+    # Génération de la clé privée
     openssl genrsa -out private_key.pem 2048
 
-    # Generation du certificat
+    # Génération du certificat
     openssl req -new -x509 -key private_key.pem -out certificate.crt -days 365
 
-    # Verification de la cle privee
+    # Vérification de la clé privée
     cat private_key.pem
 
 Téléchargez le certificat (certificate.crt) sur Salesforce et
@@ -601,7 +601,7 @@ Vérifier si les sauts de ligne de la clé privée sont correctement en ``\n`` :
     # Format correct
     private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
 
-    # Format incorrect (contient des sauts de ligne reels)
+    # Format incorrect (contient des sauts de ligne réels)
     private_key=-----BEGIN PRIVATE KEY-----
     MIIEvgIBADANBgkqhkiG9w0BAQE...
     -----END PRIVATE KEY-----

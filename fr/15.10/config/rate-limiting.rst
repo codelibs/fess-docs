@@ -26,13 +26,13 @@ Configuration
 
 ::
 
-    # Activer la limitation de debit (defaut: false)
+    # Activer la limitation de débit (défaut: false)
     rate.limit.enabled=true
 
-    # Nombre maximum de requetes par fenetre par adresse IP (defaut: 100)
+    # Nombre maximum de requêtes par fenêtre par adresse IP (défaut: 100)
     rate.limit.requests.per.window=100
 
-    # Taille de la fenetre de limitation de debit (millisecondes) (defaut: 60000)
+    # Taille de la fenêtre de limitation de débit (millisecondes) (défaut: 60000)
     rate.limit.window.ms=60000
 
 Comportement
@@ -74,11 +74,11 @@ Configuration recommandée :
 
 ::
 
-    # Sites generaux
+    # Sites généraux
     intervalTime=1000
     numOfThread=1
 
-    # Sites a grande echelle (avec autorisation)
+    # Sites à grande échelle (avec autorisation)
     intervalTime=500
     numOfThread=3
 
@@ -99,7 +99,7 @@ En le définissant sur ``true``, le traitement de robots.txt, y compris Crawl-de
 
 ::
 
-    # Ignorer robots.txt (defaut : false)
+    # Ignorer robots.txt (défaut : false)
     crawler.ignore.robots.txt=false
 
 Crawl-delay s'applique par origine et est plafonné à 60 secondes. Il espace les URL, pas les
@@ -248,7 +248,7 @@ une implémentation de composant personnalisé est nécessaire.
     public class CustomRateLimitHelper extends RateLimitHelper {
         @Override
         public boolean allowRequest(String ip) {
-            // Logique personnalisee
+            // Logique personnalisée
         }
     }
 
@@ -259,13 +259,13 @@ Vous pouvez exclure certaines adresses IP de la limitation de débit ou les bloq
 
 ::
 
-    # IP en liste blanche (exclues de la limitation de debit, separees par des virgules)
+    # IP en liste blanche (exclues de la limitation de débit, séparées par des virgules)
     rate.limit.whitelist.ips=127.0.0.1,::1,192.168.1.100
 
-    # IP bloquees (toujours bloquees, separees par des virgules)
+    # IP bloquées (toujours bloquées, séparées par des virgules)
     rate.limit.blocked.ips=203.0.113.50
 
-    # IP de proxies de confiance (separees par des virgules)
+    # IP de proxies de confiance (séparées par des virgules)
     rate.limit.trusted.proxies=127.0.0.1,::1
 
 .. note::

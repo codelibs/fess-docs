@@ -1,8 +1,8 @@
 ==================================
-Documentation developpeur |Fess|
+Documentation développeur |Fess|
 ==================================
 
-Documentation concernant le developpement d'extensions pour |Fess|.
+Documentation concernant le développement d'extensions pour |Fess|.
 
 .. toctree::
    :maxdepth: 2
@@ -12,7 +12,7 @@ Documentation concernant le developpement d'extensions pour |Fess|.
 
 .. toctree::
    :maxdepth: 2
-   :caption: Developpement de plugins
+   :caption: Développement de plugins
 
    plugin-architecture
    datastore-plugin

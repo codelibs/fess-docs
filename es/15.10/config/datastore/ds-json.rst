@@ -430,8 +430,8 @@ Configuración de valores predeterminados
 ::
 
     url="https://example.com/item/" + id
-    title=title || "Sin titulo"
-    content=description || summary || "Sin descripcion"
+    title=title || "Sin título"
+    content=description || summary || "Sin descripción"
     price=price || 0
 
 Formato de fechas

@@ -139,10 +139,10 @@ Accès aux variables
 
 ::
 
-    // Champ d'un Data Store (CSV/JSON : acces par nom de colonne ou de champ)
+    // Champ d'un Data Store (CSV/JSON : accès par nom de colonne ou de champ)
     title
 
-    // Recuperer un composant depuis le conteneur DI
+    // Récupérer un composant depuis le conteneur DI
     container.getComponent("systemHelper")
 
 Manipulation de chaînes
@@ -150,10 +150,10 @@ Manipulation de chaînes
 
 ::
 
-    // Concatenation
+    // Concaténation
     title + " - " + category
 
-    // Remplacement (avec une expression reguliere ; ECMAScript 6 ne possede pas String#replaceAll)
+    // Remplacement (avec une expression régulière ; ECMAScript 6 ne possède pas String#replaceAll)
     content.replace(/old/g, "new")
 
     // Division
@@ -164,10 +164,10 @@ Conditions
 
 ::
 
-    // Operateur ternaire
+    // Opérateur ternaire
     status === "active" ? "Actif" : "Inactif"
 
-    // Valeur par defaut si null ou vide (operateur OR logique ; JavaScript n'a pas d'operateur Elvis)
+    // Valeur par défaut si null ou vide (opérateur OR logique ; JavaScript n'a pas d'opérateur Elvis)
     description || "Aucune description"
 
 Manipulation de dates
@@ -178,7 +178,7 @@ Manipulation de dates
     // Date et heure actuelles
     new Date()
 
-    // Formatage (l'interoperabilite Java utilise la meme notation qu'en Groovy)
+    // Formatage (l'interopérabilité Java utilise la même notation qu'en Groovy)
     new java.text.SimpleDateFormat("yyyy-MM-dd").format(updated_at)
 
 Contexte d'exécution et objets disponibles

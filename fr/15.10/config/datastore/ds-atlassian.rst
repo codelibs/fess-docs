@@ -295,13 +295,13 @@ Explorer uniquement les tickets correspondant à des conditions spécifiques :
 
 ::
 
-    # Projet specifique uniquement
+    # Projet spécifique uniquement
     jira.jql=project = "MYPROJECT"
 
     # Exclure certains statuts
     jira.jql=project = "MYPROJECT" AND status != "Closed"
 
-    # Specifier une periode
+    # Spécifier une période
     jira.jql=updated >= -30d
 
     # Combinaison de conditions multiples

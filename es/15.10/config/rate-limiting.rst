@@ -26,13 +26,13 @@ Configuración
 
 ::
 
-    # Habilitar limite de tasa (predeterminado: false)
+    # Habilitar límite de tasa (predeterminado: false)
     rate.limit.enabled=true
 
-    # Numero maximo de solicitudes por ventana (predeterminado: 100)
+    # Número máximo de solicitudes por ventana (predeterminado: 100)
     rate.limit.requests.per.window=100
 
-    # Tamano de ventana (milisegundos) (predeterminado: 60000)
+    # Tamaño de ventana (milisegundos) (predeterminado: 60000)
     rate.limit.window.ms=60000
 
 Comportamiento
@@ -241,11 +241,11 @@ se requiere una implementación de componente personalizado.
 
 ::
 
-    // Ejemplo de personalizacion de RateLimitHelper
+    // Ejemplo de personalización de RateLimitHelper
     public class CustomRateLimitHelper extends RateLimitHelper {
         @Override
         public boolean allowRequest(String ip) {
-            // Logica personalizada
+            // Lógica personalizada
         }
     }
 
@@ -256,7 +256,7 @@ Puede excluir direcciones IP específicas del límite de tasa o bloquearlas.
 
 ::
 
-    # IPs en lista blanca (excluidas del limite de tasa, separadas por comas)
+    # IPs en lista blanca (excluidas del límite de tasa, separadas por comas)
     rate.limit.whitelist.ips=127.0.0.1,::1,192.168.1.100
 
     # IPs bloqueadas (siempre bloqueadas, separadas por comas)

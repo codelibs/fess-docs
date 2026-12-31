@@ -282,7 +282,7 @@ Filtrage par nombre d'erreurs
 
 .. code-block:: bash
 
-    # Obtenir uniquement les URLs ayant echoue 3 fois ou plus
+    # Obtenir uniquement les URLs ayant échoué 3 fois ou plus
     curl -X GET "http://localhost:8080/api/admin/failureurl/logs" \
          -H "Authorization: Bearer YOUR_TOKEN" \
          -H "Content-Type: application/json" \
@@ -293,7 +293,7 @@ Filtrage par nom d'erreur
 
 .. code-block:: bash
 
-    # error_name contient le nom de classe complet ; specifier avec un caractere generique
+    # error_name contient le nom de classe complet ; spécifier avec un caractère générique
     curl -X GET "http://localhost:8080/api/admin/failureurl/logs" \
          -H "Authorization: Bearer YOUR_TOKEN" \
          -H "Content-Type: application/json" \

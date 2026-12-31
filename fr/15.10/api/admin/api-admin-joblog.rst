@@ -218,7 +218,7 @@ Extraction des tâches en échec uniquement
 
 .. code-block:: bash
 
-    # Filtrer les taches en echec avec jq
+    # Filtrer les tâches en échec avec jq
     curl -X GET "http://localhost:8080/api/admin/joblog/logs" \
          -H "Authorization: Bearer YOUR_TOKEN" \
          -H "Content-Type: application/json" \

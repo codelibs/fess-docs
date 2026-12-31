@@ -26,7 +26,7 @@ Racine des dictionnaires
    :header-rows: 1
    :widths: 15 35 50
 
-   * - Methode
+   * - Méthode
      - Chemin
      - Description
    * - GET
@@ -44,7 +44,7 @@ Ces valeurs correspondent à la valeur du champ ``type`` inclus dans la réponse
    :header-rows: 1
    :widths: 15 50 35
 
-   * - Methode
+   * - Méthode
      - Chemin
      - Description
    * - GET

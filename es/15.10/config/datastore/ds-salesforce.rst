@@ -601,7 +601,7 @@ Verificar que los saltos de línea en la clave privada sean correctamente ``\n``
     # Formato correcto
     private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
 
-    # Formato incorrecto (contiene saltos de linea reales)
+    # Formato incorrecto (contiene saltos de línea reales)
     private_key=-----BEGIN PRIVATE KEY-----
     MIIEvgIBADANBgkqhkiG9w0BAQE...
     -----END PRIVATE KEY-----

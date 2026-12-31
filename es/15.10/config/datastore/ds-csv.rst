@@ -230,8 +230,8 @@ CSV estándar (compatible con RFC 4180)
 ::
 
     product_id,product_name,description,price,category
-    1,Laptop,Laptop de alto rendimiento,150000,Electronica
-    2,Mouse,Mouse inalambrico,3000,Electronica
+    1,Laptop,Laptop de alto rendimiento,150000,Electrónica
+    2,Mouse,Mouse inalámbrico,3000,Electrónica
     3,"Book, Programming","Aprende a programar",2800,Libros
 
 .. note::
@@ -270,7 +270,7 @@ Deshabilitar el procesamiento de comillas (volver al comportamiento anterior):
 
 ::
 
-    # Parametros
+    # Parámetros
     quote_disabled=true
 
 Especificar ``quote_disabled=true`` también deshabilita el procesamiento de escape al mismo
@@ -280,7 +280,7 @@ Deshabilitar solo el procesamiento de escape:
 
 ::
 
-    # Parametros
+    # Parámetros
     escape_disabled=true
 
 Cambiar el separador
@@ -290,14 +290,14 @@ Delimitado por tabulador (TSV):
 
 ::
 
-    # Parametros
+    # Parámetros
     separator_character=\t
 
 Delimitado por punto y coma:
 
 ::
 
-    # Parametros
+    # Parámetros
     separator_character=;
 
 Comillas personalizadas
@@ -307,7 +307,7 @@ Comillas simples:
 
 ::
 
-    # Parametros
+    # Parámetros
     quote_character='
 
 Codificación
@@ -341,8 +341,8 @@ Archivo CSV (products.csv):
 
     product_id,name,description,price,category,in_stock
     1001,Laptop,Laptop de alto rendimiento,120000,Computadoras,true
-    1002,Mouse,Mouse inalambrico,2500,Perifericos,true
-    1003,Teclado,Teclado mecanico,8500,Perifericos,false
+    1002,Mouse,Mouse inalámbrico,2500,Periféricos,true
+    1003,Teclado,Teclado mecánico,8500,Periféricos,false
 
 Parámetros:
 
@@ -359,7 +359,7 @@ Script:
 
     url="https://shop.example.com/product/" + product_id
     title=name
-    content=description + " Categoria: " + category + " Precio: " + price
+    content=description + " Categoría: " + category + " Precio: " + price
     digest=category
     price=price
 
@@ -380,9 +380,9 @@ Archivo CSV (employees.csv):
 ::
 
     emp_id,name,department,email,phone,position
-    E001,Juan Garcia,Ventas,juan@example.com,03-1234-5678,Director
-    E002,Maria Lopez,Desarrollo,maria@example.com,03-2345-6789,Gerente
-    E003,Pedro Rodriguez,Administracion,pedro@example.com,03-3456-7890,Encargado
+    E001,Juan García,Ventas,juan@example.com,03-1234-5678,Director
+    E002,María López,Desarrollo,maria@example.com,03-2345-6789,Gerente
+    E003,Pedro Rodríguez,Administración,pedro@example.com,03-3456-7890,Encargado
 
 Parámetros:
 
@@ -399,7 +399,7 @@ Script:
 
     url="https://intranet.example.com/employee/" + emp_id
     title=name + " (" + department + ")"
-    content="Departamento: " + department + "\nCargo: " + position + "\nEmail: " + email + "\nTelefono: " + phone
+    content="Departamento: " + department + "\nCargo: " + position + "\nEmail: " + email + "\nTeléfono: " + phone
     digest=department
 
 CSV sin encabezado
@@ -460,8 +460,8 @@ Archivo TSV (data.tsv):
 ::
 
     id	title	content	category
-    1	Articulo1	Este es el contenido del articulo 1	Noticias
-    2	Articulo2	Este es el contenido del articulo 2	Blog
+    1	Artículo1	Este es el contenido del artículo 1	Noticias
+    2	Artículo2	Este es el contenido del artículo 2	Blog
 
 Parámetros:
 
@@ -517,7 +517,7 @@ Especificar la codificación correcta:
     # EUC-JP
     file_encoding=EUC-JP
 
-    # Windows estandar (CP932)
+    # Windows estándar (CP932)
     file_encoding=Windows-31J
 
 Verificar la codificación del archivo:
@@ -869,7 +869,7 @@ Formato de fecha
     title=title
     content=content
     created=created_date
-    // Si se necesita conversion de formato de fecha, agregar procesamiento adicional
+    // Si se necesita conversión de formato de fecha, agregar procesamiento adicional
 
 Información de referencia
 =========================

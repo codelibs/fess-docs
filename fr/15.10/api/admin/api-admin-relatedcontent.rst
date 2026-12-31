@@ -33,7 +33,7 @@ Liste des endpoints
      - Obtenir un contenu associé
    * - POST
      - /setting
-     - Creer un contenu associé
+     - Créer un contenu associé
    * - PUT
      - /setting
      - Mettre à jour un contenu associé
@@ -157,7 +157,7 @@ Réponse
    La valeur de ``version_no`` requise lors d'une mise à jour (PUT) est celle
    incluse dans cette réponse d'obtention.
 
-Creer un contenu associé
+Créer un contenu associé
 ========================
 
 Requête
@@ -269,7 +269,7 @@ Description des champs
      - Hôte virtuel (maximum 1000 caractères)
    * - ``version_no``
      - **Oui**
-     - Numéro de version pour le verrouillage optimiste. Specifier la valeur incluse dans la réponse de ``setting/{id}``.
+     - Numéro de version pour le verrouillage optimiste. Spécifier la valeur incluse dans la réponse de ``setting/{id}``.
 
 Réponse
 -------
@@ -349,5 +349,5 @@ Informations complémentaires
 ============================
 
 - :doc:`api-admin-overview` - Vue d'ensemble de l'API Admin
-- :doc:`api-admin-relatedquery` - API des requetes associées
+- :doc:`api-admin-relatedquery` - API des requêtes associées
 - :doc:`../../admin/relatedcontent-guide` - Guide de gestion des contenus associés

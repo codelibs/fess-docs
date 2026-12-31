@@ -68,10 +68,10 @@ Installez-le depuis « Système » > « Plugins » dans l'écran d'administratio
 Configuration de base
 =====================
 
-Le fournisseur LLM (``rag.llm.name``) se sélectionne depuis l'écran d'administration (Administration > Système > General) ou dans ``system.properties``.
+Le fournisseur LLM (``rag.llm.name``) se sélectionne depuis l'écran d'administration (Administration > Système > Général) ou dans ``system.properties``.
 L'activation du mode de recherche IA et les paramètres ``rag.llm.bedrock.*`` se définissent dans ``fess_config.properties``.
 
-``system.properties`` (configurable également via Administration > Système > General) :
+``system.properties`` (configurable également via Administration > Système > Général) :
 
 ::
 
