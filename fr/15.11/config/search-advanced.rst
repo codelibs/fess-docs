@@ -116,6 +116,7 @@ Langue par défaut pour la recherche
 Spécifie la langue par défaut ciblée lors de la recherche, séparée par des virgules.
 Si une valeur est définie, elle est utilisée en priorité par rapport à la langue du paramètre de requête ou du navigateur.
 La valeur initiale est vide (non spécifiée), et la langue du paramètre de requête ou du navigateur est utilisée.
+La langue du navigateur est utilisée lorsque « Utiliser les paramètres régionaux du navigateur » est activé dans les paramètres généraux, ce qui est le cas par défaut.
 ::
 
     query.default.languages=

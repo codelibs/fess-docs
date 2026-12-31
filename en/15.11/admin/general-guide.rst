@@ -112,8 +112,8 @@ Specify whether to enable file proxy for search results.
 Use Browser Locale
 ::::::::::::::::::
 
-In this version, enabling or disabling this option does not change how search or suggest behaves.
-Regardless of this option, search uses the browser's language when the request has no ``lang`` parameter.
+When enabled, a search whose request has no ``lang`` parameter also searches the language fields for the browser's language, such as ``title_ja``. It is enabled by default.
+When disabled, such a search does not search any language fields. It does not affect suggest.
 If ``query.default.languages`` is set, it takes precedence (see :doc:`../config/search-advanced`).
 
 SSO Type

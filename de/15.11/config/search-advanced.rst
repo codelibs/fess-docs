@@ -116,6 +116,7 @@ Standardsprache für die Suche
 Gibt die Standardsprache für Suchanfragen als kommagetrennte Liste an.
 Ist ein Wert gesetzt, hat dieser Vorrang vor dem Anfrageparameter und der Browsersprache.
 Standardwert ist leer (nicht angegeben); in diesem Fall wird der Anfrageparameter oder die Browsersprache verwendet.
+Die Browsersprache wird verwendet, wenn „Browser-Gebietsschema verwenden“ in den allgemeinen Einstellungen aktiviert ist (Standard).
 ::
 
     query.default.languages=

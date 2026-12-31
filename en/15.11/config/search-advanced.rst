@@ -117,6 +117,7 @@ Default Search Language
 Specifies the default language(s) to use at search time, separated by commas.
 When a value is set, it takes precedence over the language specified by request parameters or the browser.
 The default is empty (unspecified), which means the request parameter or browser language is used.
+The browser language is used when "Use Browser Locale" in the General settings is enabled, which is the default.
 ::
 
     query.default.languages=
