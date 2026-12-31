@@ -11,7 +11,7 @@
 
 - ``file:/`` … ローカルまたはマウント済みのファイルシステム
 - ``smb://`` … Windows ファイルサーバー／共有フォルダー（SMB/CIFS）
-- ``ftp://`` / ``ftps://`` … FTP サーバー
+- ``ftp://`` … FTP サーバー
 - ``s3://`` … Amazon S3 バケット
 - ``gcs://`` … Google Cloud Storage バケット
 
