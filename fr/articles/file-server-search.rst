@@ -2,6 +2,8 @@
 Recherche plein texte pour serveurs de fichiers
 ===============================================
 
+Avec |Fess|, un serveur de recherche open source et gratuit, cherchez en plein texte dans plusieurs serveurs de fichiers et NAS (SMB), avec filtrage selon les droits d'accès.
+
 Introduction
 ============
 
