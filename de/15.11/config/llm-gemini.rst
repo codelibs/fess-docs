@@ -408,6 +408,8 @@ Mapping nach Modellgeneration
 - **Gemini 2.x** (z. B. ``gemini-2.5-flash-lite``): Der konfigurierte Ganzzahlwert wird unverändert als ``thinkingConfig.thinkingBudget`` gesendet. Bei ``0`` wird das Thinking vollständig deaktiviert.
 - **Gemini 3.x** (z. B. ``gemini-3.5-flash-lite``): Der Ganzzahlwert wird in den Aufzählungswert ``thinkingConfig.thinkingLevel`` (``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH``) eingruppiert und gesendet.
 
+IDs der ``gemini-4``-Serie erkennt das Plugin nicht und sendet für sie wie bei Gemini 2.x ``thinkingBudget``. Um sie zu verwenden, setzen Sie ``rag.llm.gemini.thinking.level.enabled=true``.
+
 Das Bucket-Mapping für Gemini 3.x ist wie folgt:
 
 .. list-table::

@@ -408,6 +408,8 @@ Geminiでは思考モデル（Thinking Model）をサポートしています。
 - **Gemini 2.x** （例: ``gemini-2.5-flash-lite`` ）: 設定した整数値をそのまま ``thinkingConfig.thinkingBudget`` として送信します。 ``0`` を指定すると思考は完全に無効化されます。
 - **Gemini 3.x** （例: ``gemini-3.5-flash-lite`` ）: 整数値を ``thinkingConfig.thinkingLevel`` の列挙値（ ``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH`` ）にバケット化して送信します。
 
+``gemini-4`` 系の ID は認識せず、Gemini 2.x と同じく ``thinkingBudget`` を送信します。使う場合は ``rag.llm.gemini.thinking.level.enabled=true`` を設定してください。
+
 Gemini 3.x のバケットマッピングは以下のとおりです:
 
 .. list-table::

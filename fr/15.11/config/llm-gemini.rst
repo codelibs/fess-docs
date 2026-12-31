@@ -408,6 +408,8 @@ Mappage selon la génération du modèle
 - **Gemini 2.x** (par exemple ``gemini-2.5-flash-lite``) : la valeur entière configurée est envoyée telle quelle en tant que ``thinkingConfig.thinkingBudget``. Spécifier ``0`` désactive complètement la réflexion.
 - **Gemini 3.x** (par exemple ``gemini-3.5-flash-lite``) : la valeur entière est regroupée en compartiments et envoyée comme valeur énumérée de ``thinkingConfig.thinkingLevel`` (``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH``).
 
+Le plugin ne reconnaît pas les ID ``gemini-4`` et envoie ``thinkingBudget`` pour eux, comme pour Gemini 2.x. Pour les utiliser, définissez ``rag.llm.gemini.thinking.level.enabled=true``.
+
 Le mappage des compartiments pour Gemini 3.x est le suivant :
 
 .. list-table::

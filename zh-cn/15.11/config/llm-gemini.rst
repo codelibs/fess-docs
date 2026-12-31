@@ -408,6 +408,8 @@ Gemini支持思考模型（Thinking Model）。
 - **Gemini 2.x** （例如 ``gemini-2.5-flash-lite`` ）：将设置的整数值原样作为 ``thinkingConfig.thinkingBudget`` 发送。指定 ``0`` 时完全禁用思考。
 - **Gemini 3.x** （例如 ``gemini-3.5-flash-lite`` ）：将整数值分桶为 ``thinkingConfig.thinkingLevel`` 的枚举值（ ``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH`` ）后发送。
 
+该插件无法识别 ``gemini-4`` 系列的 ID，会像 Gemini 2.x 一样为其发送 ``thinkingBudget`` 。如需使用，请设置 ``rag.llm.gemini.thinking.level.enabled=true`` 。
+
 Gemini 3.x 的分桶映射如下：
 
 .. list-table::
