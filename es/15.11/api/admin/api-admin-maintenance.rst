@@ -280,7 +280,7 @@ La respuesta es un archivo ``application/octet-stream`` llamado ``log<yyyyMMddHH
 
 .. warning::
 
-   Los archivos de registro no se enmascaran. En ``fess_basic_config.bulk`` se sustituyen por ``XXXXXXXX`` los siguientes valores: los de los encabezados de solicitud, las contraseñas de la autenticación web y de archivos, los valores de las líneas ``name=value`` de los parámetros y de los scripts de almacén de datos (las líneas con otro formato, por completo), los scripts de los trabajos programados y los valores de los parámetros de consulta de las URL y rutas de las configuraciones de rastreo, los mapeos de rutas y las etiquetas. La información de usuario (``user:password@``) de esas URL y rutas se elimina. Los tokens de acceso no se incluyen. Todo lo demás se escribe tal como está almacenado. Revise el contenido antes de enviar el archivo zip a terceros.
+   Los archivos de registro no se enmascaran. En ``fess_basic_config.bulk`` se sustituyen por ``XXXXXXXX`` los siguientes valores: los de los encabezados de solicitud, las contraseñas de la autenticación web y de archivos, los valores de las líneas ``name=value`` de los parámetros y de los scripts de almacén de datos (las líneas con otro formato, por completo), los scripts de los trabajos programados, el script usado como reemplazo en un mapeo de rutas (después del nombre del motor) y los valores de los parámetros de consulta de las URL y rutas de las configuraciones de rastreo, los mapeos de rutas y las etiquetas. La información de usuario (``user:password@``) de esas URL y rutas se elimina. Los tokens de acceso no se incluyen. Todo lo demás se escribe tal como está almacenado. Revise el contenido antes de enviar el archivo zip a terceros.
 
 Respuestas de error
 ===================

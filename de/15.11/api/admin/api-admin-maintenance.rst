@@ -280,7 +280,7 @@ Die Antwort ist eine Datei vom Typ ``application/octet-stream`` mit dem Namen ``
 
 .. warning::
 
-   Die Protokolldateien werden nicht maskiert. In ``fess_basic_config.bulk`` werden die folgenden Werte durch ``XXXXXXXX`` ersetzt: die Werte von Anforderungsheadern, die Passwörter der Web-Authentifizierung und der Datei-Authentifizierung, die Werte der ``name=value``-Zeilen in Parametern und Datenspeicher-Skripten (Zeilen in anderer Form vollständig), die Skripte geplanter Jobs sowie die Werte von Abfrageparametern in den URLs und Pfaden der Crawl-Einstellungen, Pfadzuordnungen und Labels. Die Benutzerinformationen (``user:password@``) in diesen URLs und Pfaden werden entfernt. Zugriffstoken werden nicht ausgegeben. Alles andere wird so ausgegeben, wie es gespeichert ist. Prüfen Sie den Inhalt, bevor Sie die ZIP-Datei weitergeben.
+   Die Protokolldateien werden nicht maskiert. In ``fess_basic_config.bulk`` werden die folgenden Werte durch ``XXXXXXXX`` ersetzt: die Werte von Anforderungsheadern, die Passwörter der Web-Authentifizierung und der Datei-Authentifizierung, die Werte der ``name=value``-Zeilen in Parametern und Datenspeicher-Skripten (Zeilen in anderer Form vollständig), die Skripte geplanter Jobs, ein als Ersetzung einer Pfadzuordnung verwendetes Skript (nach dem Namen der Engine) sowie die Werte von Abfrageparametern in den URLs und Pfaden der Crawl-Einstellungen, Pfadzuordnungen und Labels. Die Benutzerinformationen (``user:password@``) in diesen URLs und Pfaden werden entfernt. Zugriffstoken werden nicht ausgegeben. Alles andere wird so ausgegeben, wie es gespeichert ist. Prüfen Sie den Inhalt, bevor Sie die ZIP-Datei weitergeben.
 
 Fehlerantworten
 ===============
