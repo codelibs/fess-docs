@@ -202,7 +202,7 @@
 
    .. note::
 
-      请选择路径中不包含空格的目录（macOS 上同样如此）。路径中包含空格时，``bin/fess`` 无法启动，并输出 ``Could not find or load main class``\ 。
+      请选择路径中不包含空格的目录（macOS 上同样如此）。即使路径中包含空格，``bin/fess`` 也能启动，但通过 ``bin/fess`` 的参数（如 ``-p``、``-D``）指定的值，以及直接写入 ``FESS_JAVA_OPTS`` 的值，仍会在空格处被分割。
 
 2. 配置 |Fess|
 

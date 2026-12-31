@@ -230,7 +230,7 @@ Installation avec la version ZIP
 
    .. note::
 
-      Choisissez un répertoire dont le chemin ne contient pas d'espaces (sous macOS également). Si le chemin contient un espace, ``bin/fess`` ne démarre pas et affiche ``Could not find or load main class``.
+      Choisissez un répertoire dont le chemin ne contient pas d'espaces (sous macOS également). ``bin/fess`` démarre même si le chemin contient un espace, mais les valeurs que vous passez en argument à ``bin/fess`` (avec ``-p`` ou ``-D``, par exemple) ou que vous ajoutez vous-même à ``FESS_JAVA_OPTS`` sont toujours découpées aux espaces.
 
 2. Configuration de |Fess|
 

@@ -221,7 +221,7 @@ Paso 2: Instalación de |Fess|
 
    .. note::
 
-      Seleccione un directorio que no contenga espacios en la ruta (también en macOS). Si la ruta contiene un espacio, ``bin/fess`` no se inicia y muestra ``Could not find or load main class``.
+      Seleccione un directorio que no contenga espacios en la ruta (también en macOS). ``bin/fess`` se inicia aunque la ruta contenga un espacio, pero los valores que pase a ``bin/fess`` como argumento (por ejemplo, con ``-p`` o ``-D``) o que escriba usted mismo en ``FESS_JAVA_OPTS`` se siguen dividiendo en los espacios.
 
 2. Configuración de |Fess|
 
