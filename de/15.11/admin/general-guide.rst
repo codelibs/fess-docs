@@ -112,7 +112,9 @@ Gibt an, ob der Datei-Proxy für Suchergebnisse aktiviert werden soll.
 Browser-Gebietsschema verwenden
 ::::::::::::::::::::::::::::::::
 
-Gibt an, ob das Browser-Gebietsschema für die Suche verwendet werden soll.
+Ist die Option aktiviert, durchsucht eine Anfrage ohne den Parameter ``lang`` auch die sprachspezifischen Felder der Browsersprache, zum Beispiel ``title_ja``. Die Option ist standardmäßig aktiviert.
+Ist sie deaktiviert, werden bei einer solchen Anfrage keine sprachspezifischen Felder durchsucht. Auf Suchvorschläge hat die Option keinen Einfluss.
+Ist ``query.default.languages`` gesetzt, hat diese Einstellung Vorrang (siehe :doc:`../config/search-advanced`).
 
 SSO-Typ
 :::::::

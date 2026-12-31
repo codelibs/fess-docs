@@ -310,7 +310,7 @@ settings are specified as the strings ``"true"`` / ``"false"``.
      - Google Chat Webhook URL for notifications
    * - ``search_use_browser_locale``
      - No
-     - Whether to use the browser locale for search
+     - Whether a search without the ``lang`` parameter uses the browser's language (default: ``"true"``)
    * - ``rag_llm_name``
      - No
      - LLM provider name used for RAG

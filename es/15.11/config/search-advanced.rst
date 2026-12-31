@@ -116,6 +116,7 @@ Idioma Predeterminado para la Búsqueda
 Especifica el idioma predeterminado para las búsquedas, separado por comas.
 Si se establece un valor, tiene prioridad sobre el idioma indicado en los parámetros de solicitud o en el navegador.
 El valor predeterminado está vacío (sin especificar), en cuyo caso se utiliza el idioma del parámetro de solicitud o del navegador.
+El idioma del navegador se utiliza cuando «Usar la configuración regional del navegador» está activada en la configuración general, que es el valor predeterminado.
 ::
 
     query.default.languages=

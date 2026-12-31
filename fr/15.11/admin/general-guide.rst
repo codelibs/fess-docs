@@ -112,7 +112,9 @@ Spécifie s'il faut activer le proxy de fichier pour les résultats de recherche
 Utiliser les paramètres régionaux du navigateur
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-Spécifie s'il faut utiliser les paramètres régionaux du navigateur pour la recherche.
+Lorsque l'option est activée, une recherche dont la requête ne contient pas de paramètre ``lang`` porte aussi sur les champs de langue correspondant à la langue du navigateur, par exemple ``title_ja``. Elle est activée par défaut.
+Lorsqu'elle est désactivée, une telle recherche ne porte sur aucun champ de langue. Elle n'a pas d'effet sur les suggestions.
+Si ``query.default.languages`` est défini, il est prioritaire (voir :doc:`../config/search-advanced`).
 
 Type de SSO
 :::::::::::

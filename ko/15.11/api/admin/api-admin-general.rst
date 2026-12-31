@@ -307,7 +307,7 @@ General API는 |Fess| 의 일반 설정(시스템 전반에 관한 설정)을 �
      - 알림용 Google Chat Webhook URL
    * - ``search_use_browser_locale``
      - 아니오
-     - 검색 시 브라우저 로케일 사용 여부
+     - ``lang`` 파라미터가 없는 검색에서 브라우저의 언어를 사용할지 여부(기본값: ``"true"``)
    * - ``rag_llm_name``
      - 아니오
      - RAG에서 사용하는 LLM 프로바이더 이름

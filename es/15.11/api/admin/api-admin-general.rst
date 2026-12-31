@@ -319,7 +319,7 @@ activación/desactivación se especifican como las cadenas ``"true"`` /
      - URL de Google Chat Webhook para notificaciones
    * - ``search_use_browser_locale``
      - No
-     - Si se utiliza el idioma del navegador para la búsqueda
+     - Si una búsqueda sin el parámetro ``lang`` utiliza el idioma del navegador (valor predeterminado: ``"true"``)
    * - ``rag_llm_name``
      - No
      - Nombre del proveedor LLM utilizado para RAG

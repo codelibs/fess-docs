@@ -303,7 +303,7 @@ General APIは、|Fess| の一般設定（システム全般に関わる設定�
      - 通知用のGoogle Chat Webhook URL
    * - ``search_use_browser_locale``
      - いいえ
-     - 検索でブラウザのロケールを使用するかどうか
+     - 検索でブラウザのロケールを使用するかどうか（このバージョンでは、値は保存されますが、動作は変わりません）
    * - ``rag_llm_name``
      - いいえ
      - RAGで使用するLLMプロバイダー名

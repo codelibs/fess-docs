@@ -319,7 +319,7 @@ Verwaltungsoberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true
      - Google-Chat-Webhook-URL für Benachrichtigungen
    * - ``search_use_browser_locale``
      - Nein
-     - Ob das Browser-Gebietsschema bei der Suche verwendet werden soll
+     - Ob eine Suche ohne den Parameter ``lang`` die Browsersprache verwendet (Standardwert: ``"true"``)
    * - ``rag_llm_name``
      - Nein
      - Name des LLM-Anbieters für RAG
