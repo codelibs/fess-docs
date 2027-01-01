@@ -1677,13 +1677,13 @@ Web
     - Maximale Anzahl von Crawl-Info-Datensätzen, die pro Seite abgerufen werden.
     - ``1000``
   * - page.data.config.max.fetch.size
-    - Maximale Anzahl von Datenkonfigurations-Datensätzen, die pro Seite abgerufen werden.
+    - Maximale Gesamtzahl der für das Crawling geladenen Datenkonfigurationen (nicht pro Seite). Darüber hinausgehende Konfigurationen werden ignoriert und nicht gecrawlt.
     - ``100``
   * - page.web.config.max.fetch.size
-    - Maximale Anzahl von Web-Konfigurations-Datensätzen, die pro Seite abgerufen werden.
+    - Maximale Gesamtzahl der für das Crawling geladenen Web-Konfigurationen (nicht pro Seite). Darüber hinausgehende Konfigurationen werden ignoriert und nicht gecrawlt.
     - ``100``
   * - page.file.config.max.fetch.size
-    - Maximale Anzahl von Dateikonfigurations-Datensätzen, die pro Seite abgerufen werden.
+    - Maximale Gesamtzahl der für das Crawling geladenen Dateikonfigurationen (nicht pro Seite). Darüber hinausgehende Konfigurationen werden ignoriert und nicht gecrawlt.
     - ``100``
   * - page.duplicate.host.max.fetch.size
     - Maximale Anzahl von Duplikat-Host-Datensätzen, die pro Seite abgerufen werden.

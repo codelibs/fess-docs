@@ -1677,13 +1677,13 @@ Web
     - Maximum number of crawling info records to fetch per page.
     - ``1000``
   * - page.data.config.max.fetch.size
-    - Maximum number of data config records to fetch per page.
+    - Maximum number of data configs loaded in total for crawling (not per page). Configs beyond this number are ignored and not crawled.
     - ``100``
   * - page.web.config.max.fetch.size
-    - Maximum number of web config records to fetch per page.
+    - Maximum number of web configs loaded in total for crawling (not per page). Configs beyond this number are ignored and not crawled.
     - ``100``
   * - page.file.config.max.fetch.size
-    - Maximum number of file config records to fetch per page.
+    - Maximum number of file configs loaded in total for crawling (not per page). Configs beyond this number are ignored and not crawled.
     - ``100``
   * - page.duplicate.host.max.fetch.size
     - Maximum number of duplicate host records to fetch per page.
