@@ -79,7 +79,7 @@ Les mots ajoutés sont listés à partir de la deuxième ligne.
 ::
 
 "SuggestWord","Reading","Role","Label","Boost"
-"fess","ふぇす","role1","label1","100"
+"fess","fess","role1","label1","100"
 
 Téléversement
 =============
@@ -97,7 +97,7 @@ Décrivez les mots ajoutés à partir de la deuxième ligne.
 ::
 
 "SuggestWord","Reading","Role","Label","Boost"
-"fess","ふぇす","role1","label1","100"
+"fess","fess","role1","label1","100"
 
 
 .. |image0| image:: ../../../resources/images/en/15.9/admin/elevateword-1.png

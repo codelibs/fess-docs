@@ -148,11 +148,11 @@ Ici, les données suivantes sont insérées.
 
 ::
 
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 1', 'コンテンツ 1 です．', '37.77493', ' -122.419416', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 2', 'コンテンツ 2 です．', '34.701909', '135.494977', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 3', 'コンテンツ 3 です．', '-33.868901', '151.207091', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 4', 'コンテンツ 4 です．', '51.500152', '-0.113736', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 5', 'コンテンツ 5 です．', '35.681137', '139.766084', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Titre 1', 'Ceci est le contenu 1.', '37.77493', ' -122.419416', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Titre 2', 'Ceci est le contenu 2.', '34.701909', '135.494977', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Titre 3', 'Ceci est le contenu 3.', '-33.868901', '151.207091', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Titre 4', 'Ceci est le contenu 4.', '51.500152', '-0.113736', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Titre 5', 'Ceci est le contenu 5.', '35.681137', '139.766084', 1);
 
 Paramètres
 ::::::::::
@@ -250,7 +250,7 @@ CsvDataStore
 Explication de l'exploration ciblant les fichiers CSV.
 
 Par exemple, créez le fichier test.csv dans le répertoire /home/taro/csv avec le contenu suivant.
-L'encodage du fichier est Shift_JIS.
+L'encodage du fichier est UTF-8.
 
 ::
 
@@ -273,7 +273,7 @@ Un exemple de configuration des paramètres est le suivant.
 ::
 
     directories=/home/taro/csv
-    fileEncoding=Shift_JIS
+    fileEncoding=UTF-8
 
 Les paramètres sont au format « clé=valeur ». La description des clés est la suivante.
 
@@ -335,7 +335,7 @@ Pour l'action, spécifiez l'un des suivants :
 * delete : Le fichier a été supprimé
 
 Par exemple, créez le fichier test.csv dans le répertoire /home/taro/csv avec le contenu suivant.
-L'encodage du fichier est Shift_JIS.
+L'encodage du fichier est UTF-8.
 
 Les chemins sont décrits dans la même notation que lors de la spécification du chemin cible d'exploration dans l'exploration de fichiers.
 Spécifiez comme suit : « ``file:/[chemin]`` » ou « ``smb://[chemin]`` ».
@@ -362,7 +362,7 @@ Un exemple de configuration des paramètres est le suivant.
 ::
 
     directories=/home/taro/csv
-    fileEncoding=Shift_JIS
+    fileEncoding=UTF-8
 
 Les paramètres sont au format « clé=valeur ». La description des clés est la suivante.
 

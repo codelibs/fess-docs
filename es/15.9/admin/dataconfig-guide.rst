@@ -141,11 +141,11 @@ Aquí, se insertarán los siguientes datos.
 
 ::
 
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 1', 'コンテンツ 1 です．', '37.77493', ' -122.419416', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 2', 'コンテンツ 2 です．', '34.701909', '135.494977', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 3', 'コンテンツ 3 です．', '-33.868901', '151.207091', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 4', 'コンテンツ 4 です．', '51.500152', '-0.113736', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 5', 'コンテンツ 5 です．', '35.681137', '139.766084', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Título 1', 'Este es el contenido 1.', '37.77493', ' -122.419416', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Título 2', 'Este es el contenido 2.', '34.701909', '135.494977', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Título 3', 'Este es el contenido 3.', '-33.868901', '151.207091', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Título 4', 'Este es el contenido 4.', '51.500152', '-0.113736', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Título 5', 'Este es el contenido 5.', '35.681137', '139.766084', 1);
 
 Parámetros
 ::::::::::
@@ -243,19 +243,19 @@ CsvDataStore
 Se explicará el rastreo de archivos CSV.
 
 Por ejemplo, genere el archivo test.csv en el directorio /home/taro/csv con el siguiente contenido.
-La codificación del archivo debe ser Shift_JIS.
+La codificación del archivo debe ser UTF-8.
 
 ::
 
-    1,タイトル 1,テスト1です。
-    2,タイトル 2,テスト2です。
-    3,タイトル 3,テスト3です。
-    4,タイトル 4,テスト4です。
-    5,タイトル 5,テスト5です。
-    6,タイトル 6,テスト6です。
-    7,タイトル 7,テスト7です。
-    8,タイトル 8,テスト8です。
-    9,タイトル 9,テスト9です。
+    1,Título 1,Esta es la prueba 1.
+    2,Título 2,Esta es la prueba 2.
+    3,Título 3,Esta es la prueba 3.
+    4,Título 4,Esta es la prueba 4.
+    5,Título 5,Esta es la prueba 5.
+    6,Título 6,Esta es la prueba 6.
+    7,Título 7,Esta es la prueba 7.
+    8,Título 8,Esta es la prueba 8.
+    9,Título 9,Esta es la prueba 9.
 
 
 Parámetros
@@ -266,7 +266,7 @@ Un ejemplo de configuración de parámetros sería el siguiente.
 ::
 
     directories=/home/taro/csv
-    fileEncoding=Shift_JIS
+    fileEncoding=UTF-8
 
 Los parámetros están en formato "clave=valor". La descripción de las claves es la siguiente.
 
@@ -328,7 +328,7 @@ Especifique una de las siguientes acciones:
 * delete: Se eliminó el archivo
 
 Por ejemplo, genere el archivo test.csv en el directorio /home/taro/csv con el siguiente contenido.
-La codificación del archivo debe ser Shift_JIS.
+La codificación del archivo debe ser UTF-8.
 
 Describa las rutas con la misma notación que cuando especifica rutas objetivo de rastreo en el rastreo de archivos.
 Especifique como "file:/[ruta]" o "smb://[ruta]" de la siguiente manera.
@@ -355,7 +355,7 @@ Un ejemplo de configuración de parámetros sería el siguiente.
 ::
 
     directories=/home/taro/csv
-    fileEncoding=Shift_JIS
+    fileEncoding=UTF-8
 
 Los parámetros están en formato "clave=valor". La descripción de las claves es la siguiente.
 

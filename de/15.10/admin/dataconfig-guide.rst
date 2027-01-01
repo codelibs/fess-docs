@@ -149,11 +149,11 @@ Hier fügen wir folgende Daten ein:
 
 ::
 
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 1', 'コンテンツ 1 です．', '37.77493', ' -122.419416', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 2', 'コンテンツ 2 です．', '34.701909', '135.494977', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 3', 'コンテンツ 3 です．', '-33.868901', '151.207091', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 4', 'コンテンツ 4 です．', '51.500152', '-0.113736', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 5', 'コンテンツ 5 です．', '35.681137', '139.766084', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Titel 1', 'Dies ist Inhalt 1.', '37.77493', ' -122.419416', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Titel 2', 'Dies ist Inhalt 2.', '34.701909', '135.494977', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Titel 3', 'Dies ist Inhalt 3.', '-33.868901', '151.207091', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Titel 4', 'Dies ist Inhalt 4.', '51.500152', '-0.113736', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Titel 5', 'Dies ist Inhalt 5.', '35.681137', '139.766084', 1);
 
 Parameter
 :::::::::
@@ -251,19 +251,19 @@ CsvDataStore
 CSV-Datei-Crawling wird erklärt.
 
 Erstellen Sie beispielsweise eine test.csv-Datei im Verzeichnis /home/taro/csv mit folgendem Inhalt.
-Die Dateikodierung sollte Shift_JIS sein.
+Die Dateikodierung sollte UTF-8 sein.
 
 ::
 
-    1,タイトル 1,テスト1です。
-    2,タイトル 2,テスト2です。
-    3,タイトル 3,テスト3です。
-    4,タイトル 4,テスト4です。
-    5,タイトル 5,テスト5です。
-    6,タイトル 6,テスト6です。
-    7,タイトル 7,テスト7です。
-    8,タイトル 8,テスト8です。
-    9,タイトル 9,テスト9です。
+    1,Titel 1,Dies ist Test 1.
+    2,Titel 2,Dies ist Test 2.
+    3,Titel 3,Dies ist Test 3.
+    4,Titel 4,Dies ist Test 4.
+    5,Titel 5,Dies ist Test 5.
+    6,Titel 6,Dies ist Test 6.
+    7,Titel 7,Dies ist Test 7.
+    8,Titel 8,Dies ist Test 8.
+    9,Titel 9,Dies ist Test 9.
 
 
 Parameter
@@ -274,7 +274,7 @@ Ein Beispiel für die Parameterkonfiguration ist wie folgt:
 ::
 
     directories=/home/taro/csv
-    fileEncoding=Shift_JIS
+    fileEncoding=UTF-8
 
 Parameter haben das Format „Schlüssel=Wert". Die Schlüsselerklärungen sind wie folgt:
 
@@ -336,7 +336,7 @@ Geben Sie eine der folgenden Aktionen an:
 * delete: Datei wurde gelöscht
 
 Erstellen Sie beispielsweise eine test.csv-Datei im Verzeichnis /home/taro/csv mit folgendem Inhalt.
-Die Dateikodierung sollte Shift_JIS sein.
+Die Dateikodierung sollte UTF-8 sein.
 
 Pfade werden in derselben Notation wie bei der Angabe von Crawl-Zielpfaden beim Datei-Crawling beschrieben.
 Geben Sie wie folgt „``file:/[Pfad]``" oder „``smb://[Pfad]``" an:
@@ -363,7 +363,7 @@ Ein Beispiel für die Parameterkonfiguration ist wie folgt:
 ::
 
     directories=/home/taro/csv
-    fileEncoding=Shift_JIS
+    fileEncoding=UTF-8
 
 Parameter haben das Format „Schlüssel=Wert". Die Schlüsselerklärungen sind wie folgt:
 

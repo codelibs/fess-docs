@@ -79,7 +79,7 @@ Ab Zeile 2 werden die zusätzlichen Wörter aufgeführt.
 ::
 
 "SuggestWord","Reading","Role","Label","Boost"
-"fess","ふぇす","role1","label1","100"
+"fess","fess","role1","label1","100"
 
 Upload
 ======
@@ -97,7 +97,7 @@ Ab Zeile 2 beschreiben Sie die zusätzlichen Wörter.
 ::
 
 "SuggestWord","Reading","Role","Label","Boost"
-"fess","ふぇす","role1","label1","100"
+"fess","fess","role1","label1","100"
 
 
 .. |image0| image:: ../../../resources/images/en/15.9/admin/elevateword-1.png

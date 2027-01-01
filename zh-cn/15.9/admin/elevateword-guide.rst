@@ -79,7 +79,7 @@ CSV内容
 ::
 
 "SuggestWord","Reading","Role","Label","Boost"
-"fess","ふぇす","role1","label1","100"
+"fess","fess","role1","label1","100"
 
 上传
 =========
@@ -97,7 +97,7 @@ CSV内容
 ::
 
 "SuggestWord","Reading","Role","Label","Boost"
-"fess","ふぇす","role1","label1","100"
+"fess","fess","role1","label1","100"
 
 
 .. |image0| image:: ../../../resources/images/en/15.9/admin/elevateword-1.png
