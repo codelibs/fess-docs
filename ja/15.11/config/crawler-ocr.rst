@@ -166,7 +166,7 @@ Docker 環境で OCR を使うには、|Fess| のイメージに Tesseract を�
 
 変更後は、イメージを再ビルドしてコンテナーを起動します::
 
-    $ docker compose up -d --build
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d --build
 
 .. note::
    ``-noble`` など、Alpine 以外のベースイメージを使う場合は、``apk`` の代わりにそのディストリビューションのパッケージマネージャーで Tesseract を追加してください。

@@ -166,7 +166,7 @@ Ersetzen Sie in ``compose/compose.yaml`` die Zeile ``image:`` durch den folgende
 
 Erstellen Sie nach der Änderung das Image neu und starten Sie die Container::
 
-    $ docker compose up -d --build
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d --build
 
 .. note::
    Wenn Sie ein Basis-Image verwenden, das nicht auf Alpine basiert (z. B. ``-noble``), installieren Sie Tesseract statt mit ``apk`` mit dem Paketmanager der jeweiligen Distribution.

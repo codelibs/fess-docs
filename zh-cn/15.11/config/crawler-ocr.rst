@@ -166,7 +166,7 @@ RHEL / Rocky Linux / AlmaLinux（请先启用 EPEL）::
 
 更改后，重新构建镜像并启动容器::
 
-    $ docker compose up -d --build
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d --build
 
 .. note::
    如果使用 ``-noble`` 等非 Alpine 的基础镜像，请使用该发行版的包管理器代替 ``apk`` 来添加 Tesseract。

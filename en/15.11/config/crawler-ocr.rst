@@ -166,7 +166,7 @@ In ``compose/compose.yaml``, replace the ``image:`` line with the ``build:`` blo
 
 After the change, rebuild the image and start the containers::
 
-    $ docker compose up -d --build
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d --build
 
 .. note::
    If you use a non-Alpine base image, such as ``-noble``, add Tesseract with that distribution's package manager instead of ``apk``.

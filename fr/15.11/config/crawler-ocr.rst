@@ -176,7 +176,7 @@ Après la modification, reconstruisez l'image et démarrez les conteneurs :
 
 ::
 
-    $ docker compose up -d --build
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d --build
 
 .. note::
    Si vous utilisez une image de base qui n'est pas Alpine, comme ``-noble``, ajoutez Tesseract avec le gestionnaire de paquets de cette distribution à la place de ``apk``.
