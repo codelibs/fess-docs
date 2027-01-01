@@ -90,7 +90,7 @@ Configure las siguientes propiedades en ``fess_config.properties``.
      - Establézcala en ``true`` para activar el OCR.
    * - ``crawler.document.ocr.language``
      - ``eng``
-     - Idioma(s) de Tesseract. Los varios idiomas se unen con ``+`` (por ejemplo, ``jpn+eng``). Deben estar instalados los datos de entrenamiento (traineddata) correspondientes.
+     - Idioma(s) de Tesseract. Los varios idiomas se unen con ``+`` (por ejemplo, ``jpn+eng``). Deben estar instalados los datos de entrenamiento (traineddata) correspondientes. El chino simplificado es ``chi_sim`` y el chino tradicional es ``chi_tra``.
    * - ``crawler.document.ocr.timeout``
      - ``120``
      - Tiempo de espera de una ejecución de Tesseract (una imagen o una página de PDF), en segundos.
@@ -141,17 +141,24 @@ Ejemplo de ``compose/tesseract/Dockerfile``::
 
     FROM ghcr.io/codelibs/fess:15.11.0
 
-    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn
+    ARG TESSERACT_LANGS="eng jpn"
 
-En ``compose/compose.yaml``, sustituya la línea ``image:`` por ``build: ./tesseract`` y active la línea ``FESS_JAVA_OPTS``.
-Funciona igual que ``build: ./playwright``.
+    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd \
+        $(printf 'tesseract-ocr-data-%s ' $TESSERACT_LANGS)
+
+Indique los idiomas que se instalarán en el argumento de compilación ``TESSERACT_LANGS``, como nombres de traineddata separados por espacios (por defecto, ``eng jpn``). Para leer chino simplificado, por ejemplo, asigne ``eng chi_sim`` a ``TESSERACT_LANGS`` y ``eng+chi_sim`` a ``crawler.document.ocr.language``.
+
+En ``compose/compose.yaml``, sustituya la línea ``image:`` por el bloque ``build:`` siguiente y active la línea ``FESS_JAVA_OPTS``.
 
 ::
 
     services:
       fess01:
         # image: ghcr.io/codelibs/fess:15.11.0
-        build: ./tesseract
+        build:
+          context: ./tesseract
+          args:
+            TESSERACT_LANGS: "${TESSERACT_LANGS:-eng jpn}"
         container_name: fess01
         environment:
           - "SEARCH_ENGINE_HTTP_URL=http://search01:9200"
@@ -159,7 +166,7 @@ Funciona igual que ``build: ./playwright``.
 
 Después del cambio, reconstruya la imagen e inicie los contenedores::
 
-    $ docker compose up -d --build
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d --build
 
 .. note::
    Si usa una imagen base que no es Alpine, como ``-noble``, añada Tesseract con el gestor de paquetes de esa distribución en lugar de ``apk``.

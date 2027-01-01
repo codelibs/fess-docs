@@ -46,7 +46,7 @@ Están definidos en ``fess_indices/fess.json`` (analizadores) y ``fess_indices/f
      - Divide el texto en palabras con un tokenizador para chino
    * - ``content_zh-tw``, ``title_zh-tw``, etc.
      - ``traditional_chinese_analyzer``
-     - Convierte el chino tradicional a simplificado y luego lo divide con el mismo tokenizador que el chino simplificado
+     - Divide el texto con el mismo tokenizador que el chino simplificado. En la configuración estándar, los caracteres tradicionales no se convierten a simplificados. El diccionario del tokenizador es para chino simplificado, por lo que las palabras en chino tradicional suelen dividirse en caracteres sueltos
 
 El análisis específico por idioma del chino simplificado y tradicional (y del coreano) requiere además el plugin oficial de OpenSearch ``analysis-smartcn`` (``analysis-nori`` para el coreano).
 ``ghcr.io/codelibs/fess-opensearch:3.10.1`` los incluye. En un OpenSearch instalado desde el paquete ZIP, RPM o DEB, añádalos con comandos como ``bin/opensearch-plugin install analysis-smartcn``.

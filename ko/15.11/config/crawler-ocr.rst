@@ -90,7 +90,7 @@ OCR 활성화
      - ``true``\ 로 설정하면 OCR이 활성화됩니다.
    * - ``crawler.document.ocr.language``
      - ``eng``
-     - Tesseract 언어입니다. 여러 언어는 ``+``\ 로 연결합니다(예: ``jpn+eng``). 해당 traineddata가 설치되어 있어야 합니다.
+     - Tesseract 언어입니다. 여러 언어는 ``+``\ 로 연결합니다(예: ``jpn+eng``). 해당 traineddata가 설치되어 있어야 합니다. 간체자 중국어는 ``chi_sim``, 번체자 중국어는 ``chi_tra``\ 입니다.
    * - ``crawler.document.ocr.timeout``
      - ``120``
      - Tesseract 1회 실행(이미지 1장 또는 PDF 1페이지)의 타임아웃입니다. 단위는 초입니다.
@@ -141,17 +141,24 @@ Docker 환경에서 OCR을 사용하려면 |Fess| 이미지에 Tesseract를 추�
 
     FROM ghcr.io/codelibs/fess:15.11.0
 
-    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn
+    ARG TESSERACT_LANGS="eng jpn"
 
-``compose/compose.yaml``\ 에서 ``image:`` 행을 ``build: ./tesseract``\ 로 바꾸고 ``FESS_JAVA_OPTS`` 행을 활성화합니다.
-``build: ./playwright``\ 와 같은 방식입니다.
+    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd \
+        $(printf 'tesseract-ocr-data-%s ' $TESSERACT_LANGS)
+
+설치할 언어는 빌드 인수 ``TESSERACT_LANGS``\ 에 traineddata 이름을 공백으로 구분하여 지정합니다(기본값 ``eng jpn``). 예를 들어 간체자 중국어를 읽으려면 ``TESSERACT_LANGS``\ 를 ``eng chi_sim``, ``crawler.document.ocr.language``\ 를 ``eng+chi_sim``\ 으로 설정합니다.
+
+``compose/compose.yaml``\ 에서 ``image:`` 행을 다음 ``build:`` 지정으로 바꾸고 ``FESS_JAVA_OPTS`` 행을 활성화합니다.
 
 ::
 
     services:
       fess01:
         # image: ghcr.io/codelibs/fess:15.11.0
-        build: ./tesseract
+        build:
+          context: ./tesseract
+          args:
+            TESSERACT_LANGS: "${TESSERACT_LANGS:-eng jpn}"
         container_name: fess01
         environment:
           - "SEARCH_ENGINE_HTTP_URL=http://search01:9200"
@@ -159,7 +166,7 @@ Docker 환경에서 OCR을 사용하려면 |Fess| 이미지에 Tesseract를 추�
 
 변경 후에는 이미지를 다시 빌드하여 컨테이너를 시작합니다::
 
-    $ docker compose up -d --build
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d --build
 
 .. note::
    ``-noble`` 등 Alpine이 아닌 베이스 이미지를 사용하는 경우, ``apk`` 대신 해당 배포판의 패키지 관리자로 Tesseract를 추가하십시오.

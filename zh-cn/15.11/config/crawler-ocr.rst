@@ -90,7 +90,7 @@ RHEL / Rocky Linux / AlmaLinux（请先启用 EPEL）::
      - 设置为 ``true`` 即启用 OCR。
    * - ``crawler.document.ocr.language``
      - ``eng``
-     - Tesseract 的语言。多个语言用 ``+`` 连接（例如 ``jpn+eng``）。必须已安装对应的 traineddata。
+     - Tesseract 的语言。多个语言用 ``+`` 连接（例如 ``jpn+eng``）。必须已安装对应的 traineddata。简体中文为 ``chi_sim``，繁体中文为 ``chi_tra``。
    * - ``crawler.document.ocr.timeout``
      - ``120``
      - Tesseract 单次运行（一张图像或 PDF 的一页）的超时时间，单位为秒。
@@ -141,17 +141,24 @@ RHEL / Rocky Linux / AlmaLinux（请先启用 EPEL）::
 
     FROM ghcr.io/codelibs/fess:15.11.0
 
-    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn
+    ARG TESSERACT_LANGS="eng jpn"
 
-在 ``compose/compose.yaml`` 中，将 ``image:`` 行替换为 ``build: ./tesseract``，并启用 ``FESS_JAVA_OPTS`` 行。
-用法与 ``build: ./playwright`` 相同。
+    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd \
+        $(printf 'tesseract-ocr-data-%s ' $TESSERACT_LANGS)
+
+要安装的语言通过构建参数 ``TESSERACT_LANGS`` 指定，取值为用空格分隔的 traineddata 名称（默认为 ``eng jpn``）。例如，要识别简体中文，请将 ``TESSERACT_LANGS`` 设为 ``eng chi_sim``，将 ``crawler.document.ocr.language`` 设为 ``eng+chi_sim``。
+
+在 ``compose/compose.yaml`` 中，将 ``image:`` 行替换为下面的 ``build:`` 配置，并启用 ``FESS_JAVA_OPTS`` 行。
 
 ::
 
     services:
       fess01:
         # image: ghcr.io/codelibs/fess:15.11.0
-        build: ./tesseract
+        build:
+          context: ./tesseract
+          args:
+            TESSERACT_LANGS: "${TESSERACT_LANGS:-eng jpn}"
         container_name: fess01
         environment:
           - "SEARCH_ENGINE_HTTP_URL=http://search01:9200"
@@ -159,7 +166,7 @@ RHEL / Rocky Linux / AlmaLinux（请先启用 EPEL）::
 
 更改后，重新构建镜像并启动容器::
 
-    $ docker compose up -d --build
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d --build
 
 .. note::
    如果使用 ``-noble`` 等非 Alpine 的基础镜像，请使用该发行版的包管理器代替 ``apk`` 来添加 Tesseract。

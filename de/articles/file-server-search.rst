@@ -267,7 +267,7 @@ Beim Vergleich von Suchwerkzeugen für Fileserver fällt die Wahl leichter, wenn
 Ablauf der Einführung
 =====================
 
-1. **Zuerst in Betrieb nehmen** — Starten Sie |Fess| gemäß der `Schnellstart-Anleitung <https://fess.codelibs.org/de/quick-start.html>`__ oder :doc:`guide-02`
+1. **Zuerst in Betrieb nehmen** — Starten Sie |Fess| gemäß der `Schnellstart-Anleitung <https://fess.codelibs.org/de/quick-start.html>`__ oder :doc:`guide-02`. Mit Docker lässt es sich auch mit einem Befehl starten: ``curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash``. Quellcode und Releases finden Sie auf `GitHub <https://github.com/codelibs/fess>`__
 2. **Crawl-Konfiguration anlegen** — Registrieren Sie unter [Crawler] > [Dateisystem] einen Namen und Pfade. Wenn Sie nach ACLs filtern, löschen Sie vor dem Speichern ``{role}guest`` aus „Berechtigungen“
 3. **Anmeldedaten einrichten** — Registrieren Sie das Konto für den Zugriff auf die Freigaben unter [Crawler] > [Datei-Authentifizierung] und wählen Sie in „Datei-Crawl-Konfiguration“ die Konfiguration aus Schritt 2
 4. **Rechte des Crawl-Kontos prüfen** — Prüfen Sie auf dem Fileserver, ob das Konto sowohl die Inhalte als auch die Zugriffsrechte der Zielordner lesen kann

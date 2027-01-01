@@ -46,7 +46,7 @@
      - 중국어용 토크나이저로 단어 단위로 나눕니다
    * - ``content_zh-tw``, ``title_zh-tw`` 등
      - ``traditional_chinese_analyzer``
-     - 번체자를 간체자로 변환한 다음, 간체자와 같은 토크나이저로 나눕니다
+     - 간체자와 같은 토크나이저로 나눕니다. 표준 구성에서는 번체자가 간체자로 변환되지 않습니다. 이 토크나이저의 사전은 간체자용이므로 번체자 단어는 한 글자씩 나뉘기 쉽습니다
 
 간체자·번체자 중국어(및 한국어)의 언어별 분석에는 OpenSearch의 공식 플러그인 ``analysis-smartcn``\ (한국어는 ``analysis-nori``\ )도 필요합니다.
 ``ghcr.io/codelibs/fess-opensearch:3.10.1``\ 에는 포함되어 있습니다. ZIP·RPM·DEB로 설치한 OpenSearch에는 ``bin/opensearch-plugin install analysis-smartcn``\ 과 같이 추가합니다.

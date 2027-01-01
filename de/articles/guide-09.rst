@@ -46,7 +46,7 @@ Definiert ist dies in den mit |Fess| ausgelieferten Dateien ``fess_indices/fess.
      - Zerlegt den Text mit einem Tokenizer für Chinesisch in Wörter
    * - ``content_zh-tw``, ``title_zh-tw`` usw.
      - ``traditional_chinese_analyzer``
-     - Wandelt traditionelle in vereinfachte Schriftzeichen um und zerlegt den Text dann mit demselben Tokenizer wie bei vereinfachtem Chinesisch
+     - Zerlegt den Text mit demselben Tokenizer wie bei vereinfachtem Chinesisch. In der Standardkonfiguration werden traditionelle Schriftzeichen nicht in vereinfachte umgewandelt. Das Wörterbuch des Tokenizers ist auf vereinfachtes Chinesisch ausgelegt, sodass traditionelle Wörter oft in einzelne Zeichen zerlegt werden
 
 Die sprachspezifische Analyse für vereinfachtes und traditionelles Chinesisch (sowie für Koreanisch) benötigt außerdem das offizielle OpenSearch-Plugin ``analysis-smartcn`` (für Koreanisch ``analysis-nori``).
 ``ghcr.io/codelibs/fess-opensearch:3.10.1`` enthält sie. Bei einem aus dem ZIP-, RPM- oder DEB-Paket installierten OpenSearch fügen Sie sie mit Befehlen wie ``bin/opensearch-plugin install analysis-smartcn`` hinzu.

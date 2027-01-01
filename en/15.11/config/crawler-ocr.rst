@@ -90,7 +90,7 @@ Set the following properties in ``fess_config.properties``.
      - Set to ``true`` to enable OCR.
    * - ``crawler.document.ocr.language``
      - ``eng``
-     - Tesseract language(s). Join multiple languages with ``+`` (for example, ``jpn+eng``). The matching traineddata must be installed.
+     - Tesseract language(s). Join multiple languages with ``+`` (for example, ``jpn+eng``). The matching traineddata must be installed. Simplified Chinese is ``chi_sim`` and Traditional Chinese is ``chi_tra``.
    * - ``crawler.document.ocr.timeout``
      - ``120``
      - Timeout for one Tesseract run (one image or one PDF page), in seconds.
@@ -141,17 +141,24 @@ Example ``compose/tesseract/Dockerfile``::
 
     FROM ghcr.io/codelibs/fess:15.11.0
 
-    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn
+    ARG TESSERACT_LANGS="eng jpn"
 
-In ``compose/compose.yaml``, replace the ``image:`` line with ``build: ./tesseract`` and enable the ``FESS_JAVA_OPTS`` line.
-This works the same way as ``build: ./playwright``.
+    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd \
+        $(printf 'tesseract-ocr-data-%s ' $TESSERACT_LANGS)
+
+Name the languages to install in the ``TESSERACT_LANGS`` build argument, as space-separated traineddata names (default ``eng jpn``). To read Simplified Chinese, for example, set ``TESSERACT_LANGS`` to ``eng chi_sim`` and ``crawler.document.ocr.language`` to ``eng+chi_sim``.
+
+In ``compose/compose.yaml``, replace the ``image:`` line with the ``build:`` block below and enable the ``FESS_JAVA_OPTS`` line.
 
 ::
 
     services:
       fess01:
         # image: ghcr.io/codelibs/fess:15.11.0
-        build: ./tesseract
+        build:
+          context: ./tesseract
+          args:
+            TESSERACT_LANGS: "${TESSERACT_LANGS:-eng jpn}"
         container_name: fess01
         environment:
           - "SEARCH_ENGINE_HTTP_URL=http://search01:9200"
@@ -159,7 +166,7 @@ This works the same way as ``build: ./playwright``.
 
 After the change, rebuild the image and start the containers::
 
-    $ docker compose up -d --build
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d --build
 
 .. note::
    If you use a non-Alpine base image, such as ``-noble``, add Tesseract with that distribution's package manager instead of ``apk``.

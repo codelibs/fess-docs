@@ -241,7 +241,7 @@ OCR 默认处于禁用状态。
 导入流程
 ========
 
-1. **先运行起来** — 按照 `快速构建指南 <https://fess.codelibs.org/zh-cn/quick-start.html>`__ 或 :doc:`guide-02` 中的步骤启动 |Fess|
+1. **先运行起来** — 按照 `快速构建指南 <https://fess.codelibs.org/zh-cn/quick-start.html>`__ 或 :doc:`guide-02` 中的步骤启动 |Fess|。使用 Docker 时，也可以用一条命令启动：``curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash`` 。源代码和发行版请见 `GitHub <https://github.com/codelibs/fess>`__
 2. **创建爬取配置** — 在 [爬虫] > [文件系统] 中登记名称和路径。如果要按 ACL 区分显示，请先删除「权限」栏中的 ``{role}guest`` 再保存
 3. **设置认证信息** — 在 [爬虫] > [文件认证] 中登记用于访问共享文件夹的账户，并在「文件爬网配置」中选择第 2 步的配置
 4. **确认爬取用账户的权限** — 在文件服务器端确认该账户能否读取目标文件夹的内容和访问权限
