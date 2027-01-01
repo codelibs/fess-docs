@@ -1,6 +1,9 @@
-=============================================
-Interne Dokumente per KI-Suche (RAG) befragen
-=============================================
+================================================
+Lokale KI für eigene Dokumente: KI-Suche mit RAG
+================================================
+
+Befragen Sie Ihre eigenen Dokumente mit lokaler KI: |Fess| mit Ollama und einem lokalen Modell hält Fragen und Dokumentinhalte auf Ihren eigenen Servern.
+Der KI-Suchmodus (RAG) ist experimentell; Cloud-Anbieter lassen sich ebenfalls anbinden.
 
 Einleitung
 ==========
