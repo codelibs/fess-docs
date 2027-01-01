@@ -149,7 +149,7 @@ Prüfen Sie, bevor Sie Wörterbücher oder Einstellungen ändern, welche Sprache
 Weicht die Erkennung von Ihren Erwartungen ab, prüfen Sie die folgenden Punkte.
 
 - ``<html lang>`` im HTML hat Vorrang vor der automatischen Erkennung. Gibt die Vorlage der Site auch auf japanischen Seiten ``lang="en"`` aus, werden diese Seiten als Englisch behandelt
-- Chinesisch ohne Region, etwa ``<html lang="zh">``, wird zu ``zh``. Für ``zh`` gibt es kein sprachspezifisches Feld mit einem Analyzer für Chinesisch, daher beschränkt sich die chinesische Analyse auf die Bi-Gramme der gemeinsamen Felder
+- Chinesisch ohne Region, etwa ``<html lang="zh">``, wird seit |Fess| 15.11 je nach Text zu ``zh-cn`` oder ``zh-tw`` (zu ``zh-cn``, wenn der Text nicht als Chinesisch erkannt wird). Bis 15.10 bleibt es ``zh``; dafür gibt es kein sprachspezifisches Feld mit einem Analyzer für Chinesisch, daher beschränkt sich die chinesische Analyse auf die Bi-Gramme der gemeinsamen Felder
 - Kurze japanische Dokumente mit vielen Kanji und wenig Kana werden mitunter als ``zh-cn`` o. Ä. erkannt
 
 Es gibt auch Einstellungen, die alle HTML-Dokumente bzw. alle Dateien als eine einzige Sprache behandeln.

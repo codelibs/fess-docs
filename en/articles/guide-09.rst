@@ -149,7 +149,7 @@ Before changing dictionaries or settings, check which language your documents ha
 If the detection is not what you expect, check the following points.
 
 - The HTML ``<html lang>`` takes precedence over automatic detection. If the site template outputs ``lang="en"`` even on Japanese pages, those pages are treated as English
-- Chinese without a region, such as ``<html lang="zh">``, becomes ``zh``. There is no language-specific field with a Chinese analyzer for ``zh``, so Chinese analysis is limited to the bi-grams of the common fields
+- Chinese without a region, such as ``<html lang="zh">``, becomes ``zh-cn`` or ``zh-tw`` depending on the text since |Fess| 15.11 (``zh-cn`` when the text is not recognized as Chinese). Up to 15.10 it stays ``zh``, which has no language-specific field with a Chinese analyzer, so Chinese analysis is limited to the bi-grams of the common fields
 - Short Japanese documents with many kanji and few kana may be detected as ``zh-cn`` or similar
 
 There are also settings that treat all HTML, or all files, as a single language.
