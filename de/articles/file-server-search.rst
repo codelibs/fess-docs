@@ -1,8 +1,19 @@
-===============================================
-Fileserver-Suche im Unternehmen mit Open Source
-===============================================
+====================================================
+Fileserver-Suche: Netzlaufwerke und NAS durchsuchen
+====================================================
 
-Mit |Fess|, einem kostenlosen Open-Source-Suchserver, durchsuchen Sie mehrere Fileserver und NAS-Freigaben (SMB) im Volltext – auf Wunsch gefiltert nach Zugriffsrechten.
+Mit |Fess|, einem kostenlosen Open-Source-Suchserver, durchsuchen Sie die Inhalte auf Netzlaufwerken, Fileservern und NAS (SMB) – nicht nur Dateinamen.
+Die Dateien bleiben, wo sie sind, und für die Suche brauchen Sie kein DMS.
+Anmeldung über Active Directory und Filterung nach Berechtigungen lassen sich einrichten, und mit einem Plugin suchen auch KI-Agenten per MCP.
+
+**Direkt ausprobieren:** Der folgende Befehl startet |Fess| und OpenSearch mit Docker (Docker Compose 2.24.4 oder neuer), indexiert zum Testen einige Seiten der |Fess|-Dokumentation und gibt URL und Administratorpasswort aus.
+Ihre Freigaben richten Sie danach wie unter „Ablauf der Einführung“ beschrieben ein.
+
+.. code-block:: bash
+
+   curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash -s -- --sample
+
+Quellcode und Issues: `Fess auf GitHub <https://github.com/codelibs/fess>`__
 
 Einleitung
 ==========
@@ -61,6 +72,7 @@ Welche Protokolle |Fess| selbst verarbeitet, bestimmt die Einstellung ``crawler.
 Im Docker-Image sind beide Plugins enthalten. Bei einer Installation aus dem ZIP oder den RPM/DEB-Paketen installieren Sie sie unter [System] > [Plugin] und starten |Fess| vor der Verwendung neu.
 
 Zum Durchsuchen von Windows-Dateifreigaben verwenden Sie ``smb``.
+Ist eine Freigabe unter Windows als Netzlaufwerk (zum Beispiel ``Z:``) verbunden, geben Sie nicht den Laufwerksbuchstaben an, sondern den Pfad der Freigabe in der Form ``smb://server/share/``.
 Sofern Sie auf der |Fess|-Seite nichts anderes konfigurieren, handelt ``smb`` die Verbindungsversion mit dem Server im Bereich von SMB1 bis SMB 3.1.1 aus.
 ``smb1`` stellt die Verbindung über eine andere Implementierung (das ältere jcifs) her und ist für neue Konfigurationen nicht gedacht.
 
@@ -193,6 +205,20 @@ PDFs, bei denen nur einzelne Seiten gescannte Bilder sind, werden nicht erfasst.
 Das Vorgehen beschreibt `OCR-Konfiguration <https://fess.codelibs.org/de/stable/config/crawler-ocr.html>`__.
 Da OCR die Crawl-Dauer verlängert, empfiehlt es sich, vorab zu prüfen, wie viele gescannte Dokumente die Zielordner enthalten.
 
+Fileserver per MCP aus KI-Agenten durchsuchen
+=============================================
+
+Mit dem Plugin ``fess-webapp-mcp`` wird |Fess| zum MCP-Server (Model Context Protocol) für Ihre Fileserver.
+KI-Agenten wie Claude Code durchsuchen dann die indexierten Dokumente von Netzlaufwerken und NAS und lesen deren Text, ohne selbst auf die Freigaben zuzugreifen.
+Bei der Authentifizierung mit Zugriffstoken werden die Berechtigungen des Tokens als Rollen für die Suche verwendet: Der Agent sieht nur, was diesen Rollen zugänglich ist.
+
+.. warning::
+
+   Direkt nach der Installation verlangt ``/mcp`` keine Authentifizierung. Aktivieren Sie sie, bevor andere den Server erreichen können.
+   Nutzt der Agent ein LLM in der Cloud, werden die Auszüge und Texte der Treffer an diesen Dienst gesendet.
+
+Installation, Authentifizierung und Anbindung beschreibt :doc:`guide-20`.
+
 Architektur und Umfang
 ======================
 
@@ -275,6 +301,7 @@ Zusammenfassung
 - Solange Sie ``{role}guest`` nicht aus „Berechtigungen“ der Crawl-Konfiguration entfernen, sehen nicht angemeldete Benutzer alle Dokumente
 - Eine berechtigungsbewusste Suche setzt die Anbindung an Active Directory oder LDAP und übereinstimmende Namen auf beiden Seiten voraus
 - Mit Apache Tika wird auch der Text von Office-Dokumenten und PDFs durchsuchbar, und mit aktivierter OCR auch gescannte Dokumente
+- Mit dem Plugin ``fess-webapp-mcp`` durchsuchen auch KI-Agenten denselben Index per MCP
 - Sie können klein anfangen und bei wachsendem Umfang durch ein OpenSearch-Cluster erweitern
 
 Weiterführende Artikel
@@ -282,6 +309,7 @@ Weiterführende Artikel
 
 - Schritte, um mehrere Fileserver und interne Websites gemeinsam zu durchsuchen: :doc:`guide-04`
 - Entwurf der Ergebnisfilterung mit Rollen und Gruppen: :doc:`guide-05`
+- Aus KI-Agenten per MCP durchsuchen: :doc:`guide-20`
 - |Fess| lokal mit Docker ausprobieren: :doc:`guide-02`
 - Was |Fess| sonst noch crawlen kann: :doc:`connectors`
 - |Fess| ohne Internetzugang betreiben: :doc:`self-hosted-offline-search`
