@@ -128,7 +128,7 @@ Funciona igual que ``build: ./playwright``.
 
 Después del cambio, reconstruya la imagen e inicie los contenedores::
 
-    $ docker compose up -d --build
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d --build
 
 .. note::
    Si usa una imagen base que no es Alpine, como ``-noble`` o ``-al2023``, añada Tesseract con el gestor de paquetes de esa distribución en lugar de ``apk``.
