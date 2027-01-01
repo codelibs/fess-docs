@@ -76,4 +76,4 @@
 
 可以通过输入的网站或域名筛选检索。当只想检索特定网站或域名中包含的文档时指定。
 
-.. |image0| image:: ../../../resources/images/en/15.10/user/advanced-search-1.png
+.. |image0| image:: ../../../resources/images/zh-cn/15.10/user/advanced-search-1.png
