@@ -1677,13 +1677,13 @@ Web
     - Número máximo de registros de información de rastreo que se obtienen por página.
     - ``1000``
   * - page.data.config.max.fetch.size
-    - Número máximo de registros de configuración de almacén de datos que se obtienen por página.
+    - Número máximo total de configuraciones de almacén de datos cargadas para el rastreo (no por página). Las configuraciones que superen este número se ignoran y no se rastrean.
     - ``100``
   * - page.web.config.max.fetch.size
-    - Número máximo de registros de configuración web que se obtienen por página.
+    - Número máximo total de configuraciones web cargadas para el rastreo (no por página). Las configuraciones que superen este número se ignoran y no se rastrean.
     - ``100``
   * - page.file.config.max.fetch.size
-    - Número máximo de registros de configuración de archivos que se obtienen por página.
+    - Número máximo total de configuraciones de archivos cargadas para el rastreo (no por página). Las configuraciones que superen este número se ignoran y no se rastrean.
     - ``100``
   * - page.duplicate.host.max.fetch.size
     - Número máximo de registros de host duplicado que se obtienen por página.

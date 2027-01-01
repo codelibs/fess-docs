@@ -1677,13 +1677,13 @@ Web
     - Nombre maximum d'enregistrements d'informations de crawl à récupérer par page.
     - ``1000``
   * - page.data.config.max.fetch.size
-    - Nombre maximum d'enregistrements de configuration de magasin de données à récupérer par page.
+    - Nombre maximum total de configurations de magasin de données chargées pour le crawl (et non par page). Les configurations au-delà de ce nombre sont ignorées et ne sont pas crawlées.
     - ``100``
   * - page.web.config.max.fetch.size
-    - Nombre maximum d'enregistrements de configuration Web à récupérer par page.
+    - Nombre maximum total de configurations Web chargées pour le crawl (et non par page). Les configurations au-delà de ce nombre sont ignorées et ne sont pas crawlées.
     - ``100``
   * - page.file.config.max.fetch.size
-    - Nombre maximum d'enregistrements de configuration de fichiers à récupérer par page.
+    - Nombre maximum total de configurations de fichiers chargées pour le crawl (et non par page). Les configurations au-delà de ce nombre sont ignorées et ne sont pas crawlées.
     - ``100``
   * - page.duplicate.host.max.fetch.size
     - Nombre maximum d'enregistrements d'hôtes en double à récupérer par page.
