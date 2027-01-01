@@ -369,8 +369,10 @@ ZIP 版
    .. warning::
 
       如果不复制旧版本的 ``tomcat_config.properties``，``tomcat.sameSiteCookies`` 会在没有任何提示的情况下恢复为默认值 ``lax``，SAML 登录将无法使用（参阅 :ref:`upgrade-159-saml`）。
-      15.11 随附的该文件与 15.8.0 和 15.9.0 的文件相比，只多了被注释掉的 ``tomcat.compression`` 和
-      ``tomcat.compression.mime`` 行，因此旧文件仍可原样复制。
+      15.11 随附的该文件与 15.8.0 和 15.9.0 的文件相比，只有注释行不同（包括被注释掉的
+      ``tomcat.sessionTimeout``、``tomcat.sessionCookieName``、``tomcat.sessionCookieSecure``、
+      ``tomcat.sessionTrackingModes``、``tomcat.compression`` 和 ``tomcat.compression.mime`` 行），
+      因此旧文件仍可原样复制。
 
    .. warning::
 

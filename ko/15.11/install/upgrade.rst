@@ -404,8 +404,9 @@ ZIP 버전
       이전 설치의 ``tomcat_config.properties`` 를 복사하지 않으면 ``tomcat.sameSiteCookies`` 가
       아무런 알림 없이 기본값 ``lax`` 로 돌아가 SAML 로그인이 동작하지 않게 됩니다
       ( :ref:`upgrade-159-saml` 참조). 15.11에 기본 제공되는 파일이 15.8.0 및 15.9.0의 파일과 다른 점은
-      주석 처리된 ``tomcat.compression`` 과 ``tomcat.compression.mime`` 행뿐이므로, 이전 파일을
-      그대로 복사할 수 있습니다.
+      주석 행(주석 처리된 ``tomcat.sessionTimeout`` , ``tomcat.sessionCookieName`` ,
+      ``tomcat.sessionCookieSecure`` , ``tomcat.sessionTrackingModes`` , ``tomcat.compression`` ,
+      ``tomcat.compression.mime`` 행 포함)뿐이므로, 이전 파일을 그대로 복사할 수 있습니다.
 
    .. warning::
 
