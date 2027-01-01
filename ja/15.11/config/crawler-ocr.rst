@@ -90,7 +90,7 @@ OCR の有効化
      - ``true`` にすると OCR を有効にします。
    * - ``crawler.document.ocr.language``
      - ``eng``
-     - Tesseract の言語です。複数の言語は ``+`` で連結します（例: ``jpn+eng``）。対応する traineddata がインストールされている必要があります。
+     - Tesseract の言語です。複数の言語は ``+`` で連結します（例: ``jpn+eng``）。対応する traineddata がインストールされている必要があります。簡体字中国語は ``chi_sim``、繁体字中国語は ``chi_tra`` です。
    * - ``crawler.document.ocr.timeout``
      - ``120``
      - Tesseract 1 回の実行（画像 1 枚、または PDF の 1 ページ）のタイムアウトです。単位は秒です。
@@ -141,7 +141,8 @@ Docker 環境で OCR を使うには、|Fess| のイメージに Tesseract を�
 
     FROM ghcr.io/codelibs/fess:15.11.0
 
-    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn
+    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn \
+        tesseract-ocr-data-chi_sim tesseract-ocr-data-chi_tra
 
 ``compose/compose.yaml`` では、``image:`` の行を ``build: ./tesseract`` に置き換え、``FESS_JAVA_OPTS`` の行を有効にします。
 ``build: ./playwright`` と同じ使い方です。

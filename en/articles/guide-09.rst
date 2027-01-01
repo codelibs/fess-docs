@@ -46,7 +46,7 @@ They are defined in ``fess_indices/fess.json`` (analyzers) and ``fess_indices/fe
      - Splits text into words with a tokenizer for Chinese
    * - ``content_zh-tw``, ``title_zh-tw`` and so on
      - ``traditional_chinese_analyzer``
-     - Converts Traditional Chinese to Simplified Chinese, then splits it with the same tokenizer as Simplified Chinese
+     - Splits the text with the same tokenizer as Simplified Chinese. In the standard setup, Traditional characters are not converted to Simplified ones. The tokenizer's dictionary is for Simplified Chinese, so Traditional Chinese words tend to be split into single characters
 
 Language-specific analysis of Simplified and Traditional Chinese (and of Korean) also requires the official OpenSearch plugin ``analysis-smartcn`` (``analysis-nori`` for Korean).
 ``ghcr.io/codelibs/fess-opensearch:3.10.1`` includes them. For an OpenSearch installed from the ZIP, RPM or DEB package, add them with commands such as ``bin/opensearch-plugin install analysis-smartcn``.

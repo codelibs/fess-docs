@@ -46,7 +46,7 @@
      - 中国語用のトークナイザーで単語に区切ります
    * - ``content_zh-tw`` ・ ``title_zh-tw`` など
      - ``traditional_chinese_analyzer``
-     - 繁体字を簡体字に変換してから、簡体字と同じトークナイザーで区切ります
+     - 簡体字と同じトークナイザーで区切ります。標準の構成では、繁体字は簡体字に変換されません。このトークナイザーの辞書は簡体字向けのため、繁体字の語は 1 文字ずつに分かれやすくなります
 
 簡体字と繁体字の中国語（および韓国語）の言語別解析には、OpenSearch の公式プラグイン ``analysis-smartcn``\ （韓国語は ``analysis-nori``\ ）も必要です。
 ``ghcr.io/codelibs/fess-opensearch:3.10.1`` には含まれています。ZIP・RPM・DEB で導入した OpenSearch には ``bin/opensearch-plugin install analysis-smartcn`` のように追加します。

@@ -239,7 +239,7 @@ OCR을 사용하면 크롤링 시간이 길어지므로, 대상 폴더에 스캔
 도입 흐름
 =========
 
-1. **먼저 실행해 보기** — `빠른 구축 가이드 <https://fess.codelibs.org/ko/quick-start.html>`__ 또는 :doc:`guide-02`\ 의 절차로 |Fess|\ 를 실행합니다
+1. **먼저 실행해 보기** — `빠른 구축 가이드 <https://fess.codelibs.org/ko/quick-start.html>`__ 또는 :doc:`guide-02`\ 의 절차로 |Fess|\ 를 실행합니다. Docker를 사용하면 ``curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash`` 명령 하나로도 실행할 수 있습니다. 소스 코드와 릴리스는 `GitHub <https://github.com/codelibs/fess>`__\ 에 있습니다
 2. **크롤링 설정 만들기** — [크롤러] > [파일 시스템]에서 이름과 경로를 등록합니다. ACL로 구분 표시하는 경우에는 "권한" 항목의 ``{role}guest``\ 를 삭제한 뒤 저장합니다
 3. **인증 정보 설정하기** — 공유 폴더에 접근하기 위한 계정을 [크롤러] > [파일 인증]에 등록하고, "파일 크롤링 설정"에서 2의 설정을 선택합니다
 4. **크롤링용 계정의 권한 확인하기** — 대상 폴더의 내용과 접근 권한을 읽을 수 있는 계정인지 파일 서버 측에서 확인합니다

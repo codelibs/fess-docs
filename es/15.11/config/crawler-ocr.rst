@@ -90,7 +90,7 @@ Configure las siguientes propiedades en ``fess_config.properties``.
      - Establézcala en ``true`` para activar el OCR.
    * - ``crawler.document.ocr.language``
      - ``eng``
-     - Idioma(s) de Tesseract. Los varios idiomas se unen con ``+`` (por ejemplo, ``jpn+eng``). Deben estar instalados los datos de entrenamiento (traineddata) correspondientes.
+     - Idioma(s) de Tesseract. Los varios idiomas se unen con ``+`` (por ejemplo, ``jpn+eng``). Deben estar instalados los datos de entrenamiento (traineddata) correspondientes. El chino simplificado es ``chi_sim`` y el chino tradicional es ``chi_tra``.
    * - ``crawler.document.ocr.timeout``
      - ``120``
      - Tiempo de espera de una ejecución de Tesseract (una imagen o una página de PDF), en segundos.
@@ -141,7 +141,8 @@ Ejemplo de ``compose/tesseract/Dockerfile``::
 
     FROM ghcr.io/codelibs/fess:15.11.0
 
-    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn
+    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn \
+        tesseract-ocr-data-chi_sim tesseract-ocr-data-chi_tra
 
 En ``compose/compose.yaml``, sustituya la línea ``image:`` por ``build: ./tesseract`` y active la línea ``FESS_JAVA_OPTS``.
 Funciona igual que ``build: ./playwright``.

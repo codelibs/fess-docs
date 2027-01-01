@@ -90,7 +90,7 @@ OCR 활성화
      - ``true``\ 로 설정하면 OCR이 활성화됩니다.
    * - ``crawler.document.ocr.language``
      - ``eng``
-     - Tesseract 언어입니다. 여러 언어는 ``+``\ 로 연결합니다(예: ``jpn+eng``). 해당 traineddata가 설치되어 있어야 합니다.
+     - Tesseract 언어입니다. 여러 언어는 ``+``\ 로 연결합니다(예: ``jpn+eng``). 해당 traineddata가 설치되어 있어야 합니다. 간체자 중국어는 ``chi_sim``, 번체자 중국어는 ``chi_tra``\ 입니다.
    * - ``crawler.document.ocr.timeout``
      - ``120``
      - Tesseract 1회 실행(이미지 1장 또는 PDF 1페이지)의 타임아웃입니다. 단위는 초입니다.
@@ -141,7 +141,8 @@ Docker 환경에서 OCR을 사용하려면 |Fess| 이미지에 Tesseract를 추�
 
     FROM ghcr.io/codelibs/fess:15.11.0
 
-    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn
+    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn \
+        tesseract-ocr-data-chi_sim tesseract-ocr-data-chi_tra
 
 ``compose/compose.yaml``\ 에서 ``image:`` 행을 ``build: ./tesseract``\ 로 바꾸고 ``FESS_JAVA_OPTS`` 행을 활성화합니다.
 ``build: ./playwright``\ 와 같은 방식입니다.

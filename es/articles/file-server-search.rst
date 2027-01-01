@@ -241,7 +241,7 @@ Al comparar herramientas de búsqueda para servidores de archivos, la elección 
 Pasos de la implantación
 ========================
 
-1. **Ponerlo en marcha** — Inicie |Fess| siguiendo la `Guía de configuración rápida <https://fess.codelibs.org/es/quick-start.html>`__ o :doc:`guide-02`
+1. **Ponerlo en marcha** — Inicie |Fess| siguiendo la `Guía de configuración rápida <https://fess.codelibs.org/es/quick-start.html>`__ o :doc:`guide-02`. Con Docker también puede iniciarlo con un solo comando: ``curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash``. El código fuente y las versiones publicadas están en `GitHub <https://github.com/codelibs/fess>`__
 2. **Crear una configuración de rastreo** — En [Rastreador] > [Sistema de archivos], registre un nombre y las rutas. Si va a filtrar por ACL, elimine ``{role}guest`` de "Permisos" antes de guardar
 3. **Configurar las credenciales** — Registre la cuenta para acceder a las carpetas compartidas en [Rastreador] > [Autenticación de archivos] y seleccione la configuración del paso 2 en "Configuración de rastreo de archivos"
 4. **Comprobar los permisos de la cuenta de rastreo** — En el servidor de archivos, compruebe que la cuenta puede leer tanto el contenido como los permisos de acceso de las carpetas objetivo

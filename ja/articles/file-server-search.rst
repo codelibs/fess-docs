@@ -239,7 +239,7 @@ OCR を使うとクロールの時間が延びるため、対象フォルダー�
 導入の流れ
 ==========
 
-1. **まず動かす** — `簡単構築ガイド <https://fess.codelibs.org/ja/quick-start.html>`__ または :doc:`guide-02` の手順で |Fess| を起動します
+1. **まず動かす** — `簡単構築ガイド <https://fess.codelibs.org/ja/quick-start.html>`__ または :doc:`guide-02` の手順で |Fess| を起動します。Docker なら ``curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash`` の 1 コマンドでも起動できます。ソースコードとリリースは `GitHub <https://github.com/codelibs/fess>`__ にあります
 2. **クロール設定を作る** — ［クローラー］>［ファイルシステム］で、名前とパスを登録します。ACL で出し分ける場合は、「パーミッション」欄の ``{role}guest`` を削除してから保存します
 3. **認証情報を設定する** — 共有フォルダーにアクセスするためのアカウントを［クローラー］>［ファイル認証］に登録し、「ファイルクロール設定」で 2 の設定を選びます
 4. **クロール用アカウントの権限を確かめる** — 対象フォルダーの中身とアクセス権を読み取れるアカウントかどうかを、ファイルサーバ側で確認します

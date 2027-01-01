@@ -90,7 +90,7 @@ RHEL / Rocky Linux / AlmaLinux（请先启用 EPEL）::
      - 设置为 ``true`` 即启用 OCR。
    * - ``crawler.document.ocr.language``
      - ``eng``
-     - Tesseract 的语言。多个语言用 ``+`` 连接（例如 ``jpn+eng``）。必须已安装对应的 traineddata。
+     - Tesseract 的语言。多个语言用 ``+`` 连接（例如 ``jpn+eng``）。必须已安装对应的 traineddata。简体中文为 ``chi_sim``，繁体中文为 ``chi_tra``。
    * - ``crawler.document.ocr.timeout``
      - ``120``
      - Tesseract 单次运行（一张图像或 PDF 的一页）的超时时间，单位为秒。
@@ -141,7 +141,8 @@ RHEL / Rocky Linux / AlmaLinux（请先启用 EPEL）::
 
     FROM ghcr.io/codelibs/fess:15.11.0
 
-    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn
+    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn \
+        tesseract-ocr-data-chi_sim tesseract-ocr-data-chi_tra
 
 在 ``compose/compose.yaml`` 中，将 ``image:`` 行替换为 ``build: ./tesseract``，并启用 ``FESS_JAVA_OPTS`` 行。
 用法与 ``build: ./playwright`` 相同。

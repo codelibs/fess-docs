@@ -90,7 +90,7 @@ Set the following properties in ``fess_config.properties``.
      - Set to ``true`` to enable OCR.
    * - ``crawler.document.ocr.language``
      - ``eng``
-     - Tesseract language(s). Join multiple languages with ``+`` (for example, ``jpn+eng``). The matching traineddata must be installed.
+     - Tesseract language(s). Join multiple languages with ``+`` (for example, ``jpn+eng``). The matching traineddata must be installed. Simplified Chinese is ``chi_sim`` and Traditional Chinese is ``chi_tra``.
    * - ``crawler.document.ocr.timeout``
      - ``120``
      - Timeout for one Tesseract run (one image or one PDF page), in seconds.
@@ -141,7 +141,8 @@ Example ``compose/tesseract/Dockerfile``::
 
     FROM ghcr.io/codelibs/fess:15.11.0
 
-    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn
+    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn \
+        tesseract-ocr-data-chi_sim tesseract-ocr-data-chi_tra
 
 In ``compose/compose.yaml``, replace the ``image:`` line with ``build: ./tesseract`` and enable the ``FESS_JAVA_OPTS`` line.
 This works the same way as ``build: ./playwright``.

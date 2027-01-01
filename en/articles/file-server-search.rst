@@ -239,7 +239,7 @@ When comparing search tools for file servers, it is easier to choose if you chec
 Deployment Steps
 ================
 
-1. **Get it running** — Start |Fess| following the `Quick Start Guide <https://fess.codelibs.org/quick-start.html>`__ or :doc:`guide-02`
+1. **Get it running** — Start |Fess| following the `Quick Start Guide <https://fess.codelibs.org/quick-start.html>`__ or :doc:`guide-02`. With Docker, one command also starts it: ``curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash``. Source code and releases are on `GitHub <https://github.com/codelibs/fess>`__
 2. **Create a crawl configuration** — Under [Crawler] > [File System], register a name and paths. If you filter by ACLs, delete ``{role}guest`` from "Permissions" before saving
 3. **Set up credentials** — Register the account used to access the shared folders under [Crawler] > [File Authentication], and select the configuration from step 2 in "File Crawl Config"
 4. **Check the crawl account's permissions** — On the file server side, confirm that the account can read both the contents and the access permissions of the target folders

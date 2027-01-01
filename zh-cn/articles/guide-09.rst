@@ -46,7 +46,7 @@
      - 使用中文分词器切分为词语
    * - ``content_zh-tw``、``title_zh-tw`` 等
      - ``traditional_chinese_analyzer``
-     - 先将繁体字转换为简体字，再用与简体字相同的分词器切分
+     - 使用与简体字相同的分词器切分。在标准配置下，繁体字不会转换为简体字。该分词器的词典面向简体中文，因此繁体词语容易被切分成单字
 
 简体中文和繁体中文（以及韩语）的分语言分析还需要 OpenSearch 的官方插件 ``analysis-smartcn``\ （韩语为 ``analysis-nori``\ ）。
 ``ghcr.io/codelibs/fess-opensearch:3.10.1`` 中已包含它们。对于用 ZIP、RPM、DEB 包安装的 OpenSearch，请用 ``bin/opensearch-plugin install analysis-smartcn`` 之类的命令添加。
