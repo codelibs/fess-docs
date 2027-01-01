@@ -589,7 +589,10 @@ Utiliser un miroir
 
 Avec le script d'installation de docker-fess (``install.sh``), indiquez dans ``FESS_IMAGE_REGISTRY`` (``host[:port][/path]``) un registre miroir de ``ghcr.io``::
 
+    $ curl -fsSLO https://github.com/codelibs/docker-fess/releases/latest/download/install.sh
     $ FESS_IMAGE_REGISTRY=registry.example.com bash install.sh
+
+Le script d'installation et les fichiers Compose qu'il télécharge proviennent de GitHub. Si votre hôte n'a pas non plus accès à GitHub, utilisez la méthode hors ligne décrite ci-dessous.
 
 Si vous utilisez directement les fichiers Compose, remplacez ``ghcr.io`` dans les lignes ``image:`` de ``compose.yaml`` et ``compose-opensearch3.yaml``. Le réglage ``registry-mirrors`` de Docker ne s'applique qu'à Docker Hub, pas à ``ghcr.io``.
 

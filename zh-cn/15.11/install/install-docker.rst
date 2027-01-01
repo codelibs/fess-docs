@@ -534,7 +534,10 @@ Docker 网络配置
 
 使用 docker-fess 的安装脚本（``install.sh``）时，请在 ``FESS_IMAGE_REGISTRY``\ （``host[:port][/path]``）中指定代理 ``ghcr.io`` 的镜像仓库::
 
+    $ curl -fsSLO https://github.com/codelibs/docker-fess/releases/latest/download/install.sh
     $ FESS_IMAGE_REGISTRY=registry.example.com bash install.sh
+
+安装脚本本身以及它下载的 Compose 文件来自 GitHub。如果主机也无法访问 GitHub，请使用下面的离线方法。
 
 如果直接使用 Compose 文件，请替换 ``compose.yaml`` 和 ``compose-opensearch3.yaml`` 中 ``image:`` 行里的 ``ghcr.io``。Docker 的 ``registry-mirrors`` 设置只对 Docker Hub 生效，对 ``ghcr.io`` 无效。
 

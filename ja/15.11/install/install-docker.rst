@@ -540,7 +540,10 @@ Docker Compose での本番運用
 
 docker-fess のインストーラー（``install.sh``）では、 ``ghcr.io`` のミラーとなるレジストリを ``FESS_IMAGE_REGISTRY`` （``host[:port][/path]``）に指定します::
 
+    $ curl -fsSLO https://github.com/codelibs/docker-fess/releases/latest/download/install.sh
     $ FESS_IMAGE_REGISTRY=registry.example.com bash install.sh
+
+インストーラー本体と、インストーラーがダウンロードする Compose ファイルは GitHub から取得します。GitHub にも接続できない場合は、次のオフラインの方法を使ってください。
 
 Compose ファイルを直接使う場合は、 ``compose.yaml`` と ``compose-opensearch3.yaml`` の ``image:`` の行の ``ghcr.io`` を置き換えます。Docker の ``registry-mirrors`` 設定は Docker Hub にだけ適用され、 ``ghcr.io`` には適用されません。
 

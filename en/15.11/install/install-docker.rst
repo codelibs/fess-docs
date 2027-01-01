@@ -540,7 +540,10 @@ Using a Mirror
 
 With the installer of docker-fess (``install.sh``), name a registry that mirrors ``ghcr.io`` in ``FESS_IMAGE_REGISTRY`` (``host[:port][/path]``)::
 
+    $ curl -fsSLO https://github.com/codelibs/docker-fess/releases/latest/download/install.sh
     $ FESS_IMAGE_REGISTRY=registry.example.com bash install.sh
+
+The installer itself and the Compose files that it downloads come from GitHub. If your host cannot reach GitHub either, use the offline method below.
 
 If you use the Compose files directly, replace ``ghcr.io`` in the ``image:`` lines of ``compose.yaml`` and ``compose-opensearch3.yaml``. The ``registry-mirrors`` setting of Docker applies only to Docker Hub, not to ``ghcr.io``.
 

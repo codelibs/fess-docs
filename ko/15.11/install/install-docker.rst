@@ -540,7 +540,10 @@ Docker Compose를 이용한 운영
 
 docker-fess의 설치 스크립트(``install.sh``)에서는 ``ghcr.io``\ 를 미러링하는 레지스트리를 ``FESS_IMAGE_REGISTRY``\ (``host[:port][/path]``)에 지정합니다::
 
+    $ curl -fsSLO https://github.com/codelibs/docker-fess/releases/latest/download/install.sh
     $ FESS_IMAGE_REGISTRY=registry.example.com bash install.sh
+
+설치 스크립트와 스크립트가 내려받는 Compose 파일은 GitHub에서 가져옵니다. GitHub에도 접속할 수 없는 경우에는 아래의 오프라인 방법을 사용합니다.
 
 Compose 파일을 직접 사용하는 경우에는 ``compose.yaml``\ 과 ``compose-opensearch3.yaml``\ 의 ``image:`` 행에 있는 ``ghcr.io``\ 를 바꿉니다. Docker의 ``registry-mirrors`` 설정은 Docker Hub에만 적용되며 ``ghcr.io``\ 에는 적용되지 않습니다.
 
