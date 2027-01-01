@@ -524,6 +524,39 @@ Docker 网络配置
    启用 OpenSearch 的安全插件，并配置适当的认证。
    详情请参阅 :doc:`security`。
 
+使用其他镜像仓库与离线安装
+==========================
+
+|Fess| 和 OpenSearch 的镜像从 ``ghcr.io`` 拉取。如果主机无法访问该仓库，或访问速度很慢，请使用以下任一方法。
+
+使用镜像源
+----------
+
+使用 docker-fess 的安装脚本（``install.sh``）时，请在 ``FESS_IMAGE_REGISTRY``\ （``host[:port][/path]``）中指定代理 ``ghcr.io`` 的镜像仓库::
+
+    $ curl -fsSLO https://github.com/codelibs/docker-fess/releases/latest/download/install.sh
+    $ FESS_IMAGE_REGISTRY=registry.example.com bash install.sh
+
+安装脚本本身以及它下载的 Compose 文件来自 GitHub。如果主机也无法访问 GitHub，请使用下面的离线方法。
+
+如果直接使用 Compose 文件，请替换 ``compose.yaml`` 和 ``compose-opensearch3.yaml`` 中 ``image:`` 行里的 ``ghcr.io``。Docker 的 ``registry-mirrors`` 设置只对 Docker Hub 生效，对 ``ghcr.io`` 无效。
+
+在无法访问镜像仓库的环境中安装
+------------------------------
+
+在可以访问 ``ghcr.io`` 的主机上，按目标主机的 CPU 架构（``linux/amd64`` 或 ``linux/arm64``）拉取镜像并保存为文件::
+
+    $ docker pull --platform linux/amd64 ghcr.io/codelibs/fess:15.11.0
+    $ docker pull --platform linux/amd64 ghcr.io/codelibs/fess-opensearch:3.10.1
+    $ docker save -o fess-images.tar ghcr.io/codelibs/fess:15.11.0 ghcr.io/codelibs/fess-opensearch:3.10.1
+
+将 ``fess-images.tar``、``compose.yaml`` 和 ``compose-opensearch3.yaml`` 复制到目标主机，然后加载镜像并启动容器::
+
+    $ docker load -i fess-images.tar
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
+
+``FESS_PLUGINS`` 中指定的插件在容器启动时下载，因此仍需要网络连接。
+
 故障排除
 ========
 

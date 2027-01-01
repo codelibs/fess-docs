@@ -548,6 +548,39 @@ Configuraciones recomendadas al usar Docker Compose en entornos de producción:
    Habilite el plugin de seguridad de OpenSearch y configure la autenticación apropiada.
    Para más detalles, consulte :doc:`security`.
 
+Usar otro registro o instalar sin conexión
+==========================================
+
+Las imágenes de |Fess| y OpenSearch se descargan de ``ghcr.io``. Si su host no puede acceder a él, o lo hace con lentitud, utilice uno de los métodos siguientes.
+
+Usar un espejo
+--------------
+
+Con el instalador de docker-fess (``install.sh``), indique en ``FESS_IMAGE_REGISTRY`` (``host[:port][/path]``) un registro que replique ``ghcr.io``::
+
+    $ curl -fsSLO https://github.com/codelibs/docker-fess/releases/latest/download/install.sh
+    $ FESS_IMAGE_REGISTRY=registry.example.com bash install.sh
+
+El propio instalador y los archivos Compose que descarga provienen de GitHub. Si su host tampoco puede acceder a GitHub, utilice el método sin conexión que se describe más abajo.
+
+Si utiliza directamente los archivos Compose, sustituya ``ghcr.io`` en las líneas ``image:`` de ``compose.yaml`` y ``compose-opensearch3.yaml``. La opción ``registry-mirrors`` de Docker solo se aplica a Docker Hub, no a ``ghcr.io``.
+
+Instalar sin acceso al registro
+-------------------------------
+
+En un host que pueda acceder a ``ghcr.io``, descargue las imágenes para la arquitectura de CPU del host de destino (``linux/amd64`` o ``linux/arm64``) y guárdelas en un archivo::
+
+    $ docker pull --platform linux/amd64 ghcr.io/codelibs/fess:15.11.0
+    $ docker pull --platform linux/amd64 ghcr.io/codelibs/fess-opensearch:3.10.1
+    $ docker save -o fess-images.tar ghcr.io/codelibs/fess:15.11.0 ghcr.io/codelibs/fess-opensearch:3.10.1
+
+Copie ``fess-images.tar``, ``compose.yaml`` y ``compose-opensearch3.yaml`` en el host de destino; después, cargue las imágenes e inicie los contenedores::
+
+    $ docker load -i fess-images.tar
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
+
+Los complementos indicados en ``FESS_PLUGINS`` se descargan al arrancar el contenedor, por lo que siguen necesitando acceso a la red.
+
 Solución de Problemas
 ======================
 

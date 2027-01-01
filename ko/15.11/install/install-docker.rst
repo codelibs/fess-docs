@@ -530,6 +530,39 @@ Docker Compose를 이용한 운영
    OpenSearch의 보안 플러그인을 활성화하고 적절한 인증을 설정합니다.
    자세한 내용은 :doc:`security` 을 참조하십시오.
 
+다른 레지스트리 사용 및 오프라인 설치
+=====================================
+
+|Fess|\ 와 OpenSearch 이미지는 ``ghcr.io``\ 에서 가져옵니다. 접속할 수 없거나 속도가 느린 경우에는 다음 방법 중 하나를 사용합니다.
+
+미러 사용하기
+-------------
+
+docker-fess의 설치 스크립트(``install.sh``)에서는 ``ghcr.io``\ 를 미러링하는 레지스트리를 ``FESS_IMAGE_REGISTRY``\ (``host[:port][/path]``)에 지정합니다::
+
+    $ curl -fsSLO https://github.com/codelibs/docker-fess/releases/latest/download/install.sh
+    $ FESS_IMAGE_REGISTRY=registry.example.com bash install.sh
+
+설치 스크립트와 스크립트가 내려받는 Compose 파일은 GitHub에서 가져옵니다. GitHub에도 접속할 수 없는 경우에는 아래의 오프라인 방법을 사용합니다.
+
+Compose 파일을 직접 사용하는 경우에는 ``compose.yaml``\ 과 ``compose-opensearch3.yaml``\ 의 ``image:`` 행에 있는 ``ghcr.io``\ 를 바꿉니다. Docker의 ``registry-mirrors`` 설정은 Docker Hub에만 적용되며 ``ghcr.io``\ 에는 적용되지 않습니다.
+
+레지스트리에 접속할 수 없는 환경에 설치하기
+-------------------------------------------
+
+``ghcr.io``\ 에 접속할 수 있는 호스트에서 설치 대상의 CPU 아키텍처(``linux/amd64`` 또는 ``linux/arm64``)에 맞는 이미지를 가져와 파일로 저장합니다::
+
+    $ docker pull --platform linux/amd64 ghcr.io/codelibs/fess:15.11.0
+    $ docker pull --platform linux/amd64 ghcr.io/codelibs/fess-opensearch:3.10.1
+    $ docker save -o fess-images.tar ghcr.io/codelibs/fess:15.11.0 ghcr.io/codelibs/fess-opensearch:3.10.1
+
+``fess-images.tar``, ``compose.yaml``, ``compose-opensearch3.yaml``\ 을 설치 대상에 복사한 다음 이미지를 불러오고 컨테이너를 실행합니다::
+
+    $ docker load -i fess-images.tar
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
+
+``FESS_PLUGINS``\ 에 지정한 플러그인은 컨테이너를 시작할 때 다운로드되므로 네트워크 연결이 필요합니다.
+
 문제 해결
 ============
 

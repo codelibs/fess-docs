@@ -530,6 +530,39 @@ Recommended settings when using Docker Compose in a production environment:
    Enable the OpenSearch security plugin and configure appropriate authentication.
    For details, refer to :doc:`security`.
 
+Using Another Registry or Installing Offline
+============================================
+
+The |Fess| and OpenSearch images are pulled from ``ghcr.io``. If your host cannot reach it, or reaches it only slowly, use one of the following methods.
+
+Using a Mirror
+--------------
+
+With the installer of docker-fess (``install.sh``), name a registry that mirrors ``ghcr.io`` in ``FESS_IMAGE_REGISTRY`` (``host[:port][/path]``)::
+
+    $ curl -fsSLO https://github.com/codelibs/docker-fess/releases/latest/download/install.sh
+    $ FESS_IMAGE_REGISTRY=registry.example.com bash install.sh
+
+The installer itself and the Compose files that it downloads come from GitHub. If your host cannot reach GitHub either, use the offline method below.
+
+If you use the Compose files directly, replace ``ghcr.io`` in the ``image:`` lines of ``compose.yaml`` and ``compose-opensearch3.yaml``. The ``registry-mirrors`` setting of Docker applies only to Docker Hub, not to ``ghcr.io``.
+
+Installing without Access to the Registry
+-----------------------------------------
+
+On a host that can reach ``ghcr.io``, pull the images for the CPU architecture of the target host (``linux/amd64`` or ``linux/arm64``) and save them to a file::
+
+    $ docker pull --platform linux/amd64 ghcr.io/codelibs/fess:15.11.0
+    $ docker pull --platform linux/amd64 ghcr.io/codelibs/fess-opensearch:3.10.1
+    $ docker save -o fess-images.tar ghcr.io/codelibs/fess:15.11.0 ghcr.io/codelibs/fess-opensearch:3.10.1
+
+Copy ``fess-images.tar``, ``compose.yaml`` and ``compose-opensearch3.yaml`` to the target host, then load the images and start the containers::
+
+    $ docker load -i fess-images.tar
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
+
+Plugins named in ``FESS_PLUGINS`` are downloaded when the container starts, so they still need network access.
+
 Troubleshooting
 ===============
 
