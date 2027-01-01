@@ -128,7 +128,7 @@ This works the same way as ``build: ./playwright``.
 
 After the change, rebuild the image and start the containers::
 
-    $ docker compose up -d --build
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d --build
 
 .. note::
    If you use a non-Alpine base image, such as ``-noble`` or ``-al2023``, add Tesseract with that distribution's package manager instead of ``apk``.
