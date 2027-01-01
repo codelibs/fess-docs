@@ -579,6 +579,36 @@ Configuration recommandée pour l'utilisation de Docker Compose en environnement
    Activez le plugin de sécurité d'OpenSearch et configurez une authentification appropriée.
    Pour plus de détails, consultez :doc:`security`.
 
+Utiliser un autre registre ou installer hors ligne
+==================================================
+
+Les images de |Fess| et d'OpenSearch sont téléchargées depuis ``ghcr.io``. Si votre hôte n'y a pas accès, ou seulement avec lenteur, utilisez l'une des méthodes suivantes.
+
+Utiliser un miroir
+------------------
+
+Avec le script d'installation de docker-fess (``install.sh``), indiquez dans ``FESS_IMAGE_REGISTRY`` (``host[:port][/path]``) un registre miroir de ``ghcr.io``::
+
+    $ FESS_IMAGE_REGISTRY=registry.example.com bash install.sh
+
+Si vous utilisez directement les fichiers Compose, remplacez ``ghcr.io`` dans les lignes ``image:`` de ``compose.yaml`` et ``compose-opensearch3.yaml``. Le réglage ``registry-mirrors`` de Docker ne s'applique qu'à Docker Hub, pas à ``ghcr.io``.
+
+Installer sans accès au registre
+--------------------------------
+
+Sur un hôte ayant accès à ``ghcr.io``, téléchargez les images correspondant à l'architecture processeur de l'hôte cible (``linux/amd64`` ou ``linux/arm64``) et enregistrez-les dans un fichier::
+
+    $ docker pull --platform linux/amd64 ghcr.io/codelibs/fess:15.11.0
+    $ docker pull --platform linux/amd64 ghcr.io/codelibs/fess-opensearch:3.10.1
+    $ docker save -o fess-images.tar ghcr.io/codelibs/fess:15.11.0 ghcr.io/codelibs/fess-opensearch:3.10.1
+
+Copiez ``fess-images.tar``, ``compose.yaml`` et ``compose-opensearch3.yaml`` sur l'hôte cible, puis chargez les images et démarrez les conteneurs::
+
+    $ docker load -i fess-images.tar
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
+
+Les plugins indiqués dans ``FESS_PLUGINS`` sont téléchargés au démarrage du conteneur et nécessitent donc toujours un accès au réseau.
+
 Dépannage
 =========
 

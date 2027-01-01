@@ -530,6 +530,36 @@ Empfohlene Einstellungen bei Verwendung von Docker Compose in Produktionsumgebun
    Aktivieren Sie das Sicherheits-Plugin von OpenSearch und konfigurieren Sie eine geeignete Authentifizierung.
    Weitere Informationen finden Sie unter :doc:`security`.
 
+Eine andere Registry verwenden oder offline installieren
+========================================================
+
+Die Images von |Fess| und OpenSearch werden von ``ghcr.io`` bezogen. Wenn Ihr Host die Registry nicht oder nur langsam erreicht, verwenden Sie eines der folgenden Verfahren.
+
+Einen Mirror verwenden
+----------------------
+
+Beim Installationsskript von docker-fess (``install.sh``) geben Sie in ``FESS_IMAGE_REGISTRY`` (``host[:port][/path]``) eine Registry an, die ``ghcr.io`` spiegelt::
+
+    $ FESS_IMAGE_REGISTRY=registry.example.com bash install.sh
+
+Wenn Sie die Compose-Dateien direkt verwenden, ersetzen Sie ``ghcr.io`` in den ``image:``-Zeilen von ``compose.yaml`` und ``compose-opensearch3.yaml``. Die Docker-Einstellung ``registry-mirrors`` gilt nur für Docker Hub, nicht für ``ghcr.io``.
+
+Installation ohne Zugriff auf die Registry
+------------------------------------------
+
+Laden Sie auf einem Host, der ``ghcr.io`` erreicht, die Images für die CPU-Architektur des Zielhosts (``linux/amd64`` oder ``linux/arm64``) herunter und speichern Sie sie in einer Datei::
+
+    $ docker pull --platform linux/amd64 ghcr.io/codelibs/fess:15.11.0
+    $ docker pull --platform linux/amd64 ghcr.io/codelibs/fess-opensearch:3.10.1
+    $ docker save -o fess-images.tar ghcr.io/codelibs/fess:15.11.0 ghcr.io/codelibs/fess-opensearch:3.10.1
+
+Kopieren Sie ``fess-images.tar``, ``compose.yaml`` und ``compose-opensearch3.yaml`` auf den Zielhost, laden Sie dort die Images und starten Sie die Container::
+
+    $ docker load -i fess-images.tar
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
+
+Die in ``FESS_PLUGINS`` angegebenen Plugins werden beim Start des Containers heruntergeladen und benötigen daher weiterhin Netzwerkzugriff.
+
 Fehlerbehebung
 ================
 

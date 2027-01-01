@@ -530,6 +530,36 @@ Docker Compose での本番運用
    OpenSearch のセキュリティプラグインを有効にし、適切な認証を設定します。
    詳細は :doc:`security` を参照してください。
 
+別のレジストリの利用とオフラインでの導入
+========================================
+
+|Fess| と OpenSearch のイメージは ``ghcr.io`` から取得します。接続できない場合や、取得に時間がかかる場合は、次のいずれかの方法を使ってください。
+
+ミラーを利用する
+----------------
+
+docker-fess のインストーラー（``install.sh``）では、 ``ghcr.io`` のミラーとなるレジストリを ``FESS_IMAGE_REGISTRY`` （``host[:port][/path]``）に指定します::
+
+    $ FESS_IMAGE_REGISTRY=registry.example.com bash install.sh
+
+Compose ファイルを直接使う場合は、 ``compose.yaml`` と ``compose-opensearch3.yaml`` の ``image:`` の行の ``ghcr.io`` を置き換えます。Docker の ``registry-mirrors`` 設定は Docker Hub にだけ適用され、 ``ghcr.io`` には適用されません。
+
+レジストリに接続できない環境へ導入する
+--------------------------------------
+
+``ghcr.io`` に接続できるホストで、導入先の CPU アーキテクチャー（``linux/amd64`` または ``linux/arm64``）のイメージを取得し、ファイルに保存します::
+
+    $ docker pull --platform linux/amd64 ghcr.io/codelibs/fess:15.11.0
+    $ docker pull --platform linux/amd64 ghcr.io/codelibs/fess-opensearch:3.10.1
+    $ docker save -o fess-images.tar ghcr.io/codelibs/fess:15.11.0 ghcr.io/codelibs/fess-opensearch:3.10.1
+
+``fess-images.tar`` と ``compose.yaml`` 、 ``compose-opensearch3.yaml`` を導入先にコピーし、イメージを読み込んでからコンテナを起動します::
+
+    $ docker load -i fess-images.tar
+    $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
+
+``FESS_PLUGINS`` に指定したプラグインはコンテナの起動時にダウンロードされるため、ネットワーク接続が必要です。
+
 トラブルシューティング
 ======================
 
