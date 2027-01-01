@@ -251,7 +251,7 @@ CsvDataStore
 CSV 파일을 대상으로 한 크롤링에 대해 설명합니다.
 
 예를 들어, /home/taro/csv 디렉터리에 test.csv 파일을 다음과 같은 내용으로 생성해 둡니다.
-파일 인코딩은 Shift_JIS로 설정합니다.
+파일 인코딩은 UTF-8로 설정합니다.
 
 ::
 
@@ -274,7 +274,7 @@ CSV 파일을 대상으로 한 크롤링에 대해 설명합니다.
 ::
 
     directories=/home/taro/csv
-    fileEncoding=Shift_JIS
+    fileEncoding=UTF-8
 
 매개변수는 "키=값" 형식입니다. 키에 대한 설명은 다음과 같습니다.
 
@@ -336,7 +336,7 @@ CsvListDataStore
 * delete: 파일이 삭제됨
 
 예를 들어, /home/taro/csv 디렉터리에 test.csv 파일을 다음과 같은 내용으로 생성해 둡니다.
-파일 인코딩은 Shift_JIS로 설정합니다.
+파일 인코딩은 UTF-8로 설정합니다.
 
 경로는 파일 크롤링에서 크롤링 대상 경로를 지정할 때와 동일한 표기법으로 경로를 기술합니다.
 다음과 같이 "``file:/[경로]``" 또는 "``smb://[경로]``"로 지정합니다.
@@ -363,7 +363,7 @@ CsvListDataStore
 ::
 
     directories=/home/taro/csv
-    fileEncoding=Shift_JIS
+    fileEncoding=UTF-8
 
 매개변수는 "키=값" 형식입니다. 키에 대한 설명은 다음과 같습니다.
 

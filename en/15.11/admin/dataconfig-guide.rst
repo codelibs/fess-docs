@@ -248,7 +248,7 @@ CsvDataStore
 This section describes crawling CSV files.
 
 For example, create a test.csv file with the following content in the /home/taro/csv directory.
-Set the file encoding to Shift_JIS.
+Set the file encoding to UTF-8.
 
 ::
 
@@ -270,7 +270,7 @@ Here's an example of parameter configuration:
 ::
 
     directories=/home/taro/csv
-    fileEncoding=Shift_JIS
+    fileEncoding=UTF-8
 
 Parameters are in "key=value" format. Key descriptions are as follows:
 
@@ -331,7 +331,7 @@ Specify one of the following actions:
 * delete: File was deleted
 
 For example, create a test.csv file with the following content in the /home/taro/csv directory.
-Set the file encoding to Shift_JIS.
+Set the file encoding to UTF-8.
 
 Paths are specified in the same format as when specifying file crawl paths.
 Specify like "``file:/[path]``" or "``smb://[path]``".
@@ -358,7 +358,7 @@ An example parameter configuration is as follows:
 ::
 
     directories=/home/taro/csv
-    fileEncoding=Shift_JIS
+    fileEncoding=UTF-8
 
 Parameters are in "key=value" format. Key descriptions are as follows:
 

@@ -25,5 +25,5 @@
 
 为文档赋予标签是在爬取并创建索引时，通过将文档的 URL 与标签中设置的路径进行比对来完成的。因此，如果新增或更改了标签的定义（目标路径或排除路径），其内容不会自动反映到已经建立索引的文档中。要使更改生效，请重新爬取目标文档，或执行调度器中注册的“Label Updater”作业来更新索引。
 
-.. |image0| image:: ../../../resources/images/en/15.11/user/search-label-1.png
+.. |image0| image:: ../../../resources/images/zh-cn/15.11/user/search-label-1.png
 .. pdf   :width: 300 px

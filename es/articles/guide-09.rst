@@ -149,7 +149,7 @@ Antes de cambiar diccionarios o ajustes, compruebe qué idioma se ha asignado a 
 Si la detección no es la esperada, compruebe los siguientes puntos.
 
 - El ``<html lang>`` del HTML tiene prioridad sobre la detección automática. Si la plantilla del sitio genera ``lang="en"`` incluso en las páginas en japonés, esas páginas se tratan como inglés
-- El chino sin región, como ``<html lang="zh">``, queda como ``zh``. Para ``zh`` no existe un campo por idioma con un analizador de chino, de modo que el análisis del chino se limita a los bigramas de los campos comunes
+- Desde |Fess| 15.11, el chino sin región, como ``<html lang="zh">``, queda como ``zh-cn`` o ``zh-tw`` según el texto (``zh-cn`` cuando el texto no se reconoce como chino). Hasta 15.10 queda como ``zh``, para el que no existe un campo por idioma con un analizador de chino, de modo que el análisis del chino se limita a los bigramas de los campos comunes
 - Los documentos cortos en japonés con muchos kanji y pocos kana pueden detectarse como ``zh-cn`` o similar
 
 También hay ajustes que tratan todo el HTML, o todos los archivos, como un único idioma.

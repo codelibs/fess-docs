@@ -87,7 +87,7 @@ Les mots à élever sont listés à partir de la deuxième ligne.
 ::
 
 "SuggestWord","Reading","Permissions","Labels","Boost"
-"fess","ふぇす","{role}role1","label1","100"
+"fess","fess","{role}role1","label1","100"
 
 Téléversement
 =============
@@ -106,7 +106,7 @@ Décrivez les mots à élever à partir de la deuxième ligne.
 ::
 
 "SuggestWord","Reading","Permissions","Labels","Boost"
-"fess","ふぇす","{role}role1","label1","100"
+"fess","fess","{role}role1","label1","100"
 
 .. note::
    Dans la colonne Permissions, indiquez chaque valeur avec ``{role}``, ``{user}`` ou ``{group}``, par exemple ``{role}role1`` (séparez plusieurs valeurs par des virgules). Une valeur sans préfixe, comme ``role1``, n'est pas traitée comme un rôle et le mot n'est pas suggéré aux utilisateurs qui ont ce rôle. Les lignes contenant ``(deny)`` ne sont pas enregistrées (voir « Permission » ci-dessus).

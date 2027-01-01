@@ -72,5 +72,5 @@
 
    在搜索 API 的 ``sort`` 参数中指定相同的值时,会出现错误(400 Bad Request)。
 
-.. |image0| image:: ../../../resources/images/en/15.10/user/search-sort-1.png
+.. |image0| image:: ../../../resources/images/zh-cn/15.10/user/search-sort-1.png
 .. pdf            :width: 300 px

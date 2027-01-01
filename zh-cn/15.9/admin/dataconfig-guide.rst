@@ -139,11 +139,11 @@ DatabaseDataStore
 
 ::
 
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 1', 'コンテンツ 1 です．', '37.77493', ' -122.419416', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 2', 'コンテンツ 2 です．', '34.701909', '135.494977', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 3', 'コンテンツ 3 です．', '-33.868901', '151.207091', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 4', 'コンテンツ 4 です．', '51.500152', '-0.113736', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 5', 'コンテンツ 5 です．', '35.681137', '139.766084', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('标题 1', '这是内容 1。', '37.77493', ' -122.419416', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('标题 2', '这是内容 2。', '34.701909', '135.494977', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('标题 3', '这是内容 3。', '-33.868901', '151.207091', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('标题 4', '这是内容 4。', '51.500152', '-0.113736', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('标题 5', '这是内容 5。', '35.681137', '139.766084', 1);
 
 参数
 ::::::::::::
@@ -241,19 +241,19 @@ CsvDataStore
 说明以CSV文件为对象的爬取。
 
 例如,在/home/taro/csv目录中创建test.csv文件,内容如下。
-文件编码设置为Shift_JIS。
+文件编码设置为UTF-8。
 
 ::
 
-    1,タイトル 1,テスト1です。
-    2,タイトル 2,テスト2です。
-    3,タイトル 3,テスト3です。
-    4,タイトル 4,テスト4です。
-    5,タイトル 5,テスト5です。
-    6,タイトル 6,テスト6です。
-    7,タイトル 7,テスト7です。
-    8,タイトル 8,テスト8です。
-    9,タイトル 9,テスト9です。
+    1,标题 1,这是测试 1。
+    2,标题 2,这是测试 2。
+    3,标题 3,这是测试 3。
+    4,标题 4,这是测试 4。
+    5,标题 5,这是测试 5。
+    6,标题 6,这是测试 6。
+    7,标题 7,这是测试 7。
+    8,标题 8,这是测试 8。
+    9,标题 9,这是测试 9。
 
 
 参数
@@ -264,7 +264,7 @@ CsvDataStore
 ::
 
     directories=/home/taro/csv
-    fileEncoding=Shift_JIS
+    fileEncoding=UTF-8
 
 参数采用"键=值"格式。键的说明如下。
 
@@ -326,7 +326,7 @@ CsvListDataStore
 * delete: 文件已删除
 
 例如,在/home/taro/csv目录中创建test.csv文件,内容如下。
-文件编码设置为Shift_JIS。
+文件编码设置为UTF-8。
 
 路径的描述方式与在文件爬取中指定爬取目标路径时相同。
 如下所示,指定为"file:/[路径]"或"smb://[路径]"的形式。
@@ -353,7 +353,7 @@ CsvListDataStore
 ::
 
     directories=/home/taro/csv
-    fileEncoding=Shift_JIS
+    fileEncoding=UTF-8
 
 参数采用"键=值"格式。键的说明如下。
 

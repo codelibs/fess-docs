@@ -147,11 +147,11 @@ Here, populate the table with the following data:
 
 ::
 
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 1', 'コンテンツ 1 です．', '37.77493', ' -122.419416', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 2', 'コンテンツ 2 です．', '34.701909', '135.494977', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 3', 'コンテンツ 3 です．', '-33.868901', '151.207091', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 4', 'コンテンツ 4 です．', '51.500152', '-0.113736', 1);
-    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('タイトル 5', 'コンテンツ 5 です．', '35.681137', '139.766084', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Title 1', 'This is content 1.', '37.77493', ' -122.419416', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Title 2', 'This is content 2.', '34.701909', '135.494977', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Title 3', 'This is content 3.', '-33.868901', '151.207091', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Title 4', 'This is content 4.', '51.500152', '-0.113736', 1);
+    INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('Title 5', 'This is content 5.', '35.681137', '139.766084', 1);
 
 Parameters
 ::::::::::
@@ -248,7 +248,7 @@ CsvDataStore
 This section describes crawling CSV files.
 
 For example, create a test.csv file with the following content in the /home/taro/csv directory.
-Set the file encoding to Shift_JIS.
+Set the file encoding to UTF-8.
 
 ::
 
@@ -270,7 +270,7 @@ Here's an example of parameter configuration:
 ::
 
     directories=/home/taro/csv
-    fileEncoding=Shift_JIS
+    fileEncoding=UTF-8
 
 Parameters are in "key=value" format. Key descriptions are as follows:
 
@@ -331,7 +331,7 @@ Specify one of the following actions:
 * delete: File was deleted
 
 For example, create a test.csv file with the following content in the /home/taro/csv directory.
-Set the file encoding to Shift_JIS.
+Set the file encoding to UTF-8.
 
 Paths are specified in the same format as when specifying file crawl paths.
 Specify like "``file:/[path]``" or "``smb://[path]``".
@@ -358,7 +358,7 @@ An example parameter configuration is as follows:
 ::
 
     directories=/home/taro/csv
-    fileEncoding=Shift_JIS
+    fileEncoding=UTF-8
 
 Parameters are in "key=value" format. Key descriptions are as follows:
 
