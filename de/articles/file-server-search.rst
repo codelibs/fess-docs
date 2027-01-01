@@ -2,9 +2,8 @@
 Fileserver-Suche: Netzlaufwerke und NAS durchsuchen
 ====================================================
 
-Mit |Fess|, einem kostenlosen Open-Source-Suchserver, durchsuchen Sie die Inhalte auf Netzlaufwerken, Fileservern und NAS (SMB) – nicht nur Dateinamen.
-Die Dateien bleiben, wo sie sind, und für die Suche brauchen Sie kein DMS.
-Anmeldung über Active Directory und Filterung nach Berechtigungen lassen sich einrichten, und mit einem Plugin suchen auch KI-Agenten per MCP.
+Mit |Fess| durchsuchen Sie Inhalte auf Netzlaufwerken, Fileservern und NAS, nicht nur Dateinamen – auf Wunsch mit AD-Anmeldung und Rechtefilter, per MCP auch aus KI-Agenten.
+|Fess| ist ein kostenloser Open-Source-Suchserver: Die Dateien bleiben, wo sie sind, und für die Suche brauchen Sie kein DMS.
 
 **Direkt ausprobieren:** Der folgende Befehl startet |Fess| und OpenSearch mit Docker (Docker Compose 2.24.4 oder neuer), indexiert zum Testen einige Seiten der |Fess|-Dokumentation und gibt URL und Administratorpasswort aus.
 Ihre Freigaben richten Sie danach wie unter „Ablauf der Einführung“ beschrieben ein.
@@ -211,6 +210,7 @@ Fileserver per MCP aus KI-Agenten durchsuchen
 Mit dem Plugin ``fess-webapp-mcp`` wird |Fess| zum MCP-Server (Model Context Protocol) für Ihre Fileserver.
 KI-Agenten wie Claude Code durchsuchen dann die indexierten Dokumente von Netzlaufwerken und NAS und lesen deren Text, ohne selbst auf die Freigaben zuzugreifen.
 Bei der Authentifizierung mit Zugriffstoken werden die Berechtigungen des Tokens als Rollen für die Suche verwendet: Der Agent sieht nur, was diesen Rollen zugänglich ist.
+Für Dateien, die durch ACLs geschützt sind, braucht das Token deshalb die passenden Gruppen oder Benutzer, zum Beispiel ``{group}sales``; soll der Agent auch Dokumente für alle finden, zusätzlich ``{role}guest``.
 
 .. warning::
 
