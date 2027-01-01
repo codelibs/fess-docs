@@ -1,6 +1,8 @@
-=============================================
-Selbst gehostete Suche ohne Internetzugang
-=============================================
+=================================================
+Lokale KI und Suche ohne Internetzugang betreiben
+=================================================
+
+Durchsuchen Sie eigene Dokumente und befragen Sie eine lokale KI auf Ihren eigenen Servern, auch in einem Netzwerk ohne Internetzugang – mit |Fess| und Ollama.
 
 Einleitung
 ==========

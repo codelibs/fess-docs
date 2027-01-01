@@ -1,6 +1,8 @@
-=========================================
-|Fess| per MCP aus KI-Agenten durchsuchen
-=========================================
+==============================================
+MCP-Server für interne Dokumente selbst hosten
+==============================================
+
+Mit |Fess| richten Sie einen eigenen MCP-Server ein, über den KI-Agenten wie Claude Code Ihre internen Dokumente durchsuchen – selbst gehostet und mit Zugriffstoken nach Berechtigungen gefiltert.
 
 Einleitung
 ==========
