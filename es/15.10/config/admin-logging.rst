@@ -30,6 +30,8 @@ Los principales archivos de registro generados por |Fess| son los siguientes:
      - Registros de generación de sugerencias (candidatos de búsqueda) e información de actualización de índices
    * - ``fess-thumbnail.log``
      - Registro del proceso de generación de miniaturas
+   * - ``fess-chunk.log``
+     - Registro del proceso de procesamiento de chunks
    * - ``fess-llm.log``
      - Registros relacionados con chat LLM/RAG
    * - ``searchlog.log``
@@ -286,6 +288,8 @@ Los periodos de conservación predeterminados son los siguientes. Puede cambiarl
    * - ``audit.log``
      - 360 días
      - ``backup.audit.max.age``
+
+Los registros de los procesos de rastreo, sugerencias, generación de miniaturas y procesamiento de chunks también se eliminan según la configuración de ``app/WEB-INF/classes/log4j2.xml``, cuando se rota ``fess.log``.
 
 Ejemplo de archivo de configuración (``log4j2.xml``):
 

@@ -30,6 +30,8 @@
      - サジェスト(検索候補)生成時のログ、インデックス更新情報
    * - ``fess-thumbnail.log``
      - サムネイル生成プロセスのログ
+   * - ``fess-chunk.log``
+     - チャンク処理プロセスのログ
    * - ``fess-llm.log``
      - LLM/RAGチャット関連のログ
    * - ``searchlog.log``
@@ -271,7 +273,7 @@ Log4j2による自動ローテーション
    * - ログファイル
      - 保持期間
      - プロパティ
-   * - ``fess.log`` 、 ``fess-llm.log``
+   * - ``fess.log`` 、 ``fess-crawler.log`` 、 ``fess-urls.log`` 、 ``fess-suggest.log`` 、 ``fess-thumbnail.log`` 、 ``fess-chunk.log`` 、 ``fess-llm.log``
      - 90日
      - ``backup.max.age``
    * - ``searchlog.log``
@@ -280,6 +282,8 @@ Log4j2による自動ローテーション
    * - ``audit.log``
      - 360日
      - ``backup.audit.max.age``
+
+クローラー、サジェスト、サムネイル生成、チャンク処理の各プロセスのログも、``app/WEB-INF/classes/log4j2.xml`` の設定により、``fess.log`` のローテーション時に削除されます。
 
 設定ファイルの例(``log4j2.xml``):
 

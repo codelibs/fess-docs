@@ -30,6 +30,8 @@
      - 建议(搜索候选)生成时的日志、索引更新信息
    * - ``fess-thumbnail.log``
      - 缩略图生成过程的日志
+   * - ``fess-chunk.log``
+     - 内容分块处理过程的日志
    * - ``fess-llm.log``
      - LLM/RAG聊天相关日志
    * - ``searchlog.log``
@@ -270,7 +272,7 @@ Log4j2 自动轮转
    * - 日志文件
      - 保留期限
      - 属性
-   * - ``fess.log`` 、 ``fess-llm.log``
+   * - ``fess.log`` 、 ``fess-crawler.log`` 、 ``fess-urls.log`` 、 ``fess-suggest.log`` 、 ``fess-thumbnail.log`` 、 ``fess-chunk.log`` 、 ``fess-llm.log``
      - 90天
      - ``backup.max.age``
    * - ``searchlog.log``
@@ -279,6 +281,8 @@ Log4j2 自动轮转
    * - ``audit.log``
      - 360天
      - ``backup.audit.max.age``
+
+爬取、建议、缩略图生成和内容分块处理各进程的日志，也按 ``app/WEB-INF/classes/log4j2.xml`` 中的设置，在 ``fess.log`` 轮转时删除。
 
 配置文件示例(``log4j2.xml``):
 

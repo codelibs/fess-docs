@@ -32,6 +32,8 @@ Hauptprotokolldateien, die |Fess| ausgibt:
      - Protokolle bei Vorschlags-Generierung, Index-Aktualisierungsinformationen
    * - ``fess-thumbnail.log``
      - Protokolle des Thumbnail-Generierungsprozesses
+   * - ``fess-chunk.log``
+     - Protokolle des Chunk-Verarbeitungsprozesses
    * - ``fess-llm.log``
      - LLM/RAG-Chat-bezogene Protokolle
    * - ``searchlog.log``
@@ -227,7 +229,7 @@ Die Standardwerte der Aufbewahrungsdauer sind wie folgt. Sie können sie mit den
    * - Protokolldatei
      - Aufbewahrungsdauer
      - Eigenschaft
-   * - ``fess.log``, ``fess-llm.log``
+   * - ``fess.log``, ``fess-crawler.log``, ``fess-urls.log``, ``fess-suggest.log``, ``fess-thumbnail.log``, ``fess-chunk.log``, ``fess-llm.log``
      - 90 Tage
      - ``backup.max.age``
    * - ``searchlog.log``
@@ -236,6 +238,8 @@ Die Standardwerte der Aufbewahrungsdauer sind wie folgt. Sie können sie mit den
    * - ``audit.log``
      - 360 Tage
      - ``backup.audit.max.age``
+
+Auch die Protokolle der Prozesse für Crawling, Vorschlags-Generierung, Thumbnail-Generierung und Chunk-Verarbeitung werden durch die Einstellung in ``app/WEB-INF/classes/log4j2.xml`` gelöscht, und zwar bei der Rotation von ``fess.log``.
 
 Beispiel für Konfigurationsdatei (``log4j2.xml``):
 

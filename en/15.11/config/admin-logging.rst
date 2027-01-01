@@ -30,6 +30,8 @@ The main log files output by |Fess| are as follows:
      - Suggest (search suggestions) generation logs, index update information
    * - ``fess-thumbnail.log``
      - Log of the thumbnail generation process
+   * - ``fess-chunk.log``
+     - Log of the chunk processing process
    * - ``fess-llm.log``
      - LLM/RAG chat related logs
    * - ``searchlog.log``
@@ -283,6 +285,8 @@ The default retention periods are as follows. You can change them with the value
    * - ``audit.log``
      - 360 days
      - ``backup.audit.max.age``
+
+The logs of the crawler, suggest, thumbnail generation and chunk processing processes are also deleted by the setting in ``app/WEB-INF/classes/log4j2.xml``, when ``fess.log`` is rotated.
 
 Configuration file example (``log4j2.xml``):
 
