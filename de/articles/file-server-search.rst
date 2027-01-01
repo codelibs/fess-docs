@@ -2,7 +2,9 @@
 Fileserver-Suche: Netzlaufwerke und NAS durchsuchen
 ====================================================
 
-Mit |Fess|, einem kostenlosen Open-Source-Suchserver, durchsuchen Sie Netzlaufwerke, Fileserver und NAS (SMB) im Volltext – auf Wunsch nach Zugriffsrechten gefiltert, per MCP auch aus KI-Agenten.
+Mit |Fess|, einem kostenlosen Open-Source-Suchserver, durchsuchen Sie die Inhalte auf Netzlaufwerken, Fileservern und NAS (SMB) – nicht nur Dateinamen.
+Die Dateien bleiben, wo sie sind, und für die Suche brauchen Sie kein DMS.
+Anmeldung über Active Directory und Filterung nach Berechtigungen lassen sich einrichten, und mit einem Plugin suchen auch KI-Agenten per MCP.
 
 **Direkt ausprobieren:** Der folgende Befehl startet |Fess| und OpenSearch mit Docker (Docker Compose 2.24.4 oder neuer), indexiert zum Testen einige Seiten der |Fess|-Dokumentation und gibt URL und Administratorpasswort aus.
 Ihre Freigaben richten Sie danach wie unter „Ablauf der Einführung“ beschrieben ein.
