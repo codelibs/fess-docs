@@ -149,18 +149,24 @@ Exemple de ``compose/tesseract/Dockerfile`` :
 
     FROM ghcr.io/codelibs/fess:15.11.0
 
-    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn \
-        tesseract-ocr-data-chi_sim tesseract-ocr-data-chi_tra
+    ARG TESSERACT_LANGS="eng jpn"
 
-Dans ``compose/compose.yaml``, remplacez la ligne ``image:`` par ``build: ./tesseract`` et activez la ligne ``FESS_JAVA_OPTS``.
-Cela fonctionne comme ``build: ./playwright``.
+    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd \
+        $(printf 'tesseract-ocr-data-%s ' $TESSERACT_LANGS)
+
+Indiquez les langues à installer dans l'argument de construction ``TESSERACT_LANGS``, sous forme de noms traineddata séparés par des espaces (par défaut ``eng jpn``). Pour lire le chinois simplifié, par exemple, affectez ``eng chi_sim`` à ``TESSERACT_LANGS`` et ``eng+chi_sim`` à ``crawler.document.ocr.language``.
+
+Dans ``compose/compose.yaml``, remplacez la ligne ``image:`` par le bloc ``build:`` ci-dessous et activez la ligne ``FESS_JAVA_OPTS``.
 
 ::
 
     services:
       fess01:
         # image: ghcr.io/codelibs/fess:15.11.0
-        build: ./tesseract
+        build:
+          context: ./tesseract
+          args:
+            TESSERACT_LANGS: "${TESSERACT_LANGS:-eng jpn}"
         container_name: fess01
         environment:
           - "SEARCH_ENGINE_HTTP_URL=http://search01:9200"

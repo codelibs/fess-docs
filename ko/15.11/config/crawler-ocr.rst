@@ -141,18 +141,24 @@ Docker 환경에서 OCR을 사용하려면 |Fess| 이미지에 Tesseract를 추�
 
     FROM ghcr.io/codelibs/fess:15.11.0
 
-    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn \
-        tesseract-ocr-data-chi_sim tesseract-ocr-data-chi_tra
+    ARG TESSERACT_LANGS="eng jpn"
 
-``compose/compose.yaml``\ 에서 ``image:`` 행을 ``build: ./tesseract``\ 로 바꾸고 ``FESS_JAVA_OPTS`` 행을 활성화합니다.
-``build: ./playwright``\ 와 같은 방식입니다.
+    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd \
+        $(printf 'tesseract-ocr-data-%s ' $TESSERACT_LANGS)
+
+설치할 언어는 빌드 인수 ``TESSERACT_LANGS``\ 에 traineddata 이름을 공백으로 구분하여 지정합니다(기본값 ``eng jpn``). 예를 들어 간체자 중국어를 읽으려면 ``TESSERACT_LANGS``\ 를 ``eng chi_sim``, ``crawler.document.ocr.language``\ 를 ``eng+chi_sim``\ 으로 설정합니다.
+
+``compose/compose.yaml``\ 에서 ``image:`` 행을 다음 ``build:`` 지정으로 바꾸고 ``FESS_JAVA_OPTS`` 행을 활성화합니다.
 
 ::
 
     services:
       fess01:
         # image: ghcr.io/codelibs/fess:15.11.0
-        build: ./tesseract
+        build:
+          context: ./tesseract
+          args:
+            TESSERACT_LANGS: "${TESSERACT_LANGS:-eng jpn}"
         container_name: fess01
         environment:
           - "SEARCH_ENGINE_HTTP_URL=http://search01:9200"

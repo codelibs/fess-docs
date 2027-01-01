@@ -141,18 +141,24 @@ RHEL / Rocky Linux / AlmaLinux（请先启用 EPEL）::
 
     FROM ghcr.io/codelibs/fess:15.11.0
 
-    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn \
-        tesseract-ocr-data-chi_sim tesseract-ocr-data-chi_tra
+    ARG TESSERACT_LANGS="eng jpn"
 
-在 ``compose/compose.yaml`` 中，将 ``image:`` 行替换为 ``build: ./tesseract``，并启用 ``FESS_JAVA_OPTS`` 行。
-用法与 ``build: ./playwright`` 相同。
+    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd \
+        $(printf 'tesseract-ocr-data-%s ' $TESSERACT_LANGS)
+
+要安装的语言通过构建参数 ``TESSERACT_LANGS`` 指定，取值为用空格分隔的 traineddata 名称（默认为 ``eng jpn``）。例如，要识别简体中文，请将 ``TESSERACT_LANGS`` 设为 ``eng chi_sim``，将 ``crawler.document.ocr.language`` 设为 ``eng+chi_sim``。
+
+在 ``compose/compose.yaml`` 中，将 ``image:`` 行替换为下面的 ``build:`` 配置，并启用 ``FESS_JAVA_OPTS`` 行。
 
 ::
 
     services:
       fess01:
         # image: ghcr.io/codelibs/fess:15.11.0
-        build: ./tesseract
+        build:
+          context: ./tesseract
+          args:
+            TESSERACT_LANGS: "${TESSERACT_LANGS:-eng jpn}"
         container_name: fess01
         environment:
           - "SEARCH_ENGINE_HTTP_URL=http://search01:9200"
