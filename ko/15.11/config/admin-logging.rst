@@ -274,7 +274,7 @@ Log4j2를 통한 자동 로테이션
    * - 로그 파일
      - 보존 기간
      - 프로퍼티
-   * - ``fess.log`` , ``fess-llm.log``
+   * - ``fess.log`` , ``fess-crawler.log`` , ``fess-urls.log`` , ``fess-suggest.log`` , ``fess-thumbnail.log`` , ``fess-chunk.log`` , ``fess-llm.log``
      - 90일
      - ``backup.max.age``
    * - ``searchlog.log``

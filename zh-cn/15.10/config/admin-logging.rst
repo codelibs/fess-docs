@@ -274,7 +274,7 @@ Log4j2 自动轮转
    * - 日志文件
      - 保留期限
      - 属性
-   * - ``fess.log`` 、 ``fess-llm.log``
+   * - ``fess.log`` 、 ``fess-crawler.log`` 、 ``fess-urls.log`` 、 ``fess-suggest.log`` 、 ``fess-thumbnail.log`` 、 ``fess-chunk.log`` 、 ``fess-llm.log``
      - 90天
      - ``backup.max.age``
    * - ``searchlog.log``

@@ -277,7 +277,7 @@ Los periodos de conservación predeterminados son los siguientes. Puede cambiarl
    * - Archivo de registro
      - Periodo de conservación
      - Propiedad
-   * - ``fess.log``, ``fess-llm.log``
+   * - ``fess.log``, ``fess-crawler.log``, ``fess-urls.log``, ``fess-suggest.log``, ``fess-thumbnail.log``, ``fess-chunk.log``, ``fess-llm.log``
      - 90 días
      - ``backup.max.age``
    * - ``searchlog.log``

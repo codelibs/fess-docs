@@ -274,7 +274,7 @@ The default retention periods are as follows. You can change them with the value
    * - Log File
      - Retention Period
      - Property
-   * - ``fess.log``, ``fess-llm.log``
+   * - ``fess.log``, ``fess-crawler.log``, ``fess-urls.log``, ``fess-suggest.log``, ``fess-thumbnail.log``, ``fess-chunk.log``, ``fess-llm.log``
      - 90 days
      - ``backup.max.age``
    * - ``searchlog.log``

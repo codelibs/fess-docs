@@ -277,7 +277,7 @@ Die Standardwerte der Aufbewahrungsdauer sind wie folgt. Sie können sie mit den
    * - Protokolldatei
      - Aufbewahrungsdauer
      - Eigenschaft
-   * - ``fess.log``, ``fess-llm.log``
+   * - ``fess.log``, ``fess-crawler.log``, ``fess-urls.log``, ``fess-suggest.log``, ``fess-thumbnail.log``, ``fess-chunk.log``, ``fess-llm.log``
      - 90 Tage
      - ``backup.max.age``
    * - ``searchlog.log``

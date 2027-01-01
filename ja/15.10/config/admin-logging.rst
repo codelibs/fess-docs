@@ -275,7 +275,7 @@ Log4j2による自動ローテーション
    * - ログファイル
      - 保持期間
      - プロパティ
-   * - ``fess.log`` 、 ``fess-llm.log``
+   * - ``fess.log`` 、 ``fess-crawler.log`` 、 ``fess-urls.log`` 、 ``fess-suggest.log`` 、 ``fess-thumbnail.log`` 、 ``fess-chunk.log`` 、 ``fess-llm.log``
      - 90日
      - ``backup.max.age``
    * - ``searchlog.log``

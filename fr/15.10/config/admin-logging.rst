@@ -277,7 +277,7 @@ Les durées de conservation par défaut sont les suivantes. Vous pouvez les modi
    * - Fichier journal
      - Durée de conservation
      - Propriété
-   * - ``fess.log``, ``fess-llm.log``
+   * - ``fess.log``, ``fess-crawler.log``, ``fess-urls.log``, ``fess-suggest.log``, ``fess-thumbnail.log``, ``fess-chunk.log``, ``fess-llm.log``
      - 90 jours
      - ``backup.max.age``
    * - ``searchlog.log``
