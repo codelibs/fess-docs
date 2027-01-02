@@ -71,10 +71,11 @@ Felder werden mit einem Leerzeichen verbunden.
 
 Die JSON-Datei hat die Form ``{"data":[{...},...]}``; mehrwertige Felder bleiben Arrays.
 
-Ein Fehler vor Beginn der Datei liefert den üblichen Fehler-Envelope. Ein Fehler danach, auch eine
-nicht innerhalb von ``index.search.timeout`` beantwortete Suche, lässt sich in der Datei nicht
-melden. Der Status bleibt ``200``, und der Download endet vorzeitig mit einer abgeschnittenen
-CSV-Datei oder einem nicht parsebaren JSON.
+Ein Fehler, bevor auch nur ein Teil der Datei gesendet wurde, liefert den üblichen Fehler-Envelope,
+auch wenn bereits Dokumente gelesen wurden. Ein Fehler danach, auch eine nicht innerhalb von
+``index.search.timeout`` beantwortete Suche, lässt sich in der Datei nicht melden. Der Status
+bleibt ``200``, und der Download endet vorzeitig mit einer abgeschnittenen CSV-Datei oder einem
+nicht parsebaren JSON.
 
 Fehlerantwort
 -------------
@@ -98,6 +99,6 @@ Fehlerantwort
    * - 500 Internal Server Error
      - Wenn ein interner Serverfehler auftritt.
    * - 503 Service Unavailable
-     - Wenn die Suchmaschine die Anfrage nicht entgegennehmen konnte: Sie ist nicht erreichbar, hat die Anfrage wegen fehlender Kapazität abgelehnt oder eine Suche vor Beginn der Datei nicht innerhalb von ``index.search.timeout`` beantwortet. ``error.code`` ist ``service_unavailable``, und ein ``Retry-After``-Header nennt die Wartezeit in Sekunden (``5``). Die Anfrage selbst ist in Ordnung; versuchen Sie es nach kurzer Wartezeit erneut.
+     - Wenn die Suchmaschine die Anfrage nicht entgegennehmen konnte: Sie ist nicht erreichbar, hat die Anfrage wegen fehlender Kapazität abgelehnt oder eine Suche, bevor ein Teil der Datei gesendet wurde, nicht innerhalb von ``index.search.timeout`` beantwortet. ``error.code`` ist ``service_unavailable``, und ein ``Retry-After``-Header nennt die Wartezeit in Sekunden (``5``). Die Anfrage selbst ist in Ordnung; versuchen Sie es nach kurzer Wartezeit erneut.
 
 Tabelle: Fehlerantwort
