@@ -7,7 +7,7 @@ Présentation
 
 Cette page d'administration vous permet de gérer les paramètres de |Fess|.
 Vous pouvez modifier divers paramètres de |Fess| sans redémarrer |Fess|.
-Les paramètres sont répartis en onglets (Système, Robot d'exploration, Journalisation, Suggérer, LDAP, OpenID Connect, SAML, SPNEGO, Entra ID, Avis, Notification et Stockage). Les paramètres de tous les onglets sont enregistrés ensemble avec le bouton [Mettre à jour] au bas du formulaire.
+Les paramètres sont répartis en onglets (Système, Robot d'exploration, Journalisation, Suggestions, LDAP, OpenID Connect, SAML, SPNEGO, Entra ID, Avis, Notification et Stockage). Les paramètres de tous les onglets sont enregistrés ensemble avec le bouton [Mettre à jour] au bas du formulaire.
 
 Contenu de la configuration
 ===========================
@@ -236,8 +236,8 @@ Niveau de journalisation
 
 Spécifie le niveau de journalisation de fess.log.
 
-Suggérer
---------
+Suggestions
+-----------
 
 |image3|
 

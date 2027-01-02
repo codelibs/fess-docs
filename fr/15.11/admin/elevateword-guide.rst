@@ -1,5 +1,5 @@
 =============
-Élever un mot
+Mots à élever
 =============
 
 Présentation
@@ -13,7 +13,7 @@ Gestion
 Affichage
 ---------
 
-Pour ouvrir la page de liste pour configurer les mots à élever illustrée ci-dessous, cliquez sur [Suggérer > Élever un mot] dans le menu de gauche.
+Pour ouvrir la page de liste pour configurer les mots à élever illustrée ci-dessous, cliquez sur [Suggestions > Mots à élever] dans le menu de gauche.
 
 |image0|
 

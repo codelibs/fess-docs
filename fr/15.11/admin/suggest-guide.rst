@@ -1,11 +1,11 @@
-==================
-Mots de suggestion
-==================
+=============
+Mots suggérés
+=============
 
 Présentation
 ============
 
-La page Mots de suggestion gère les mots à afficher dans les suggestions de mots-clés.
+La page Mots suggérés gère les mots à afficher dans les suggestions de mots-clés.
 
 Gestion
 =======
@@ -13,7 +13,7 @@ Gestion
 Affichage
 ---------
 
-Pour ouvrir la page de liste des mots de suggestion illustrée ci-dessous, cliquez sur [Suggérer > Suggérer un mot] dans le menu de gauche.
+Pour ouvrir la page de liste des mots suggérés illustrée ci-dessous, cliquez sur [Suggestions > Mots suggérés] dans le menu de gauche.
 
 |image0|
 
@@ -33,7 +33,7 @@ Nombre de mots
 Nombre de mots enregistrés
 
 .. note::
-   La suppression de tous les mots (type « Tous ») ne retire pas les mots à élever des suggestions : ils sont enregistrés de nouveau à partir de la configuration des mots à élever juste après la suppression. Pour qu'un mot à élever ne soit plus suggéré, supprimez sa configuration dans [Suggérer > Élever un mot] (voir :doc:`elevateword-guide`).
+   La suppression de tous les mots (type « Tous ») ne retire pas les mots à élever des suggestions : ils sont enregistrés de nouveau à partir de la configuration des mots à élever juste après la suppression. Pour qu'un mot à élever ne soit plus suggéré, supprimez sa configuration dans [Suggestions > Mots à élever] (voir :doc:`elevateword-guide`).
 
 Candidats de suggestion issus des documents
 ===========================================

@@ -468,7 +468,7 @@ Optimisation de la recherche
    * - :doc:`api-admin-boostdoc`
      - Boost de document
    * - :doc:`api-admin-elevateword`
-     - Élever un mot
+     - Mots à élever
    * - :doc:`api-admin-badword`
      - Mots interdits
    * - :doc:`api-admin-relatedcontent`
