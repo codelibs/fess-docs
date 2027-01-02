@@ -216,7 +216,7 @@ Verwandte Projekte
 
 - `Code Search <https://github.com/codelibs/docker-codesearch>`__
 - `Document Search <https://github.com/codelibs/docker-docsearch>`__
-- `Fione <https://github.com/codelibs/docker-fione>`__
+- `Fione <https://github.com/codelibs/fione>`__
 - `Form Assist <https://github.com/codelibs/docker-formassist>`__
 
 
