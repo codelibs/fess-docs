@@ -73,10 +73,11 @@ espace.
 Le fichier JSON a la forme ``{"data":[{...},...]}`` et les champs à plusieurs valeurs restent des
 tableaux.
 
-Un échec avant le début du fichier renvoie l'enveloppe d'erreur habituelle. Un échec ultérieur, y
-compris une recherche restée sans réponse dans le délai ``index.search.timeout``, ne peut pas être
-signalé dans le fichier. Le statut reste ``200`` et le téléchargement s'arrête prématurément, avec
-un CSV tronqué ou un JSON non analysable.
+Un échec survenant avant que la moindre partie du fichier ait été envoyée renvoie l'enveloppe
+d'erreur habituelle, même si des documents avaient déjà été lus. Un échec ultérieur, y compris une
+recherche restée sans réponse dans le délai ``index.search.timeout``, ne peut pas être signalé dans
+le fichier. Le statut reste ``200`` et le téléchargement s'arrête prématurément, avec un CSV tronqué
+ou un JSON non analysable.
 
 Réponses d'erreur
 -----------------
@@ -100,6 +101,6 @@ Réponses d'erreur
    * - 500 Internal Server Error
      - Lorsqu'une erreur interne du serveur se produit.
    * - 503 Service Unavailable
-     - Le moteur de recherche n'a pas pu prendre la requête en charge : il est injoignable, a refusé la requête faute de capacité ou n'a pas répondu à une recherche dans le délai ``index.search.timeout`` avant le début du fichier. ``error.code`` vaut ``service_unavailable`` et un en-tête ``Retry-After`` indique le nombre de secondes à attendre (``5``). La requête elle-même est correcte : réessayez après une courte attente.
+     - Le moteur de recherche n'a pas pu prendre la requête en charge : il est injoignable, a refusé la requête faute de capacité ou n'a pas répondu à une recherche dans le délai ``index.search.timeout`` avant que la moindre partie du fichier ait été envoyée. ``error.code`` vaut ``service_unavailable`` et un en-tête ``Retry-After`` indique le nombre de secondes à attendre (``5``). La requête elle-même est correcte : réessayez après une courte attente.
 
 Tableau : Réponses d'erreur

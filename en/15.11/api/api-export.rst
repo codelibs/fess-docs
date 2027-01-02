@@ -68,8 +68,9 @@ run it as a formula. A multi-valued field is joined with a space.
 
 The JSON file is ``{"data":[{...},...]}``, and multi-valued fields stay arrays.
 
-A failure before the file starts returns the usual error envelope. A failure after that, including a
-search that is not answered within ``index.search.timeout``, cannot be reported in the file.
+A failure before any of the file has been sent returns the usual error envelope, even when some
+documents had already been read. A failure after that, including a search that is not answered within
+``index.search.timeout``, cannot be reported in the file.
 The status stays ``200`` and the download ends early: a truncated CSV, or JSON that does not parse.
 
 Error Response
@@ -94,6 +95,6 @@ Error Response
    * - 500 Internal Server Error
      - When an internal server error occurs.
    * - 503 Service Unavailable
-     - The search engine could not take the request: it is not reachable, it refused the request for lack of capacity, or it did not answer a search within ``index.search.timeout`` before the file started. ``error.code`` is ``service_unavailable``, and a ``Retry-After`` header gives the number of seconds to wait (``5``). The request itself is fine, so retry after a short wait.
+     - The search engine could not take the request: it is not reachable, it refused the request for lack of capacity, or it did not answer a search within ``index.search.timeout`` before any of the file was sent. ``error.code`` is ``service_unavailable``, and a ``Retry-After`` header gives the number of seconds to wait (``5``). The request itself is fine, so retry after a short wait.
 
 Table: Error Response
