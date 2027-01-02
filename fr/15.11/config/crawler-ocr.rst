@@ -48,13 +48,13 @@ Debian / Ubuntu :
 
 ::
 
-    $ sudo apt-get install tesseract-ocr tesseract-ocr-jpn
+    $ sudo apt-get install tesseract-ocr tesseract-ocr-fra
 
 RHEL / Rocky Linux / AlmaLinux (activez d'abord EPEL) :
 
 ::
 
-    $ sudo dnf install tesseract tesseract-langpack-jpn
+    $ sudo dnf install tesseract tesseract-langpack-fra
 
 Pour vérifier les langues installées, exécutez :
 
@@ -76,7 +76,7 @@ Définissez les propriétés suivantes dans ``fess_config.properties``.
     crawler.document.ocr.enabled=true
 
     # Langue(s) de Tesseract, reliées par + (par défaut : eng)
-    crawler.document.ocr.language=jpn+eng
+    crawler.document.ocr.language=fra+eng
 
     # Délai d'attente en secondes pour une exécution de Tesseract (par défaut : 120)
     crawler.document.ocr.timeout=120
@@ -96,7 +96,7 @@ Définissez les propriétés suivantes dans ``fess_config.properties``.
      - Définissez ``true`` pour activer l'OCR.
    * - ``crawler.document.ocr.language``
      - ``eng``
-     - Langue(s) de Tesseract. Reliez plusieurs langues avec ``+`` (par exemple, ``jpn+eng``). Les données d'entraînement (traineddata) correspondantes doivent être installées. Le chinois simplifié correspond à ``chi_sim`` et le chinois traditionnel à ``chi_tra``.
+     - Langue(s) de Tesseract. Reliez plusieurs langues avec ``+`` (par exemple, ``fra+eng``). Les données d'entraînement (traineddata) correspondantes doivent être installées. Le chinois simplifié correspond à ``chi_sim`` et le chinois traditionnel à ``chi_tra``.
    * - ``crawler.document.ocr.timeout``
      - ``120``
      - Délai d'attente d'une exécution de Tesseract (une image ou une page de PDF), en secondes.
@@ -109,7 +109,7 @@ Par exemple, indiquez-les dans ``FESS_JAVA_OPTS``. C'est pratique dans les envir
 
 ::
 
-    -Dfess.config.crawler.document.ocr.enabled=true -Dfess.config.crawler.document.ocr.language=jpn+eng
+    -Dfess.config.crawler.document.ocr.enabled=true -Dfess.config.crawler.document.ocr.language=fra+eng
 
 .. note::
    Redémarrez |Fess| après avoir modifié ces paramètres.
@@ -154,9 +154,9 @@ Exemple de ``compose/tesseract/Dockerfile`` :
     RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd \
         $(printf 'tesseract-ocr-data-%s ' $TESSERACT_LANGS)
 
-Indiquez les langues à installer dans l'argument de construction ``TESSERACT_LANGS``, sous forme de noms traineddata séparés par des espaces (par défaut ``eng jpn``). Pour lire le chinois simplifié, par exemple, affectez ``eng chi_sim`` à ``TESSERACT_LANGS`` et ``eng+chi_sim`` à ``crawler.document.ocr.language``.
+Indiquez les langues à installer dans l'argument de construction ``TESSERACT_LANGS``, sous forme de noms traineddata séparés par des espaces (par défaut ``eng jpn``). Pour lire le français, par exemple, affectez ``eng fra`` à ``TESSERACT_LANGS`` et ``fra+eng`` à ``crawler.document.ocr.language``.
 
-Dans ``compose/compose.yaml``, remplacez la ligne ``image:`` par le bloc ``build:`` ci-dessous et activez la ligne ``FESS_JAVA_OPTS``.
+Dans ``compose/compose.yaml``, remplacez la ligne ``image:`` par le bloc ``build:`` ci-dessous et activez la ligne ``FESS_JAVA_OPTS``, en y remplaçant ``jpn+eng`` par ``fra+eng``.
 
 ::
 
@@ -166,11 +166,11 @@ Dans ``compose/compose.yaml``, remplacez la ligne ``image:`` par le bloc ``build
         build:
           context: ./tesseract
           args:
-            TESSERACT_LANGS: "${TESSERACT_LANGS:-eng jpn}"
+            TESSERACT_LANGS: "${TESSERACT_LANGS:-eng fra}"
         container_name: fess01
         environment:
           - "SEARCH_ENGINE_HTTP_URL=http://search01:9200"
-          - "FESS_JAVA_OPTS=-Dfess.config.crawler.document.ocr.enabled=true -Dfess.config.crawler.document.ocr.language=jpn+eng"
+          - "FESS_JAVA_OPTS=-Dfess.config.crawler.document.ocr.enabled=true -Dfess.config.crawler.document.ocr.language=fra+eng"
 
 Après la modification, reconstruisez l'image et démarrez les conteneurs :
 
@@ -204,7 +204,7 @@ Seules les clés simples, telles que ``language`` et ``timeoutMillis``, sont app
 
 ::
 
-    language=jpn
+    language=fra
     preserveInterwordSpacing=true
     timeoutMillis=300000
 

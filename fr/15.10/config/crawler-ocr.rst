@@ -46,11 +46,11 @@ La commande ``tesseract`` (et ImageMagick, si vous l'utilisez) doit être trouv�
 
 Debian / Ubuntu ::
 
-    $ sudo apt-get install tesseract-ocr tesseract-ocr-jpn
+    $ sudo apt-get install tesseract-ocr tesseract-ocr-fra
 
 RHEL / Rocky Linux / AlmaLinux (activez d'abord EPEL) ::
 
-    $ sudo dnf install tesseract tesseract-langpack-jpn
+    $ sudo dnf install tesseract tesseract-langpack-fra
 
 Pour vérifier les langues installées, exécutez ::
 
@@ -70,7 +70,7 @@ Définissez les propriétés suivantes dans ``fess_config.properties``.
     crawler.document.ocr.enabled=true
 
     # Langue(s) de Tesseract, reliées par + (par défaut : eng)
-    crawler.document.ocr.language=jpn+eng
+    crawler.document.ocr.language=fra+eng
 
     # Délai d'expiration en secondes pour une exécution de Tesseract (par défaut : 120)
     crawler.document.ocr.timeout=120
@@ -90,7 +90,7 @@ Définissez les propriétés suivantes dans ``fess_config.properties``.
      - Définissez ``true`` pour activer l'OCR.
    * - ``crawler.document.ocr.language``
      - ``eng``
-     - Langue(s) de Tesseract. Reliez plusieurs langues avec ``+`` (par exemple, ``jpn+eng``). Les données d'entraînement (traineddata) correspondantes doivent être installées.
+     - Langue(s) de Tesseract. Reliez plusieurs langues avec ``+`` (par exemple, ``fra+eng``). Les données d'entraînement (traineddata) correspondantes doivent être installées.
    * - ``crawler.document.ocr.timeout``
      - ``120``
      - Délai d'expiration d'une exécution de Tesseract (une image ou une page de PDF), en secondes.
@@ -103,7 +103,7 @@ Par exemple, indiquez-les dans ``FESS_JAVA_OPTS``. C'est pratique dans les envir
 
 ::
 
-    -Dfess.config.crawler.document.ocr.enabled=true -Dfess.config.crawler.document.ocr.language=jpn+eng
+    -Dfess.config.crawler.document.ocr.enabled=true -Dfess.config.crawler.document.ocr.language=fra+eng
 
 .. note::
    Redémarrez |Fess| après avoir modifié ces paramètres.
@@ -144,10 +144,11 @@ Exemple de ``compose/tesseract/Dockerfile`` ::
 
     FROM ghcr.io/codelibs/fess:15.10.0
 
-    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-jpn
+    RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-osd tesseract-ocr-data-eng tesseract-ocr-data-fra
 
 Dans ``compose/compose.yaml``, remplacez la ligne ``image:`` par ``build: ./tesseract`` et activez la ligne ``FESS_JAVA_OPTS``.
 Cela fonctionne comme ``build: ./playwright``.
+Les fichiers fournis sont réglés pour le japonais : remplacez ``jpn`` par ``fra`` dans le ``Dockerfile``, et ``jpn+eng`` par ``fra+eng`` dans la ligne ``FESS_JAVA_OPTS``.
 
 ::
 
@@ -158,7 +159,7 @@ Cela fonctionne comme ``build: ./playwright``.
         container_name: fess01
         environment:
           - "SEARCH_ENGINE_HTTP_URL=http://search01:9200"
-          - "FESS_JAVA_OPTS=-Dfess.config.crawler.document.ocr.enabled=true -Dfess.config.crawler.document.ocr.language=jpn+eng"
+          - "FESS_JAVA_OPTS=-Dfess.config.crawler.document.ocr.enabled=true -Dfess.config.crawler.document.ocr.language=fra+eng"
 
 Après la modification, reconstruisez l'image et démarrez les conteneurs ::
 
@@ -189,7 +190,7 @@ Seules les clés simples, telles que ``language`` et ``timeoutMillis``, sont app
 
 ::
 
-    language=jpn
+    language=fra
     preserveInterwordSpacing=true
     timeoutMillis=300000
 
