@@ -978,6 +978,7 @@ Limitaciones
   Esa eliminación borra el documento salvo que, en la misma ejecución, otro usuario o unidad compartida informe del estado actual del archivo y se vuelva a indexar.
   También se borra un archivo que otros aún pueden leer pero que no cambió, y vuelve con su siguiente cambio o el siguiente recorrido completo.
 - Cuando un ámbito recae en un rastreo completo durante una ejecución incremental, la
+  eliminación de documentos obsoletos sigue desactivada, por lo que los documentos borrados
   de Drive mientras un ámbito no estaba anclado permanecen en el índice. El remedio es
   ejecutar una vez esta configuración con ``incremental=false``, como se describe en
   los ajustes del rastreo incremental.

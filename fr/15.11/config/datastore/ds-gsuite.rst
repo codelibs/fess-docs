@@ -978,6 +978,7 @@ Limitations
   Une telle suppression efface le document, sauf si, dans la même exécution, un autre utilisateur ou Drive partagé signale l'état actuel du fichier et qu'il est de nouveau indexé.
   Un fichier que d'autres peuvent encore lire mais qui n'a pas changé est aussi supprimé, et revient avec sa prochaine modification ou le prochain parcours complet.
 - Lorsqu'une portée retombe sur une exploration complète pendant une exécution incrémentale, la
+  suppression des documents obsolètes reste désactivée : les documents supprimés de Drive
   pendant qu'une portée n'était pas ancrée restent donc dans l'index. Le remède est
   d'exécuter une fois cette configuration avec ``incremental=false``, comme décrit
   dans les réglages de l'exploration incrémentale.
