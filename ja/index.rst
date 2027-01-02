@@ -10,14 +10,6 @@
 Web サイトやファイルサーバー、データベースなど社内に散在するドキュメントを横断的に全文検索できる、オープンソースのエンタープライズサーチ（企業内検索）ソフトウェアです。
 検索エンジンには OpenSearch を採用しており、キーワード検索・ファセット検索・ロールベース検索を標準で提供します。オプションのプラグインにより、セマンティック（ベクトル）検索、ハイブリッド検索、および Ollama・OpenAI・Google Gemini などの LLM を活用した AI 検索モード（RAG）を追加できます。
 
-.. figure:: ../resources/images/ja/demo-1.png
-   :scale: 100%
-   :alt: 標準デモ
-   :figclass: side-by-side
-   :target: https://search.n2sm.co.jp/
-
-   標準デモ
-
 .. figure:: ../resources/images/ja/demo-5.png
    :scale: 100%
    :alt: AI サイト内検索デモ
@@ -49,6 +41,14 @@ Web サイトやファイルサーバー、データベースなど社内に散�
    :target: https://docsearch.codelibs.org/
 
    ドキュメント検索
+
+.. figure:: ../resources/images/ja/demo-1.png
+   :scale: 100%
+   :alt: 標準デモ
+   :figclass: side-by-side
+   :target: https://search.n2sm.co.jp/
+
+   標準デモ
 
 JavaまたはDockerの実行環境があればどの OS でも実行可能です。
 |Fess| は Apache ライセンスで提供され、無料 (フリーソフト) でご利用いただけます。
