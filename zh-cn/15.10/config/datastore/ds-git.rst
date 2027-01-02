@@ -101,7 +101,7 @@ Git连接器提供从Git仓库获取文件并注册到
      - Git认证密码或令牌。与 ``username`` 一起使用。保存时会被加密
    * - ``extractors``
      - 否
-     - 按MIME类型的提取器设置
+     - 按MIME类型的提取器设置。不会限制哪些文件被索引
    * - ``default_extractor``
      - 否
      - 当没有MIME模式匹配时的回退提取器（默认：``tikaExtractor``）
@@ -270,12 +270,16 @@ GitLab的User Settings → Access Tokens:
 只爬取文本文件
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+若只爬取文本文件，请使用 ``include_pattern`` （必须匹配整个文件路径的正则表达式）按扩展名过滤：
+
 ::
 
-    extractors=text/.*:textExtractor,
+    include_pattern=.*\.(txt|md|rst|csv|html?|xml|json|ya?ml)
 
 爬取所有文件
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+默认会爬取所有文件。以下设置不会改变爬取的文件范围，只是让所有文件都用Tika提取：
 
 ::
 
@@ -284,10 +288,12 @@ GitLab的User Settings → Access Tokens:
 只爬取特定文件类型
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
+若只爬取特定文件类型，请使用 ``include_pattern`` 按扩展名过滤：
+
 ::
 
     # 只爬取Markdown、YAML、JSON
-    extractors=text/markdown:textExtractor,text/yaml:textExtractor,application/json:textExtractor,
+    include_pattern=.*\.(md|ya?ml|json)
 
 增量爬取
 ============
@@ -468,27 +474,24 @@ GitLab（自托管）
 
 **确认事项**:
 
-1. 确认 ``extractors`` 设置是否适当
+1. 确认文件未被 ``include_pattern`` / ``exclude_pattern`` 过滤掉
 2. 确认仓库中是否存在文件
 3. 确认脚本设置是否正确
 4. 确认目标分支中是否存在文件
+5. 增量爬取时，如果自 ``prev_commit_id`` 以来没有变更，则处理的文件数为0
 
-MIME类型错误
+特定文件未被爬取
 ----------------
 
 **症状**: 特定文件未被爬取
 
 **解决方法**:
 
-调整提取器设置:
+``extractors`` 不会限制哪些文件被索引，因此向其中添加 MIME 类型不会增加文件。请确认以下事项：
 
-::
-
-    # 爬取所有文件
-    extractors=.*:tikaExtractor,
-
-    # 添加特定MIME类型
-    extractors=text/.*:textExtractor,application/json:textExtractor,application/xml:textExtractor,
+- 文件路径匹配 ``include_pattern`` （如已设置），且不匹配 ``exclude_pattern``。两者都是必须匹配仓库内整个路径的正则表达式
+- 文件大小未超过 ``max_size`` （默认：``10000000`` 字节）
+- 文本提取没有失败。无法提取文本的文件不会被索引，爬虫日志中会显示 ``Could not get a text from``
 
 大型仓库
 ----------------
@@ -497,7 +500,7 @@ MIME类型错误
 
 **解决方法**:
 
-1. 使用 ``extractors`` 限制目标文件
+1. 使用 ``exclude_pattern`` 排除不需要的文件
 2. 使用 ``include_pattern`` 只过滤特定目录
 3. 使用增量爬取（设置 ``prev_commit_id``）
 4. 调整爬取间隔

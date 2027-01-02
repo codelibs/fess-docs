@@ -804,9 +804,10 @@ JavaScript 的数值是浮点数，如果在首次爬取之前没有在索引映
 条件索引
 --------
 
+仅索引价格10000以上的商品。
+
 ::
 
-    // 仅索引价格10000以上的商品
     url=parseInt(price, 10) >= 10000 ? "https://example.com/product/" + id : null
     title=parseInt(price, 10) >= 10000 ? name : null
     content=parseInt(price, 10) >= 10000 ? description : null
@@ -837,7 +838,6 @@ JavaScript 的数值是浮点数，如果在首次爬取之前没有在索引映
     title=title
     content=content
     created=created_date
-    // 如需日期格式转换则添加额外处理
 
 参考信息
 ========

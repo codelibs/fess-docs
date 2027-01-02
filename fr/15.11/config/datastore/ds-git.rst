@@ -101,7 +101,7 @@ Liste des paramètres
      - Mot de passe ou jeton pour l'authentification Git. Utilisé avec ``username``. Stocké chiffré
    * - ``extractors``
      - Non
-     - Configuration des extracteurs par type MIME
+     - Configuration des extracteurs par type MIME. Ne limite pas les fichiers indexés
    * - ``default_extractor``
      - Non
      - Extracteur de repli quand aucun motif MIME ne correspond (par défaut : ``tikaExtractor``)
@@ -270,12 +270,16 @@ Extracteurs par défaut
 Explorer uniquement les fichiers texte
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+Pour n'explorer que les fichiers texte, filtrez par extension avec ``include_pattern`` (expression régulière qui doit correspondre à l'ensemble du chemin du fichier) :
+
 ::
 
-    extractors=text/.*:textExtractor,
+    include_pattern=.*\.(txt|md|rst|csv|html?|xml|json|ya?ml)
 
 Explorer tous les fichiers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Tous les fichiers sont explorés par défaut. La configuration suivante ne change pas les fichiers explorés ; elle force seulement l'extraction de chaque fichier avec Tika :
 
 ::
 
@@ -284,10 +288,12 @@ Explorer tous les fichiers
 Types de fichiers spécifiques uniquement
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+Pour n'explorer que certains types de fichiers, filtrez par extension avec ``include_pattern`` :
+
 ::
 
     # Uniquement Markdown, YAML, JSON
-    extractors=text/markdown:textExtractor,text/yaml:textExtractor,application/json:textExtractor,
+    include_pattern=.*\.(md|ya?ml|json)
 
 Exploration incrémentale
 ==========================
@@ -470,27 +476,23 @@ Impossible de récupérer les fichiers
 
 **Points à vérifier** :
 
-1. Vérifier si la configuration ``extractors`` est appropriée
+1. Vérifier que ``include_pattern`` / ``exclude_pattern`` n'excluent pas les fichiers
 2. Vérifier si des fichiers existent dans le dépôt
 3. Vérifier si la configuration du script est correcte
 4. Vérifier si des fichiers existent dans la branche cible
+5. En exploration incrémentale, 0 fichier est traité s'il n'y a aucune modification depuis ``prev_commit_id``
 
-Erreur de type MIME
--------------------
+Certains fichiers ne sont pas explorés
+--------------------------------------
 
 **Symptôme** : Certains fichiers ne sont pas explorés
 
 **Solution** :
 
-Ajuster la configuration des extracteurs :
+``extractors`` ne limite pas les fichiers indexés ; y ajouter des types MIME n'ajoute donc aucun fichier. Vérifiez les points suivants :
 
-::
-
-    # Tous les fichiers
-    extractors=.*:tikaExtractor,
-
-    # Ajouter des types MIME spécifiques
-    extractors=text/.*:textExtractor,application/json:textExtractor,application/xml:textExtractor,
+- Le chemin du fichier correspond à ``include_pattern`` (s'il est défini) et ne correspond pas à ``exclude_pattern``. Chacun est une expression régulière qui doit correspondre à l'ensemble du chemin dans le dépôt
+- La taille du fichier ne dépasse pas ``max_size`` (par défaut : ``10000000`` octets)
 
 Dépôts volumineux
 -----------------
@@ -499,7 +501,7 @@ Dépôts volumineux
 
 **Solution** :
 
-1. Limiter les fichiers cibles avec ``extractors``
+1. Exclure les fichiers inutiles avec ``exclude_pattern``
 2. Filtrer des répertoires spécifiques avec ``include_pattern``
 3. Utiliser l'exploration incrémentale (paramètre ``prev_commit_id``)
 4. Ajuster l'intervalle d'exploration

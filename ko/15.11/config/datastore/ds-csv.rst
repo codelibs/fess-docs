@@ -827,9 +827,10 @@ OpenSearch가 ``float`` 타입의 필드를 만들고 16,777,216보다 큰 정�
 조건부 인덱싱
 -------------
 
+가격이 10000 이상인 상품만 인덱싱.
+
 ::
 
-    // 가격이 10000 이상인 상품만 인덱싱
     url=parseInt(price, 10) >= 10000 ? "https://example.com/product/" + id : null
     title=parseInt(price, 10) >= 10000 ? name : null
     content=parseInt(price, 10) >= 10000 ? description : null
@@ -861,7 +862,6 @@ OpenSearch가 ``float`` 타입의 필드를 만들고 16,777,216보다 큰 정�
     title=title
     content=content
     created=created_date
-    // 날짜 형식 변환이 필요한 경우 추가 처리
 
 참고 정보
 =========

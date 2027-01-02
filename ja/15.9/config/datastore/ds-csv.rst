@@ -813,9 +813,10 @@ JavaScript の数値は浮動小数点数なので、最初のクロールの前
 条件付きインデックス
 --------------------
 
+価格が10000以上の商品のみインデックス。
+
 ::
 
-    // 価格が10000以上の商品のみインデックス
     url=parseInt(price, 10) >= 10000 ? "https://example.com/product/" + id : null
     title=parseInt(price, 10) >= 10000 ? name : null
     content=parseInt(price, 10) >= 10000 ? description : null
@@ -847,7 +848,6 @@ JavaScript の数値は浮動小数点数なので、最初のクロールの前
     title=title
     content=content
     created=created_date
-    // 日付形式の変換が必要な場合は追加処理
 
 参考情報
 ========

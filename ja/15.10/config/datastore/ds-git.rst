@@ -101,7 +101,7 @@ Gitコネクタは、Gitリポジトリのファイルを取得して
      - Git認証のパスワードまたはトークン。 ``username`` と組み合わせて使用します。保存時に暗号化されます
    * - ``extractors``
      - いいえ
-     - MIMEタイプ別の抽出器設定
+     - MIMEタイプ別の抽出器設定。インデックス対象のファイルを絞り込むものではありません
    * - ``default_extractor``
      - いいえ
      - extractorsのパターンに一致しない場合のフォールバック抽出器（デフォルト: ``tikaExtractor``）
@@ -271,12 +271,16 @@ MIMEタイプ別の抽出器
 テキストファイルのみクロール
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+テキストファイルのみを対象にするには、 ``include_pattern`` （ファイルパス全体に一致する正規表現）で拡張子を指定して絞り込みます:
+
 ::
 
-    extractors=text/.*:textExtractor,
+    include_pattern=.*\.(txt|md|rst|csv|html?|xml|json|ya?ml)
 
 すべてのファイルをクロール
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+デフォルトですべてのファイルがクロールされます。次の設定はクロール対象を変えるものではなく、すべてのファイルをTikaで抽出するだけです:
 
 ::
 
@@ -285,10 +289,12 @@ MIMEタイプ別の抽出器
 特定のファイルタイプのみ
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
+特定のファイルタイプのみを対象にするには、 ``include_pattern`` で拡張子を指定して絞り込みます:
+
 ::
 
     # Markdown、YAML、JSONのみ
-    extractors=text/markdown:textExtractor,text/yaml:textExtractor,application/json:textExtractor,
+    include_pattern=.*\.(md|ya?ml|json)
 
 差分クロール
 ============
@@ -470,27 +476,24 @@ GitLab（セルフホスト）
 
 **確認事項**:
 
-1. ``extractors`` 設定が適切か確認
+1. ``include_pattern`` / ``exclude_pattern`` でファイルが除外されていないか確認
 2. リポジトリにファイルが存在するか確認
 3. スクリプト設定が正しいか確認
 4. 対象ブランチにファイルが存在するか確認
+5. 差分クロールでは、 ``prev_commit_id`` 以降に変更がなければ処理されるファイルは0件です
 
-MIMEタイプエラー
-----------------
+特定のファイルがクロールされない
+--------------------------------
 
 **症状**: 特定のファイルがクロールされない
 
 **解決方法**:
 
-抽出器設定を調整:
+``extractors`` はインデックス対象を絞り込まないため、MIMEタイプを追加してもファイルは増えません。次の点を確認してください:
 
-::
-
-    # すべてのファイルを対象
-    extractors=.*:tikaExtractor,
-
-    # 特定のMIMEタイプを追加
-    extractors=text/.*:textExtractor,application/json:textExtractor,application/xml:textExtractor,
+- ファイルパスが ``include_pattern`` （指定した場合）に一致し、 ``exclude_pattern`` に一致しないこと。どちらもリポジトリ内のパス全体に一致する正規表現です
+- ファイルサイズが ``max_size`` （デフォルト: ``10000000`` バイト）を超えていないこと
+- テキストの抽出に失敗していないこと。テキストを抽出できないファイルはインデックスされず、クローラーのログに ``Could not get a text from`` が出力されます
 
 大きなリポジトリ
 ----------------
@@ -499,7 +502,7 @@ MIMEタイプエラー
 
 **解決方法**:
 
-1. ``extractors`` で対象ファイルを限定
+1. ``exclude_pattern`` で不要なファイルを除外
 2. ``include_pattern`` で特定のディレクトリのみに絞り込む
 3. 差分クロールを使用（``prev_commit_id`` 設定）
 4. クロール間隔を調整

@@ -857,9 +857,10 @@ l'index avant la première exploration, OpenSearch le crée en ``float`` et un n
 Indexation conditionnelle
 --------------------------
 
+Indexer uniquement les produits dont le prix est supérieur ou égal à 10000.
+
 ::
 
-    // Indexer uniquement les produits dont le prix est supérieur ou égal à 10000
     url=parseInt(price, 10) >= 10000 ? "https://example.com/product/" + id : null
     title=parseInt(price, 10) >= 10000 ? name : null
     content=parseInt(price, 10) >= 10000 ? description : null
@@ -892,7 +893,6 @@ Format de date
     title=title
     content=content
     created=created_date
-    // Si une conversion de format de date est nécessaire, un traitement supplémentaire est requis
 
 Informations de référence
 ==========================

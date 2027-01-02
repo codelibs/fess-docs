@@ -101,7 +101,7 @@ Liste des paramètres
      - Mot de passe ou token pour l'authentification Git. Utilisé avec ``username``. Stocké chiffré
    * - ``extractors``
      - Non
-     - Configuration des extracteurs par type MIME
+     - Configuration des extracteurs par type MIME. Ne limite pas les fichiers indexés
    * - ``default_extractor``
      - Non
      - Extracteur de repli quand aucun motif MIME ne correspond (par défaut : ``tikaExtractor``)
@@ -270,12 +270,16 @@ Extracteurs par défaut
 Crawler uniquement les fichiers texte
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+Pour ne crawler que les fichiers texte, filtrez par extension avec ``include_pattern`` (expression régulière qui doit correspondre à l'ensemble du chemin du fichier) :
+
 ::
 
-    extractors=text/.*:textExtractor,
+    include_pattern=.*\.(txt|md|rst|csv|html?|xml|json|ya?ml)
 
 Crawler tous les fichiers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Tous les fichiers sont crawlés par défaut. La configuration suivante ne change pas les fichiers crawlés ; elle force seulement l'extraction de chaque fichier avec Tika :
 
 ::
 
@@ -284,10 +288,12 @@ Crawler tous les fichiers
 Types de fichiers spécifiques uniquement
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
+Pour ne crawler que certains types de fichiers, filtrez par extension avec ``include_pattern`` :
+
 ::
 
     # Uniquement Markdown, YAML, JSON
-    extractors=text/markdown:textExtractor,text/yaml:textExtractor,application/json:textExtractor,
+    include_pattern=.*\.(md|ya?ml|json)
 
 Crawl différentiel
 ============
@@ -468,27 +474,24 @@ Impossible de récupérer les fichiers
 
 **Points à vérifier** :
 
-1. Vérifier si la configuration ``extractors`` est appropriée
+1. Vérifier que ``include_pattern`` / ``exclude_pattern`` n'excluent pas les fichiers
 2. Vérifier si des fichiers existent dans le dépôt
 3. Vérifier si la configuration du script est correcte
 4. Vérifier si des fichiers existent dans la branche cible
+5. En crawl différentiel, 0 fichier est traité s'il n'y a aucune modification depuis ``prev_commit_id``
 
-Erreur de type MIME
-----------------
+Certains fichiers ne sont pas crawlés
+-------------------------------------
 
 **Symptôme** : Certains fichiers ne sont pas crawlés
 
 **Solution** :
 
-Ajuster la configuration des extracteurs :
+``extractors`` ne limite pas les fichiers indexés ; y ajouter des types MIME n'ajoute donc aucun fichier. Vérifiez les points suivants :
 
-::
-
-    # Tous les fichiers
-    extractors=.*:tikaExtractor,
-
-    # Ajouter des types MIME specifiques
-    extractors=text/.*:textExtractor,application/json:textExtractor,application/xml:textExtractor,
+- Le chemin du fichier correspond à ``include_pattern`` (s'il est défini) et ne correspond pas à ``exclude_pattern``. Chacun est une expression régulière qui doit correspondre à l'ensemble du chemin dans le dépôt
+- La taille du fichier ne dépasse pas ``max_size`` (par défaut : ``10000000`` octets)
+- L'extraction du texte n'a pas échoué. Un fichier dont le texte ne peut pas être extrait n'est pas indexé ; le journal du crawler affiche ``Could not get a text from``
 
 Dépôts volumineux
 ----------------
@@ -497,7 +500,7 @@ Dépôts volumineux
 
 **Solution** :
 
-1. Limiter les fichiers cibles avec ``extractors``
+1. Exclure les fichiers inutiles avec ``exclude_pattern``
 2. Filtrer des répertoires spécifiques avec ``include_pattern``
 3. Utiliser le crawl différentiel (paramètre ``prev_commit_id``)
 4. Ajuster l'intervalle de crawl

@@ -100,7 +100,7 @@ Parameterliste
      - Git-Authentifizierungspasswort oder Token. Wird mit ``username`` verwendet. Wird verschlüsselt gespeichert
    * - ``extractors``
      - Nein
-     - Extraktoren nach MIME-Typ
+     - Extraktoren nach MIME-Typ. Schränkt nicht ein, welche Dateien indexiert werden
    * - ``default_extractor``
      - Nein
      - Fallback-Extraktor, wenn kein MIME-Muster übereinstimmt (Standard: ``tikaExtractor``)
@@ -269,12 +269,16 @@ Standard-Extraktoren
 Nur Textdateien crawlen
 ~~~~~~~~~~~~~~~~~~~~~~~
 
+Um nur Textdateien zu crawlen, filtern Sie mit ``include_pattern`` nach Dateiendung (ein regulärer Ausdruck, der auf den gesamten Dateipfad passen muss):
+
 ::
 
-    extractors=text/.*:textExtractor,
+    include_pattern=.*\.(txt|md|rst|csv|html?|xml|json|ya?ml)
 
 Alle Dateien crawlen
 ~~~~~~~~~~~~~~~~~~~~
+
+Standardmäßig werden alle Dateien gecrawlt. Die folgende Einstellung ändert nicht, welche Dateien gecrawlt werden; sie bewirkt nur, dass jede Datei mit Tika extrahiert wird:
 
 ::
 
@@ -283,10 +287,12 @@ Alle Dateien crawlen
 Nur bestimmte Dateitypen
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
+Um nur bestimmte Dateitypen zu crawlen, filtern Sie mit ``include_pattern`` nach Dateiendung:
+
 ::
 
     # Nur Markdown, YAML, JSON
-    extractors=text/markdown:textExtractor,text/yaml:textExtractor,application/json:textExtractor,
+    include_pattern=.*\.(md|ya?ml|json)
 
 Differentielles Crawling
 ========================
@@ -467,27 +473,24 @@ Keine Dateien abrufbar
 
 **Zu überprüfen**:
 
-1. Überprüfen Sie die ``extractors``-Einstellung
+1. Überprüfen Sie, dass ``include_pattern`` / ``exclude_pattern`` die Dateien nicht herausfiltern
 2. Überprüfen Sie, ob Dateien im Repository existieren
 3. Überprüfen Sie die Skript-Einstellungen
 4. Überprüfen Sie, ob Dateien im Zielbranch existieren
+5. Beim differentiellen Crawling werden 0 Dateien verarbeitet, wenn es seit ``prev_commit_id`` keine Änderungen gibt
 
-MIME-Typ-Fehler
----------------
+Bestimmte Dateien werden nicht gecrawlt
+---------------------------------------
 
 **Symptom**: Bestimmte Dateien werden nicht gecrawlt
 
 **Lösung**:
 
-Passen Sie die Extraktor-Einstellungen an:
+``extractors`` schränkt nicht ein, welche Dateien indexiert werden; zusätzliche MIME-Typen fügen daher keine Dateien hinzu. Prüfen Sie Folgendes:
 
-::
-
-    # Alle Dateien als Ziel
-    extractors=.*:tikaExtractor,
-
-    # Bestimmte MIME-Typen hinzufügen
-    extractors=text/.*:textExtractor,application/json:textExtractor,application/xml:textExtractor,
+- Der Dateipfad passt zu ``include_pattern`` (falls gesetzt) und nicht zu ``exclude_pattern``. Beide sind reguläre Ausdrücke, die auf den gesamten Pfad innerhalb des Repositorys passen müssen
+- Die Dateigröße überschreitet ``max_size`` nicht (Standard: ``10000000`` Bytes)
+- Die Textextraktion ist nicht fehlgeschlagen. Eine Datei, deren Text nicht extrahiert werden kann, wird nicht indexiert; im Crawler-Log steht dann ``Could not get a text from``
 
 Große Repositories
 ------------------
@@ -496,7 +499,7 @@ Große Repositories
 
 **Lösung**:
 
-1. Mit ``extractors`` Zieldateien einschränken
+1. Nicht benötigte Dateien mit ``exclude_pattern`` ausschließen
 2. Mit ``include_pattern`` nur bestimmte Verzeichnisse filtern
 3. Differentielles Crawling verwenden (``prev_commit_id`` setzen)
 4. Crawl-Intervall anpassen
