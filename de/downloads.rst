@@ -13,7 +13,8 @@ Mit Docker genügt ein einziger Befehl. Das Installationsskript startet |Fess| u
 
 .. code-block:: bash
 
-    curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash -s -- --sample
+    curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh |
+        FESS_SAMPLE_URL=https://fess.codelibs.org/de/stable/admin/index.html bash -s -- --sample
 
 Dafür wird Docker Compose 2.24.4 oder neuer benötigt. Die Anleitung Schritt für Schritt und den Weg über das ZIP-Paket beschreibt der :doc:`quick-start`.
 

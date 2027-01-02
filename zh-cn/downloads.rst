@@ -13,7 +13,8 @@ Docker
 
 .. code-block:: bash
 
-    curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash -s -- --sample
+    curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh |
+        FESS_SAMPLE_URL=https://fess.codelibs.org/zh-cn/stable/admin/index.html bash -s -- --sample
 
 需要 Docker Compose 2.24.4 或更高版本。分步启动方法和使用 ZIP 包的方法请参阅 :doc:`quick-start`。
 
