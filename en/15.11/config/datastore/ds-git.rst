@@ -101,7 +101,7 @@ Parameter List
      - Git authentication password or token. Used with ``username``. Stored encrypted
    * - ``extractors``
      - No
-     - Extractor settings by MIME type
+     - Extractor settings by MIME type. It does not limit which files are indexed
    * - ``default_extractor``
      - No
      - Fallback extractor when no MIME pattern matches (default: ``tikaExtractor``)
@@ -270,12 +270,16 @@ Default Extractors
 Crawl Text Files Only
 ~~~~~~~~~~~~~~~~~~~~~
 
+To limit the crawl to text files, filter by file extension with ``include_pattern`` (a regular expression that must match the whole file path):
+
 ::
 
-    extractors=text/.*:textExtractor,
+    include_pattern=.*\.(txt|md|rst|csv|html?|xml|json|ya?ml)
 
 Crawl All Files
 ~~~~~~~~~~~~~~~
+
+All files are crawled by default. The following setting does not change which files are crawled; it only makes every file be extracted with Tika:
 
 ::
 
@@ -284,10 +288,12 @@ Crawl All Files
 Specific File Types Only
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
+To crawl only specific file types, filter by file extension with ``include_pattern``:
+
 ::
 
     # Markdown, YAML, JSON only
-    extractors=text/markdown:textExtractor,text/yaml:textExtractor,application/json:textExtractor,
+    include_pattern=.*\.(md|ya?ml|json)
 
 Incremental Crawl
 =================
@@ -468,27 +474,23 @@ Files Not Retrieved
 
 **Check**:
 
-1. Verify ``extractors`` setting is appropriate
+1. Verify ``include_pattern`` / ``exclude_pattern`` do not filter out the files
 2. Verify repository contains files
 3. Verify script settings are correct
 4. Verify files exist on target branch
+5. In an incremental crawl, 0 files are processed if there are no changes since ``prev_commit_id``
 
-MIME Type Error
----------------
+Certain Files Are Not Crawled
+-----------------------------
 
 **Symptom**: Certain files are not crawled
 
 **Solution**:
 
-Adjust extractor settings:
+``extractors`` does not limit which files are indexed, so adding MIME types to it does not add files. Check the following:
 
-::
-
-    # Target all files
-    extractors=.*:tikaExtractor,
-
-    # Add specific MIME types
-    extractors=text/.*:textExtractor,application/json:textExtractor,application/xml:textExtractor,
+- The file path matches ``include_pattern`` (if set) and does not match ``exclude_pattern``. Each is a regular expression that must match the whole path inside the repository
+- The file size does not exceed ``max_size`` (default: ``10000000`` bytes)
 
 Large Repositories
 ------------------
@@ -497,7 +499,7 @@ Large Repositories
 
 **Solution**:
 
-1. Limit target files with ``extractors``
+1. Exclude unneeded files with ``exclude_pattern``
 2. Filter specific directories with ``include_pattern``
 3. Use incremental crawl (``prev_commit_id`` setting)
 4. Adjust crawl interval

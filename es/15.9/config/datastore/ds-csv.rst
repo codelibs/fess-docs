@@ -828,9 +828,10 @@ puede redondearse. La misma sección explica cómo definirlo como ``long``.
 Indexado condicional
 --------------------
 
+Solo productos con precio mayor o igual a 10000.
+
 ::
 
-    // Solo productos con precio mayor o igual a 10000
     url=parseInt(price, 10) >= 10000 ? "https://example.com/product/" + id : null
     title=parseInt(price, 10) >= 10000 ? name : null
     content=parseInt(price, 10) >= 10000 ? description : null
@@ -863,7 +864,6 @@ Formato de fecha
     title=title
     content=content
     created=created_date
-    // Si se necesita conversion de formato de fecha, agregar procesamiento adicional
 
 Información de referencia
 =========================

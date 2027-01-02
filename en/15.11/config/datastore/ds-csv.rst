@@ -849,9 +849,10 @@ rounded. The same section shows how to define it as ``long``.
 Conditional Indexing
 --------------------
 
+Only index products with a price of 10000 or more.
+
 ::
 
-    // Only index products with a price of 10000 or more
     url=parseInt(price, 10) >= 10000 ? "https://example.com/product/" + id : null
     title=parseInt(price, 10) >= 10000 ? name : null
     content=parseInt(price, 10) >= 10000 ? description : null
@@ -884,7 +885,6 @@ Date Formatting
     title=title
     content=content
     created=created_date
-    // Add further processing here if date format conversion is required
 
 Reference
 =========

@@ -101,7 +101,7 @@ Git 커넥터는 Git 리포지토리의 파일을 가져와서
      - Git 인증 비밀번호 또는 토큰. ``username``\ 과 함께 사용합니다. 저장 시 암호화됩니다
    * - ``extractors``
      - 아니오
-     - MIME 타입별 추출기 설정
+     - MIME 타입별 추출기 설정. 인덱싱 대상 파일을 제한하지는 않습니다
    * - ``default_extractor``
      - 아니오
      - MIME 패턴이 일치하지 않을 때의 폴백 추출기 (기본값: ``tikaExtractor``)
@@ -270,12 +270,16 @@ MIME 타입별 추출기
 텍스트 파일만 크롤링
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+텍스트 파일만 대상으로 하려면 ``include_pattern``\ (파일 경로 전체에 일치하는 정규표현식)으로 확장자를 지정하여 필터링합니다:
+
 ::
 
-    extractors=text/.*:textExtractor,
+    include_pattern=.*\.(txt|md|rst|csv|html?|xml|json|ya?ml)
 
 모든 파일 크롤링
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+기본적으로 모든 파일이 크롤링됩니다. 다음 설정은 크롤링 대상을 바꾸지 않으며, 모든 파일을 Tika로 추출하게 할 뿐입니다:
 
 ::
 
@@ -284,10 +288,12 @@ MIME 타입별 추출기
 특정 파일 타입만
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
+특정 파일 타입만 대상으로 하려면 ``include_pattern``\ 으로 확장자를 지정하여 필터링합니다:
+
 ::
 
     # Markdown, YAML, JSON만
-    extractors=text/markdown:textExtractor,text/yaml:textExtractor,application/json:textExtractor,
+    include_pattern=.*\.(md|ya?ml|json)
 
 차등 크롤링
 ============
@@ -468,27 +474,24 @@ GitLab(셀프 호스팅)
 
 **확인 사항**:
 
-1. ``extractors`` 설정이 적절한지 확인
+1. ``include_pattern`` / ``exclude_pattern``\ 에 의해 파일이 제외되지 않는지 확인
 2. 리포지토리에 파일이 존재하는지 확인
 3. 스크립트 설정이 올바른지 확인
 4. 대상 브랜치에 파일이 존재하는지 확인
+5. 증분 크롤링에서는 ``prev_commit_id`` 이후 변경 사항이 없으면 처리되는 파일이 0개입니다
 
-MIME 타입 오류
-----------------
+특정 파일이 크롤링되지 않음
+---------------------------
 
 **증상**: 특정 파일이 크롤링되지 않음
 
 **해결 방법**:
 
-추출기 설정 조정:
+``extractors``\ 는 인덱싱 대상을 제한하지 않으므로 MIME 타입을 추가해도 파일이 늘어나지 않습니다. 다음을 확인하십시오:
 
-::
-
-    # 모든 파일 대상
-    extractors=.*:tikaExtractor,
-
-    # 특정 MIME 타입 추가
-    extractors=text/.*:textExtractor,application/json:textExtractor,application/xml:textExtractor,
+- 파일 경로가 ``include_pattern``\ (지정한 경우)에 일치하고 ``exclude_pattern``\ 에는 일치하지 않는지 확인. 둘 다 리포지토리 내 경로 전체에 일치해야 하는 정규표현식입니다
+- 파일 크기가 ``max_size``\ (기본값: ``10000000`` 바이트)를 초과하지 않는지 확인
+- 텍스트 추출에 실패하지 않았는지 확인. 텍스트를 추출할 수 없는 파일은 인덱싱되지 않으며, 크롤러 로그에 ``Could not get a text from``\ 이 출력됩니다
 
 대형 리포지토리
 ----------------
@@ -497,7 +500,7 @@ MIME 타입 오류
 
 **해결 방법**:
 
-1. ``extractors``\ 로 대상 파일 제한
+1. ``exclude_pattern``\ 으로 불필요한 파일 제외
 2. ``include_pattern``\ 으로 특정 디렉토리만 필터링
 3. 차등 크롤링 사용(``prev_commit_id`` 설정)
 4. 크롤링 간격 조정

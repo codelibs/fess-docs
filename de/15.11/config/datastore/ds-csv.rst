@@ -849,9 +849,10 @@ gerundet werden. Wie Sie es als ``long`` definieren, steht im selben Abschnitt.
 Bedingte Indizierung
 --------------------
 
+Nur Produkte mit einem Preis von 10000 oder mehr indizieren.
+
 ::
 
-    // Nur Produkte mit einem Preis von 10000 oder mehr indizieren
     url=parseInt(price, 10) >= 10000 ? "https://example.com/product/" + id : null
     title=parseInt(price, 10) >= 10000 ? name : null
     content=parseInt(price, 10) >= 10000 ? description : null
@@ -884,7 +885,6 @@ Datumsformatierung
     title=title
     content=content
     created=created_date
-    // Bei Bedarf zusätzliche Datumsformatkonvertierung
 
 Weiterführende Informationen
 ============================

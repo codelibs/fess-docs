@@ -101,7 +101,7 @@ Lista de parámetros
      - Contraseña o token para autenticación Git. Se usa con ``username``. Se almacena cifrado
    * - ``extractors``
      - No
-     - Configuración de extractores por tipo MIME
+     - Configuración de extractores por tipo MIME. No limita qué archivos se indexan
    * - ``default_extractor``
      - No
      - Extractor de respaldo cuando ningún patrón MIME coincide (predeterminado: ``tikaExtractor``)
@@ -270,12 +270,16 @@ Extractores predeterminados
 Solo archivos de texto
 ~~~~~~~~~~~~~~~~~~~~~~
 
+Para rastrear solo archivos de texto, filtre por extensión con ``include_pattern`` (expresión regular que debe coincidir con la ruta completa del archivo):
+
 ::
 
-    extractors=text/.*:textExtractor,
+    include_pattern=.*\.(txt|md|rst|csv|html?|xml|json|ya?ml)
 
 Todos los archivos
 ~~~~~~~~~~~~~~~~~~
+
+De forma predeterminada se rastrean todos los archivos. La siguiente configuración no cambia qué archivos se rastrean; solo hace que todos se extraigan con Tika:
 
 ::
 
@@ -284,10 +288,12 @@ Todos los archivos
 Solo tipos de archivo específicos
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+Para rastrear solo ciertos tipos de archivo, filtre por extensión con ``include_pattern``:
+
 ::
 
     # Solo Markdown, YAML, JSON
-    extractors=text/markdown:textExtractor,text/yaml:textExtractor,application/json:textExtractor,
+    include_pattern=.*\.(md|ya?ml|json)
 
 Rastreo diferencial
 ===================
@@ -470,27 +476,23 @@ No se pueden obtener archivos
 
 **Verificaciones**:
 
-1. Verificar que la configuración de ``extractors`` sea apropiada
+1. Verificar que ``include_pattern`` / ``exclude_pattern`` no excluyan los archivos
 2. Confirmar que existen archivos en el repositorio
 3. Verificar que la configuración del script sea correcta
 4. Confirmar que existen archivos en la rama objetivo
+5. En un rastreo diferencial se procesan 0 archivos si no hay cambios desde ``prev_commit_id``
 
-Error de tipo MIME
-------------------
+Ciertos archivos no se procesan
+-------------------------------
 
 **Síntoma**: Ciertos archivos no se procesan
 
 **Solución**:
 
-Ajustar la configuración de extractores:
+``extractors`` no limita qué archivos se indexan, por lo que añadir tipos MIME no añade archivos. Verifique lo siguiente:
 
-::
-
-    # Todos los archivos como objetivo
-    extractors=.*:tikaExtractor,
-
-    # Agregar tipos MIME específicos
-    extractors=text/.*:textExtractor,application/json:textExtractor,application/xml:textExtractor,
+- La ruta del archivo coincide con ``include_pattern`` (si está configurado) y no coincide con ``exclude_pattern``. Cada uno es una expresión regular que debe coincidir con la ruta completa dentro del repositorio
+- El tamaño del archivo no supera ``max_size`` (predeterminado: ``10000000`` bytes)
 
 Repositorio grande
 ------------------
@@ -499,7 +501,7 @@ Repositorio grande
 
 **Solución**:
 
-1. Limitar archivos objetivo con ``extractors``
+1. Excluir archivos innecesarios con ``exclude_pattern``
 2. Filtrar solo directorios específicos con ``include_pattern``
 3. Usar rastreo diferencial (configurar ``prev_commit_id``)
 4. Ajustar el intervalo de rastreo
