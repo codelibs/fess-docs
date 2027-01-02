@@ -498,7 +498,7 @@ MIME 타입 오류
 **해결 방법**:
 
 1. ``extractors``\ 로 대상 파일 제한
-2. ``include_pattern`` 으로 특정 디렉토리만 필터링
+2. ``include_pattern``\ 으로 특정 디렉토리만 필터링
 3. 차등 크롤링 사용(``prev_commit_id`` 설정)
 4. 크롤링 간격 조정
 
