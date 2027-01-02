@@ -195,7 +195,7 @@ HTTP 方法            GET
 
 .. note::
 
-   ``partial`` 为 ``true``、 ``record_count`` 为 ``0`` 且 ``data`` 为空的结果，并不表示没有匹配的文档。当搜索引擎无法执行搜索时（例如已停止或无法连接），|Fess| 会以HTTP状态码200返回这种形式的响应；内置主题的搜索界面会将其显示为不完整的搜索，而不是错误。客户端在将0条命中视为“无搜索结果”之前，请先检查 ``partial``，并通过 :doc:`api-health` 确认搜索引擎是否可用：不可用期间，``/api/v2/health`` 返回503。当搜索引擎因容量不足拒绝搜索，或索引已关闭时，返回的是下表中说明的503，而不是这种响应。
+   ``partial`` 为 ``true``、 ``record_count`` 为 ``0`` 且 ``data`` 为空的结果，并不表示没有匹配的文档。当搜索引擎无法执行搜索时（例如已停止或无法连接），|Fess| 会以HTTP状态码200返回这种形式的响应；内置主题的搜索界面会将其显示为不完整的搜索，而不是错误。客户端在将0条命中视为“无搜索结果”之前，请先检查 ``partial``，并通过 :doc:`api-health` 确认搜索引擎是否可用：不可用期间，``/api/v2/health`` 返回503。当搜索引擎因容量不足拒绝搜索、索引已关闭，或搜索引擎未在 ``index.search.timeout`` 内响应搜索时，返回的是下表中说明的503，而不是这种响应。
 
 错误响应
 --------
@@ -218,7 +218,7 @@ HTTP 方法            GET
    * - 500 Internal Server Error
      - 发生服务器内部错误时。
    * - 503 Service Unavailable
-     - 搜索引擎因处理能力不足而拒绝了此次搜索时（搜索引擎返回了 429 或 503）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 响应头。查询本身没有问题，请稍等片刻后重试。
+     - 搜索引擎因处理能力不足而拒绝了此次搜索时（搜索引擎返回了 429 或 503），或未在 ``index.search.timeout`` （默认: ``3m`` ）内响应时。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 响应头。查询本身没有问题，请稍等片刻后重试。
 
 表：错误响应
 
@@ -236,7 +236,7 @@ HTTP 方法            GET
 以 NDJSON（\ ``application/x-ndjson``\ ）流式传输所有匹配查询的文档。
 每行为 ``{"data":{...}}`` 对象，包含 ``QueryFieldConfig#isApiResponseField`` 允许的字段。但与 ``GET /search`` 不同，不包含搜索得分 ``score`` 。
 
-当流中途失败时，最后一行会输出并刷新以下内容：
+当流中途失败时（包括搜索未在 ``index.search.timeout`` 内得到响应），状态码仍为 ``200`` ，最后一行会输出并刷新以下内容：
 
 ::
 
@@ -301,7 +301,7 @@ HTTP 方法            GET
    * - 500 Internal Server Error
      - 发生服务器内部错误时。
    * - 503 Service Unavailable
-     - 搜索引擎无法处理该请求时（无法连接，或因处理能力不足而拒绝了请求）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 响应头。请求本身没有问题，请稍等片刻后重试。
+     - 搜索引擎无法处理该请求时（无法连接、因处理能力不足而拒绝了请求，或在发送第一个文档之前未在 ``index.search.timeout`` 内响应搜索）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 响应头。请求本身没有问题，请稍等片刻后重试。
 
 表：错误响应
 

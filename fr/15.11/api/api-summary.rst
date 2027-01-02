@@ -261,7 +261,7 @@ Les échecs survenant avant le début du flux renvoient une enveloppe JSON. Une 
    * - 500
      - Erreur interne du serveur.
    * - 503
-     - Aucun LLM n'est disponible (``service_unavailable``), ou le moteur de recherche n'a pas pu prendre la recherche en charge (un en-tête ``Retry-After`` indique le nombre de secondes à attendre).
+     - Aucun LLM n'est disponible (``service_unavailable``), ou le moteur de recherche n'a pas pu prendre la recherche en charge ou n'y a pas répondu dans le délai ``index.search.timeout`` (un en-tête ``Retry-After`` indique le nombre de secondes à attendre).
 
 Exemple cURL
 ------------

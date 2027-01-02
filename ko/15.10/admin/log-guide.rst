@@ -52,6 +52,11 @@ fess-suggest.log
 
 추천 기능의 로그가 기록됩니다.
 
+fess-chunk.log
+::::::::::::::
+
+청크 처리의 로그가 기록됩니다.
+
 fess-llm.log
 ::::::::::::
 

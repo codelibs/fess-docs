@@ -52,6 +52,11 @@ fess-suggest.log
 
 Enthält die Protokolle der Vorschlagsfunktion.
 
+fess-chunk.log
+::::::::::::::
+
+Enthält die Protokolle der Chunk-Verarbeitung.
+
 fess-llm.log
 ::::::::::::
 

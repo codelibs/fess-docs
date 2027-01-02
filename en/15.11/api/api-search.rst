@@ -195,7 +195,7 @@ Table: Response Fields
 
 .. note::
 
-   A result with ``partial: true``, ``record_count: 0`` and an empty ``data`` does not mean that no document matches. |Fess| answers in this form, with HTTP status 200, when the search engine cannot run the search, for example when it is stopped or cannot be reached; the search page of the bundled theme shows it as an incomplete search, not as an error. Check ``partial`` before a client treats 0 hits as "no results", and use :doc:`api-health` to find out whether the search engine is available: while it is not, ``/api/v2/health`` answers 503. When the search engine refuses the search for lack of capacity or the index is closed, the answer is the 503 described in the table below instead.
+   A result with ``partial: true``, ``record_count: 0`` and an empty ``data`` does not mean that no document matches. |Fess| answers in this form, with HTTP status 200, when the search engine cannot run the search, for example when it is stopped or cannot be reached; the search page of the bundled theme shows it as an incomplete search, not as an error. Check ``partial`` before a client treats 0 hits as "no results", and use :doc:`api-health` to find out whether the search engine is available: while it is not, ``/api/v2/health`` answers 503. When the search engine refuses the search for lack of capacity, the index is closed, or the search engine does not answer the search within ``index.search.timeout``, the answer is the 503 described in the table below instead.
 
 Error Response
 --------------
@@ -218,7 +218,7 @@ For details on the error model, see :doc:`api-overview`. The HTTP statuses retur
    * - 500 Internal Server Error
      - An internal server error occurred.
    * - 503 Service Unavailable
-     - The search engine refused the search for lack of capacity (it answered 429 or 503). ``error.code`` is ``service_unavailable``, and a ``Retry-After`` header gives the number of seconds to wait (``5``). The query itself is fine, so retry after a short wait.
+     - The search engine refused the search for lack of capacity (it answered 429 or 503), or did not answer it within ``index.search.timeout`` (``3m`` by default). ``error.code`` is ``service_unavailable``, and a ``Retry-After`` header gives the number of seconds to wait (``5``). The query itself is fine, so retry after a short wait.
 
 Table: Error Response
 
@@ -236,7 +236,7 @@ Endpoint            ``/api/v2/documents/all``
 Streams all documents matching the query as NDJSON (``application/x-ndjson``).
 Each line is a ``{"data":{...}}`` object containing fields permitted by ``QueryFieldConfig#isApiResponseField``. Unlike ``GET /search``, the search score ``score`` is not included.
 
-If a failure occurs mid-stream, the final line is flushed as follows:
+If a failure occurs mid-stream, including a search that is not answered within ``index.search.timeout``, the status stays ``200`` and the final line is flushed as follows:
 
 ::
 
@@ -301,7 +301,7 @@ For details on the error model, see :doc:`api-overview`. The HTTP statuses retur
    * - 500 Internal Server Error
      - An internal server error occurred.
    * - 503 Service Unavailable
-     - The search engine could not take the request: it is not reachable, or it refused the request for lack of capacity. ``error.code`` is ``service_unavailable``, and a ``Retry-After`` header gives the number of seconds to wait (``5``). The request itself is fine, so retry after a short wait.
+     - The search engine could not take the request: it is not reachable, it refused the request for lack of capacity, or it did not answer a search within ``index.search.timeout`` before the first document was sent. ``error.code`` is ``service_unavailable``, and a ``Retry-After`` header gives the number of seconds to wait (``5``). The request itself is fine, so retry after a short wait.
 
 Table: Error Response
 

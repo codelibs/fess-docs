@@ -256,6 +256,8 @@ HTTP 状态码
    * - 503
      - LLM 不可用（\ ``service_unavailable``\ ）。\ ``error.details.error_code`` 为 ``rate_limit``\ 、\ ``service_unavailable``\ 、\ ``connection_error``\ 、\ ``timeout``\ 、\ ``auth_error`` 或 ``model_not_found``\ 。
 
+       当搜索引擎无法受理搜索，或未在 ``index.search.timeout`` 内响应时，也会返回503。此时 ``error.code`` 为 ``service_unavailable``\ ，附带指示等待秒数（\ ``5``\ ）的 ``Retry-After`` 响应头，且没有 ``error.details``\ 。
+
 LLM 失败时，\ ``error.details.error_code`` 中是 LLM 的错误码，与 ``POST /chat/stream`` 的 ``error`` 事件中的错误码相同。LLM 的速率限制返回 503 而不是 429，这些 503 响应不带 ``Retry-After`` 响应头。并非由 LLM 引起的 500 没有 ``details``\ 。\ ``message`` 中从不包含失败的具体内容。
 
 cURL 示例

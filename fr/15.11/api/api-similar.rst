@@ -147,6 +147,6 @@ Réponses d'erreur
    * - 500 Internal Server Error
      - Une erreur interne du serveur s'est produite.
    * - 503 Service Unavailable
-     - Le moteur de recherche n'a pas pu prendre la requête en compte : il est injoignable ou a refusé la requête faute de capacité. ``error.code`` vaut ``service_unavailable`` et un en-tête ``Retry-After`` indique le nombre de secondes à attendre (``5``). La requête elle-même est correcte : réessayez après une courte attente.
+     - Le moteur de recherche n'a pas pu prendre la requête en compte : il est injoignable, a refusé la requête faute de capacité ou n'a pas répondu à une recherche dans le délai ``index.search.timeout``. ``error.code`` vaut ``service_unavailable`` et un en-tête ``Retry-After`` indique le nombre de secondes à attendre (``5``). La requête elle-même est correcte : réessayez après une courte attente.
 
 Tableau : Réponses d'erreur

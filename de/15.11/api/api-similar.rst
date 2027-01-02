@@ -147,6 +147,6 @@ Fehlerantwort
    * - 500 Internal Server Error
      - Ein interner Serverfehler ist aufgetreten.
    * - 503 Service Unavailable
-     - Die Suchmaschine konnte die Anfrage nicht annehmen: Sie ist nicht erreichbar oder hat die Anfrage wegen fehlender Kapazität abgelehnt. ``error.code`` ist ``service_unavailable``, und ein ``Retry-After``-Header gibt die Wartezeit in Sekunden an (``5``). Die Anfrage selbst ist in Ordnung; versuchen Sie es nach kurzer Wartezeit erneut.
+     - Die Suchmaschine konnte die Anfrage nicht annehmen: Sie ist nicht erreichbar, hat die Anfrage wegen fehlender Kapazität abgelehnt oder eine Suche nicht innerhalb von ``index.search.timeout`` beantwortet. ``error.code`` ist ``service_unavailable``, und ein ``Retry-After``-Header gibt die Wartezeit in Sekunden an (``5``). Die Anfrage selbst ist in Ordnung; versuchen Sie es nach kurzer Wartezeit erneut.
 
 Tabelle: Fehlerantwort

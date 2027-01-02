@@ -73,8 +73,9 @@ con un espacio.
 El archivo JSON tiene la forma ``{"data":[{...},...]}`` y los campos con varios valores siguen siendo
 arrays.
 
-Un fallo antes de que empiece el archivo devuelve el sobre de error habitual. Un fallo posterior no se
-puede indicar en el archivo, por lo que la descarga termina antes de tiempo: un CSV truncado o un
+Un fallo antes de que empiece el archivo devuelve el sobre de error habitual. Un fallo posterior,
+incluida una búsqueda sin respuesta dentro de ``index.search.timeout``, no se puede indicar en el
+archivo. El estado sigue siendo ``200`` y la descarga termina antes de tiempo: un CSV truncado o un
 JSON que no se puede analizar.
 
 Respuesta de error
@@ -99,6 +100,6 @@ Respuesta de error
    * - 500 Internal Server Error
      - Cuando se produce un error interno del servidor.
    * - 503 Service Unavailable
-     - Cuando el motor de búsqueda no ha podido atender la solicitud: no está accesible o la ha rechazado por falta de capacidad. ``error.code`` es ``service_unavailable`` y un encabezado ``Retry-After`` indica los segundos que hay que esperar (``5``). La solicitud en sí es correcta, así que vuelva a intentarlo tras una breve espera.
+     - Cuando el motor de búsqueda no ha podido atender la solicitud: no está accesible, la ha rechazado por falta de capacidad o no ha respondido a una búsqueda dentro de ``index.search.timeout`` antes de que empezara el archivo. ``error.code`` es ``service_unavailable`` y un encabezado ``Retry-After`` indica los segundos que hay que esperar (``5``). La solicitud en sí es correcta, así que vuelva a intentarlo tras una breve espera.
 
 Tabla: Respuesta de error

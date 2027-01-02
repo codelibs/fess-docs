@@ -147,6 +147,6 @@ HTTP 메서드         GET
    * - 500 Internal Server Error
      - 서버 내부 오류가 발생한 경우.
    * - 503 Service Unavailable
-     - 검색 엔진이 요청을 받을 수 없는 경우(연결할 수 없거나 용량 부족으로 거부됨). ``error.code`` 는 ``service_unavailable`` 이고, ``Retry-After`` 헤더에 기다릴 초(``5``)가 들어갑니다. 요청 자체에는 문제가 없으므로 잠시 기다린 후 다시 시도하십시오.
+     - 검색 엔진이 요청을 받을 수 없는 경우(연결할 수 없거나, 용량 부족으로 거부되었거나, ``index.search.timeout`` 이내에 검색에 응답하지 않음). ``error.code`` 는 ``service_unavailable`` 이고, ``Retry-After`` 헤더에 기다릴 초(``5``)가 들어갑니다. 요청 자체에는 문제가 없으므로 잠시 기다린 후 다시 시도하십시오.
 
 표: 오류 응답
