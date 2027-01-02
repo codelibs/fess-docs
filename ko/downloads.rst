@@ -13,7 +13,8 @@ Docker를 사용하면 명령 하나로 시작할 수 있습니다. 설치 스�
 
 .. code-block:: bash
 
-    curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash -s -- --sample
+    curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh |
+        FESS_SAMPLE_URL=https://fess.codelibs.org/ko/stable/admin/index.html bash -s -- --sample
 
 Docker Compose 2.24.4 이상이 필요합니다. 단계별 실행 방법과 ZIP 패키지를 사용하는 방법은 :doc:`quick-start` 를 참조하세요.
 

@@ -10,7 +10,8 @@ Ihre Freigaben richten Sie danach wie unter „Ablauf der Einführung“ beschri
 
 .. code-block:: bash
 
-   curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash -s -- --sample
+   curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh |
+       FESS_SAMPLE_URL=https://fess.codelibs.org/de/stable/admin/index.html bash -s -- --sample
 
 Quellcode und Issues: `Fess auf GitHub <https://github.com/codelibs/fess>`__
 

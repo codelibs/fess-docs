@@ -13,7 +13,8 @@ Docker なら、次のコマンド 1 つで起動できます。インストー�
 
 .. code-block:: bash
 
-    curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash -s -- --sample
+    curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh |
+        FESS_SAMPLE_URL=https://fess.codelibs.org/ja/stable/admin/index.html bash -s -- --sample
 
 Docker Compose 2.24.4 以降が必要です。手順を追った起動方法や ZIP パッケージを使う方法は :doc:`quick-start` を参照してください。
 

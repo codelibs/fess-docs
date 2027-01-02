@@ -48,7 +48,8 @@ Docker と Docker Compose がインストールされている場合、以下の
 
 .. code-block:: bash
 
-    curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash -s -- --sample
+    curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh |
+        FESS_SAMPLE_URL=https://fess.codelibs.org/ja/stable/admin/index.html bash -s -- --sample
 
 このスクリプトは Linux（WSL2 を含む）と macOS に対応しています。Windows の場合は :doc:`setup` を参照してください。
 
