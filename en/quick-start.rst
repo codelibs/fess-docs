@@ -23,8 +23,8 @@ Which Method Should You Use?
      - Docker and Docker Compose
      - Java 21 (OpenSearch is installed with the ``fess-setup`` command)
    * - Ease of Setup
-     - ◎ Just a few commands
-     - △ Install Java, then run a few setup commands
+     - Just a few commands
+     - Install Java, then run a few setup commands
    * - Best For
      - Those who want to try it first
      - Those in environments where Docker is unavailable
