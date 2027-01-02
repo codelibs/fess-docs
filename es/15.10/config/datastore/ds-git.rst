@@ -403,32 +403,25 @@ Parámetros:
     uri=https://github.com/codelibs/fess.git
     base_url=https://github.com/codelibs/fess/blob/main/
     extractors=text/markdown:textExtractor,text/plain:textExtractor,
+    include_pattern=.*\.(md|txt)
 
 Script:
 
 ::
 
-    if (mimetype.startsWith("text/")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-    }
+    url=url
+    title=name
+    content=content
+    last_modified=timestamp
 
 Solo directorios específicos
 ----------------------------
 
-Filtrado con script:
+Filtre con ``include_pattern`` (expresión regular que debe coincidir con la ruta completa del archivo):
 
 ::
 
-    if (path.startsWith("docs/") || path.startsWith("README")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-        mimetype=mimetype
-    }
+    include_pattern=docs/.*|README.*
 
 Solución de problemas
 =====================
@@ -505,7 +498,7 @@ Repositorio grande
 **Solución**:
 
 1. Limitar archivos objetivo con ``extractors``
-2. Filtrar solo directorios específicos con script
+2. Filtrar solo directorios específicos con ``include_pattern``
 3. Usar crawl diferencial (configurar ``prev_commit_id``)
 4. Ajustar el intervalo de crawl
 

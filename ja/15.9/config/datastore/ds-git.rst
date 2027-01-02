@@ -405,32 +405,25 @@ GitLab（セルフホスト）
     uri=https://github.com/codelibs/fess.git
     base_url=https://github.com/codelibs/fess/blob/main/
     extractors=text/markdown:textExtractor,text/plain:textExtractor,
+    include_pattern=.*\.(md|txt)
 
 スクリプト:
 
 ::
 
-    if (mimetype.startsWith("text/")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-    }
+    url=url
+    title=name
+    content=content
+    last_modified=timestamp
 
 特定のディレクトリのみクロール
 ------------------------------
 
-スクリプトでフィルタリング:
+``include_pattern`` でフィルタリング（ファイルパス全体に一致する正規表現）:
 
 ::
 
-    if (path.startsWith("docs/") || path.startsWith("README")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-        mimetype=mimetype
-    }
+    include_pattern=docs/.*|README.*
 
 トラブルシューティング
 ======================
@@ -507,7 +500,7 @@ MIMEタイプエラー
 **解決方法**:
 
 1. ``extractors`` で対象ファイルを限定
-2. スクリプトで特定のディレクトリのみをフィルタリング
+2. ``include_pattern`` で特定のディレクトリのみに絞り込む
 3. 差分クロールを使用（``prev_commit_id`` 設定）
 4. クロール間隔を調整
 

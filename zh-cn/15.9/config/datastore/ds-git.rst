@@ -403,32 +403,25 @@ GitLab（自托管）
     uri=https://github.com/codelibs/fess.git
     base_url=https://github.com/codelibs/fess/blob/main/
     extractors=text/markdown:textExtractor,text/plain:textExtractor,
+    include_pattern=.*\.(md|txt)
 
 脚本:
 
 ::
 
-    if (mimetype.startsWith("text/")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-    }
+    url=url
+    title=name
+    content=content
+    last_modified=timestamp
 
 只爬取特定目录
 ------------------------------
 
-使用脚本过滤:
+使用 ``include_pattern`` 过滤（必须匹配整个文件路径的正则表达式）：
 
 ::
 
-    if (path.startsWith("docs/") || path.startsWith("README")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-        mimetype=mimetype
-    }
+    include_pattern=docs/.*|README.*
 
 故障排除
 ======================
@@ -505,7 +498,7 @@ MIME类型错误
 **解决方法**:
 
 1. 使用 ``extractors`` 限制目标文件
-2. 使用脚本只过滤特定目录
+2. 使用 ``include_pattern`` 只过滤特定目录
 3. 使用增量爬取（设置 ``prev_commit_id``）
 4. 调整爬取间隔
 

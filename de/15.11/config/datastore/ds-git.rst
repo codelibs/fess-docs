@@ -499,7 +499,7 @@ Große Repositories
 **Lösung**:
 
 1. Mit ``extractors`` Zieldateien einschränken
-2. Mit Skript nur bestimmte Verzeichnisse filtern
+2. Mit ``include_pattern`` nur bestimmte Verzeichnisse filtern
 3. Differentielles Crawling verwenden (``prev_commit_id`` setzen)
 4. Crawl-Intervall anpassen
 

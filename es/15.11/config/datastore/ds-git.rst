@@ -500,7 +500,7 @@ Repositorio grande
 **Solución**:
 
 1. Limitar archivos objetivo con ``extractors``
-2. Filtrar solo directorios específicos con script
+2. Filtrar solo directorios específicos con ``include_pattern``
 3. Usar rastreo diferencial (configurar ``prev_commit_id``)
 4. Ajustar el intervalo de rastreo
 

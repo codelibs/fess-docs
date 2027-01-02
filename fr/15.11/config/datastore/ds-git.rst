@@ -500,7 +500,7 @@ Dépôts volumineux
 **Solution** :
 
 1. Limiter les fichiers cibles avec ``extractors``
-2. Filtrer des répertoires spécifiques avec le script
+2. Filtrer des répertoires spécifiques avec ``include_pattern``
 3. Utiliser l'exploration incrémentale (paramètre ``prev_commit_id``)
 4. Ajuster l'intervalle d'exploration
 
