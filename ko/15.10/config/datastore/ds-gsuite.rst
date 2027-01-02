@@ -670,18 +670,30 @@ JSON 파일에서 정보 취득
 특정 파일 타입만 크롤링
 -----------------------
 
-Google 문서만:
+Google 문서만 크롤링하려면 ``supported_mimetypes`` 파라미터를 사용합니다.
+
+파라미터:
 
 ::
 
-    if (file.mimetype == "application/vnd.google-apps.document") {
-        title=file.name
-        content=file.description + "\n" + file.contents
-        mimetype=file.mimetype
-        created=file.created_time
-        last_modified=file.modified_time
-        url=file.web_view_link
-    }
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+    private_key_id=46812a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p8q9r
+    client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
+    crawl_target=shared_drives
+    impersonate_user=admin@example.com
+    supported_mimetypes=application/vnd\.google-apps\.document
+
+스크립트:
+
+::
+
+    title=file.name
+    content=file.description + "\n" + file.contents
+    mimetype=file.mimetype
+    created=file.created_time
+    last_modified=file.modified_time
+    url=file.web_view_link
+    filename=file.name
 
 문제 해결
 =========
