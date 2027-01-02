@@ -1,8 +1,8 @@
-===============================================
-Recherche plein texte pour serveurs de fichiers
-===============================================
+===================================================
+Recherche plein texte : serveurs de fichiers et NAS
+===================================================
 
-Avec |Fess|, un serveur de recherche open source et gratuit, cherchez en plein texte dans plusieurs serveurs de fichiers et NAS (SMB), avec filtrage selon les droits d'accès.
+Avec |Fess|, un serveur de recherche open source et gratuit, recherchez dans le contenu des fichiers de plusieurs serveurs de fichiers, partages réseau et NAS (SMB), avec filtrage selon les droits d'accès.
 
 Introduction
 ============
@@ -241,7 +241,7 @@ Lorsque vous comparez des outils de recherche pour serveurs de fichiers, le choi
 Étapes du déploiement
 =====================
 
-1. **Le faire tourner** — Démarrez |Fess| en suivant le `Guide de construction rapide <https://fess.codelibs.org/fr/quick-start.html>`__ ou :doc:`guide-02`. Avec Docker, une seule commande permet aussi de le démarrer : ``curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash``. Le code source et les versions publiées sont disponibles sur `GitHub <https://github.com/codelibs/fess>`__
+1. **Le faire tourner** — Démarrez |Fess| en suivant le `Guide de démarrage rapide <https://fess.codelibs.org/fr/quick-start.html>`__ ou :doc:`guide-02`. Avec Docker, une seule commande permet aussi de le démarrer : ``curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash``. Le code source et les versions publiées sont disponibles sur `GitHub <https://github.com/codelibs/fess>`__
 2. **Créer une configuration d'exploration** — Dans [Robot d'exploration] > [Système de fichiers], enregistrez un nom et des chemins. Si vous filtrez selon les ACL, supprimez ``{role}guest`` du champ « Autorisations » avant d'enregistrer
 3. **Configurer les identifiants** — Enregistrez le compte servant à accéder aux dossiers partagés dans [Robot d'exploration] > [Authentification de fichier], puis sélectionnez la configuration de l'étape 2 dans « Configuration de l'exploration de fichiers »
 4. **Vérifier les droits du compte d'exploration** — Côté serveur de fichiers, vérifiez que le compte peut lire à la fois le contenu et les droits d'accès des dossiers cibles
@@ -297,4 +297,4 @@ Références
 - `Guide d'intégration LDAP <https://fess.codelibs.org/fr/stable/config/ldap-integration.html>`__
 - `URL en échec <https://fess.codelibs.org/fr/stable/admin/failureurl-guide.html>`__
 - `Fichiers recherchables <https://fess.codelibs.org/fr/supported-files.html>`__
-- `Guide de construction rapide <https://fess.codelibs.org/fr/quick-start.html>`__
+- `Guide de démarrage rapide <https://fess.codelibs.org/fr/quick-start.html>`__

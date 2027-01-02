@@ -143,7 +143,7 @@ Les utilisateurs, les rôles et les groupes sont gérés par |Fess| lui-même, s
 Par défaut, les utilisateurs qui ont le rôle ``admin`` sont administrateurs (paramètre ``authentication.admin.roles``).
 
 L'écran de recherche n'a rien à trouver tant que vous n'avez rien exploré.
-Pour explorer un premier site web et y effectuer des recherches, poursuivez avec :doc:`Configuration du crawl et recherche <quick-start>` dans le guide de construction rapide.
+Pour explorer un premier site web et y effectuer des recherches, poursuivez avec :doc:`Configuration du crawl et recherche <quick-start>` dans le guide de démarrage rapide.
 
 Autres
 ======
