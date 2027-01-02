@@ -498,7 +498,7 @@ Large Repositories
 **Solution**:
 
 1. Limit target files with ``extractors``
-2. Filter specific directories in script
+2. Filter specific directories with ``include_pattern``
 3. Use incremental crawl (``prev_commit_id`` setting)
 4. Adjust crawl interval
 
