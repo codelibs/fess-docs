@@ -152,7 +152,7 @@ Pour accéder à des sites ou des serveurs de fichiers nécessitant une authenti
        Mot de passe : ********
 
    .. note::
-      Le champ « Schéma » permet de choisir parmi De base / Digest / NTLM / Formulaire.
+      Le champ « Schéma » permet de choisir parmi Basic / Digest / NTLM / Formulaire.
       Vous devez également sélectionner la configuration d'exploration cible dans le champ « Configuration Web »
       (ou « Configuration de l'exploration de fichiers » pour l'authentification de fichier).
       Les informations d'authentification sont associées à une configuration d'exploration.
