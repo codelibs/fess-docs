@@ -17,6 +17,8 @@ Docker なら、次のコマンド 1 つで起動できます。インストー�
 
 Docker Compose 2.24.4 以降が必要です。手順を追った起動方法や ZIP パッケージを使う方法は :doc:`quick-start` を参照してください。
 
+このスクリプトは Linux（WSL2 を含む）と macOS に対応しています。Windows の場合は :doc:`setup` を参照してください。
+
 Dockerイメージは以下を参照してください。
 
 * `ghcr.io/codelibs/fess <https://github.com/orgs/codelibs/packages/container/package/fess>`_
