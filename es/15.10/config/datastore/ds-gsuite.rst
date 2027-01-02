@@ -68,7 +68,8 @@ Nuevas Funcionalidades
   (``legacy``), todas las unidades compartidas del dominio (``shared_drives``), Mi unidad
   de cada usuario del directorio (``users``) o ambas (``both``). Consulte
   `Objetivo de Rastreo`_.
-- Los elementos de las unidades compartidas obtienen ahora la ACL correcta.
+- Los elementos de las unidades compartidas obtienen ahora la ACL correcta. Consulte
+  `Permisos y Control de Acceso`_.
 - Rastreo incremental mediante el feed de cambios de Drive. Consulte
   `Rastreo Incremental`_.
 - Límite de velocidad con retroceso exponencial que respeta ``Retry-After``, y una unidad
@@ -110,14 +111,14 @@ Método 1: Colocar el archivo JAR directamente
 
 Método 2: Instalar desde la pantalla de administración
 
-1. Abra "Sistema" -> "Plugins"
+1. Abra "Sistema" -> "Plugin"
 2. Cargue el archivo JAR
 3. Reinicie |Fess|
 
 Método de Configuración
 =======================
 
-Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración Básica
 --------------------
@@ -214,7 +215,7 @@ Parámetros Avanzados
    * - Parámetro
      - Descripción
    * - ``domain_permission_format``
-     - Formato de rol aplicado a un permiso de Drive de tipo ``domain``. ``{domain}`` se sustituye por el nombre del dominio. Predeterminado: ``{group}{domain}``
+     - Formato de rol aplicado a un permiso de Drive ``type=domain``. ``{domain}`` se sustituye por el nombre del dominio. Predeterminado: ``{group}{domain}``
    * - ``thread_pool_timeout_seconds``
      - Cuánto se espera a que terminen los hilos de trabajo al finalizar un rastreo (segundos). Predeterminado: ``60``
    * - ``page_size``
@@ -228,7 +229,7 @@ Parámetros Avanzados
    * - ``retry_initial_interval_ms``
      - Intervalo de retroceso inicial antes del primer reintento (milisegundos). Predeterminado: ``1000``
    * - ``max_backoff_ms``
-     - Límite superior de una espera individual (milisegundos). Predeterminado: ``32000``
+     - Límite superior de una espera de retroceso individual (milisegundos). Predeterminado: ``32000``
    * - ``read_timeout``
      - Tiempo de espera de lectura HTTP (en milisegundos). Predeterminado: ``20000``
    * - ``connect_timeout``
@@ -238,13 +239,13 @@ Parámetros Avanzados
    * - ``proxy_port``
      - Número de puerto del servidor proxy. Consulte ``proxy_host``.
    * - ``proxy_username``
-     - Nombre de usuario para un proxy con autenticación. Si se define, se añade una cabecera ``Proxy-Authorization`` a cada petición. Consulte `Limitaciones`_ para saber qué autentica y qué no.
+     - Nombre de usuario para un proxy con autenticación. Si se define, se añade un encabezado ``Proxy-Authorization`` a cada solicitud. Consulte `Limitaciones`_ para saber qué autentica y qué no.
    * - ``proxy_password``
      - Contraseña para un proxy con autenticación
    * - ``ignore_folder``
      - Si se deben omitir las carpetas. Predeterminado: ``true``
    * - ``ignore_error``
-     - Si se debe continuar el procesamiento cuando ocurre un error. Predeterminado: ``true``
+     - Si se debe continuar el procesamiento cuando ocurre un error. Predeterminado: ``true``.
    * - ``supported_mimetypes``
      - Tipos MIME a indexar (expresión regular, separados por comas). Predeterminado: ``.*`` (todos los tipos)
    * - ``include_pattern``
@@ -274,7 +275,7 @@ Objetivo de Rastreo
 Una cuenta de servicio no tiene un Drive propio ni pertenece a ningún grupo de Google, por
 lo que un rastreo que se autentica como la propia cuenta de servicio solo alcanza los
 archivos compartidos explícitamente con su dirección. Por eso ``crawl_target`` selecciona
-qué vista de Drive se rastrea.
+de quién es la vista de Drive que se rastrea.
 
 .. list-table::
    :header-rows: 1
@@ -305,8 +306,8 @@ Lo siguiente se valida al iniciarse el rastreo, y una combinación no válida la
    administrador del dominio, por lo que la cuenta indicada en ``impersonate_user`` debe ser
    administradora del dominio de Google Workspace. Esta enumeración determina todo el
    alcance del rastreo, de modo que un fallo permanente interrumpe el rastreo en lugar de
-   registrarse y omitirse: un rastreo que no ha podido enumerar ninguna unidad no ha tenido
-   un éxito parcial y no debe poder informar de éxito mientras no indexa nada.
+   registrarse y omitirse: un rastreo que no ha enumerado ninguna unidad no debe poder
+   informar de éxito mientras no indexa nada.
 
 Rastreo Incremental
 -------------------
@@ -341,7 +342,7 @@ El feed de cambios de un usuario no incluye elementos de unidades compartidas, i
 
 Un cambio en los permisos de una unidad compartida o de una carpeta no se notifica para los archivos que los heredan. Por ello, se vuelve a listar todo cuando el último recorrido completo empezó hace al menos ``full_walk_interval_hours`` horas (``23`` de forma predeterminada), de modo que con una programación diaria se lista todo en cada ejecución. Un cambio de permisos así tarda como máximo ese tiempo en reflejarse en los resultados de búsqueda.
 
-Los tokens solo se guardan cuando el rastreo ha finalizado y los hilos de trabajo han
+Los tokens de página inicial solo se guardan cuando el rastreo ha finalizado y los hilos de trabajo han
 terminado. Un rastreo detenido deja los tokens intactos y la siguiente ejecución vuelve a
 leer los mismos cambios.
 
@@ -356,8 +357,8 @@ Límite de Velocidad y Reintentos
 
 Una llamada a la API de Drive limitada o fallida de forma transitoria se reintenta con un
 retroceso exponencial, acotado por ``max_retries``, ``retry_initial_interval_ms`` y
-``max_backoff_ms``. Una cabecera ``Retry-After`` prevalece sobre la espera exponencial, pero
-queda limitada por ``max_backoff_ms`` para que una cabecera errónea no pueda detener el
+``max_backoff_ms``. Un encabezado ``Retry-After`` prevalece sobre la espera exponencial, pero
+queda limitado por ``max_backoff_ms`` para que un encabezado erróneo no pueda detener el
 rastreo durante horas. Solo se respeta la forma en segundos de ``Retry-After``; una fecha
 HTTP recae en la espera exponencial.
 
@@ -367,7 +368,7 @@ fallo de autorización que un reintento no puede resolver, y se informa de inmed
 
 Un listado de archivos que no ha podido completarse ya no interrumpe todo el rastreo: las
 unidades compartidas y los usuarios restantes se siguen rastreando, y el fallo queda
-registrado en el log del rastreador y en la lista de URL fallidas de la pantalla de
+anotado en el registro del rastreador y en la lista de URL fallidas de la pantalla de
 administración.
 
 Configuración de Script
@@ -407,9 +408,9 @@ Campos Disponibles
    * - ``file.filetype``
      - Tipo de archivo
    * - ``file.created_time``
-     - Fecha de creación
+     - Fecha y hora de creación
    * - ``file.modified_time``
-     - Última fecha de modificación
+     - Fecha y hora de la última modificación
    * - ``file.web_view_link``
      - Enlace para abrir en el navegador
    * - ``file.url``
@@ -497,7 +498,7 @@ En "APIs y servicios" -> "Credenciales":
 1. Seleccione "Crear credenciales" -> "Cuenta de servicio"
 2. Ingrese el nombre de la cuenta de servicio (ej: fess-crawler)
 3. Haga clic en "Crear y continuar"
-4. El rol no es necesario (omitir)
+4. Omita la asignación de roles
 5. Haga clic en "Listo"
 
 4. Crear Clave de Cuenta de Servicio
@@ -507,7 +508,7 @@ En la cuenta de servicio creada:
 
 1. Haga clic en la cuenta de servicio
 2. Abra la pestaña "Claves"
-3. "Agregar clave" -> "Crear nueva clave"
+3. Haga clic en "Agregar clave" -> "Crear nueva clave"
 4. Seleccione el formato JSON
 5. Guarde el archivo JSON descargado
 
@@ -589,6 +590,131 @@ Formato de Clave Privada
 
     private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG...\n-----END PRIVATE KEY-----\n
 
+Ejemplos de Uso
+===============
+
+Rastrear Todas las Unidades Compartidas
+---------------------------------------
+
+Parámetros:
+
+::
+
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+    private_key_id=46812a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p8q9r
+    client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
+    crawl_target=shared_drives
+    impersonate_user=admin@example.com
+
+Script:
+
+::
+
+    title=file.name
+    content=file.description + "\n" + file.contents
+    mimetype=file.mimetype
+    created=file.created_time
+    last_modified=file.modified_time
+    url=file.web_view_link
+    thumbnail=file.thumbnail_link
+    content_length=file.size
+    filetype=file.filetype
+    role=file.roles
+    filename=file.name
+
+Rastrear Mi Unidad de Todos los Usuarios
+----------------------------------------
+
+Parámetros:
+
+::
+
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+    private_key_id=46812a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p8q9r
+    client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
+    crawl_target=users
+    impersonate_user=admin@example.com
+    scopes=https://www.googleapis.com/auth/drive.readonly,https://www.googleapis.com/auth/admin.directory.user.readonly
+
+Para acotar los usuarios, añada una consulta del Admin SDK:
+
+::
+
+    user_query=orgUnitPath=/Sales
+
+Mantener el Comportamiento Anterior
+-----------------------------------
+
+``crawl_target=legacy`` mantiene el recorrido anterior a 15.9, en el que solo se encuentran
+los archivos compartidos explícitamente con la cuenta de servicio. ``impersonate_user`` no es
+necesario.
+
+Parámetros:
+
+::
+
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+    private_key_id=46812a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p8q9r
+    client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
+    crawl_target=legacy
+
+Rastrear con Permisos
+---------------------
+
+Parámetros:
+
+::
+
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+    private_key_id=46812a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p8q9r
+    client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
+    crawl_target=shared_drives
+    impersonate_user=admin@example.com
+    default_permissions={role}drive-users
+
+Script:
+
+::
+
+    title=file.name
+    content=file.description + "\n" + file.contents
+    mimetype=file.mimetype
+    created=file.created_time
+    last_modified=file.modified_time
+    url=file.web_view_link
+    role=file.roles
+    filename=file.name
+
+``default_permissions`` solo se utiliza para un documento cuya ACL de Drive no resuelve nada.
+
+Rastrear Solo Tipos de Archivo Específicos
+------------------------------------------
+
+Para rastrear únicamente los Documentos de Google, utilice el parámetro ``supported_mimetypes``.
+
+Parámetros:
+
+::
+
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+    private_key_id=46812a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p8q9r
+    client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
+    crawl_target=shared_drives
+    impersonate_user=admin@example.com
+    supported_mimetypes=application/vnd\.google-apps\.document
+
+Script:
+
+::
+
+    title=file.name
+    content=file.description + "\n" + file.contents
+    mimetype=file.mimetype
+    created=file.created_time
+    last_modified=file.modified_time
+    url=file.web_view_link
+    filename=file.name
+
 Solución de Problemas
 =====================
 
@@ -619,9 +745,9 @@ Error de Autenticación
 
 1. Verificar que las credenciales de la cuenta de servicio sean correctas:
 
-   - Los saltos de línea de ``private_key`` están como ``\n``
-   - ``private_key_id`` es correcto
-   - ``client_email`` es correcto
+   - ¿Los saltos de línea de ``private_key`` están como ``\n``?
+   - ¿Es correcto ``private_key_id``?
+   - ¿Es correcto ``client_email``?
 
 2. Verificar que Google Drive API esté habilitada
 3. Verificar que la delegación de dominio esté configurada
@@ -640,9 +766,9 @@ Error de Delegación de Dominio
 
 1. Verificar la autorización en la consola de administración de Google Workspace:
 
-   - El ID de cliente está registrado correctamente
-   - Los ámbitos OAuth son correctos. La entrada de delegación los enumera de forma
-     explícita, por lo que la reducción introducida en 15.9 obliga a actualizarla.
+   - ¿Está registrado correctamente el ID de cliente?
+   - ¿Son correctos los ámbitos OAuth? La entrada de delegación los enumera de forma
+     explícita, por lo que la reducción de ámbitos introducida en 15.9 obliga a actualizarla.
 
 2. Verificar que la delegación de dominio esté habilitada en la cuenta de servicio
 3. Verificar que la cuenta indicada en ``impersonate_user`` sea administradora del dominio
@@ -666,14 +792,14 @@ No se Pueden Obtener Archivos
 Documentos Omitidos
 -------------------
 
-**Síntoma**: ``Skipped ... because no permission could be resolved`` en el log del rastreador
+**Síntoma**: ``Skipped ... because no permission could be resolved`` en el registro del rastreador
 
 **Solución**:
 
 La ACL de Drive del documento no resolvió ningún rol de búsqueda, por lo que se omitió en
 lugar de indexarse. Un documento sin ningún rol no aparecería en los resultados de búsqueda
 de nadie aunque se indexara. Un documento omitido no es un fallo de rastreo, así que aparece
-solo en el log del rastreador y no en la lista de URL fallidas.
+solo en el registro del rastreador y no en la lista de URL fallidas.
 
 1. Establezca ``default_permissions`` para indexar esos documentos con un permiso de reserva
 2. Verifique que la cuenta indicada en ``impersonate_user`` sea administradora del dominio,
@@ -682,8 +808,107 @@ solo en el log del rastreador y no en la lista de URL fallidas.
    ``anyone`` con ``allowFileDiscovery=false`` no concede ningún rol de búsqueda, porque
    Drive tampoco hace localizable ese documento mediante la búsqueda.
 
+Error de Cuota de la API
+------------------------
+
+**Síntoma**: ``403 Rate Limit Exceeded`` o ``429 Too Many Requests``
+
+**Solución**:
+
+1. Un fallo de este tipo se reintenta automáticamente con un retroceso exponencial. Aumente
+   ``max_retries`` o ``max_backoff_ms`` si el rastreo sigue fallando.
+2. Reduzca ``number_of_threads`` para disminuir la frecuencia de las solicitudes
+3. Verifique la cuota en Google Cloud Platform
+4. Aumente el intervalo de rastreo
+5. Solicite un aumento de cuota si es necesario
+
+Error de Formato de Clave Privada
+---------------------------------
+
+**Síntoma**: ``Invalid private key format``
+
+**Solución**:
+
+Verifique que los saltos de línea tengan correctamente el formato ``\n``:
+
+::
+
+    # Correcto
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+
+    # Incorrecto (contiene saltos de línea reales)
+    private_key=-----BEGIN PRIVATE KEY-----
+    MIIEvgIBADANBgkqhkiG9w0BAQE...
+    -----END PRIVATE KEY-----
+
+Rastreo de Unidades Compartidas
+-------------------------------
+
+.. note::
+   Con ``crawl_target=shared_drives`` (el valor predeterminado), las unidades compartidas se
+   enumeran con acceso de administrador del dominio, por lo que la cuenta de servicio no
+   tiene que ser miembro de cada unidad compartida. En su lugar, ``impersonate_user`` debe
+   indicar un administrador del dominio.
+
+Con ``crawl_target=legacy`` hay que añadir la cuenta de servicio a cada unidad compartida:
+
+1. Abra la unidad compartida en Google Drive
+2. Haga clic en "Administrar miembros"
+3. Añada la dirección de correo de la cuenta de servicio
+4. Establezca el nivel de permiso en "Lector"
+
+Gran Cantidad de Archivos
+-------------------------
+
+**Síntoma**: El rastreo tarda demasiado o agota el tiempo de espera
+
+**Solución**:
+
+1. Habilite ``incremental=true`` para rastrear solo los cambios desde la ejecución anterior (de forma predeterminada, se sigue volviendo a listar todo cada 23 horas; consulte ``full_walk_interval_hours``)
+2. Reparta las unidades compartidas y los usuarios en configuraciones de almacén de datos
+   distintas en lugar de usar ``crawl_target=both``
+3. Acote el alcance con ``query``, ``user_query`` o ``supported_mimetypes``
+4. Distribuya la carga con el rastreo programado
+5. Ajuste el intervalo de rastreo
+
+Permisos y Control de Acceso
+============================
+
+Cómo se Convierten los Permisos de Drive en Roles de |Fess|
+-----------------------------------------------------------
+
+La ACL de un documento se resuelve en tres pasos:
+
+1. los permisos en línea que devuelve el listado de archivos, que no cuestan nada adicional;
+2. para un elemento de una unidad compartida, cuyos permisos en línea la API de Drive no
+   rellena, la ACL de la propia unidad compartida. Se obtiene una vez por unidad con acceso
+   de administrador del dominio y se almacena en caché. Bajo una carpeta de acceso limitado se usan en su lugar los permisos de esa carpeta (véase más abajo);
+3. para un elemento que tiene permisos adicionales propios, esos permisos.
+
+Cada permiso de Drive se convierte en un rol de búsqueda de |Fess|:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Permiso de Drive
+     - Rol de búsqueda
+   * - ``user``
+     - El rol de búsqueda correspondiente a la dirección de correo de ese usuario. Los propietarios del archivo se añaden siempre de esta forma.
+   * - ``group``
+     - El rol de búsqueda correspondiente a la dirección de correo de ese grupo. La pertenencia a un grupo de Google nunca se expande; se espera que |Fess| la resuelva en el lado del usuario mediante SSO o LDAP.
+   * - ``domain``
+     - ``domain_permission_format`` con ``{domain}`` sustituido por el nombre del dominio. Predeterminado: ``{group}{domain}``
+   * - ``anyone``
+     - El rol ``guest``
+   * - Cualquiera de los anteriores con ``allowFileDiscovery=false``, o un permiso eliminado
+     - Ningún rol. Tampoco en el propio Drive se puede encontrar mediante la búsqueda un archivo compartido solo mediante enlace.
+
+Cuando el resultado está vacío se utiliza ``default_permissions``, como valor de reserva y
+no como añadido. Si ``default_permissions`` tampoco está definido, el documento se omite.
+
 Carpetas de acceso limitado
-===========================
+---------------------------
 
 A partir del plugin 15.10.2, un elemento de una unidad compartida que está dentro de una carpeta de `acceso limitado <https://developers.google.com/workspace/drive/api/guides/limited-expansive-access>`__ o por debajo de ella (incluida la propia carpeta) recibe los roles de la carpeta de este tipo más cercana en lugar de los de la unidad compartida, además de sus propios permisos directos. Un permiso que solo muestra la carpeta sin su contenido (``view=metadata``) no concede ningún rol. Para encontrar estas carpetas, el rastreo llama a ``files.get`` una vez por cada carpeta situada por encima de los elementos rastreados y a ``permissions.list`` una vez por cada carpeta de acceso limitado. Si define usted mismo ``fields`` con ``permissions(...)``, incluya ``view`` dentro.
 
@@ -693,7 +918,37 @@ Si Drive no muestra una carpeta superior, por ejemplo en un elemento compartido 
 
 No se tiene en cuenta un uso compartido directo de una carpeta situada entre la carpeta de acceso limitado y el archivo. Un cambio en la restricción solo se aplica a los resultados de búsqueda después del siguiente rastreo completo.
 
-El plugin 15.10.1 y anteriores asignaban a los archivos situados bajo una carpeta de acceso limitado los roles de toda la unidad compartida. Ejecute un rastreo completo después de actualizar. Si ``incremental=true`` y ``full_walk_interval_hours`` es ``0``, elimine una vez la línea ``last_full_walk``. Para eliminar el documento anterior de un elemento que ahora se omite, quite la línea ``delete_old_docs=false`` si existe y ejecute la configuración una vez con ``incremental=false`` y ``keep_expires_docs=false``. Sin esta ejecución, el documento permanece hasta que caduca; en una configuración incremental no tiene fecha de caducidad y permanece. Si rastrea de forma incremental, quite después la línea ``keep_expires_docs``, vuelva a poner ``incremental=true`` y elimine la línea ``last_full_walk``.
+El plugin 15.10.1 y anteriores asignaban a los archivos situados bajo una carpeta de acceso limitado los roles de toda la unidad compartida. Ejecute un rastreo completo después de actualizar. Si ``incremental=true`` y ``full_walk_interval_hours`` es ``0``, elimine una vez la línea ``last_full_walk``. Para eliminar el documento anterior de un elemento que ahora se omite, quite la línea ``delete_old_docs=false`` si existe y ejecute la configuración una vez con ``incremental=false`` y ``keep_expires_docs=false``. Sin esta ejecución, el documento permanece hasta que expira; en una configuración incremental no tiene fecha de expiración y permanece. Si rastrea de forma incremental, quite después la línea ``keep_expires_docs``, vuelva a poner ``incremental=true`` y elimine la línea ``last_full_walk``.
+
+Reflejar los Permisos de Uso Compartido de Google Drive
+-------------------------------------------------------
+
+Para reflejar la configuración de uso compartido de Google Drive en los permisos de |Fess|:
+
+Parámetros:
+
+::
+
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+    private_key_id=46812a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p8q9r
+    client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
+    crawl_target=shared_drives
+    impersonate_user=admin@example.com
+    default_permissions={role}drive-users
+
+Script:
+
+::
+
+    title=file.name
+    content=file.description + "\n" + file.contents
+    role=file.roles
+    mimetype=file.mimetype
+    created=file.created_time
+    last_modified=file.modified_time
+    url=file.web_view_link
+
+``file.roles`` contiene la información de uso compartido de Google Drive.
 
 Limitaciones
 ============
@@ -702,7 +957,7 @@ Limitaciones
   ``crawl_target=users`` o ``both``, revocar el acceso de un usuario a un documento lo
   elimina del índice aunque otro usuario todavía pueda leerlo. Vuelve con el siguiente
   cambio de ese archivo, o en el siguiente rastreo completo.
-- El feed de cambios no notifica un archivo eliminado de Drive mientras su ámbito no tenía guardada una posición inicial (incluido el tiempo en que se ejecutaba un recorrido completo), por lo que su documento permanece en el índice. Para eliminarlo, ejecute una vez con ``incremental=false`` como se describe en `Rastreo Incremental`_.
+- El feed de cambios no informa de un archivo que se eliminó de Drive mientras su ámbito no tenía guardada una posición inicial (incluido el tiempo en que se ejecutaba un recorrido completo), por lo que su documento permanece en el índice. Para eliminarlo, ejecute una vez con ``incremental=false`` como se describe en `Rastreo Incremental`_.
 - La propagación de un borrado presupone que la URL indexada contiene el ID del archivo de
   Drive, lo cual se cumple para ``webViewLink`` y para la URL de reserva. Un script de
   rastreo que reescriba ``url`` a un valor sin el ID del archivo impide que se propaguen los
@@ -714,11 +969,11 @@ Limitaciones
   ``2 + (número de unidades compartidas) + (número de usuarios)`` secuencias de listado. La
   mitigación práctica consiste en repartir las unidades compartidas y los usuarios en
   configuraciones de almacén de datos distintas.
-- ``proxy_username`` y ``proxy_password`` se envían como cabecera de petición
-  ``Proxy-Authorization``, que solo autentica una petición HTTP en claro. Todo el tráfico de
+- ``proxy_username`` y ``proxy_password`` se envían como encabezado de solicitud
+  ``Proxy-Authorization``, que solo autentica una solicitud HTTP en claro. Todo el tráfico de
   las API de Google es HTTPS, y una conexión HTTPS a través de un proxy con autenticación se
   establece mediante un intercambio ``CONNECT`` que el JDK gestiona con
-  ``java.net.Authenticator`` y no mediante una cabecera de petición. Un entorno así necesita
+  ``java.net.Authenticator`` y no mediante un encabezado de solicitud. Un entorno así necesita
   en su lugar la opción de JVM ``-Djdk.http.auth.tunneling.disabledSchemes=`` y un
   ``Authenticator``.
 
