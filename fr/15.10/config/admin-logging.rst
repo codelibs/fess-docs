@@ -30,6 +30,8 @@ Les principaux fichiers journaux générés par |Fess| sont les suivants.
      - Journaux lors de la génération de suggestions (candidats de recherche), informations de mise à jour d'index
    * - ``fess-thumbnail.log``
      - Journal du processus de génération des miniatures
+   * - ``fess-chunk.log``
+     - Journal du processus de traitement des chunks
    * - ``fess-llm.log``
      - Journaux liés au chat LLM/RAG
    * - ``searchlog.log``
@@ -277,7 +279,7 @@ Les durées de conservation par défaut sont les suivantes. Vous pouvez les modi
    * - Fichier journal
      - Durée de conservation
      - Propriété
-   * - ``fess.log``, ``fess-llm.log``
+   * - ``fess.log``, ``fess-crawler.log``, ``fess-urls.log``, ``fess-suggest.log``, ``fess-thumbnail.log``, ``fess-chunk.log``, ``fess-llm.log``
      - 90 jours
      - ``backup.max.age``
    * - ``searchlog.log``
@@ -286,6 +288,8 @@ Les durées de conservation par défaut sont les suivantes. Vous pouvez les modi
    * - ``audit.log``
      - 360 jours
      - ``backup.audit.max.age``
+
+Les journaux des processus d'exploration, de suggestions, de génération de miniatures et de traitement des chunks sont eux aussi supprimés par le réglage de ``app/WEB-INF/classes/log4j2.xml``, lors de la rotation de ``fess.log``.
 
 Exemple de fichier de configuration (``log4j2.xml``) :
 

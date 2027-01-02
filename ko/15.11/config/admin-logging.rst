@@ -30,6 +30,8 @@
      - 추천(검색 후보) 생성 시의 로그, 인덱스 업데이트 정보
    * - ``fess-thumbnail.log``
      - 썸네일 생성 프로세스의 로그
+   * - ``fess-chunk.log``
+     - 청크 처리 프로세스의 로그
    * - ``fess-llm.log``
      - LLM/RAG 채팅 관련 로그
    * - ``searchlog.log``
@@ -274,7 +276,7 @@ Log4j2를 통한 자동 로테이션
    * - 로그 파일
      - 보존 기간
      - 프로퍼티
-   * - ``fess.log`` , ``fess-llm.log``
+   * - ``fess.log`` , ``fess-crawler.log`` , ``fess-urls.log`` , ``fess-suggest.log`` , ``fess-thumbnail.log`` , ``fess-chunk.log`` , ``fess-llm.log``
      - 90일
      - ``backup.max.age``
    * - ``searchlog.log``
@@ -283,6 +285,8 @@ Log4j2를 통한 자동 로테이션
    * - ``audit.log``
      - 360일
      - ``backup.audit.max.age``
+
+크롤링, 추천 생성, 썸네일 생성, 청크 처리 프로세스의 로그도 ``app/WEB-INF/classes/log4j2.xml`` 의 설정에 따라 ``fess.log`` 가 로테이션될 때 삭제됩니다.
 
 설정 파일 예(``log4j2.xml``):
 
