@@ -11,5 +11,5 @@
    quick-start
    screenshot
    対応ファイル形式 <supported-files>
-   デモ <http://search.n2sm.co.jp/>
+   デモ <https://faqsearch.codelibs.org/>
 
