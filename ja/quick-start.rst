@@ -50,6 +50,8 @@ Docker と Docker Compose がインストールされている場合、以下の
 
     curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash -s -- --sample
 
+このスクリプトは Linux（WSL2 を含む）と macOS に対応しています。Windows の場合は :doc:`setup` を参照してください。
+
 Docker Compose 2.24.4 以降が必要です。実行前にスクリプトの内容を確認する方法とオプションは `Quick Install <https://github.com/codelibs/docker-fess#quick-install>`__ を参照してください。手順を追って起動する場合は、以下の手順に従ってください。
 
 **1. 設定ファイルのダウンロード**
