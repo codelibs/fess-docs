@@ -47,6 +47,16 @@ fess-suggest.log
 
 Suggest log file.
 
+fess-chunk.log
+::::::::::::::
+
+Chunk processing log file.
+
+fess-llm.log
+::::::::::::
+
+Log file of LLM/RAG chat.
+
 fess-urls.log
 :::::::::::::
 

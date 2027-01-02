@@ -303,7 +303,11 @@ Log4j2를 통한 자동 로테이션
         <DefaultRolloverStrategy fileIndex="max" min="1"
             max="${backup.max.history}" compressionLevel="9">
             <Delete basePath="${log.file.basedir}">
-                <IfFileName glob="${domain.name}*.log.gz" />
+                <!-- the crawler writes fess-urls.log whatever the log name is -->
+                <IfAny>
+                    <IfFileName glob="${domain.name}*.log.gz" />
+                    <IfFileName glob="fess-urls*.log.gz" />
+                </IfAny>
                 <IfLastModified age="P${backup.max.age}D" />
             </Delete>
         </DefaultRolloverStrategy>

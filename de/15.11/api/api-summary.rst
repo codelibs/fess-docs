@@ -261,7 +261,7 @@ Fehler vor dem Beginn des Streams werden in einem JSON-Envelope zurückgegeben. 
    * - 500
      - Interner Serverfehler.
    * - 503
-     - Es ist kein LLM verfügbar (``service_unavailable``), oder die Suchmaschine konnte die Suche nicht annehmen (der Header ``Retry-After`` gibt die Wartezeit in Sekunden an).
+     - Es ist kein LLM verfügbar (``service_unavailable``), oder die Suchmaschine konnte die Suche nicht annehmen oder hat sie nicht innerhalb von ``index.search.timeout`` beantwortet (der Header ``Retry-After`` gibt die Wartezeit in Sekunden an).
 
 cURL-Beispiel
 -------------

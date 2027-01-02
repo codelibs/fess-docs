@@ -324,7 +324,7 @@ HTTPメソッド        DELETE
    * - 500 Internal Server Error
      - サーバー内部エラーが発生した場合。
    * - 503 Service Unavailable
-     - 検索エンジンがリクエストを処理できなかった場合（到達できない、または処理能力の不足で拒否された場合）。 ``error.code`` は ``service_unavailable`` で、待つべき秒数（ ``5`` ）を示す ``Retry-After`` ヘッダーが付きます。リクエストに問題はないため、しばらく待って再試行してください。設定インデックスやユーザーインデックスの再構築中は、変更のリクエストもこのコードで拒否します（ ``error.details.reason`` は ``rebuild_in_progress`` ）。再構築は ``Retry-After`` の秒数より長くかかることがあります。
+     - 検索エンジンがリクエストを処理できなかった場合（到達できない、処理能力の不足で拒否された、または ``/documents/{docId}/tags`` のエンドポイントでドキュメントの検索に ``index.search.timeout`` 以内に応答しなかった場合）。 ``error.code`` は ``service_unavailable`` で、待つべき秒数（ ``5`` ）を示す ``Retry-After`` ヘッダーが付きます。リクエストに問題はないため、しばらく待って再試行してください。設定インデックスやユーザーインデックスの再構築中は、変更のリクエストもこのコードで拒否します（ ``error.details.reason`` は ``rebuild_in_progress`` ）。再構築は ``Retry-After`` の秒数より長くかかることがあります。
 
 表: エラーレスポンス
 

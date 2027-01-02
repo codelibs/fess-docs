@@ -52,6 +52,16 @@ fess-suggest.log
 
 Les journaux de la fonctionnalité de suggestion sont enregistrés.
 
+fess-chunk.log
+::::::::::::::
+
+Les journaux du traitement des chunks sont enregistrés.
+
+fess-llm.log
+::::::::::::
+
+Fichier journal du chat LLM/RAG.
+
 fess-urls.log
 :::::::::::::
 

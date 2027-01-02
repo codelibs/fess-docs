@@ -256,6 +256,8 @@ HTTPステータスコード
    * - 503
      - LLM を利用できません（ ``service_unavailable`` ）。 ``error.details.error_code`` は ``rate_limit`` 、 ``service_unavailable`` 、 ``connection_error`` 、 ``timeout`` 、 ``auth_error`` 、 ``model_not_found`` のいずれかです。
 
+       検索エンジンが検索を受け付けられない場合や、 ``index.search.timeout`` 以内に検索に応答しない場合も、503が返ります。この応答は ``error.code`` が ``service_unavailable`` で、待つべき秒数（ ``5`` ）を示す ``Retry-After`` ヘッダーが付き、 ``error.details`` はありません。
+
 LLM が失敗した場合、 ``error.details.error_code`` には LLM のエラーコードが入ります。 ``POST /chat/stream`` の ``error`` イベントと同じコードです。LLM のレート制限は 429 ではなく 503 になります。これらの 503 の応答には ``Retry-After`` ヘッダーがありません。LLM が原因でない 500 には ``details`` がありません。 ``message`` に失敗の内容が含まれることはありません。
 
 cURL の例

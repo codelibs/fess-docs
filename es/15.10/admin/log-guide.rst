@@ -52,6 +52,11 @@ fess-suggest.log
 
 Se registran los registros de la función de sugerencias.
 
+fess-chunk.log
+::::::::::::::
+
+Se guardan los registros del procesamiento de chunks.
+
 fess-llm.log
 ::::::::::::
 

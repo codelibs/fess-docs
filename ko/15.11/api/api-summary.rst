@@ -261,7 +261,7 @@ HTTP 상태 코드
    * - 500
      - 서버 내부 오류입니다.
    * - 503
-     - 사용할 수 있는 LLM 이 없습니다( ``service_unavailable`` ). 또는 검색 엔진이 검색을 받아들이지 못했습니다( ``Retry-After`` 헤더에 기다릴 초 수가 들어갑니다).
+     - 사용할 수 있는 LLM 이 없습니다( ``service_unavailable`` ). 또는 검색 엔진이 검색을 받아들이지 못했거나 ``index.search.timeout`` 이내에 응답하지 않았습니다( ``Retry-After`` 헤더에 기다릴 초 수가 들어갑니다).
 
 cURL 예
 -------

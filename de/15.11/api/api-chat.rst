@@ -256,6 +256,8 @@ HTTP-Statuscodes
    * - 503
      - Das LLM ist nicht verfügbar (``service_unavailable``). ``error.details.error_code`` ist ``rate_limit``, ``service_unavailable``, ``connection_error``, ``timeout``, ``auth_error`` oder ``model_not_found``.
 
+       503 wird auch zurückgegeben, wenn die Suchmaschine die Suche nicht annehmen kann oder sie nicht innerhalb von ``index.search.timeout`` beantwortet. In dieser Antwort ist ``error.code`` ``service_unavailable``, ein ``Retry-After``-Header nennt die Wartezeit in Sekunden (``5``), und es gibt keine ``error.details``.
+
 Schlägt das LLM fehl, enthält ``error.details.error_code`` den Fehlercode des LLM, denselben Code wie das Ereignis ``error`` von ``POST /chat/stream``. Ein Rate-Limit des LLM wird mit 503 beantwortet, nicht mit 429, und diese 503-Antworten haben keinen ``Retry-After``-Header. Eine 500-Antwort, deren Ursache nicht das LLM ist, hat keine ``details``. ``message`` enthält nie den Text des Fehlers.
 
 cURL-Beispiel

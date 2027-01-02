@@ -261,7 +261,7 @@ Failures before the stream begins return a JSON envelope. After the stream has b
    * - 500
      - Internal server error.
    * - 503
-     - No LLM is available (``service_unavailable``), or the search engine could not take the search (a ``Retry-After`` header gives the number of seconds to wait).
+     - No LLM is available (``service_unavailable``), or the search engine could not take the search or did not answer it within ``index.search.timeout`` (a ``Retry-After`` header gives the number of seconds to wait).
 
 cURL Example
 ------------

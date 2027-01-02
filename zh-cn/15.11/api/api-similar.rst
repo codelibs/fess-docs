@@ -147,6 +147,6 @@ HTTP 方法           GET
    * - 500 Internal Server Error
      - 发生服务器内部错误。
    * - 503 Service Unavailable
-     - 搜索引擎无法受理请求（无法连接，或因容量不足而拒绝）。 ``error.code`` 为 ``service_unavailable`` ，``Retry-After`` 响应头给出需要等待的秒数（ ``5`` ）。请求本身没有问题，请稍等后重试。
+     - 搜索引擎无法受理请求（无法连接、因容量不足而拒绝，或未在 ``index.search.timeout`` 内响应搜索）。 ``error.code`` 为 ``service_unavailable`` ，``Retry-After`` 响应头给出需要等待的秒数（ ``5`` ）。请求本身没有问题，请稍等后重试。
 
 表：错误响应

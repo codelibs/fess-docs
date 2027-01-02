@@ -147,6 +147,6 @@ Respuesta de error
    * - 500 Internal Server Error
      - Se produjo un error interno del servidor.
    * - 503 Service Unavailable
-     - El motor de búsqueda no pudo atender la solicitud: no está accesible o la rechazó por falta de capacidad. ``error.code`` es ``service_unavailable`` y un encabezado ``Retry-After`` indica los segundos que hay que esperar (``5``). La solicitud en sí es correcta, así que reintente tras una breve espera.
+     - El motor de búsqueda no pudo atender la solicitud: no está accesible, la rechazó por falta de capacidad o no respondió a una búsqueda dentro de ``index.search.timeout``. ``error.code`` es ``service_unavailable`` y un encabezado ``Retry-After`` indica los segundos que hay que esperar (``5``). La solicitud en sí es correcta, así que reintente tras una breve espera.
 
 Tabla: Respuesta de error

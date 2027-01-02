@@ -261,7 +261,7 @@ Los fallos antes de que comience el flujo devuelven un sobre JSON. Una vez comen
    * - 500
      - Error interno del servidor.
    * - 503
-     - No hay ningún LLM disponible (``service_unavailable``), o el motor de búsqueda no pudo aceptar la búsqueda (un encabezado ``Retry-After`` indica los segundos que hay que esperar).
+     - No hay ningún LLM disponible (``service_unavailable``), o el motor de búsqueda no pudo aceptar la búsqueda o no la respondió dentro de ``index.search.timeout`` (un encabezado ``Retry-After`` indica los segundos que hay que esperar).
 
 Ejemplo de cURL
 ---------------

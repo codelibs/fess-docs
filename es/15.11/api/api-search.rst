@@ -195,7 +195,7 @@ Tabla: Campos de respuesta
 
 .. note::
 
-   Un resultado con ``partial: true``, ``record_count: 0`` y ``data`` vacío no significa que ningún documento coincida. |Fess| responde de esta forma, con el estado HTTP 200, cuando el motor de búsqueda no puede ejecutar la búsqueda, por ejemplo porque está detenido o no es accesible; la página de búsqueda del tema incluido lo muestra como una búsqueda incompleta, no como un error. Compruebe ``partial`` antes de que un cliente trate 0 resultados como «sin resultados», y use :doc:`api-health` para saber si el motor de búsqueda está disponible: mientras no lo esté, ``/api/v2/health`` responde 503. Cuando el motor de búsqueda rechaza la búsqueda por falta de capacidad o el índice está cerrado, la respuesta es en cambio el 503 descrito en la tabla siguiente.
+   Un resultado con ``partial: true``, ``record_count: 0`` y ``data`` vacío no significa que ningún documento coincida. |Fess| responde de esta forma, con el estado HTTP 200, cuando el motor de búsqueda no puede ejecutar la búsqueda, por ejemplo porque está detenido o no es accesible; la página de búsqueda del tema incluido lo muestra como una búsqueda incompleta, no como un error. Compruebe ``partial`` antes de que un cliente trate 0 resultados como «sin resultados», y use :doc:`api-health` para saber si el motor de búsqueda está disponible: mientras no lo esté, ``/api/v2/health`` responde 503. Cuando el motor de búsqueda rechaza la búsqueda por falta de capacidad, el índice está cerrado o el motor de búsqueda no responde a la búsqueda dentro de ``index.search.timeout``, la respuesta es en cambio el 503 descrito en la tabla siguiente.
 
 Respuesta de error
 ------------------
@@ -218,7 +218,7 @@ Consulte :doc:`api-overview` para detalles del modelo de errores. Los estados HT
    * - 500 Internal Server Error
      - Cuando se produce un error interno del servidor.
    * - 503 Service Unavailable
-     - Cuando el motor de búsqueda ha rechazado la búsqueda por falta de capacidad (respondió 429 o 503). ``error.code`` es ``service_unavailable`` y un encabezado ``Retry-After`` indica los segundos que hay que esperar (``5``). La consulta en sí es correcta, así que vuelva a intentarlo tras una breve espera.
+     - Cuando el motor de búsqueda ha rechazado la búsqueda por falta de capacidad (respondió 429 o 503) o no la ha respondido dentro de ``index.search.timeout`` (``3m`` de forma predeterminada). ``error.code`` es ``service_unavailable`` y un encabezado ``Retry-After`` indica los segundos que hay que esperar (``5``). La consulta en sí es correcta, así que vuelva a intentarlo tras una breve espera.
 
 Tabla: Respuesta de error
 
@@ -236,7 +236,7 @@ Endpoint            ``/api/v2/documents/all``
 Transmite en streaming todos los documentos que coincidan con la consulta en formato NDJSON (``application/x-ndjson``).
 Cada línea es un objeto ``{"data":{...}}`` que contiene los campos permitidos por ``QueryFieldConfig#isApiResponseField``. A diferencia de ``GET /search``, no se incluye la puntuación de búsqueda ``score``.
 
-Si se produce un fallo a mitad del stream, se envía y vacía la siguiente línea como línea final:
+Si se produce un fallo a mitad del stream, incluida una búsqueda sin respuesta dentro de ``index.search.timeout``, el estado sigue siendo ``200`` y se envía y vacía la siguiente línea como línea final:
 
 ::
 
@@ -301,7 +301,7 @@ Consulte :doc:`api-overview` para detalles del modelo de errores. Los estados HT
    * - 500 Internal Server Error
      - Cuando se produce un error interno del servidor.
    * - 503 Service Unavailable
-     - Cuando el motor de búsqueda no ha podido atender la solicitud: no está accesible o la ha rechazado por falta de capacidad. ``error.code`` es ``service_unavailable`` y un encabezado ``Retry-After`` indica los segundos que hay que esperar (``5``). La solicitud en sí es correcta, así que vuelva a intentarlo tras una breve espera.
+     - Cuando el motor de búsqueda no ha podido atender la solicitud: no está accesible, la ha rechazado por falta de capacidad o no ha respondido a una búsqueda dentro de ``index.search.timeout`` antes de enviar el primer documento. ``error.code`` es ``service_unavailable`` y un encabezado ``Retry-After`` indica los segundos que hay que esperar (``5``). La solicitud en sí es correcta, así que vuelva a intentarlo tras una breve espera.
 
 Tabla: Respuesta de error
 

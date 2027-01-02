@@ -52,6 +52,11 @@ fess-suggest.log
 
 记录建议功能的日志。
 
+fess-chunk.log
+::::::::::::::
+
+记录内容分块处理的日志。
+
 fess-llm.log
 ::::::::::::
 

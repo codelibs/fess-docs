@@ -261,7 +261,7 @@ HTTP 状态码
    * - 500
      - 服务器内部错误。
    * - 503
-     - 没有可用的 LLM（ ``service_unavailable`` ），或者搜索引擎无法接受搜索（ ``Retry-After`` 响应头中给出需要等待的秒数）。
+     - 没有可用的 LLM（ ``service_unavailable`` ），或者搜索引擎无法接受搜索或未在 ``index.search.timeout`` 内响应（ ``Retry-After`` 响应头中给出需要等待的秒数）。
 
 cURL 示例
 ---------

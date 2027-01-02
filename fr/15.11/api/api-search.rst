@@ -195,7 +195,7 @@ Tableau : Champs de réponse
 
 .. note::
 
-   Un résultat avec ``partial: true``, ``record_count: 0`` et ``data`` vide ne signifie pas qu'aucun document ne correspond. |Fess| répond sous cette forme, avec le statut HTTP 200, lorsque le moteur de recherche ne peut pas exécuter la recherche, par exemple parce qu'il est arrêté ou injoignable ; la page de recherche du thème fourni l'affiche comme une recherche incomplète, et non comme une erreur. Vérifiez ``partial`` avant qu'un client ne traite 0 résultat comme « aucun résultat », et utilisez :doc:`api-health` pour savoir si le moteur de recherche est disponible : tant qu'il ne l'est pas, ``/api/v2/health`` répond 503. Lorsque le moteur de recherche refuse la recherche faute de capacité ou que l'index est fermé, la réponse est à la place le 503 décrit dans le tableau ci-dessous.
+   Un résultat avec ``partial: true``, ``record_count: 0`` et ``data`` vide ne signifie pas qu'aucun document ne correspond. |Fess| répond sous cette forme, avec le statut HTTP 200, lorsque le moteur de recherche ne peut pas exécuter la recherche, par exemple parce qu'il est arrêté ou injoignable ; la page de recherche du thème fourni l'affiche comme une recherche incomplète, et non comme une erreur. Vérifiez ``partial`` avant qu'un client ne traite 0 résultat comme « aucun résultat », et utilisez :doc:`api-health` pour savoir si le moteur de recherche est disponible : tant qu'il ne l'est pas, ``/api/v2/health`` répond 503. Lorsque le moteur de recherche refuse la recherche faute de capacité, que l'index est fermé ou que le moteur de recherche ne répond pas à la recherche dans le délai ``index.search.timeout``, la réponse est à la place le 503 décrit dans le tableau ci-dessous.
 
 Réponse d'erreur
 ----------------
@@ -218,7 +218,7 @@ Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP 
    * - 500 Internal Server Error
      - Une erreur interne s'est produite sur le serveur.
    * - 503 Service Unavailable
-     - Le moteur de recherche a refusé la recherche faute de capacité (il a répondu 429 ou 503). ``error.code`` vaut ``service_unavailable`` et un en-tête ``Retry-After`` indique le nombre de secondes à attendre (``5``). La requête elle-même est correcte : réessayez après une courte attente.
+     - Le moteur de recherche a refusé la recherche faute de capacité (il a répondu 429 ou 503), ou n'y a pas répondu dans le délai ``index.search.timeout`` (``3m`` par défaut). ``error.code`` vaut ``service_unavailable`` et un en-tête ``Retry-After`` indique le nombre de secondes à attendre (``5``). La requête elle-même est correcte : réessayez après une courte attente.
 
 Tableau : Réponses d'erreur
 
@@ -236,7 +236,7 @@ Point de terminaison  ``/api/v2/documents/all``
 Diffuse en continu tous les documents correspondant à la requête au format NDJSON (``application/x-ndjson``).
 Chaque ligne est un objet ``{"data":{...}}`` contenant les champs autorisés par ``QueryFieldConfig#isApiResponseField``. Contrairement à ``GET /search``, le score de recherche ``score`` n'est pas inclus.
 
-En cas d'échec en cours de diffusion, la ligne suivante est écrite en dernière ligne et le flux est vidé (flush).
+En cas d'échec en cours de diffusion, y compris lorsqu'une recherche reste sans réponse dans le délai ``index.search.timeout``, le statut reste ``200``, la ligne suivante est écrite en dernière ligne et le flux est vidé (flush).
 
 ::
 
@@ -301,7 +301,7 @@ Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP 
    * - 500 Internal Server Error
      - Une erreur interne s'est produite sur le serveur.
    * - 503 Service Unavailable
-     - Le moteur de recherche n'a pas pu prendre la requête en charge : il est injoignable ou a refusé la requête faute de capacité. ``error.code`` vaut ``service_unavailable`` et un en-tête ``Retry-After`` indique le nombre de secondes à attendre (``5``). La requête elle-même est correcte : réessayez après une courte attente.
+     - Le moteur de recherche n'a pas pu prendre la requête en charge : il est injoignable, a refusé la requête faute de capacité ou n'a pas répondu à une recherche dans le délai ``index.search.timeout`` avant l'envoi du premier document. ``error.code`` vaut ``service_unavailable`` et un en-tête ``Retry-After`` indique le nombre de secondes à attendre (``5``). La requête elle-même est correcte : réessayez après une courte attente.
 
 Tableau : Réponses d'erreur
 

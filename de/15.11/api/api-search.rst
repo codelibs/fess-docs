@@ -195,7 +195,7 @@ Tabelle: Antwortfelder
 
 .. note::
 
-   Ein Ergebnis mit ``partial: true``, ``record_count: 0`` und leerem ``data`` bedeutet nicht, dass kein Dokument passt. |Fess| antwortet in dieser Form mit HTTP-Status 200, wenn die Suchmaschine die Suche nicht ausführen kann, etwa weil sie angehalten wurde oder nicht erreichbar ist; die Suchseite des mitgelieferten Themes zeigt dies als unvollständige Suche und nicht als Fehler an. Prüfen Sie ``partial``, bevor ein Client 0 Treffer als „keine Ergebnisse“ behandelt, und ermitteln Sie über :doc:`api-health`, ob die Suchmaschine verfügbar ist: Solange sie es nicht ist, antwortet ``/api/v2/health`` mit 503. Lehnt die Suchmaschine die Suche wegen fehlender Kapazität ab oder ist der Index geschlossen, lautet die Antwort stattdessen 503, wie in der folgenden Tabelle beschrieben.
+   Ein Ergebnis mit ``partial: true``, ``record_count: 0`` und leerem ``data`` bedeutet nicht, dass kein Dokument passt. |Fess| antwortet in dieser Form mit HTTP-Status 200, wenn die Suchmaschine die Suche nicht ausführen kann, etwa weil sie angehalten wurde oder nicht erreichbar ist; die Suchseite des mitgelieferten Themes zeigt dies als unvollständige Suche und nicht als Fehler an. Prüfen Sie ``partial``, bevor ein Client 0 Treffer als „keine Ergebnisse“ behandelt, und ermitteln Sie über :doc:`api-health`, ob die Suchmaschine verfügbar ist: Solange sie es nicht ist, antwortet ``/api/v2/health`` mit 503. Lehnt die Suchmaschine die Suche wegen fehlender Kapazität ab, ist der Index geschlossen oder beantwortet die Suchmaschine die Suche nicht innerhalb von ``index.search.timeout``, lautet die Antwort stattdessen 503, wie in der folgenden Tabelle beschrieben.
 
 Fehlerantwort
 -------------
@@ -218,7 +218,7 @@ Details zum Fehlermodell finden Sie unter :doc:`api-overview`. Folgende HTTP-Sta
    * - 500 Internal Server Error
      - Wenn ein interner Serverfehler auftritt.
    * - 503 Service Unavailable
-     - Wenn die Suchmaschine die Suche wegen fehlender Kapazität abgelehnt hat (sie hat 429 oder 503 geantwortet). ``error.code`` ist ``service_unavailable``, und ein ``Retry-After``-Header nennt die Wartezeit in Sekunden (``5``). Die Abfrage selbst ist in Ordnung; versuchen Sie es nach kurzer Wartezeit erneut.
+     - Wenn die Suchmaschine die Suche wegen fehlender Kapazität abgelehnt (sie hat 429 oder 503 geantwortet) oder nicht innerhalb von ``index.search.timeout`` (Standard: ``3m``) beantwortet hat. ``error.code`` ist ``service_unavailable``, und ein ``Retry-After``-Header nennt die Wartezeit in Sekunden (``5``). Die Abfrage selbst ist in Ordnung; versuchen Sie es nach kurzer Wartezeit erneut.
 
 Tabelle: Fehlerantwort
 
@@ -236,7 +236,7 @@ Endpunkt            ``/api/v2/documents/all``
 Überträgt alle zur Abfrage passenden Dokumente als NDJSON (``application/x-ndjson``).
 Jede Zeile ist ein ``{"data":{...}}``-Objekt, das die von ``QueryFieldConfig#isApiResponseField`` erlaubten Felder enthält. Anders als bei ``GET /search`` ist der Suchscore ``score`` nicht enthalten.
 
-Wenn der Stream während der Übertragung fehlschlägt, wird als letzte Zeile folgendes ausgegeben und geflusht:
+Wenn der Stream während der Übertragung fehlschlägt, auch weil eine Suche nicht innerhalb von ``index.search.timeout`` beantwortet wird, bleibt der Status ``200``, und als letzte Zeile wird folgendes ausgegeben und geflusht:
 
 ::
 
@@ -301,7 +301,7 @@ Details zum Fehlermodell finden Sie unter :doc:`api-overview`. Folgende HTTP-Sta
    * - 500 Internal Server Error
      - Wenn ein interner Serverfehler auftritt.
    * - 503 Service Unavailable
-     - Wenn die Suchmaschine die Anfrage nicht entgegennehmen konnte: Sie ist nicht erreichbar oder hat die Anfrage wegen fehlender Kapazität abgelehnt. ``error.code`` ist ``service_unavailable``, und ein ``Retry-After``-Header nennt die Wartezeit in Sekunden (``5``). Die Anfrage selbst ist in Ordnung; versuchen Sie es nach kurzer Wartezeit erneut.
+     - Wenn die Suchmaschine die Anfrage nicht entgegennehmen konnte: Sie ist nicht erreichbar, hat die Anfrage wegen fehlender Kapazität abgelehnt oder eine Suche vor dem Senden des ersten Dokuments nicht innerhalb von ``index.search.timeout`` beantwortet. ``error.code`` ist ``service_unavailable``, und ein ``Retry-After``-Header nennt die Wartezeit in Sekunden (``5``). Die Anfrage selbst ist in Ordnung; versuchen Sie es nach kurzer Wartezeit erneut.
 
 Tabelle: Fehlerantwort
 
