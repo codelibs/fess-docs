@@ -15,7 +15,7 @@ Gestion
 Affichage
 ---------
 
-Pour ouvrir la page de liste de configuration des mots interdits dans les suggestions illustrée ci-dessous, cliquez sur [Suggérer > Mot incorrect] dans le menu de gauche.
+Pour ouvrir la page de liste de configuration des mots interdits dans les suggestions illustrée ci-dessous, cliquez sur [Suggestions > Mots interdits] dans le menu de gauche.
 
 |image0|
 
@@ -31,8 +31,8 @@ Pour ouvrir la page de création de mots interdits dans les suggestions, cliquez
 Paramètres de configuration
 ---------------------------
 
-Mot incorrect
-:::::::::::::
+Mot interdit
+::::::::::::
 
 Enregistre les mots interdits.
 Les mots enregistrés ici ne seront plus affichés dans les suggestions.
@@ -69,7 +69,7 @@ Téléversement
 =============
 
 Enregistre les mots au format CSV.
-Cliquez sur Téléverser en haut à droite de la page pour ouvrir la page de téléversement, sélectionnez le fichier CSV dans Fichier de mots incorrects, puis cliquez sur le bouton Téléverser.
+Cliquez sur Téléverser en haut à droite de la page pour ouvrir la page de téléversement, sélectionnez le fichier CSV dans Fichier de mots interdits, puis cliquez sur le bouton Téléverser.
 
 |image3|
 

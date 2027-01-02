@@ -70,7 +70,7 @@ génération est donc prudente :
   si tous ses rôles satisfont ``suggest.search.log.permissions`` (le même réglage que la suggestion).
 - Les termes contenant un filtre de champ comme ``label:"x"``, des opérateurs, des jokers,
   ``sort:`` ou un ``+`` / ``-`` initial ne sont pas utilisés.
-- Les mots enregistrés dans [Suggérer > Mot incorrect] ne servent ni de termes ni de requêtes
+- Les mots enregistrés dans [Suggestions > Mots interdits] ne servent ni de termes ni de requêtes
   associées.
 - Un terme et chacune de ses requêtes associées doivent provenir d'au moins
   ``related_query.generate.min.sessions`` sessions, et les reformulations doivent avoir des
