@@ -11,4 +11,4 @@ the search and admin screens, a live demo you can try, and the supported file fo
    quick-start
    screenshot
    Supported File Formats <supported-files>
-   Demo <http://search.n2sm.co.jp/>
+   Demo <https://docsearch.codelibs.org/>

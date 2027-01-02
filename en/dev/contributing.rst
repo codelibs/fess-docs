@@ -280,8 +280,8 @@ Respond to review comments promptly and politely.
 .. code-block:: text
 
     Thank you for your feedback.
-    I implemented it this way because of ○○,
-    but would △△ implementation be better?
+    I implemented it this way because of X,
+    but would implementing it with Y be better?
 
 Pull Request Best Practices
 ================================
